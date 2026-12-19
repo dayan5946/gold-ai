@@ -268,13 +268,23 @@ async function validateSignalWithBacktest(side){
  const report=await response.json();
  const generated=Date.parse(report.generatedAt||'');
  if(!Number.isFinite(generated)||Date.now()-generated>8*24*60*60*1000)throw new Error('گزارش بک‌تست قدیمی است؛ تا اجرای آزمایش تازه سیگنال صادر نمی‌شود.');
+ if(report.status!=='complete'||report.symbol!=='XAUUSD'||Number(report.lookbackDays)<180||Number(report.coverageDays)<170)
+  throw new Error('گزارش معتبر ۱۸۰روزه برای XAUUSD موجود نیست؛ سیگنال مسدود شد.');
  if(!Array.isArray(report.results))throw new Error('نتیجه معتبر بک‌تست پیدا نشد');
  const oneR=report.results.find(x=>x.target==='1R');
- const stats=oneR&&oneR.bySide&&oneR.bySide[side]&&oneR.bySide[side].holdout;
- if(!stats||!Number.isFinite(stats.trades_closed)||stats.trades_closed<20)throw new Error('نمونه تاریخی مستقل برای '+side+' کافی نیست (حداقل ۲۰ معامله بسته‌شده لازم است).');
- if(!Number.isFinite(stats.profit_factor)||stats.profit_factor<=1.05||!Number.isFinite(stats.average_R_per_trade)||stats.average_R_per_trade<=0)
-  throw new Error('عملکرد تاریخی '+side+' در آزمون مستقل شرط لازم را نگرفته؛ سیگنال مسدود شد.');
- return {allowed:true,stats,generatedAt:report.generatedAt};
+ const stress=oneR&&Array.isArray(oneR.executionCostScenarios)
+  ?oneR.executionCostScenarios.find(x=>Math.abs(Number(x.extra_slippage_per_side_usd_per_oz)-0.10)<0.000001):null;
+ const all=stress&&stress.bySide&&stress.bySide[side]&&stress.bySide[side].all;
+ const holdout=stress&&stress.bySide&&stress.bySide[side]&&stress.bySide[side].holdout;
+ if(!all||!holdout)throw new Error('گزارش هزینه واقعی و آزمون مستقل برای '+side+' ناقص است؛ سیگنال مسدود شد.');
+ if(!Number.isFinite(all.trades_closed)||all.trades_closed<40||!Number.isFinite(holdout.trades_closed)||holdout.trades_closed<20)
+  throw new Error('تعداد معاملات مستقل '+side+' برای تأیید کافی نیست؛ سیگنال مسدود شد.');
+ const passed=stats=>Number.isFinite(stats.net_R_after_cost)&&stats.net_R_after_cost>0&&
+  Number.isFinite(stats.profit_factor_after_cost)&&stats.profit_factor_after_cost>1.05&&
+  Number.isFinite(stats.average_net_R_per_trade)&&stats.average_net_R_per_trade>0;
+ if(!passed(all)||!passed(holdout))
+  throw new Error('عملکرد '+side+' پس از لحاظ لغزش ۰٫۱۰ دلاری در کل دوره و آزمون مستقل مثبت نیست؛ سیگنال مسدود شد.');
+ return {allowed:true,stats:holdout,generatedAt:report.generatedAt,slippageStress:0.10};
 }
 async function runTechnicalAnalysis(){
  const button=$('analyzeNow');button.disabled=true;$('analysisStatus').textContent='در حال دریافت کندل‌های M5، M15 و H1…';
