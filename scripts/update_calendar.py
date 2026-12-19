@@ -91,8 +91,8 @@ def get_bls_events():
         parser.feed(raw)
         for row in parser.rows:
             joined = " | ".join(row)
-            date_match = re.search(rf"\\b({MONTH_PATTERN})\\s+(\\d{{1,2}}),\\s*(\\d{{4}})\\b", joined)
-            time_match = re.search(r"\\b(\\d{{1,2}}):(\\d{{2}})\\s*(AM|PM)\\b", joined, re.I)
+            date_match = re.search(rf"\b({MONTH_PATTERN})\s+(\d{{1,2}}),\s*(\d{{4}})\b", joined)
+            time_match = re.search(r"\b(\d{{1,2}}):(\d{{2}})\s*(AM|PM)\b", joined, re.I)
             if not date_match:
                 continue
             title = next((cell for cell in row if any(x[0].lower() in cell.lower() for x in important)), "")
