@@ -1,93 +1,273 @@
 #!/usr/bin/env python3
-"""Refresh the US high/medium-impact economic calendar from Trading Economics."""
+"""Build a free US macro calendar from official BLS, BEA and Federal Reserve schedules.
+
+Official schedules provide release dates/times, not market consensus forecasts or actuals.
+All event times are stored in UTC after conversion from America/New_York.
+"""
 import datetime as dt
+import html
 import json
-import os
-import urllib.parse
+import re
 import urllib.request
+from html.parser import HTMLParser
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 UTC = dt.timezone.utc
-now = dt.datetime.now(UTC)
-start = (now - dt.timedelta(days=3)).date().isoformat()
-end = (now + dt.timedelta(days=21)).date().isoformat()
-api_key = os.environ.get("TRADING_ECONOMICS_API_KEY") or "guest:guest"
-country = urllib.parse.quote("united states", safe="")
-url = (f"https://api.tradingeconomics.com/calendar/country/{country}/"
-       f"{start}/{end}?c={urllib.parse.quote(api_key, safe=':')}&f=json")
+ET = ZoneInfo("America/New_York")
+NOW = dt.datetime.now(UTC)
+START = NOW - dt.timedelta(days=3)
+END = NOW + dt.timedelta(days=21)
+OUT = Path("calendar.json")
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GOLD-AI-EconomicCalendar/1.0)", "Accept": "text/calendar,text/html,application/xhtml+xml"}
+MONTHS = {name: i for i, name in enumerate(("January","February","March","April","May","June","July","August","September","October","November","December"), 1)}
+MONTH_PATTERN = "|".join(MONTHS)
 
-output = {
-    "updatedAt": now.isoformat(),
-    "source": "Trading Economics Calendar API",
-    "sourceUrl": "https://tradingeconomics.com/calendar",
-    "status": "unavailable",
-    "items": [],
-    "note": "Consensus forecasts may be limited in guest mode. Empty fields mean the provider did not supply a value."
-}
-try:
-    req = urllib.request.Request(url, headers={"User-Agent": "GOLD-AI-EconomicCalendar/1.0", "Accept": "application/json"})
+def fetch(url):
+    req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=25) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, list):
-        raise ValueError("Calendar API returned an unexpected response")
-    items = []
-    for row in payload:
-        if not isinstance(row, dict):
+        return response.read().decode("utf-8", "replace")
+
+def as_utc(local_dt):
+    return local_dt.replace(tzinfo=ET).astimezone(UTC)
+
+def in_window(value):
+    return START <= value <= END
+
+def event_record(date, title, category, importance, source, source_url, url, reference=""):
+    return {
+        "date": date.astimezone(UTC).isoformat(),
+        "event": title[:180],
+        "category": category,
+        "country": "United States",
+        "reference": reference,
+        "actual": "",
+        "forecast": "",
+        "previous": "",
+        "importance": importance,
+        "source": source,
+        "sourceUrl": source_url,
+        "url": url,
+        "dataType": "official_release_schedule"
+    }
+
+def parse_ics(text):
+    unfolded = re.sub(r"\r?\n[ \t]", "", text)
+    events, current = [], None
+    for line in unfolded.splitlines():
+        line = line.strip()
+        if line == "BEGIN:VEVENT":
+            current = {}
+        elif line == "END:VEVENT" and current is not None:
+            events.append(current)
+            current = None
+        elif current is not None and ":" in line:
+            key, value = line.split(":", 1)
+            base = key.split(";", 1)[0].upper()
+            current[base] = (key, value)
+    return events
+
+def decode_ics(value):
+    return re.sub(r"\\([,;\\])", r"\1", value).replace("\\n", " ").strip()
+
+def get_bls_events():
+    url = "https://www.bls.gov/schedule/news_release/bls.ics"
+    raw = fetch(url)
+    output = []
+    important = (
+        ("Consumer Price Index", "Inflation / CPI", 3),
+        ("Employment Situation", "Employment / NFP", 3),
+        ("Producer Price Index", "Inflation / PPI", 2),
+        ("Job Openings and Labor Turnover", "Labor market / JOLTS", 2),
+        ("Employment Cost Index", "Wages / Employment Cost", 2),
+        ("Productivity and Costs", "Productivity", 2),
+    )
+    for item in parse_ics(raw):
+        if "DTSTART" not in item or "SUMMARY" not in item:
             continue
+        key, raw_date = item["DTSTART"]
+        summary = decode_ics(item["SUMMARY"][1])
+        match = next((x for x in important if x[0].lower() in summary.lower()), None)
+        if not match:
+            continue
+        params = key.split(";")[1:]
+        tz_name = next((p.split("=",1)[1] for p in params if p.startswith("TZID=")), None)
         try:
-            importance = int(row.get("Importance") or 0)
-        except (TypeError, ValueError):
-            importance = 0
-        if importance < 2:
+            if raw_date.endswith("Z"):
+                date = dt.datetime.strptime(raw_date, "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
+            elif "T" in raw_date:
+                date = dt.datetime.strptime(raw_date, "%Y%m%dT%H%M%S").replace(tzinfo=ZoneInfo(tz_name) if tz_name else ET).astimezone(UTC)
+            else:
+                day = dt.datetime.strptime(raw_date, "%Y%m%d").date()
+                date = as_utc(dt.datetime.combine(day, dt.time(8,30)))
+            if not in_window(date):
+                continue
+            output.append(event_record(date, summary, match[1], match[2], "U.S. Bureau of Labor Statistics", url, "https://www.bls.gov/schedule/"))
+        except (ValueError, KeyError):
             continue
-        event_date = row.get("Date")
-        if not event_date:
-            continue
-        # Trading Economics normally returns a locale-style date string.
-        parsed = None
-        for fmt in ("%m/%d/%Y %I:%M:%S %p", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+    return output
+
+class TableParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows, self.row, self.cell = [], None, None
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            if self.row:
+                self.rows.append(self.row)
+            self.row = None
+
+def get_bea_events():
+    base = "https://www.bea.gov/news/schedule"
+    output = []
+    pages = [(base, NOW.year), (base + "/next-year", NOW.year + 1)]
+    for page_url, year in pages:
+        raw = fetch(page_url)
+        parser = TableParser()
+        parser.feed(raw)
+        for row in parser.rows:
+            joined = " | ".join(row)
+            title = next((cell for cell in reversed(row) if any(k in cell.lower() for k in ("gdp", "personal income and outlays", "pce price", "personal consumption expenditures"))), "")
+            if not title:
+                continue
+            date_match = re.search(rf"\b({MONTH_PATTERN})\s+(\d{{1,2}})\b", joined)
+            time_match = re.search(r"\b(\d{1,2}):(\d{2})\s*(AM|PM)\b", joined, re.I)
+            if not date_match:
+                continue
+            month, day = MONTHS[date_match.group(1)], int(date_match.group(2))
             try:
-                parsed = dt.datetime.strptime(event_date, fmt).replace(tzinfo=UTC)
-                break
-            except (TypeError, ValueError):
-                pass
-        if parsed is None:
-            try:
-                parsed = dt.datetime.fromisoformat(str(event_date).replace("Z", "+00:00"))
-                if parsed.tzinfo is None:
-                    parsed = parsed.replace(tzinfo=UTC)
-                parsed = parsed.astimezone(UTC)
+                if time_match:
+                    hour = int(time_match.group(1)) % 12 + (12 if time_match.group(3).upper() == "PM" else 0)
+                    minute = int(time_match.group(2))
+                else:
+                    hour, minute = 8, 30
+                date = as_utc(dt.datetime(year, month, day, hour, minute))
             except ValueError:
                 continue
-        if not (now - dt.timedelta(days=3) <= parsed <= now + dt.timedelta(days=21)):
-            continue
-        source_url = row.get("SourceURL") or ""
-        if source_url and not source_url.startswith("https://"):
-            source_url = ""
-        path = row.get("URL") or ""
-        event_url = "https://tradingeconomics.com" + path if str(path).startswith("/") else "https://tradingeconomics.com/calendar"
-        items.append({
-            "date": parsed.isoformat(),
-            "event": str(row.get("Event") or row.get("Category") or "رویداد اقتصادی")[:180],
-            "category": str(row.get("Category") or "")[:120],
-            "country": str(row.get("Country") or "United States"),
-            "reference": str(row.get("Reference") or ""),
-            "actual": str(row.get("Actual") or ""),
-            "forecast": str(row.get("Forecast") or ""),
-            "previous": str(row.get("Previous") or ""),
-            "revised": str(row.get("Revised") or ""),
-            "importance": importance,
-            "dateSpan": str(row.get("DateSpan") or ""),
-            "source": str(row.get("Source") or "Trading Economics"),
-            "sourceUrl": source_url,
-            "url": event_url
-        })
-    items.sort(key=lambda x: x["date"])
-    output["items"] = items[:250]
-    output["status"] = "ok"
-    print(f"Fetched {len(output['items'])} US medium/high-impact calendar events")
-except Exception as exc:
-    output["error"] = str(exc)[:400]
-    print(f"Calendar feed unavailable: {exc}")
+            if not in_window(date):
+                continue
+            lower = title.lower()
+            category = "GDP" if "gdp" in lower else "Inflation / PCE" if ("personal income and outlays" in lower or "pce price" in lower or "personal consumption expenditures" in lower) else "U.S. macroeconomic release"
+            output.append(event_record(date, title, category, 3, "U.S. Bureau of Economic Analysis", page_url, page_url))
+    return output
 
-Path("calendar.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+class TextParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.skip = 0
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip += 1
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.skip:
+            self.skip -= 1
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+def get_fomc_events():
+    url = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    parser = TextParser()
+    parser.feed(fetch(url))
+    text = " ".join(" ".join(parser.parts).split())
+    output = []
+    for year in (NOW.year, NOW.year + 1):
+        marker = f"{year} FOMC Meetings"
+        start = text.find(marker)
+        if start < 0:
+            continue
+        tail = text[start + len(marker):]
+        next_heading = re.search(r"\b\d{4} FOMC Meetings\b", tail)
+        section = tail[:next_heading.start()] if next_heading else tail[:2500]
+        pattern = re.compile(rf"\b({MONTH_PATTERN})\s+(\d{{1,2}})-(\d{{1,2}})(\*)?")
+        for match in pattern.finditer(section):
+            month = MONTHS[match.group(1)]
+            day = int(match.group(3))
+            try:
+                # The policy statement is normally released on the second meeting day at 2:00 p.m. ET.
+                date = as_utc(dt.datetime(year, month, day, 14, 0))
+            except ValueError:
+                continue
+            if not in_window(date):
+                continue
+            title = "جلسه FOMC و تصمیم سیاست پولی" + (" همراه با پیش‌بینی‌های اقتصادی (SEP)" if match.group(4) else "")
+            output.append(event_record(date, title, "سیاست پولی / نرخ بهره", 3, "Federal Reserve", url, url))
+    return output
+
+def load_previous():
+    try:
+        return json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+def main():
+    previous = load_previous()
+    sources = [
+        ("BLS", get_bls_events),
+        ("BEA", get_bea_events),
+        ("Federal Reserve", get_fomc_events),
+    ]
+    items, successes, failures = [], [], []
+    for name, loader in sources:
+        try:
+            rows = loader()
+            items.extend(rows)
+            successes.append(name)
+            print(f"{name}: {len(rows)} events")
+        except Exception as exc:
+            failures.append(f"{name}: {type(exc).__name__}: {str(exc)[:180]}")
+            print(f"{name} unavailable: {exc}")
+    # Preserve still-relevant old events if one or more official feeds temporarily fail.
+    if failures:
+        for old in previous.get("items", []):
+            try:
+                when = dt.datetime.fromisoformat(old["date"].replace("Z", "+00:00"))
+                if in_window(when) and old.get("dataType") == "official_release_schedule":
+                    items.append(old)
+            except (KeyError, ValueError, TypeError):
+                pass
+    unique = {}
+    for item in items:
+        key = (item["date"], item["event"].lower(), item["source"])
+        unique[key] = item
+    items = sorted(unique.values(), key=lambda x: x["date"])[:250]
+    if successes:
+        status = "partial" if failures else "ok"
+        payload = {
+            "updatedAt": NOW.isoformat(),
+            "checkedAt": NOW.isoformat(),
+            "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
+            "sourceUrl": "https://www.bls.gov/schedule/",
+            "status": status,
+            "items": items,
+            "sourcesAvailable": successes,
+            "sourcesFailed": failures,
+            "note": "زمان انتشار از تقویم رسمی نهادهاست. Actual، Forecast و Previous عمداً خالی‌اند؛ این منابع اجماع بازار را منتشر نمی‌کنند. زمان‌ها پس از تبدیل از Eastern Time به UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند."
+        }
+    else:
+        payload = previous if previous else {
+            "updatedAt": None, "items": [], "source": "Official U.S. release schedules",
+        }
+        payload.update({
+            "checkedAt": NOW.isoformat(),
+            "status": "unavailable",
+            "sourcesFailed": failures,
+            "error": "همه منابع رسمی موقتاً در دسترس نیستند؛ داده قبلی حفظ شد و نباید آن را تازه فرض کرد."
+        })
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({"status": payload["status"], "items": len(payload.get("items", [])), "available": successes, "failed": failures}, ensure_ascii=False))
+
+if __name__ == "__main__":
+    main()
