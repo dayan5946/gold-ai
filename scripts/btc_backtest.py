@@ -1,31 +1,85 @@
-import json, time, math, os
-from datetime import datetime, timezone
+import io, json, time, math, os, zipfile, calendar
+from datetime import datetime, timezone, timedelta
+from pathlib import PurePosixPath
 import requests
 import pandas as pd
+
 BASE="https://api.binance.com/api/v3"
+ARCHIVE="https://data.binance.vision/data/spot"
 SYMBOL="BTCUSDT"
 DAYS=180
-START=int((time.time()-DAYS*86400)*1000)
-END=int(time.time()*1000)
-def candles(interval):
-    out=[]; cursor=START
-    while cursor<END:
-        r=requests.get(BASE+"/klines",params={"symbol":SYMBOL,"interval":interval,"startTime":cursor,"endTime":END,"limit":1000},timeout=30)
-        r.raise_for_status()
-        rows=r.json()
-        if not rows: break
-        out.extend(rows)
-        nxt=int(rows[-1][0])+1
-        if nxt<=cursor: raise RuntimeError("Pagination stalled")
-        cursor=nxt
-        if len(rows)<1000: break
-        time.sleep(.12)
-    df=pd.DataFrame(out,columns=["time","open","high","low","close","volume","close_time","qv","trades","tbv","tqv","ignore"])
+# Use complete UTC days only: this avoids silently including an unfinished current daily archive.
+NOW=datetime.now(timezone.utc)
+END_DT=NOW.replace(hour=0,minute=0,second=0,microsecond=0)
+START_DT=END_DT-timedelta(days=DAYS)
+START=int(START_DT.timestamp()*1000)
+END=int(END_DT.timestamp()*1000)
+COLS=["time","open","high","low","close","volume","close_time","qv","trades","tbv","tqv","ignore"]
+
+def _frame(rows):
+    df=pd.DataFrame(rows,columns=COLS)
+    if df.empty: return df
     for c in ["open","high","low","close","volume"]: df[c]=pd.to_numeric(df[c])
-    df["time"]=pd.to_datetime(df["time"],unit="ms",utc=True)
+    df["time"]=pd.to_datetime(pd.to_numeric(df["time"]),unit="ms",utc=True)
     df["close_time"]=pd.to_numeric(df["close_time"])
     df=df.drop_duplicates("time").sort_values("time")
-    return df[df.close_time<END].reset_index(drop=True)
+    return df[(df.close_time<END)&(df.time>=pd.Timestamp(START_DT))].reset_index(drop=True)
+
+def _archive_zip(path):
+    url=ARCHIVE+path
+    r=requests.get(url,timeout=45)
+    if r.status_code==404: return []
+    r.raise_for_status()
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+        names=[n for n in z.namelist() if n.lower().endswith(".csv")]
+        if not names: return []
+        return pd.read_csv(z.open(names[0]),header=None).values.tolist()
+
+def _archive_candles(interval):
+    rows=[]
+    # Completed months use compact monthly archives.
+    month=datetime(START_DT.year,START_DT.month,1,tzinfo=timezone.utc)
+    while month<END_DT:
+        next_month=(month.replace(day=28)+timedelta(days=4)).replace(day=1)
+        if next_month<=END_DT.replace(day=1):
+            tag=month.strftime("%Y-%m")
+            rows.extend(_archive_zip(f"/monthly/klines/{SYMBOL}/{interval}/{SYMBOL}-{interval}-{tag}.zip"))
+        else:
+            day=max(month,START_DT.replace(hour=0,minute=0,second=0,microsecond=0))
+            while day<END_DT:
+                tag=day.strftime("%Y-%m-%d")
+                daily=_archive_zip(f"/daily/klines/{SYMBOL}/{interval}/{SYMBOL}-{interval}-{tag}.zip")
+                if not daily: raise RuntimeError(f"Binance archive for {interval} on {tag} is not available yet; no complete backtest can be reported.")
+                rows.extend(daily)
+                day+=timedelta(days=1)
+        month=next_month
+    return _frame(rows)
+
+def candles(interval):
+    # Prefer the official API. Some hosted regions receive HTTP 451; fall back to Binance's
+    # official public historical-data archive rather than inventing or substituting prices.
+    out=[]; cursor=START
+    try:
+        while cursor<END:
+            r=requests.get(BASE+"/klines",params={"symbol":SYMBOL,"interval":interval,"startTime":cursor,"endTime":END,"limit":1000},timeout=30)
+            if r.status_code in (418,429,451): raise RuntimeError(f"API access restricted ({r.status_code})")
+            r.raise_for_status()
+            batch=r.json()
+            if not batch: break
+            out.extend(batch)
+            nxt=int(batch[-1][0])+1
+            if nxt<=cursor: raise RuntimeError("API pagination stalled")
+            cursor=nxt
+            if len(batch)<1000: break
+            time.sleep(.10)
+        df=_frame(out)
+        if len(df)>0: return df
+    except Exception as e:
+        print(f"REST API unavailable for {interval}: {e}; trying official data archive.")
+    df=_archive_candles(interval)
+    if df.empty: raise RuntimeError(f"No historical {interval} candles returned from REST API or official archive.")
+    return df
+
 def indicators(df):
     c=df.close
     df=df.copy()
@@ -49,17 +103,16 @@ def indicators(df):
     dx=100*(pdi-mdi).abs()/(pdi+mdi).replace(0,float("nan"))
     df["adx"]=dx.ewm(alpha=1/14,adjust=False,min_periods=14).mean()
     return df
+
 def main():
     raw={tf:candles(tf) for tf in ["5m","15m","1h"]}
     d={tf:indicators(v) for tf,v in raw.items()}
     a,b,h=d["5m"],d["15m"],d["1h"]
-    # Merge-asof ensures only already-closed M5/H1 candles are known at M15 close.
     b=b.copy(); a=a.copy(); h=h.copy()
     b["decision_ms"]=b.close_time
     a["known_ms"]=a.close_time; h["known_ms"]=h.close_time
     b=pd.merge_asof(b.sort_values("decision_ms"),a[["known_ms","ema20","ema50"]].sort_values("known_ms"),left_on="decision_ms",right_on="known_ms",direction="backward",suffixes=("","_m5"))
     b=pd.merge_asof(b.sort_values("decision_ms"),h[["known_ms","ema20","ema50","adx"]].sort_values("known_ms"),left_on="decision_ms",right_on="known_ms",direction="backward",suffixes=("","_h1"))
-    # Rename after asof; base b EMA fields are M15.
     b=b.rename(columns={"ema20_m5":"m5_ema20","ema50_m5":"m5_ema50","ema20_h1":"h1_ema20","ema50_h1":"h1_ema50","adx_h1":"h1_adx"})
     b=b.dropna(subset=["ema20","ema50","rsi","atr","macd","macd_signal","m5_ema20","m5_ema50","h1_ema20","h1_ema50","h1_adx"]).reset_index(drop=True)
     trades=[]; equity=100.0; peak=100.0; maxdd=0.0; i=60
@@ -68,8 +121,7 @@ def main():
     fee=float(os.getenv("FEE_PCT","0.10"))/100
     slip=float(os.getenv("SLIPPAGE_PCT","0.02"))/100
     while i<len(b)-2:
-        x=b.iloc[i]
-        p=b.iloc[i-5:i]
+        x=b.iloc[i]; p=b.iloc[i-5:i]
         buy=(x.m5_ema20>x.m5_ema50 and x.ema20>x.ema50 and x.h1_ema20>x.h1_ema50 and x.h1_adx>=18 and x.close>x.ema20 and 52<=x.rsi<=70 and x.macd>x.macd_signal and x.close>p.high.max())
         sell=(x.m5_ema20<x.m5_ema50 and x.ema20<x.ema50 and x.h1_ema20<x.h1_ema50 and x.h1_adx>=18 and x.close<x.ema20 and 30<=x.rsi<=48 and x.macd<x.macd_signal and x.close<p.low.min())
         if not (buy or sell): i+=1; continue
@@ -93,8 +145,8 @@ def main():
         i=max(i+1,exit_i+1)
     wins=[t for t in trades if t["net_R"]>0]; longs=[t for t in trades if t["side"]=="BUY"]; shorts=[t for t in trades if t["side"]=="SELL"]
     gp=sum(t["net_pct"] for t in trades if t["net_pct"]>0); gl=-sum(t["net_pct"] for t in trades if t["net_pct"]<0)
-    result={"symbol":SYMBOL,"period_days":DAYS,"start_utc":raw["15m"].time.iloc[0].isoformat(),"end_utc":raw["15m"].time.iloc[-1].isoformat(),"candles":{"M5":len(raw["5m"]),"M15":len(raw["15m"]),"H1":len(raw["1h"])},"settings":{"risk_per_trade_pct":risk*100,"target_R":rr,"stop_ATR":1.5,"fee_per_side_pct":fee*100,"slippage_per_side_pct":slip*100},"trades":len(trades),"wins":len(wins),"win_rate_pct":100*len(wins)/len(trades) if trades else None,"return_pct":equity-100,"profit_factor":gp/gl if gl else (None if gp==0 else "Infinity"),"max_drawdown_pct":maxdd,"avg_net_R":sum(t["net_R"] for t in trades)/len(trades) if trades else None,"longs":{"trades":len(longs),"wins":sum(t["net_R"]>0 for t in longs)},"shorts":{"trades":len(shorts),"wins":sum(t["net_R"]>0 for t in shorts)},"trade_log":trades,"caveats":["M15 OHLC cannot resolve intrabar ordering; SL is assumed first if SL and TP are both touched.","Spot candle volume is exchange-specific, not total-market volume.","Fees and slippage are user-configurable assumptions; funding, spread, latency and CFD execution are excluded.","This is a historical simulation, not a forward test or guarantee."]}
+    result={"symbol":SYMBOL,"period_days":DAYS,"start_utc":raw["15m"].time.iloc[0].isoformat(),"end_utc":raw["15m"].time.iloc[-1].isoformat(),"candles":{"M5":len(raw["5m"]),"M15":len(raw["15m"]),"H1":len(raw["1h"])},"settings":{"risk_per_trade_pct":risk*100,"target_R":rr,"stop_ATR":1.5,"fee_per_side_pct":fee*100,"slippage_per_side_pct":slip*100},"trades":len(trades),"wins":len(wins),"win_rate_pct":100*len(wins)/len(trades) if trades else None,"return_pct":equity-100,"profit_factor":gp/gl if gl else (None if gp==0 else "Infinity"),"max_drawdown_pct":maxdd,"avg_net_R":sum(t["net_R"] for t in trades)/len(trades) if trades else None,"longs":{"trades":len(longs),"wins":sum(t["net_R"]>0 for t in longs)},"shorts":{"trades":len(shorts),"wins":sum(t["net_R"]>0 for t in shorts)},"trade_log":trades,"caveats":["M15 OHLC cannot resolve intrabar ordering; SL is assumed first if SL and TP are both touched.","Spot candle volume is exchange-specific, not total-market volume.","Fees and slippage are assumptions; funding, spread, latency and CFD execution are excluded.","This is a historical simulation, not a forward test or guarantee."]}
     with open("btc-backtest-result.json","w") as f: json.dump(result,f,indent=2)
-    summary={k:v for k,v in result.items() if k!="trade_log"}
-    print(json.dumps(summary,indent=2))
+    print(json.dumps({k:v for k,v in result.items() if k!="trade_log"},indent=2))
+
 if __name__=="__main__": main()
