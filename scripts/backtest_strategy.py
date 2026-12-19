@@ -214,13 +214,14 @@ def build_signals(m5, m15, h1):
         b5, b1 = m5[i5], h1[i1]
         buy_m5_pressure, sell_m5_pressure = candle_pressure(m5, i5)
         buy_m15_pressure, sell_m15_pressure = candle_pressure(m15, m15.index(bar15))
+        buy_h1_pressure, sell_h1_pressure = candle_pressure(h1, i1)
         trend = direction(b1)
         buy_score = sum((bar15["e20"] > bar15["e50"], bar15["close"] > bar15["e20"],
                          52 <= bar15["rsi"] <= 70, bar15["macd"] > bar15["macd_signal"]))
         sell_score = sum((bar15["e20"] < bar15["e50"], bar15["close"] < bar15["e20"],
                           30 <= bar15["rsi"] <= 48, bar15["macd"] < bar15["macd_signal"]))
-        buy_m5 = b5["close"] > b5["e20"] and b5["macd"] > b5["macd_signal"] and buy_m5_pressure >= 55 and buy_m15_pressure >= 55
-        sell_m5 = b5["close"] < b5["e20"] and b5["macd"] < b5["macd_signal"] and sell_m5_pressure >= 55 and sell_m15_pressure >= 55
+        buy_m5 = b5["close"] > b5["e20"] and b5["macd"] > b5["macd_signal"] and buy_m5_pressure >= 55 and buy_m15_pressure >= 55 and buy_h1_pressure >= 55
+        sell_m5 = b5["close"] < b5["e20"] and b5["macd"] < b5["macd_signal"] and sell_m5_pressure >= 55 and sell_m15_pressure >= 55 and sell_h1_pressure >= 55
         # Avoid sideways H1 regimes: ADX(14) must show at least modest trend strength.
         if b1["adx"] < 18:
             skipped["range_filter"] += 1
@@ -253,6 +254,7 @@ def build_signals(m5, m15, h1):
             "m15_atr": bar15["atr"],
             "buyer_pressure_m5": buy_m5_pressure, "seller_pressure_m5": sell_m5_pressure,
             "buyer_pressure_m15": buy_m15_pressure, "seller_pressure_m15": sell_m15_pressure,
+            "buyer_pressure_h1": buy_h1_pressure, "seller_pressure_h1": sell_h1_pressure,
         })
     return signals, skipped
 
