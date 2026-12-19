@@ -23,6 +23,7 @@ HORIZON_M5_BARS = 36
 WARMUP_DAYS = 60
 FOLD_DAYS = 30
 THRESHOLD = 0.60
+EXTRA_SLIPPAGE_PER_SIDE = 0.05
 FEATURES = [
     "side", "m15_rsi", "m15_ema_gap_atr", "m15_close_ema20_atr",
     "m15_macd_hist_atr", "m15_adx", "h1_ema_gap_atr", "h1_adx",
@@ -64,18 +65,18 @@ def feature_row(side, b5, b15, b1, pressure5, pressure15, pressure1, timestamp):
 
 
 def label_trade(side, entry_bar, future_bars, risk):
-    entry = entry_bar["ask_open"] if side == "BUY" else entry_bar["bid_open"]
+    entry = (entry_bar["ask_open"] + EXTRA_SLIPPAGE_PER_SIDE) if side == "BUY" else (entry_bar["bid_open"] - EXTRA_SLIPPAGE_PER_SIDE)
     if side == "BUY":
         stop, target = entry - risk, entry + risk
     else:
         stop, target = entry + risk, entry - risk
     for bar in future_bars[:HORIZON_M5_BARS]:
         if side == "BUY":
-            stop_hit = bar["bid_low"] <= stop
-            target_hit = bar["bid_high"] >= target
+            stop_hit = (bar["bid_low"] - EXTRA_SLIPPAGE_PER_SIDE) <= stop
+            target_hit = (bar["bid_high"] - EXTRA_SLIPPAGE_PER_SIDE) >= target
         else:
-            stop_hit = bar["ask_high"] >= stop
-            target_hit = bar["ask_low"] <= target
+            stop_hit = (bar["ask_high"] + EXTRA_SLIPPAGE_PER_SIDE) >= stop
+            target_hit = (bar["ask_low"] + EXTRA_SLIPPAGE_PER_SIDE) <= target
         if stop_hit and target_hit:
             return 0
         if stop_hit:
@@ -192,7 +193,7 @@ def main():
         "status": "candidate" if eligible else "research_only",
         "method": "Chronological expanding-window walk-forward; each fold trains only on earlier observations.",
         "label": "1 when a 1R target is reached before a 1R stop within 36 future M5 bars; otherwise 0. Same-bar SL/TP is a loss.",
-        "execution": "Next M5 open; BUY enters ask and checks bid; SELL enters bid and checks ask. Historical Dukascopy bid/ask.",
+        "execution": "Next M5 open; BUY enters ask + $0.05 and checks bid - $0.05; SELL enters bid - $0.05 and checks ask + $0.05. Historical Dukascopy bid/ask plus $0.05 extra slippage per side; commission and swap excluded.",
         "features": FEATURES, "examples": int(len(X)), "positive_labels": int(y.sum()),
         "positive_rate_percent": round(100 * float(y.mean()), 2), "skipped_timestamps": skipped,
         "fold_count": len(folds), "folds": folds, "aggregate_oos": aggregate,
