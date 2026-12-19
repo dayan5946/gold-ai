@@ -120,6 +120,15 @@
    <a class="link" href="https://tradingeconomics.com/calendar" target="_blank" rel="noopener">تقویم Trading Economics</a>
   </div>
   <div id="calendarList" style="display:grid;gap:10px;margin-top:12px"><div class="metric"><span>در حال بارگذاری تقویم…</span></div></div>
+  <div id="calendarFallback" style="display:none;margin-top:14px">
+   <div class="metric"><b>نمایش جایگزین تقویم</b><span>داده مستقیم تقویم موقتاً در دسترس نیست؛ ویجت TradingView را ببین.</span></div>
+   <div class="tradingview-widget-container" style="margin-top:10px;min-height:500px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-economic-calendar.js" async>
+    {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"500","locale":"en","importanceFilter":"0,1","countryFilter":"US"}
+    </script>
+   </div>
+  </div>
   <p class="analysis-note">Forecast و Previous فقط در صورت ارائه منبع نمایش داده می‌شوند؛ مقدار خالی به معنی «داده موجود نیست» است. داده‌های Actual پس از انتشار ممکن است با تأخیر به‌روزرسانی شوند. منطقه زمانی و زمان انتشار را با منبع رسمی تطبیق بده. تقویم به‌تنهایی سیگنال خرید یا فروش نیست.</p>
  </article>
 
@@ -352,6 +361,7 @@ function renderCalendar(data){
  const age=data.updatedAt?now-Date.parse(data.updatedAt):Infinity;
  const stale=!Number.isFinite(age)||age>3*60*60*1000;
  $('calendarStatus').textContent=data.status==='ok'?'دریافت موفق':data.status==='unavailable'?'منبع در دسترس نیست':'وضعیت نامشخص';
+ $('calendarFallback').style.display=data.status==='ok'?'none':'block';
  $('calendarNote').textContent=(stale?'هشدار: داده تقویم بیش از ۳ ساعت تازه نشده است. ':'')+
   (data.error?'خطای منبع: '+data.error+' · ':'')+
   'زمان‌ها به وقت محلی دستگاه نمایش داده می‌شوند. منبع: '+(data.source||'تقویم اقتصادی')+'.';
