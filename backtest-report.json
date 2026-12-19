@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-19T17:36:44.381654+00:00",
+  "symbol": "XAUUSD",
+  "source": "biquote OHLC mid-price",
+  "lookbackRequestedDays": 30,
+  "status": "small_sample",
+  "notes": [
+    "This is a historical simulation, not a promise of future performance.",
+    "Entry is next M5 bar open after a confirmed M15 close.",
+    "If SL and TP are touched in the same M5 candle, SL is counted first.",
+    "Historical bid/ask spread, commission, swap and slippage are not included; results are gross mid-price.",
+    "biquote is a CFD/MT5 feed and may differ from the user's IC Markets feed.",
+    "The API documents rolling OHLC windows; the actual returned date coverage is reported below."
+  ],
+  "results": [
+    {
+      "target": "1R",
+      "trades_closed": 2,
+      "wins": 1,
+      "losses": 1,
+      "unresolved": 0,
+      "win_rate_percent": 50.0,
+      "gross_net_R": 0.0,
+      "average_R_per_trade": 0.0,
+      "profit_factor": 1.0
+    },
+    {
+      "target": "2R",
+      "trades_closed": 2,
+      "wins": 0,
+      "losses": 2,
+      "unresolved": 0,
+      "win_rate_percent": 0.0,
+      "gross_net_R": -2.0,
+      "average_R_per_trade": -1.0,
+      "profit_factor": null
+    },
+    {
+      "target": "3R",
+      "trades_closed": 2,
+      "wins": 0,
+      "losses": 2,
+      "unresolved": 0,
+      "win_rate_percent": 0.0,
+      "gross_net_R": -2.0,
+      "average_R_per_trade": -1.0,
+      "profit_factor": null
+    }
+  ],
+  "data": {
+    "5m": {
+      "bars": 288,
+      "first": "2026-12-17T20:55:00+00:00",
+      "last": "2026-12-18T21:55:00+00:00",
+      "backfilledBars": 0
+    },
+    "15m": {
+      "bars": 192,
+      "first": "2026-12-16T19:45:00+00:00",
+      "last": "2026-12-18T21:45:00+00:00",
+      "backfilledBars": 3
+    },
+    "1h": {
+      "bars": 168,
+      "first": "2026-12-09T14:00:00+00:00",
+      "last": "2026-12-18T21:00:00+00:00",
+      "backfilledBars": 2
+    }
+  },
+  "signalCount": 4,
+  "skipped": {
+    "no_aligned_bars": 113,
+    "no_next_entry_bar": 0
+  },
+  "sampleWarning": "Fewer than 30 signals: metrics are descriptive only and not statistically reliable.",
+  "signals": [
+    {
+      "time": "2026-12-18T14:15:00+00:00",
+      "entryTime": "2026-12-18T14:15:00+00:00",
+      "side": "SELL",
+      "entry": 3639.116,
+      "sl": 3649.993,
+      "risk": 10.877
+    },
+    {
+      "time": "2026-12-18T14:30:00+00:00",
+      "entryTime": "2026-12-18T14:30:00+00:00",
+      "side": "SELL",
+      "entry": 3639.351,
+      "sl": 3650.254,
+      "risk": 10.903
+    },
+    {
+      "time": "2026-12-18T15:00:00+00:00",
+      "entryTime": "2026-12-18T15:00:00+00:00",
+      "side": "SELL",
+      "entry": 3633.34,
+      "sl": 3645.017,
+      "risk": 11.677
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "entryTime": "2026-12-18T21:00:00+00:00",
+      "side": "SELL",
+      "entry": 3647.558,
+      "sl": 3656.772,
+      "risk": 9.214
+    }
+  ]
+}
