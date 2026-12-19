@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-19T20:10:21.074020+00:00",
+  "generatedAt": "2026-12-19T20:15:41.908538+00:00",
   "symbol": "XAUUSD",
   "source": "Dukascopy bid/ask historical candles",
-  "lookbackDays": 180,
+  "lookbackDays": 90,
   "status": "complete",
   "results": [
     {
@@ -34058,7 +34058,7 @@
     }
   },
   "coverageDays": 179.92,
-  "coverageTargetDays": 180,
+  "coverageTargetDays": 90,
   "signalCount": 221,
   "skipped": {
     "no_aligned_bars": 199,
