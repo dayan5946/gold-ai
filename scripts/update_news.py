@@ -24,7 +24,7 @@ items, seen = [], set()
 
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
-    return re.sub(r"\\s+", " ", html.unescape(value)).strip()
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
 
 def parse_date(value):
     if not value:
@@ -86,5 +86,5 @@ for source, url in FEEDS:
 items.sort(key=lambda x: x["publishedAt"] or "", reverse=True)
 output = {"updatedAt": NOW.isoformat(), "items": items[:30],
           "note": "Public RSS headlines. Impact labels are heuristic, not investment advice."}
-Path("news.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+Path("news.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Wrote {len(output['items'])} relevant headlines")
