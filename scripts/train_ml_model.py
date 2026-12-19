@@ -113,7 +113,7 @@ def build_dataset():
         if not math.isfinite(risk) or risk <= 0:
             skipped += 1
             continue
-        future = m5[entry_i + 1:entry_i + 1 + HORIZON_M5_BARS]
+        future = m5[entry_i:entry_i + HORIZON_M5_BARS]
         for side in ("BUY", "SELL"):
             X.append(feature_row(side, b5, b15, b1, p5, p15, p1, t))
             y.append(label_trade(side, m5[entry_i], future, risk))
@@ -154,7 +154,7 @@ def main():
     number = 1
     while fold_start < end:
         fold_end = min(fold_start + FOLD_DAYS * 86_400_000, end + 1)
-        train_mask = times < fold_start
+        train_mask = times < (fold_start - HORIZON_M5_BARS * 5 * 60_000)
         test_mask = (times >= fold_start) & (times < fold_end)
         if train_mask.sum() >= 500 and test_mask.sum() >= 100 and len(set(y[train_mask].tolist())) == 2:
             scaler, model = fit_model(X[train_mask], y[train_mask])
