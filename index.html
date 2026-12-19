@@ -252,6 +252,20 @@ function paintSignal(kind,summary){
  tag.textContent=kind==='BUY'?'سیگنال BUY':kind==='SELL'?'سیگنال SELL':'WAIT · بدون ورود';
  $('signalSummary').textContent=summary;
 }
+async function validateSignalWithBacktest(side){
+ const response=await fetch('./backtest-report.json?v='+Date.now(),{cache:'no-store'});
+ if(!response.ok)throw new Error('گزارش بک‌تست تاریخی در دسترس نیست');
+ const report=await response.json();
+ const generated=Date.parse(report.generatedAt||'');
+ if(!Number.isFinite(generated)||Date.now()-generated>8*24*60*60*1000)throw new Error('گزارش بک‌تست قدیمی است؛ تا اجرای آزمایش تازه سیگنال صادر نمی‌شود.');
+ if(!Array.isArray(report.results))throw new Error('نتیجه معتبر بک‌تست پیدا نشد');
+ const oneR=report.results.find(x=>x.target==='1R');
+ const stats=oneR&&oneR.bySide&&oneR.bySide[side]&&oneR.bySide[side].holdout;
+ if(!stats||!Number.isFinite(stats.trades_closed)||stats.trades_closed<20)throw new Error('نمونه تاریخی مستقل برای '+side+' کافی نیست (حداقل ۲۰ معامله بسته‌شده لازم است).');
+ if(!Number.isFinite(stats.profit_factor)||stats.profit_factor<=1.05||!Number.isFinite(stats.average_R_per_trade)||stats.average_R_per_trade<=0)
+  throw new Error('عملکرد تاریخی '+side+' در آزمون مستقل شرط لازم را نگرفته؛ سیگنال مسدود شد.');
+ return {allowed:true,stats,generatedAt:report.generatedAt};
+}
 async function runTechnicalAnalysis(){
  const button=$('analyzeNow');button.disabled=true;$('analysisStatus').textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  const resetMtf=()=>['m5Trend','m15Trend','h1Trend','mtfStatus'].forEach(id=>$(id).textContent='—');
@@ -299,15 +313,20 @@ async function runTechnicalAnalysis(){
   $('atrValue').textContent=fmt(m15.atr);
   const lastBar=m15.bars[m15.last];
   $('analysisUpdated').textContent='آخرین کندل M15: '+new Date(lastBar.time).toLocaleString('fa-IR',{hour12:false});
+  let backtestCheck=null;
+  if(side==='BUY'||side==='SELL'){
+   try{backtestCheck=await validateSignalWithBacktest(side);}
+   catch(gateError){side='WAIT';$('mtfStatus').textContent='تأیید تاریخی ناموفق';$('analysisStatus').textContent='فیلتر بک‌تست: '+gateError.message;}
+  }
   if(side==='BUY'||side==='SELL'){
    const entry=m15.close,risk=m15.atr*1.5,sign=side==='BUY'?1:-1;
    $('entryValue').textContent=fmt(entry);$('slValue').textContent=fmt(entry-sign*risk);
    $('tp1Value').textContent=fmt(entry+sign*risk);$('tp23Value').textContent=fmt(entry+sign*risk*2)+' / '+fmt(entry+sign*risk*3);
-   paintSignal(side,'تأیید کامل: روند H1 + چهار شرط M15 + مومنتوم M5؛ ورود مرجع از بسته‌شدن M15.');
+   paintSignal(side,'تأیید تکنیکال + آزمون تاریخی '+side+'؛ Holdout: '+backtestCheck.stats.trades_closed+' معامله، PF '+backtestCheck.stats.profit_factor+'، میانگین '+backtestCheck.stats.average_R_per_trade+'R. این تأیید تضمین سود نیست.');
   }else{
    ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
    const reason=!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
-   paintSignal('WAIT',reason+' فعلاً منتظر بمان.');
+   paintSignal('WAIT',reason+' '+(side==='WAIT'&&backtestCheck===null?'فیلتر بک‌تست نیز اجازه صدور سیگنال نداده یا سیگنال تکنیکال کامل نشده است.':'')+' فعلاً منتظر بمان.');
   }
   $('analysisStatus').textContent='داده کندل: biquote · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. هر سه بازه از نظر تازگی بررسی شدند. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.';
  }catch(error){
