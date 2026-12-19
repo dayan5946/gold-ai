@@ -438,6 +438,7 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
   const pressure5=candlePressure(m5.bars,m5.last),pressure15=candlePressure(m15.bars,m15.last),pressure1=candlePressure(h1.bars,h1.last);
   lastStrategySnapshot={m5,m15,h1,pressure5,pressure15,pressure1};
   updateStrategyEngines();
+  updateChartStructureEngine();
   $('buyerM5').textContent=pressure5.buyer.toFixed(1)+'%';
   $('sellerM5').textContent=pressure5.seller.toFixed(1)+'%';
   $('buyerM15').textContent=pressure15.buyer.toFixed(1)+'%';
