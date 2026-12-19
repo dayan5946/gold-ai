@@ -16,6 +16,19 @@
 .analysis{grid-column:1/-1}.signal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.signal-tag{border-radius:30px;padding:7px 14px;font-weight:bold;font-size:13px;background:#24334a;color:var(--gold)}.signal-tag.buy{background:#123d32;color:#65e0ae}.signal-tag.sell{background:#48252b;color:#ff9292}.signal-tag.wait{background:#3a3424;color:#f0ca78}.analysis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.analysis-grid .metric{min-width:0}.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.level{background:#0b1727;border:1px solid var(--line);border-radius:12px;padding:11px}.level span{display:block;color:var(--muted);font-size:11px}.level b{display:block;direction:ltr;text-align:right;font-size:15px;margin-top:4px}.analysis-note{font-size:12px;color:var(--muted);margin:12px 0 0}.analysis-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.analysis-actions button{white-space:nowrap}@media(max-width:680px){.analysis-grid{grid-template-columns:repeat(2,1fr)}.levels{grid-template-columns:repeat(2,1fr)}}
 
 .strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.strategy-cell{background:#0b1727;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.strategy-cell b{display:block;font-size:14px}.strategy-cell span{display:block;color:var(--muted);font-size:12px;margin-top:4px}.strategy-summary{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b1727;font-size:13px}.strategy-caution{color:var(--gold);font-size:12px;margin:10px 0 0}@media(max-width:680px){.strategy-grid{grid-template-columns:1fr}}
+
+.chart-engine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.chart-engine-cell,.trade-row{background:#0b1727;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.chart-engine-cell b{display:block;font-size:13px}.chart-engine-cell span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.trade-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.trade-form label{display:grid;gap:4px;color:var(--muted);font-size:11px}
+.trade-form input,.trade-form select{min-width:0;width:100%;background:#091523;border:1px solid var(--line);border-radius:9px;padding:9px;color:var(--text);font:inherit;direction:ltr}
+.trade-list{display:grid;gap:10px;margin-top:12px}
+.trade-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trade-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+.trade-kpis .metric{padding:8px}.trade-kpis b{font-size:12px}.trade-kpis span{font-size:10px}
+.trade-buy{color:var(--green)}.trade-sell{color:var(--red)}.trade-alert{color:var(--gold);font-size:12px;margin-top:7px}
+@media(max-width:680px){.chart-engine-grid{grid-template-columns:1fr}.trade-form{grid-template-columns:repeat(2,minmax(0,1fr))}.trade-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -114,7 +127,40 @@
   <p class="strategy-caution">محدودیت داده: فشار خرید/فروش و Sweep از روی OHLC تخمین زده می‌شود و Order Flow واقعی، حجم نهادی یا دفتر سفارش نیست. تحلیل خبری نیز تا وقتی داده اجماع و Actual معتبر موجود نباشد، فقط جهت‌نمای اولیه است.</p>
   <p class="analysis-note">این موتورهای جدید فعلاً لایه تشخیصی و آزمایشی‌اند و به‌تنهایی مجوز ورود صادر نمی‌کنند؛ تا زمانی که هر روش جداگانه و سپس ترکیب آن‌ها با هزینه‌های IC Markets در بک‌تست خارج از نمونه تأیید نشود، فیلتر محافظه‌کار فعلی سیگنال دست‌نخورده باقی می‌ماند.</p>
  </article>
- <article class="card analysis" id="mlSection">
+
+ <article class="card analysis" id="chartStructureEngine">
+  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">موتور تخصصی تحلیل چارت</h2><p class="info">ساختار بازار · سوئینگ‌ها · حمایت/مقاومت · FVG · Order Block · Liquidity Sweep</p></div><span id="chartEngineUpdated" class="eyebrow">منتظر تحلیل M15</span></div>
+  <div class="chart-engine-grid">
+   <div class="chart-engine-cell"><b>ساختار بازار M15</b><span id="chartMarketStructure">پس از دریافت کندل‌ها تحلیل می‌شود.</span></div>
+   <div class="chart-engine-cell"><b>حمایت نزدیک</b><span id="chartSupport">—</span></div>
+   <div class="chart-engine-cell"><b>مقاومت نزدیک</b><span id="chartResistance">—</span></div>
+   <div class="chart-engine-cell"><b>آخرین FVG قابل شناسایی</b><span id="chartFvg">—</span></div>
+   <div class="chart-engine-cell"><b>Order Block احتمالی</b><span id="chartOb">—</span></div>
+   <div class="chart-engine-cell"><b>وضعیت نقدینگی</b><span id="chartSweep">—</span></div>
+  </div>
+  <p id="chartScenario" class="analysis-note">سناریوهای صعودی و نزولی پس از دریافت کندل‌های بسته‌شده ساخته می‌شوند.</p>
+  <p class="analysis-note">FVG و Order Block در این موتور از روی OHLC تخمین زده می‌شوند؛ تشخیص نواحی تقریبی است و جایگزین حجم سفارشات، داده عمق بازار یا تأیید دستی چارت IC Markets نیست.</p>
+ </article>
+ <article class="card analysis" id="openTradesEngine">
+  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">موتور حرفه‌ای مدیریت معاملات باز</h2><p class="info">پیگیری P/L تخمینی · R فعلی · فاصله SL/TP · هشدار نزدیک‌شدن به سطوح</p></div><span id="tradesUpdated" class="eyebrow">در انتظار قیمت</span></div>
+  <div class="two" style="margin-top:12px">
+   <div class="metric"><b id="openTradesCount">۰</b><span>معاملات ثبت‌شده و فعال</span></div>
+   <div class="metric"><b id="openTradesPnl">۰٫۰۰ USD</b><span>مجموع سود/زیان شناور تخمینی</span></div>
+  </div>
+  <p id="tradesPriceSource" class="analysis-note">قیمت مرجع از Gold-API است؛ ممکن است با قیمت اجرایی IC Markets و اسپرد حساب تو متفاوت باشد.</p>
+  <form id="openTradeForm" class="trade-form">
+   <label>جهت معامله<select id="tradeSide"><option value="BUY">BUY · خرید</option><option value="SELL">SELL · فروش</option></select></label>
+   <label>قیمت ورود<input id="tradeEntry" type="number" step="0.01" min="0" inputmode="decimal" placeholder="مثلاً 3000" required></label>
+   <label>حد ضرر<input id="tradeSl" type="number" step="0.01" min="0" inputmode="decimal" placeholder="مثلاً 2990" required></label>
+   <label>تارگت اول<input id="tradeTp1" type="number" step="0.01" min="0" inputmode="decimal" placeholder="مثلاً 3020"></label>
+   <label>تارگت دوم<input id="tradeTp2" type="number" step="0.01" min="0" inputmode="decimal" placeholder="مثلاً 3040"></label>
+   <label>حجم (Lot)<input id="tradeLots" type="number" step="0.01" min="0.01" max="100" value="0.01" inputmode="decimal" required></label>
+   <button class="primary" type="submit" style="grid-column:1/-1">ثبت معامله برای پایش</button>
+  </form>
+  <div id="openTradesList" class="trade-list"><div class="metric"><span>هنوز معامله‌ای ثبت نشده است.</span></div></div>
+  <p class="analysis-note">محاسبه تقریبی با فرض قرارداد ۱۰۰ اونس برای هر لات استاندارد طلا انجام می‌شود؛ کمیسیون، سواپ، اسپرد و اختلاف فید لحاظ نشده‌اند. این ابزار به حساب MT5 متصل نیست و هیچ سفارش یا تغییری در SL/TP بروکر انجام نمی‌دهد. هنگام رسیدن قیمت مرجع به سطح، حتماً قیمت و وضعیت سفارش را در MT5 بررسی کن.</p>
+ </article>
+\n <article class="card analysis" id="mlSection">
   <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">فیلتر هوش مصنوعی یادگیری ماشین</h2><p class="info">مدل آماری آموزش‌دیده روی داده تاریخی M5 / M15 / H1 · فقط فیلتر کمکی</p></div><span class="eyebrow" id="mlUpdated">در انتظار مدل</span></div>
   <div class="analysis-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
    <div class="metric"><b id="mlStatus">در انتظار مدل</b><span>وضعیت اعتبارسنجی</span></div>
@@ -204,7 +250,7 @@ async function getLiveGoldPrice(){
   const data=await response.json();
   const price=Number(data.price);
   if(data.symbol!=='XAU'||!Number.isFinite(price)||price<=0)throw new Error('پاسخ قیمت معتبر نیست');
-  lastLivePrice=price;
+  lastLivePrice=price;\n  if(typeof monitorOpenTrades==='function')monitorOpenTrades();
   if(!manualPrice)$('price').textContent=price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const stamp=data.updatedAt||null;
   $('updated').textContent=stamp?formatTime(stamp):'زمان از سوی منبع اعلام نشده';
@@ -512,7 +558,110 @@ function updateStrategyEngines(){
  $('strategyUpdated').textContent='به‌روزرسانی: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
 }
 
-// --- Automated public RSS news and transparent rule-based gold impact ---
+
+// --- Dedicated chart-structure engine: swing levels, FVG, OB proxy and sweeps ---
+function updateChartStructureEngine(){
+ const snap=lastStrategySnapshot;if(!snap)return;
+ const bars=snap.m15.bars,last=bars[snap.m15.last],end=snap.m15.last;
+ const start=Math.max(0,end-80),recent=bars.slice(start,end+1),prior=bars.slice(Math.max(0,end-20),end);
+ const pivots=[];
+ for(let i=Math.max(start+2,2);i<=end-2;i++){
+  const b=bars[i],left=bars.slice(i-2,i),right=bars.slice(i+1,i+3);
+  if(left.every(x=>b.high>x.high)&&right.every(x=>b.high>x.high))pivots.push({type:'R',price:b.high,time:b.time});
+  if(left.every(x=>b.low<x.low)&&right.every(x=>b.low<x.low))pivots.push({type:'S',price:b.low,time:b.time});
+ }
+ const supports=pivots.filter(x=>x.type==='S'&&x.price<last.close).sort((a,b)=>b.price-a.price);
+ const resistances=pivots.filter(x=>x.type==='R'&&x.price>last.close).sort((a,b)=>a.price-b.price);
+ const fmtLevel=x=>x?x.price.toFixed(2)+' · '+new Date(x.time).toLocaleString('fa-IR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'سوئینگ معتبر نزدیک قیمت پیدا نشد';
+ $('chartSupport').textContent=fmtLevel(supports[0]);
+ $('chartResistance').textContent=fmtLevel(resistances[0]);
+ let fvg=null;
+ for(let i=end;i>=Math.max(2,end-35);i--){
+  const a=bars[i-2],c=bars[i];
+  if(a.high<c.low){fvg={side:'صعودی',low:a.high,high:c.low,time:c.time};break;}
+  if(a.low>c.high){fvg={side:'نزولی',low:c.high,high:a.low,time:c.time};break;}
+ }
+ $('chartFvg').textContent=fvg?fvg.side+' · '+fvg.low.toFixed(2)+' تا '+fvg.high.toFixed(2)+' · '+(last.close>=fvg.low&&last.close<=fvg.high?'قیمت داخل ناحیه':'قیمت خارج ناحیه'):'در ۳۵ کندل اخیر FVG مشخصی پیدا نشد';
+ const atr=snap.m15.atr;let ob=null;
+ for(let i=end;i>=Math.max(5,end-25);i--){
+  const b=bars[i],body=Math.abs(b.close-b.open);
+  if(body<atr*1.2)continue;
+  if(b.close>b.open){
+   for(let j=i-1;j>=Math.max(0,i-5);j--)if(bars[j].close<bars[j].open){ob={side:'تقاضا / صعودی',low:bars[j].low,high:bars[j].open};break;}
+  }else{
+   for(let j=i-1;j>=Math.max(0,i-5);j--)if(bars[j].close>bars[j].open){ob={side:'عرضه / نزولی',low:bars[j].open,high:bars[j].high};break;}
+  }
+  if(ob)break;
+ }
+ $('chartOb').textContent=ob?ob.side+' · '+ob.low.toFixed(2)+' تا '+ob.high.toFixed(2)+' · محدوده تقریبی':'Order Block واضحی با معیار کندل ضربه‌ای پیدا نشد';
+ const priorHigh=prior.length?Math.max(...prior.map(x=>x.high)):NaN,priorLow=prior.length?Math.min(...prior.map(x=>x.low)):NaN;
+ const sweepLow=Number.isFinite(priorLow)&&last.low<priorLow&&last.close>priorLow;
+ const sweepHigh=Number.isFinite(priorHigh)&&last.high>priorHigh&&last.close<priorHigh;
+ $('chartSweep').textContent=sweepLow?'Sweep کف ۲۰ کندل و بسته‌شدن دوباره بالای کف · احتمال جذب نقدینگی خرید':sweepHigh?'Sweep سقف ۲۰ کندل و بسته‌شدن دوباره زیر سقف · احتمال جذب نقدینگی فروش':'شکست و برگشت معتبر از سقف/کف ۲۰ کندل اخیر دیده نشد';
+ const highs=pivots.filter(x=>x.type==='R').slice(-2),lows=pivots.filter(x=>x.type==='S').slice(-2);
+ const higherHigh=highs.length===2&&highs[1].price>highs[0].price,higherLow=lows.length===2&&lows[1].price>lows[0].price;
+ const lowerHigh=highs.length===2&&highs[1].price<highs[0].price,lowerLow=lows.length===2&&lows[1].price<lows[0].price;
+ const structure=higherHigh&&higherLow?'ساختار HH/HL صعودی':lowerHigh&&lowerLow?'ساختار LH/LL نزولی':'ساختار ترکیبی یا خنثی؛ شکست تأییدشده لازم است';
+ $('chartMarketStructure').textContent=structure+' · قیمت بسته‌شدن M15: '+last.close.toFixed(2)+' · ATR: '+atr.toFixed(2);
+ const bull=fvg&&fvg.side==='صعودی'?'؛ پولبک به FVG صعودی را زیر نظر بگیر':'';
+ const bear=fvg&&fvg.side==='نزولی'?'؛ پولبک به FVG نزولی را زیر نظر بگیر':'';
+ $('chartScenario').textContent='سناریوی صعودی: تثبیت بالای مقاومت نزدیک '+(resistances[0]?resistances[0].price.toFixed(2):'نامشخص')+' و تشکیل HL'+bull+'. سناریوی نزولی: شکست حمایت نزدیک '+(supports[0]?supports[0].price.toFixed(2):'نامشخص')+' و تشکیل LH'+bear+'. تا تأیید شکست و کندل بسته‌شده، سناریوها صرفاً نواحی تحت‌نظر هستند.';
+ $('chartEngineUpdated').textContent='آخرین کندل: '+new Date(last.time).toLocaleTimeString('fa-IR',{hour12:false});
+}
+
+// --- Open-trade monitor (manual trade journal; no broker execution) ---
+const OPEN_TRADES_KEY='gold-ai-open-trades-v1';
+let openTrades=[];
+try{const saved=JSON.parse(localStorage.getItem(OPEN_TRADES_KEY)||'[]');if(Array.isArray(saved))openTrades=saved.filter(t=>t&&t.id&&['BUY','SELL'].includes(t.side)&&Number.isFinite(Number(t.entry))&&Number.isFinite(Number(t.sl))&&Number.isFinite(Number(t.lots)));}catch(_){openTrades=[];}
+function persistOpenTrades(){try{localStorage.setItem(OPEN_TRADES_KEY,JSON.stringify(openTrades));}catch(_){$('tradesPriceSource').textContent='ذخیره محلی در این مرورگر ممکن نیست؛ با بستن صفحه ممکن است فهرست معاملات از دست برود.';}}
+function monitorOpenTrades(){
+ const price=lastLivePrice;
+ const active=openTrades.filter(t=>t.status==='OPEN');
+ $('openTradesCount').textContent=String(active.length);
+ if(!active.length){$('openTradesPnl').textContent='0.00 USD';$('openTradesList').innerHTML='<div class="metric"><span>هنوز معامله فعالی ثبت نشده است. مشخصات معامله باز را بالا وارد کن.</span></div>';$('tradesUpdated').textContent=price?'قیمت مرجع '+price.toFixed(2):'منتظر قیمت';return;}
+ let total=0,alerts=[];
+ const money=n=>(n>=0?'+':'')+n.toFixed(2)+' USD';
+ $('openTradesList').innerHTML=active.map(t=>{
+  const side=t.side,entry=Number(t.entry),sl=Number(t.sl),lots=Number(t.lots),tp1=Number(t.tp1)||0,tp2=Number(t.tp2)||0;
+  const valid=side==='BUY'?(sl<entry&&(!tp1||tp1>entry)&&(!tp2||tp2>entry)):(sl>entry&&(!tp1||tp1<entry)&&(!tp2||tp2<entry));
+  const pnl=price&&valid?(side==='BUY'?price-entry:entry-price)*100*lots:0;
+  const risk=Math.abs(entry-sl)*100*lots,r=price&&risk?pnl/risk:0;
+  if(price&&valid)total+=pnl;
+  const stopDist=price?Math.abs(price-sl):NaN,targets=[tp1,tp2].filter(x=>x>0);
+  const targetDist=price&&targets.length?Math.min(...targets.map(x=>Math.abs(x-price))):NaN;
+  let status=valid?'معامله باز':'ورودی‌های SL/TP نامعتبرند';
+  let alert='';
+  if(price&&valid){
+   const stopHit=side==='BUY'?price<=sl:price>=sl;
+   const t1Hit=tp1&&(side==='BUY'?price>=tp1:price<=tp1);
+   const t2Hit=tp2&&(side==='BUY'?price>=tp2:price<=tp2);
+   if(stopHit){status='قیمت مرجع به SL رسیده؛ MT5 را فوراً بررسی کن';alert='هشدار حد ضرر: فقط قیمت مرجع لمس شده؛ وضعیت واقعی معامله را در بروکر بررسی کن.';}
+   else if(t2Hit){status='قیمت مرجع به TP2 رسیده؛ سود را در MT5 بررسی کن';alert='هشدار تارگت دوم: اجرای واقعی و مقدار سود را در MT5 تأیید کن.';}
+   else if(t1Hit){status='قیمت مرجع به TP1 رسیده؛ مدیریت دستی را بررسی کن';alert='تارگت اول لمس شده؛ اگر قصد انتقال SL به سر‌به‌سر داری، ابتدا قیمت و حجم را در MT5 بررسی کن.';}
+   else if(stopDist<=Math.max(0.5,Math.abs(entry-sl)*0.15)){status='هشدار: قیمت به SL نزدیک شده';alert='فاصله تا حد ضرر '+stopDist.toFixed(2)+' دلار است.';}
+   else if(Number.isFinite(targetDist)&&targetDist<=Math.max(0.5,Math.abs(entry-sl)*0.15)){status='قیمت به تارگت نزدیک شده';alert='فاصله تا نزدیک‌ترین تارگت '+targetDist.toFixed(2)+' دلار است.';}
+  }
+  if(alert)alerts.push((side==='BUY'?'BUY':'SELL')+' '+entry.toFixed(2)+': '+alert);
+  return '<div class="trade-row"><div class="trade-top"><b class="'+(side==='BUY'?'trade-buy':'trade-sell')+'">'+side+' · ورود '+entry.toFixed(2)+' · '+lots.toFixed(2)+' lot</b><button type="button" data-remove-trade="'+t.id+'">حذف از فهرست</button></div><div class="trade-kpis"><div class="metric"><b>'+money(pnl)+'</b><span>سود/زیان تخمینی</span></div><div class="metric"><b>'+(price?r.toFixed(2)+'R':'—')+'</b><span>بازده نسبت به ریسک</span></div><div class="metric"><b>'+sl.toFixed(2)+'</b><span>حد ضرر · فاصله '+(price?stopDist.toFixed(2):'—')+'</span></div><div class="metric"><b>'+(tp1?tp1.toFixed(2):'—')+(tp2?' / '+tp2.toFixed(2):'')+'</b><span>TP1 / TP2</span></div></div><div class="trade-alert">'+status+(alert?' · '+alert:'')+'</div></div>';
+ }).join('');
+ $('openTradesPnl').textContent=money(total);
+ $('tradesUpdated').textContent=price?'قیمت مرجع '+price.toFixed(2)+' · '+new Date().toLocaleTimeString('fa-IR',{hour12:false}):'منتظر قیمت زنده';
+ $('tradesPriceSource').textContent=price?'پایش با قیمت Gold-API '+price.toFixed(2)+'؛ این قیمت ممکن است با Bid/Ask بروکر و قیمت اجرای MT5 متفاوت باشد.':'قیمت مرجع هنوز دریافت نشده است؛ P/L پس از دریافت قیمت محاسبه می‌شود.';
+}
+$('openTradeForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const side=$('tradeSide').value,entry=Number($('tradeEntry').value),sl=Number($('tradeSl').value),tp1=Number($('tradeTp1').value)||0,tp2=Number($('tradeTp2').value)||0,lots=Number($('tradeLots').value);
+ if(!Number.isFinite(entry)||entry<=0||!Number.isFinite(sl)||sl<=0||!Number.isFinite(lots)||lots<=0||lots>100){$('tradesPriceSource').textContent='قیمت ورود، حد ضرر و حجم را معتبر وارد کن.';return;}
+ const valid=side==='BUY'?sl<entry&&(!tp1||tp1>entry)&&(!tp2||tp2>entry)&&(!tp2||!tp1||tp2>tp1):sl>entry&&(!tp1||tp1<entry)&&(!tp2||tp2<entry)&&(!tp2||!tp1||tp2<tp1);
+ if(!valid){$('tradesPriceSource').textContent='برای BUY حد ضرر باید پایین‌تر و تارگت‌ها بالاتر از ورود باشند؛ برای SELL برعکس. ترتیب TP1 و TP2 را هم رعایت کن.';return;}
+ openTrades.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),side,entry,sl,tp1,tp2,lots,status:'OPEN',createdAt:new Date().toISOString()});
+ persistOpenTrades();event.target.reset();$('tradeLots').value='0.01';monitorOpenTrades();
+});
+$('openTradesList').addEventListener('click',event=>{
+ const button=event.target.closest('[data-remove-trade]');if(!button)return;
+ openTrades=openTrades.filter(t=>t.id!==button.dataset.removeTrade);persistOpenTrades();monitorOpenTrades();
+});
+\n// --- Automated public RSS news and transparent rule-based gold impact ---
 const NEWS_URL='./news.json';
 function classifyGoldImpact(item){
  const t=(item.title+' '+(item.description||'')).toLowerCase();
@@ -725,7 +874,7 @@ async function loadBacktest(){
 $('refreshBacktest').addEventListener('click',loadBacktest);
 loadBacktest();
 
-getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);
+getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);\nmonitorOpenTrades();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
