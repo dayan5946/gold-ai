@@ -23,25 +23,36 @@ def load_side(interval, side):
     if not path.exists():
         raise FileNotFoundError(f"Missing Dukascopy data file: {path}")
     rows = {}
+    duplicates = 0
+    invalid_rows = 0
     with path.open(newline="", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
         required = {"timestamp", "open", "high", "low", "close"}
         if not required.issubset(set(reader.fieldnames or [])):
             raise ValueError(f"Unexpected CSV columns in {path}: {reader.fieldnames}")
         for row in reader:
-            timestamp = int(float(row["timestamp"]))
-            values = [float(row[k]) for k in ("open", "high", "low", "close")]
-            if not all(v == v and abs(v) != float("inf") for v in values):
+            try:
+                timestamp = int(float(row["timestamp"]))
+                values = [float(row[k]) for k in ("open", "high", "low", "close")]
+            except (TypeError, ValueError, KeyError):
+                invalid_rows += 1
                 continue
+            if not all(v == v and abs(v) != float("inf") for v in values):
+                invalid_rows += 1
+                continue
+            if timestamp in rows:
+                duplicates += 1
             rows[timestamp] = dict(zip(("open", "high", "low", "close"), values))
-    return rows
+    return rows, {"duplicate_timestamps": duplicates, "invalid_rows": invalid_rows}
 
 
 def load_mid_bars(interval):
-    bid, ask = load_side(interval, "bid"), load_side(interval, "ask")
+    bid, bid_audit = load_side(interval, "bid")
+    ask, ask_audit = load_side(interval, "ask")
     step = INTERVALS[interval] * 60_000
     bars = []
-    for timestamp in sorted(set(bid) & set(ask)):
+    paired_timestamps = sorted(set(bid) & set(ask))
+    for timestamp in paired_timestamps:
         b, a = bid[timestamp], ask[timestamp]
         mid = {k: (b[k] + a[k]) / 2 for k in ("open", "high", "low", "close")}
         bars.append({
@@ -49,7 +60,21 @@ def load_mid_bars(interval):
             "bid_open": b["open"], "bid_high": b["high"], "bid_low": b["low"], "bid_close": b["close"],
             "ask_open": a["open"], "ask_high": a["high"], "ask_low": a["low"], "ask_close": a["close"],
         })
-    return bars
+    step = INTERVALS[interval] * 60_000
+    gaps = []
+    for previous, current in zip(paired_timestamps, paired_timestamps[1:]):
+        delta = current - previous
+        if delta > step * 1.5:
+            gaps.append({"after": iso(previous), "before": iso(current), "gap_minutes": round(delta / 60_000, 1)})
+    audit = {
+        "bid_rows": len(bid), "ask_rows": len(ask), "paired_bars": len(bars),
+        "bid_only_timestamps": len(set(bid) - set(ask)),
+        "ask_only_timestamps": len(set(ask) - set(bid)),
+        "bid": bid_audit, "ask": ask_audit,
+        "discontinuities_over_1_5_intervals": len(gaps),
+        "largest_gaps": sorted(gaps, key=lambda x: x["gap_minutes"], reverse=True)[:10],
+    }
+    return bars, audit
 
 
 def ema(values, period):
@@ -202,9 +227,10 @@ def build_signals(m5, m15, h1):
     m5_closes = [b["close_time"] for b in m5]
     h1_closes = [b["close_time"] for b in h1]
     m5_opens = [b["time"] for b in m5]
+    m15_opens = [b["time"] for b in m15]
     signals = []
     skipped = {"no_aligned_bars": 0, "range_filter": 0, "no_structure_break": 0, "no_next_entry_bar": 0}
-    for bar15 in m15:
+    for i15, bar15 in enumerate(m15):
         signal_time = bar15["close_time"]
         i5 = bisect.bisect_right(m5_closes, signal_time) - 1
         i1 = bisect.bisect_right(h1_closes, signal_time) - 1
@@ -213,7 +239,7 @@ def build_signals(m5, m15, h1):
             continue
         b5, b1 = m5[i5], h1[i1]
         buy_m5_pressure, sell_m5_pressure = candle_pressure(m5, i5)
-        buy_m15_pressure, sell_m15_pressure = candle_pressure(m15, m15.index(bar15))
+        buy_m15_pressure, sell_m15_pressure = candle_pressure(m15, i15)
         buy_h1_pressure, sell_h1_pressure = candle_pressure(h1, i1)
         trend = direction(b1)
         buy_score = sum((bar15["e20"] > bar15["e50"], bar15["close"] > bar15["e20"],
@@ -227,7 +253,8 @@ def build_signals(m5, m15, h1):
             skipped["range_filter"] += 1
             continue
         # Require a confirmed M15 close beyond the prior five completed M15 candle extremes.
-        lookback = m15[max(0, bisect.bisect_left([x["time"] for x in m15], bar15["time"]) - 5):bisect.bisect_left([x["time"] for x in m15], bar15["time"])]
+        m15_index = bisect.bisect_left(m15_opens, bar15["time"])
+        lookback = m15[max(0, m15_index - 5):m15_index]
         if len(lookback) < 5:
             continue
         broke_up = bar15["close"] > max(x["high"] for x in lookback)
@@ -439,14 +466,44 @@ def simulate(signals, m5, target_r):
     return results
 
 
+def path_metrics(values):
+    """Equity-path diagnostics in R, ordered by trade close; initial equity is 0R."""
+    equity = peak = max_drawdown = 0.0
+    losing_streak = longest_losing_streak = 0
+    for value in values:
+        equity += value
+        peak = max(peak, equity)
+        max_drawdown = max(max_drawdown, peak - equity)
+        if value < 0:
+            losing_streak += 1
+            longest_losing_streak = max(longest_losing_streak, losing_streak)
+        else:
+            losing_streak = 0
+    return round(max_drawdown, 2), longest_losing_streak
+
+
+def holding_metrics(closed):
+    durations = [(x["exit_time"] - x["entry_time"]) / 3_600_000 for x in closed
+                 if x.get("exit_time") is not None and x.get("entry_time") is not None]
+    if not durations:
+        return {"average_holding_hours": None, "median_holding_hours": None}
+    ordered = sorted(durations)
+    middle = len(ordered) // 2
+    median = ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
+    return {"average_holding_hours": round(sum(ordered) / len(ordered), 2),
+            "median_holding_hours": round(median, 2)}
+
+
 def summarize(rows, label):
-    closed = [x for x in rows if x["outcome"] != "UNRESOLVED"]
+    closed = sorted((x for x in rows if x["outcome"] != "UNRESOLVED"), key=lambda x: x["exit_time"])
     wins = [x for x in closed if x["outcome"] == "TP"]
     losses = [x for x in closed if x["outcome"] != "TP"]
-    gross_r = sum(x["r_multiple"] for x in closed)
+    values = [x["r_multiple"] for x in closed]
+    gross_r = sum(values)
     gross_wins = sum(x["r_multiple"] for x in wins)
     gross_losses = abs(sum(x["r_multiple"] for x in losses))
     count = len(closed)
+    max_dd, longest_streak = path_metrics(values)
     return {
         "sample": label, "trades_closed": count, "wins": len(wins), "losses": len(losses),
         "unresolved": sum(x["outcome"] == "UNRESOLVED" for x in rows),
@@ -454,6 +511,9 @@ def summarize(rows, label):
         "gross_net_R": round(gross_r, 2) if count else None,
         "average_R_per_trade": round(gross_r / count, 3) if count else None,
         "profit_factor": round(gross_wins / gross_losses, 3) if gross_losses else None,
+        "max_drawdown_R": max_dd if count else None,
+        "longest_losing_streak": longest_streak if count else None,
+        **holding_metrics(closed),
     }
 
 
@@ -475,7 +535,7 @@ def summarize_net_cost(rows, label, slippage_per_side):
     """Estimate results after additional per-side slippage in XAUUSD dollars/oz.
     Bid/ask spread is already represented in execution prices; commission and swap are separate.
     """
-    closed = [x for x in rows if x["outcome"] != "UNRESOLVED"]
+    closed = sorted((x for x in rows if x["outcome"] != "UNRESOLVED"), key=lambda x: x["exit_time"])
     net_r = [x["r_multiple"] - (2 * slippage_per_side / x["risk"]) for x in closed]
     positive = [value for value in net_r if value > 0]
     negative = [value for value in net_r if value <= 0]
@@ -491,7 +551,10 @@ def summarize_net_cost(rows, label, slippage_per_side):
         "average_net_R_per_trade": round(total / count, 3) if count else None,
         "profit_factor_after_cost": round(sum(positive) / abs(sum(negative)), 3) if negative and sum(negative) else None,
         "extra_slippage_per_side_usd_per_oz": slippage_per_side,
-        "commission_included": False
+        "commission_included": False,
+        "max_drawdown_R": path_metrics(net_r)[0] if count else None,
+        "longest_losing_streak": path_metrics(net_r)[1] if count else None,
+        **holding_metrics(closed),
     }
 
 def iso(ms):
@@ -508,6 +571,8 @@ def main():
             "Entry is the next M5 candle open after the confirmed M15 close; no future candle is used for the signal.",
             "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
             "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user's IC Markets feed.",
+            "Data-quality audit reports duplicate/invalid rows, bid/ask timestamp mismatches, and large timestamp discontinuities. Weekend and market-closure gaps are expected and are not automatically treated as missing trading bars.",
+            "Risk diagnostics include realized R-equity maximum drawdown, longest losing streak, and average/median holding duration. They are trade-sequence diagnostics, not portfolio-level sizing or margin simulations.",
             "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
             "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters.",
             "Four separate historical strategy families are tested: trend following, OHLC-based liquidity sweep proxy, mean reversion and a volatility-normalized quant/regime rule. These are candidate rule sets, not representations of actual institutional order flow or proprietary fund strategies.",
@@ -517,7 +582,9 @@ def main():
         ]
     }
     try:
-        datasets = {tf: enrich(load_mid_bars(tf)) for tf in INTERVALS}
+        loaded = {tf: load_mid_bars(tf) for tf in INTERVALS}
+        datasets = {tf: enrich(value[0]) for tf, value in loaded.items()}
+        report["data_quality"] = {tf: value[1] for tf, value in loaded.items()}
         for tf, bars in datasets.items():
             if len(bars) < 100:
                 raise ValueError(f"Insufficient paired bid/ask {tf} bars: {len(bars)}")
