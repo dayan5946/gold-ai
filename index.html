@@ -624,10 +624,16 @@ async function loadBacktest(){
     [['کل دوره',slip?.all],['Holdout مستقل',slip?.holdout]].forEach(([label,stats])=>{
      const cell=document.createElement('div');cell.className='metric';
      const b=document.createElement('b');b.textContent=label;cell.append(b);
+     const passed=Number.isFinite(stats?.win_rate_percent)&&stats.win_rate_percent>=55&&
+      Number.isFinite(stats?.net_R_after_cost)&&stats.net_R_after_cost>0&&
+      Number.isFinite(stats?.profit_factor_after_cost)&&stats.profit_factor_after_cost>1.05&&
+      Number.isFinite(stats?.average_net_R_per_trade)&&stats.average_net_R_per_trade>0;
      [ 'معاملات: '+(stats?.trades_closed??'—'),
+       'درصد برد پس از هزینه: '+(stats?.win_rate_percent==null?'—':stats.win_rate_percent+'٪'),
        'خالص پس از لغزش: '+(stats?.net_R_after_cost==null?'—':stats.net_R_after_cost+'R'),
        'میانگین هر معامله: '+(stats?.average_net_R_per_trade==null?'—':stats.average_net_R_per_trade+'R'),
-       'Profit Factor: '+(stats?.profit_factor_after_cost==null?'—':stats.profit_factor_after_cost)
+       'Profit Factor: '+(stats?.profit_factor_after_cost==null?'—':stats.profit_factor_after_cost),
+       'شرط هدف ۵۵٪: '+(passed?'تأیید':'تأیید نشد')
      ].forEach(line=>{const p=document.createElement('span');p.textContent=line;cell.append(p)});
      grid.append(cell);
     });
