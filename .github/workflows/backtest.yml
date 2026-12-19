@@ -9,6 +9,11 @@ on:
     - cron: "23 2 * * 1"
 permissions:
   contents: write
+
+# Prevent overlapping backtests from racing while committing backtest-report.json.
+concurrency:
+  group: gold-ai-strategy-backtest
+  cancel-in-progress: false
 jobs:
   backtest:
     runs-on: ubuntu-latest
