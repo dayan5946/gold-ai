@@ -42,5 +42,6 @@ jobs:
             echo "No report changes"
           else
             git commit -m "Update GOLD AI strategy backtest report"
+            git pull --rebase origin main
             git push
           fi
