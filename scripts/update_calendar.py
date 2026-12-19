@@ -11,7 +11,7 @@ UTC = dt.timezone.utc
 now = dt.datetime.now(UTC)
 start = (now - dt.timedelta(days=3)).date().isoformat()
 end = (now + dt.timedelta(days=21)).date().isoformat()
-api_key = os.environ.get("TRADING_ECONOMICS_API_KEY", "guest:guest")
+api_key = os.environ.get("TRADING_ECONOMICS_API_KEY") or "guest:guest"
 country = urllib.parse.quote("united states", safe="")
 url = (f"https://api.tradingeconomics.com/calendar/country/{country}/"
        f"{start}/{end}?c={urllib.parse.quote(api_key, safe=':')}&f=json")
