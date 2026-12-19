@@ -114,6 +114,15 @@
   <p class="strategy-caution">محدودیت داده: فشار خرید/فروش و Sweep از روی OHLC تخمین زده می‌شود و Order Flow واقعی، حجم نهادی یا دفتر سفارش نیست. تحلیل خبری نیز تا وقتی داده اجماع و Actual معتبر موجود نباشد، فقط جهت‌نمای اولیه است.</p>
   <p class="analysis-note">این موتورهای جدید فعلاً لایه تشخیصی و آزمایشی‌اند و به‌تنهایی مجوز ورود صادر نمی‌کنند؛ تا زمانی که هر روش جداگانه و سپس ترکیب آن‌ها با هزینه‌های IC Markets در بک‌تست خارج از نمونه تأیید نشود، فیلتر محافظه‌کار فعلی سیگنال دست‌نخورده باقی می‌ماند.</p>
  </article>
+ <article class="card analysis" id="mlSection">
+  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">فیلتر هوش مصنوعی یادگیری ماشین</h2><p class="info">مدل آماری آموزش‌دیده روی داده تاریخی M5 / M15 / H1 · فقط فیلتر کمکی</p></div><span class="eyebrow" id="mlUpdated">در انتظار مدل</span></div>
+  <div class="analysis-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+   <div class="metric"><b id="mlStatus">در انتظار مدل</b><span>وضعیت اعتبارسنجی</span></div>
+   <div class="metric"><b id="mlBuy">—</b><span>امتیاز BUY مدل</span></div>
+   <div class="metric"><b id="mlSell">—</b><span>امتیاز SELL مدل</span></div>
+  </div>
+  <p id="mlNote" class="analysis-note">مدل تا پایان آموزش و ارزیابی زمانی در حالت آزمایشی می‌ماند. امتیاز احتمالاتی خام است و تضمین دقت یا سود نیست.</p>
+ </article>
  <article class="card analysis" id="newsSection">
   <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">تحلیل خبری و بنیادی طلا</h2><p class="info">خبرهای خودکار از منابع عمومی و رسمی · همراه با زمان و لینک منبع</p></div><div class="analysis-actions"><span id="newsUpdated" class="eyebrow">در انتظار دریافت خبر</span><button id="refreshNews">به‌روزرسانی خبرها</button></div></div>
   <div class="two" style="margin-top:14px">
@@ -305,7 +314,48 @@ async function validateSignalWithBacktest(side){
   throw new Error('هدف کیفیت هنوز تأیید نشده: حداقل ۵۵٪ برد پس از هزینه‌ها، سود خالص مثبت و Profit Factor بالاتر از ۱٫۰۵ باید هم در کل داده‌ها و هم در آزمون مستقل برقرار باشد؛ سیگنال '+side+' مسدود شد.');
  return {allowed:true,stats:holdout,generatedAt:report.generatedAt,slippageStress:0.10};
 }
-async function runTechnicalAnalysis(){
+
+// --- Interpretable browser inference for the offline-trained ML model ---
+let mlArtifactCache=null, mlArtifactFetchedAt=0;
+async function getMlArtifact(){
+ if(mlArtifactCache&&Date.now()-mlArtifactFetchedAt<5*60*1000)return mlArtifactCache;
+ const response=await fetch('./ml-model.json?v='+Date.now(),{cache:'no-store'});
+ if(!response.ok)throw new Error('فایل مدل هنوز منتشر نشده است');
+ const model=await response.json();
+ if(model.model_type!=='standardized_logistic_regression'||!Array.isArray(model.features)||!Array.isArray(model.coefficients))throw new Error('ساختار مدل معتبر نیست');
+ mlArtifactCache=model;mlArtifactFetchedAt=Date.now();return model;
+}
+function mlFeatures(side,m5,m15,h1,p5,p15,p1,timestamp){
+ const ratio=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b!==0?a/b:0;
+ const atr15=Math.max(m15.atr,1e-9),atr1=Math.max(h1.atr,1e-9),atr5=Math.max(m5.atr,1e-9);
+ const hour=(timestamp/3600000)%24;
+ return [
+  side==='BUY'?1:-1,(m15.rsi-50)/25,ratio(m15.e20-m15.e50,atr15),
+  ratio(m15.close-m15.e20,atr15),ratio(m15.macd-m15.macdSignal,atr15),m15.adx/50,
+  ratio(h1.e20-h1.e50,atr1),h1.adx/50,ratio(h1.close-h1.e20,atr1),
+  ratio(m5.e20-m5.e50,atr5),ratio(m5.macd-m5.macdSignal,atr5),
+  ratio(m5.close-m5.e20,atr5),
+  ((p5.buyer-50)/50)*(side==='BUY'?1:-1),
+  ((p15.buyer-50)/50)*(side==='BUY'?1:-1),
+  ((p1.buyer-50)/50)*(side==='BUY'?1:-1),
+  ratio(atr15,m15.close),Math.sin(2*Math.PI*hour/24),Math.cos(2*Math.PI*hour/24)
+ ];
+}
+async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
+ const model=await getMlArtifact();
+ if(!model.live_filter_enabled||model.status!=='candidate')return {enabled:false,reason:'مدل هنوز معیارهای اعتبارسنجی خارج از نمونه را پاس نکرده است.'};
+ const timestamp=m15.bars[m15.last].time+15*60*1000;
+ const x=mlFeatures(side,m5,m15,h1,p5,p15,p1,timestamp);
+ if(x.length!==model.means.length||x.length!==model.scales.length||x.length!==model.coefficients.length)throw new Error('تعداد ویژگی‌های مدل با تحلیل زنده برابر نیست');
+ let z=Number(model.intercept);
+ for(let i=0;i<x.length;i++){
+  const scale=Number(model.scales[i])||1;
+  z+=((x[i]-Number(model.means[i]))/scale)*Number(model.coefficients[i]);
+ }
+ const probability=1/(1+Math.exp(-Math.max(-35,Math.min(35,z))));
+ return {enabled:true,probability,threshold:Number(model.threshold)||0.60,passed:probability>=(Number(model.threshold)||0.60),trainedAt:model.trained_at_utc};
+}
+\nasync function runTechnicalAnalysis(){
  const button=$('analyzeNow');button.disabled=true;$('analysisStatus').textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  const resetMtf=()=>['m5Trend','m15Trend','h1Trend','mtfStatus'].forEach(id=>$(id).textContent='—');
  try{
@@ -341,6 +391,21 @@ async function runTechnicalAnalysis(){
   };
   const pressure5=candlePressure(m5.bars,m5.last),pressure15=candlePressure(m15.bars,m15.last),pressure1=candlePressure(h1.bars,h1.last);
   lastStrategySnapshot={m5,m15,h1,pressure5,pressure15,pressure1};
+  let mlCheck=null;
+  try{
+   if(side==='BUY'||side==='SELL')mlCheck=await evaluateMlSignal(side,m5,m15,h1,pressure5,pressure15,pressure1);
+   else mlCheck={enabled:false,reason:'ابتدا شرایط تکنیکال باید نامزد BUY یا SELL بسازد.'};
+   $('mlStatus').textContent=mlCheck.enabled?'مدل فعال · آستانه '+Math.round(mlCheck.threshold*100)+'٪':'فقط آزمایشی';
+   $('mlBuy').textContent=mlCheck.enabled&&side==='BUY'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
+   $('mlSell').textContent=mlCheck.enabled&&side==='SELL'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
+   $('mlNote').textContent=mlCheck.enabled?'امتیاز خام '+(mlCheck.probability*100).toFixed(1)+'٪ برای '+side+' · '+(mlCheck.passed?'از آستانه عبور کرد':'زیر آستانه است')+' · مدل آموزش‌دیده: '+new Date(mlCheck.trainedAt).toLocaleString('fa-IR'):'فیلتر ML فعال نیست: '+mlCheck.reason;
+   $('mlUpdated').textContent='آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
+   if((side==='BUY'||side==='SELL')&&mlCheck.enabled&&!mlCheck.passed)side='WAIT';
+  }catch(mlError){
+   $('mlStatus').textContent='مدل در دسترس نیست';$('mlNote').textContent=mlError.message;
+   $('mlBuy').textContent='—';$('mlSell').textContent='—';
+   if(side==='BUY'||side==='SELL')side='WAIT';
+  }
   updateStrategyEngines();
   $('buyerM5').textContent=pressure5.buyer.toFixed(1)+'%';
   $('sellerM5').textContent=pressure5.seller.toFixed(1)+'%';
