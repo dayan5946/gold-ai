@@ -12,12 +12,26 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Run multi-timeframe historical backtest
+      - name: Download 90 days of XAUUSD bid and ask history from Dukascopy
+        run: |
+          mkdir -p data
+          FROM=$(date -u -d "90 days ago" +%F)
+          TO=$(date -u +%F)
+          for TF in m5 m15 h1; do
+            for SIDE in bid ask; do
+              npx --yes dukascopy-node@1.52.0 -i xauusd -from "$FROM" -to "$TO" -t "$TF" -p "$SIDE" -f csv -dir ./data -fn "xauusd-$TF-$SIDE" --retries 3 --batch-size 5 --batch-pause 1000
+            done
+          done
+      - name: Run bid/ask-aware multi-timeframe backtest
         run: python scripts/backtest_strategy.py
       - name: Commit report
         run: |
