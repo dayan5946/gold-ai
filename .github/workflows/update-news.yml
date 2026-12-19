@@ -1,5 +1,9 @@
 name: Refresh public gold news
 on:
+  push:
+    paths:
+      - "scripts/update_news.py"
+      - ".github/workflows/update-news.yml"
   workflow_dispatch:
   schedule:
     - cron: "7,37 * * * *"
