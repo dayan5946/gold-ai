@@ -606,6 +606,32 @@ async function loadBacktest(){
    });
    card.append(grid);root.append(card);
   });
+  if(Array.isArray(data.strategy_results)){
+   const heading=document.createElement('h3');heading.textContent='مقایسه مستقل سبک‌های معاملاتی';heading.style.marginTop='16px';root.append(heading);
+   data.strategy_results.forEach(strategy=>{
+    const card=document.createElement('div');card.className='metric';
+    const title=document.createElement('strong');
+    const names={baseline_composite:'سیستم ترکیبی فعلی',trend_following:'دنبال‌کردن روند',liquidity_sweep:'جمع‌آوری نقدینگی',mean_reversion:'بازگشت به میانگین',quant_regime:'مدل کمی / رژیم بازار'};
+    title.textContent=(names[strategy.strategy]||strategy.strategy)+' · '+(strategy.signalCount??0)+' سیگنال';card.append(title);
+    if(strategy.sample_warning){const warn=document.createElement('span');warn.textContent=strategy.sample_warning;warn.style.color='var(--gold)';warn.style.display='block';warn.style.marginTop='6px';card.append(warn)}
+    const best=strategy.results?.find(x=>x.target==='1R');
+    const slip=best?.executionCostScenarios?.find(x=>Math.abs(Number(x.extra_slippage_per_side_usd_per_oz)-0.10)<0.000001);
+    const grid=document.createElement('div');grid.className='analysis-grid';grid.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';grid.style.marginTop='10px';
+    [['کل دوره',slip?.all],['Holdout مستقل',slip?.holdout]].forEach(([label,stats])=>{
+     const cell=document.createElement('div');cell.className='metric';
+     const b=document.createElement('b');b.textContent=label;cell.append(b);
+     [ 'معاملات: '+(stats?.trades_closed??'—'),
+       'خالص پس از لغزش: '+(stats?.net_R_after_cost==null?'—':stats.net_R_after_cost+'R'),
+       'میانگین هر معامله: '+(stats?.average_net_R_per_trade==null?'—':stats.average_net_R_per_trade+'R'),
+       'Profit Factor: '+(stats?.profit_factor_after_cost==null?'—':stats.profit_factor_after_cost)
+     ].forEach(line=>{const p=document.createElement('span');p.textContent=line;cell.append(p)});
+     grid.append(cell);
+    });
+    card.append(grid);
+    const note=document.createElement('p');note.className='info';note.style.marginTop='8px';note.textContent='هدف 1R · هزینه: اسپرد Bid/Ask تاریخی + لغزش اضافه ۰٫۱۰ دلار در هر سمت؛ کمیسیون و Swap لحاظ نشده‌اند.';card.append(note);
+    root.append(card);
+   });
+  }
  }catch(error){
   $('backtestStatus').textContent='گزارش در دسترس نیست';
   $('backtestNote').textContent='فعلاً گزارش بک‌تست بارگذاری نشد: '+error.message;
