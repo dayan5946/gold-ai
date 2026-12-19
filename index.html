@@ -160,7 +160,8 @@
   <div id="openTradesList" class="trade-list"><div class="metric"><span>هنوز معامله‌ای ثبت نشده است.</span></div></div>
   <p class="analysis-note">محاسبه تقریبی با فرض قرارداد ۱۰۰ اونس برای هر لات استاندارد طلا انجام می‌شود؛ کمیسیون، سواپ، اسپرد و اختلاف فید لحاظ نشده‌اند. این ابزار به حساب MT5 متصل نیست و هیچ سفارش یا تغییری در SL/TP بروکر انجام نمی‌دهد. هنگام رسیدن قیمت مرجع به سطح، حتماً قیمت و وضعیت سفارش را در MT5 بررسی کن.</p>
  </article>
-\n <article class="card analysis" id="mlSection">
+
+ <article class="card analysis" id="mlSection">
   <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">فیلتر هوش مصنوعی یادگیری ماشین</h2><p class="info">مدل آماری آموزش‌دیده روی داده تاریخی M5 / M15 / H1 · فقط فیلتر کمکی</p></div><span class="eyebrow" id="mlUpdated">در انتظار مدل</span></div>
   <div class="analysis-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
    <div class="metric"><b id="mlStatus">در انتظار مدل</b><span>وضعیت اعتبارسنجی</span></div>
@@ -250,7 +251,8 @@ async function getLiveGoldPrice(){
   const data=await response.json();
   const price=Number(data.price);
   if(data.symbol!=='XAU'||!Number.isFinite(price)||price<=0)throw new Error('پاسخ قیمت معتبر نیست');
-  lastLivePrice=price;\n  if(typeof monitorOpenTrades==='function')monitorOpenTrades();
+  lastLivePrice=price;
+  if(typeof monitorOpenTrades==='function')monitorOpenTrades();
   if(!manualPrice)$('price').textContent=price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const stamp=data.updatedAt||null;
   $('updated').textContent=stamp?formatTime(stamp):'زمان از سوی منبع اعلام نشده';
@@ -401,7 +403,8 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
  const probability=1/(1+Math.exp(-Math.max(-35,Math.min(35,z))));
  return {enabled:true,probability,threshold:Number(model.threshold)||0.60,passed:probability>=(Number(model.threshold)||0.60),trainedAt:model.trained_at_utc};
 }
-\nasync function runTechnicalAnalysis(){
+
+async function runTechnicalAnalysis(){
  const button=$('analyzeNow');button.disabled=true;$('analysisStatus').textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  const resetMtf=()=>['m5Trend','m15Trend','h1Trend','mtfStatus'].forEach(id=>$(id).textContent='—');
  try{
@@ -662,7 +665,8 @@ $('openTradesList').addEventListener('click',event=>{
  const button=event.target.closest('[data-remove-trade]');if(!button)return;
  openTrades=openTrades.filter(t=>t.id!==button.dataset.removeTrade);persistOpenTrades();monitorOpenTrades();
 });
-\n// --- Automated public RSS news and transparent rule-based gold impact ---
+
+// --- Automated public RSS news and transparent rule-based gold impact ---
 const NEWS_URL='./news.json';
 function classifyGoldImpact(item){
  const t=(item.title+' '+(item.description||'')).toLowerCase();
@@ -875,7 +879,8 @@ async function loadBacktest(){
 $('refreshBacktest').addEventListener('click',loadBacktest);
 loadBacktest();
 
-getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);\nmonitorOpenTrades();
+getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);
+monitorOpenTrades();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
