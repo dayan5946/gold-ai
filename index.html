@@ -96,11 +96,11 @@
   </div>
   <p id="newsStatus" class="analysis-note" aria-live="polite">خبرها از RSS دریافت می‌شوند. اگر منبع در دسترس نباشد، خبر قدیمی به‌عنوان خبر تازه نمایش داده نمی‌شود.</p>
   <div id="newsList" style="display:grid;gap:10px;margin-top:12px"><div class="metric"><span>در حال بارگذاری خبرها…</span></div></div>
-  <p class="analysis-note">برچسب اثر خبر، تخمین ساده بر اساس واژه‌ها و موضوع خبر است؛ ممکن است مفهوم یا لحن متن را کامل تشخیص ندهد. پیش از معامله، متن اصلی و واکنش قیمت را بررسی کن.</p>
+  <p class="analysis-note">اثر خبر یک برآورد قاعده‌محور است، نه پیش‌بینی قطعی. داده‌های RSS معمولاً عدد پیش‌بینی‌شده بازار را ندارند؛ در نتیجه ربات ادعای «بهتر/بدتر از پیش‌بینی» نمی‌کند. خبر مهم را در منبع اصلی باز کن و واکنش دلار، بازده اوراق و قیمت طلا را هم بررسی کن.</p>
  </article>
  <article class="card analysis" id="calendarSection">
   <h2 class="section-title">تقویم اقتصادی آمریکا</h2>
-  <p class="info">رویدادهای مهم مرتبط با دلار و طلا · منطقه زمانی تهران</p>
+  <p class="info">رویدادهای مهم مرتبط با دلار و طلا · منطقه زمانی دستگاه شما</p>
   <div class="tradingview-widget-container" style="margin-top:12px;min-height:500px">
    <div class="tradingview-widget-container__widget"></div>
    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-economic-calendar.js" async>
@@ -263,33 +263,51 @@ runTechnicalAnalysis();
 const NEWS_URL='./news.json';
 function classifyGoldImpact(item){
  const t=(item.title+' '+(item.description||'')).toLowerCase();
- const bearish=['hawkish','rate hike','rate hikes','higher rates','stronger dollar','strong dollar','rising yields','inflation rises','hot inflation','inflation accelerates','strong jobs','wage growth','tightening'];
- const bullish=['dovish','rate cut','rate cuts','lower rates','weaker dollar','weak dollar','falling yields','inflation cools','cooling inflation','safe haven','geopolitical risk','recession fears','weak jobs'];
- const b=bearish.reduce((n,w)=>n+(t.includes(w)?1:0),0),u=bullish.reduce((n,w)=>n+(t.includes(w)?1:0),0);
- if(b>u)return {label:'احتمالاً فشار بر طلا',tone:'bad',score:-1};
- if(u>b)return {label:'احتمالاً حمایت از طلا',tone:'good',score:1};
- return {label:'اثر نامشخص / خنثی',tone:'warn',score:0};
+ const has=(words)=>words.some(w=>t.includes(w));
+ const category=item.category||'خبر اقتصادی مرتبط';
+ let score=0,reason='از تیتر به‌تنهایی جهت روشنی به دست نمی‌آید.';
+ if(category.includes('سیاست پولی')){
+  if(has(['hawkish','higher for longer','rate hike','rate hikes','tightening','restrictive','raises rates'])){score=-2;reason='لحن انقباضی یا نرخ بالاتر معمولاً از دلار و بازده اوراق حمایت و بر طلا فشار وارد می‌کند.'}
+  else if(has(['dovish','rate cut','rate cuts','easing','policy easing','lower rates'])){score=2;reason='لحن انبساطی یا نرخ پایین‌تر معمولاً می‌تواند از طلا حمایت کند.'}
+ }else if(category.includes('تورم')){
+  if(has(['hotter than expected','above expectations','higher than expected','inflation accelerates','inflation rises','higher inflation'])){score=-1;reason='تورم بالاتر از انتظار می‌تواند احتمال سیاست پولی سخت‌گیرانه‌تر را بالا ببرد و به طلا فشار بیاورد.'}
+  else if(has(['cooler than expected','below expectations','lower than expected','inflation cools','cooling inflation','inflation slows'])){score=1;reason='تورم پایین‌تر از انتظار می‌تواند انتظارات کاهش نرخ را تقویت و از طلا حمایت کند.'}
+ }else if(category.includes('بازار کار')){
+  if(has(['stronger than expected','beat expectations','beats expectations','above forecast','strong jobs','hot jobs'])){score=-1;reason='بازار کار قوی‌تر از انتظار ممکن است کاهش نرخ را عقب بیندازد و برای طلا منفی باشد.'}
+  else if(has(['weaker than expected','missed expectations','below forecast','weak jobs','job losses','unemployment rises'])){score=1;reason='ضعف بازار کار می‌تواند انتظارات کاهش نرخ را تقویت و از طلا حمایت کند.'}
+ }else{
+  if(has(['stronger than expected','above forecast','strong dollar','dollar rises','yields rise','yields higher'])){score=-1;reason='دلار یا بازده اوراق قوی‌تر معمولاً برای طلا مانع ایجاد می‌کند.'}
+  else if(has(['weaker than expected','below forecast','weak dollar','dollar falls','yields fall','yields lower'])){score=1;reason='دلار یا بازده اوراق ضعیف‌تر معمولاً می‌تواند از طلا حمایت کند.'}
+ }
+ return {score,reason,label:score>0?'احتمال حمایت از طلا':score<0?'احتمال فشار بر طلا':'جهت نامشخص',tone:score>0?'good':score<0?'bad':'warn'};
 }
 function renderNews(items,updatedAt){
  const list=$('newsList');list.replaceChildren();
- const fresh=items.filter(x=>x&&x.title&&x.url&&/^https:\/\//i.test(x.url));
+ const now=Date.now();
+ const fresh=items.filter(x=>x&&x.title&&x.url&&/^https:\/\//i.test(x.url)&&x.publishedAt&&Number.isFinite(Date.parse(x.publishedAt))&&now-Date.parse(x.publishedAt)<=72*60*60*1000)
+  .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
  $('newsCount').textContent=String(fresh.length);
- if(!fresh.length){list.textContent='فعلاً خبر مرتبطی دریافت نشد. بعداً دوباره تلاش کن.';$('newsBias').textContent='داده کافی نیست';return}
- let total=0;
+ if(!fresh.length){list.textContent='در ۷۲ ساعت گذشته خبر مرتبط و معتبرِ دارای زمان انتشار دریافت نشده است.';$('newsBias').textContent='داده تازه کافی نیست';return}
+ let total=0, directional=0, highImpact=0;
  fresh.forEach(item=>{
-  const impact=classifyGoldImpact(item);total+=impact.score;
+  const impact=classifyGoldImpact(item);total+=impact.score;if(impact.score!==0)directional++;
+  if(item.importance==='high')highImpact++;
   const card=document.createElement('div');card.className='metric';
   const head=document.createElement('div');head.style.display='flex';head.style.justifyContent='space-between';head.style.gap='10px';head.style.flexWrap='wrap';
   const title=document.createElement('a');title.className='link';title.href=item.url;title.target='_blank';title.rel='noopener noreferrer';title.textContent=item.title;
   const tag=document.createElement('span');tag.className='eyebrow';tag.textContent=impact.label;tag.style.color=impact.tone==='bad'?'var(--red)':impact.tone==='good'?'var(--green)':'var(--gold)';
   head.append(title,tag);card.append(head);
-  const meta=document.createElement('div');meta.className='eyebrow';meta.style.marginTop='7px';meta.textContent=(item.source||'منبع نامشخص')+' · '+(item.publishedAt?formatTime(item.publishedAt):'زمان انتشار نامشخص');card.append(meta);
+  const meta=document.createElement('div');meta.className='eyebrow';meta.style.marginTop='7px';meta.textContent=(item.importance==='high'?'مهم · ':'')+(item.category||'خبر اقتصادی')+' · '+(item.source||'منبع نامشخص')+' · '+formatTime(item.publishedAt);card.append(meta);
+  const reason=document.createElement('p');reason.className='info';reason.style.marginTop='7px';reason.textContent=impact.reason;card.append(reason);
   if(item.description){const desc=document.createElement('p');desc.className='info';desc.style.marginTop='7px';desc.textContent=item.description.slice(0,320);card.append(desc)}
   list.append(card);
  });
- const bias=total>=2?'تمایل خبری مثبت برای طلا':total<=-2?'تمایل خبری منفی برای طلا':'ترکیبی یا بدون جهت قوی';
- $('newsBias').textContent=bias;
- $('newsUpdated').textContent='به‌روزرسانی: '+formatTime(updatedAt||Date.now());
+ const freshBias=directional<2?'جهت خبری روشن نیست':total>=2?'تمایل خبری به نفع طلا':total<=-2?'تمایل خبری علیه طلا':'سیگنال خبری ترکیبی';
+ $('newsBias').textContent=freshBias;
+ $('newsUpdated').textContent='به‌روزرسانی فهرست: '+formatTime(updatedAt||Date.now());
+ const updatedAge=updatedAt?now-Date.parse(updatedAt):Infinity;
+ const stale=!Number.isFinite(updatedAge)||updatedAge>3*60*60*1000;
+ $('newsStatus').textContent=(stale?'هشدار: فایل خبر بیش از ۳ ساعت به‌روزرسانی نشده است. ':'')+fresh.length+' خبر در ۷۲ ساعت اخیر · '+highImpact+' مورد مهم. تحلیل جهت بر اساس نشانه‌های صریح تیتر/خلاصه است؛ پیش‌بینی اجماع بازار و مقایسه عدد واقعی با پیش‌بینی در RSS موجود نیست.';
 }
 async function loadNews(){
  const btn=$('refreshNews');btn.disabled=true;$('newsStatus').textContent='در حال دریافت فهرست خبرها…';
