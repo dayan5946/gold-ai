@@ -330,10 +330,19 @@ def main():
                 full = simulate(signals, datasets["m5"], target_r)
                 holdout_signals = [s for s in signals if s["entry_time"] >= split_time]
                 holdout = simulate(holdout_signals, datasets["m5"], target_r)
+                by_side = {}
+                for side in ("BUY", "SELL"):
+                    side_full = [x for x in full if x["side"] == side]
+                    side_holdout = [x for x in holdout if x["side"] == side]
+                    by_side[side] = {
+                        "all": summarize(side_full, f"{side} all available history"),
+                        "holdout": summarize(side_holdout, f"{side} last 30% chronological holdout")
+                    }
                 report["results"].append({
                     "target": f"{target_r}R",
                     "all": summarize(full, "all available history"),
-                    "holdout": summarize(holdout, "last 30% chronological holdout")
+                    "holdout": summarize(holdout, "last 30% chronological holdout"),
+                    "bySide": by_side
                 })
             report["status"] = "complete" if len(signals) >= 100 else "small_sample"
             if len(signals) < 100:
