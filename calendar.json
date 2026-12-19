@@ -1,9 +1,46 @@
 {
-  "updatedAt": "2026-12-19T18:44:59.008379+00:00",
-  "source": "Trading Economics Calendar API",
-  "sourceUrl": "https://tradingeconomics.com/calendar",
-  "status": "unavailable",
-  "items": [],
-  "note": "Consensus forecasts may be limited in guest mode. Empty fields mean the provider did not supply a value.",
-  "error": "HTTP Error 410: Gone"
+  "updatedAt": "2026-12-19T18:54:55.013036+00:00",
+  "checkedAt": "2026-12-19T18:54:55.013036+00:00",
+  "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
+  "sourceUrl": "https://www.bls.gov/schedule/",
+  "status": "ok",
+  "items": [
+    {
+      "date": "2026-12-23T13:30:00+00:00",
+      "event": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "category": "GDP",
+      "country": "United States",
+      "reference": "",
+      "actual": "",
+      "forecast": "",
+      "previous": "",
+      "importance": 3,
+      "source": "U.S. Bureau of Economic Analysis",
+      "sourceUrl": "https://www.bea.gov/news/schedule",
+      "url": "https://www.bea.gov/news/schedule",
+      "dataType": "official_release_schedule"
+    },
+    {
+      "date": "2026-12-23T13:30:00+00:00",
+      "event": "Personal Income and Outlays, November 2026",
+      "category": "Inflation / PCE",
+      "country": "United States",
+      "reference": "",
+      "actual": "",
+      "forecast": "",
+      "previous": "",
+      "importance": 3,
+      "source": "U.S. Bureau of Economic Analysis",
+      "sourceUrl": "https://www.bea.gov/news/schedule",
+      "url": "https://www.bea.gov/news/schedule",
+      "dataType": "official_release_schedule"
+    }
+  ],
+  "sourcesAvailable": [
+    "BLS",
+    "BEA",
+    "Federal Reserve"
+  ],
+  "sourcesFailed": [],
+  "note": "زمان انتشار از تقویم رسمی نهادهاست. Actual، Forecast و Previous عمداً خالی‌اند؛ این منابع اجماع بازار را منتشر نمی‌کنند. زمان‌ها پس از تبدیل از Eastern Time به UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند."
 }
