@@ -266,10 +266,10 @@ $('refresh').addEventListener('click',getLiveGoldPrice);
 $('apply').addEventListener('click',()=>{
  const n=Number($('manualInput').value);
  if(!Number.isFinite(n)||n<=0){setStatus('یک قیمت معتبر وارد کن.','bad');return}
- manualPrice=true;$('price').textContent=n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ manualPrice=true;monitorPriceOverride=n;$('price').textContent=n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  setStatus('قیمت دستی فعال است؛ این عدد از منبع زنده نیست.','warn');
 });
-$('reset').addEventListener('click',()=>{manualPrice=false;$('manualInput').value='';getLiveGoldPrice()});
+$('reset').addEventListener('click',()=>{manualPrice=false;monitorPriceOverride=null;$('manualInput').value='';getLiveGoldPrice()});
 
 // --- XAUUSD M15 analysis from real OHLC candles (not sampled spot prices) ---
 const CANDLE_API='https://biquote.io/api/XAUUSD/ohlc?interval=15m&limit=200';
@@ -611,11 +611,11 @@ function updateChartStructureEngine(){
 
 // --- Open-trade monitor (manual trade journal; no broker execution) ---
 const OPEN_TRADES_KEY='gold-ai-open-trades-v1';
-let openTrades=[];
+let openTrades=[],monitorPriceOverride=null;
 try{const saved=JSON.parse(localStorage.getItem(OPEN_TRADES_KEY)||'[]');if(Array.isArray(saved))openTrades=saved.filter(t=>t&&t.id&&['BUY','SELL'].includes(t.side)&&Number.isFinite(Number(t.entry))&&Number.isFinite(Number(t.sl))&&Number.isFinite(Number(t.lots)));}catch(_){openTrades=[];}
 function persistOpenTrades(){try{localStorage.setItem(OPEN_TRADES_KEY,JSON.stringify(openTrades));}catch(_){$('tradesPriceSource').textContent='ذخیره محلی در این مرورگر ممکن نیست؛ با بستن صفحه ممکن است فهرست معاملات از دست برود.';}}
 function monitorOpenTrades(){
- const price=lastLivePrice;
+ const price=monitorPriceOverride!==null?monitorPriceOverride:lastLivePrice;
  const active=openTrades.filter(t=>t.status==='OPEN');
  $('openTradesCount').textContent=String(active.length);
  if(!active.length){$('openTradesPnl').textContent='0.00 USD';$('openTradesList').innerHTML='<div class="metric"><span>هنوز معامله فعالی ثبت نشده است. مشخصات معامله باز را بالا وارد کن.</span></div>';$('tradesUpdated').textContent=price?'قیمت مرجع '+price.toFixed(2):'منتظر قیمت';return;}
