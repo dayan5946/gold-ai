@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:18:37.017965+00:00",
+  "generatedAt": "2026-12-19T19:25:42.809673+00:00",
   "symbol": "XAUUSD",
   "source": "Dukascopy bid/ask historical candles",
   "lookbackDays": 180,
@@ -7,6 +7,316 @@
   "results": [
     {
       "target": "1R",
+      "diagnostics": {
+        "BUY": {
+          "h1_adx": [
+            {
+              "sample": "18-25",
+              "trades_closed": 19,
+              "wins": 11,
+              "losses": 8,
+              "unresolved": 0,
+              "win_rate_percent": 57.89,
+              "gross_net_R": 3.0,
+              "average_R_per_trade": 0.158,
+              "profit_factor": 1.375,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "25-35",
+              "trades_closed": 18,
+              "wins": 4,
+              "losses": 14,
+              "unresolved": 0,
+              "win_rate_percent": 22.22,
+              "gross_net_R": -10.0,
+              "average_R_per_trade": -0.556,
+              "profit_factor": 0.286,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "35+",
+              "trades_closed": 23,
+              "wins": 12,
+              "losses": 11,
+              "unresolved": 0,
+              "win_rate_percent": 52.17,
+              "gross_net_R": 1.0,
+              "average_R_per_trade": 0.043,
+              "profit_factor": 1.091,
+              "small_sample_warning": false
+            }
+          ],
+          "h1_ema_gap_atr": [
+            {
+              "sample": "0.5-1 ATR",
+              "trades_closed": 17,
+              "wins": 5,
+              "losses": 12,
+              "unresolved": 0,
+              "win_rate_percent": 29.41,
+              "gross_net_R": -7.0,
+              "average_R_per_trade": -0.412,
+              "profit_factor": 0.417,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "<0.5 ATR",
+              "trades_closed": 16,
+              "wins": 6,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 37.5,
+              "gross_net_R": -4.0,
+              "average_R_per_trade": -0.25,
+              "profit_factor": 0.6,
+              "small_sample_warning": true
+            },
+            {
+              "sample": ">=1 ATR",
+              "trades_closed": 27,
+              "wins": 16,
+              "losses": 11,
+              "unresolved": 0,
+              "win_rate_percent": 59.26,
+              "gross_net_R": 5.0,
+              "average_R_per_trade": 0.185,
+              "profit_factor": 1.455,
+              "small_sample_warning": false
+            }
+          ],
+          "m15_rsi": [
+            {
+              "sample": "50-60",
+              "trades_closed": 11,
+              "wins": 9,
+              "losses": 2,
+              "unresolved": 0,
+              "win_rate_percent": 81.82,
+              "gross_net_R": 7.0,
+              "average_R_per_trade": 0.636,
+              "profit_factor": 4.5,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "60+",
+              "trades_closed": 49,
+              "wins": 18,
+              "losses": 31,
+              "unresolved": 0,
+              "win_rate_percent": 36.73,
+              "gross_net_R": -13.0,
+              "average_R_per_trade": -0.265,
+              "profit_factor": 0.581,
+              "small_sample_warning": false
+            }
+          ],
+          "utc_time_block": [
+            {
+              "sample": "00-06 UTC",
+              "trades_closed": 21,
+              "wins": 7,
+              "losses": 14,
+              "unresolved": 0,
+              "win_rate_percent": 33.33,
+              "gross_net_R": -7.0,
+              "average_R_per_trade": -0.333,
+              "profit_factor": 0.5,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "07-12 UTC",
+              "trades_closed": 14,
+              "wins": 7,
+              "losses": 7,
+              "unresolved": 0,
+              "win_rate_percent": 50.0,
+              "gross_net_R": -0.0,
+              "average_R_per_trade": -0.0,
+              "profit_factor": 1.0,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "13-20 UTC",
+              "trades_closed": 21,
+              "wins": 11,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 52.38,
+              "gross_net_R": 1.0,
+              "average_R_per_trade": 0.048,
+              "profit_factor": 1.1,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "21-23 UTC",
+              "trades_closed": 4,
+              "wins": 2,
+              "losses": 2,
+              "unresolved": 0,
+              "win_rate_percent": 50.0,
+              "gross_net_R": 0.0,
+              "average_R_per_trade": 0.0,
+              "profit_factor": 1.0,
+              "small_sample_warning": true
+            }
+          ]
+        },
+        "SELL": {
+          "h1_adx": [
+            {
+              "sample": "18-25",
+              "trades_closed": 29,
+              "wins": 18,
+              "losses": 11,
+              "unresolved": 0,
+              "win_rate_percent": 62.07,
+              "gross_net_R": 7.0,
+              "average_R_per_trade": 0.241,
+              "profit_factor": 1.636,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "25-35",
+              "trades_closed": 31,
+              "wins": 12,
+              "losses": 19,
+              "unresolved": 0,
+              "win_rate_percent": 38.71,
+              "gross_net_R": -7.0,
+              "average_R_per_trade": -0.226,
+              "profit_factor": 0.632,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "35+",
+              "trades_closed": 38,
+              "wins": 16,
+              "losses": 22,
+              "unresolved": 0,
+              "win_rate_percent": 42.11,
+              "gross_net_R": -6.0,
+              "average_R_per_trade": -0.158,
+              "profit_factor": 0.727,
+              "small_sample_warning": false
+            }
+          ],
+          "h1_ema_gap_atr": [
+            {
+              "sample": "0.5-1 ATR",
+              "trades_closed": 33,
+              "wins": 17,
+              "losses": 16,
+              "unresolved": 0,
+              "win_rate_percent": 51.52,
+              "gross_net_R": 1.0,
+              "average_R_per_trade": 0.03,
+              "profit_factor": 1.062,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "<0.5 ATR",
+              "trades_closed": 21,
+              "wins": 12,
+              "losses": 9,
+              "unresolved": 0,
+              "win_rate_percent": 57.14,
+              "gross_net_R": 3.0,
+              "average_R_per_trade": 0.143,
+              "profit_factor": 1.333,
+              "small_sample_warning": false
+            },
+            {
+              "sample": ">=1 ATR",
+              "trades_closed": 44,
+              "wins": 17,
+              "losses": 27,
+              "unresolved": 0,
+              "win_rate_percent": 38.64,
+              "gross_net_R": -10.0,
+              "average_R_per_trade": -0.227,
+              "profit_factor": 0.63,
+              "small_sample_warning": false
+            }
+          ],
+          "m15_rsi": [
+            {
+              "sample": "40-50",
+              "trades_closed": 14,
+              "wins": 6,
+              "losses": 8,
+              "unresolved": 0,
+              "win_rate_percent": 42.86,
+              "gross_net_R": -2.0,
+              "average_R_per_trade": -0.143,
+              "profit_factor": 0.75,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "<40",
+              "trades_closed": 84,
+              "wins": 40,
+              "losses": 44,
+              "unresolved": 0,
+              "win_rate_percent": 47.62,
+              "gross_net_R": -4.0,
+              "average_R_per_trade": -0.048,
+              "profit_factor": 0.909,
+              "small_sample_warning": false
+            }
+          ],
+          "utc_time_block": [
+            {
+              "sample": "00-06 UTC",
+              "trades_closed": 36,
+              "wins": 12,
+              "losses": 24,
+              "unresolved": 0,
+              "win_rate_percent": 33.33,
+              "gross_net_R": -12.0,
+              "average_R_per_trade": -0.333,
+              "profit_factor": 0.5,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "07-12 UTC",
+              "trades_closed": 25,
+              "wins": 17,
+              "losses": 8,
+              "unresolved": 0,
+              "win_rate_percent": 68.0,
+              "gross_net_R": 9.0,
+              "average_R_per_trade": 0.36,
+              "profit_factor": 2.125,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "13-20 UTC",
+              "trades_closed": 31,
+              "wins": 14,
+              "losses": 17,
+              "unresolved": 0,
+              "win_rate_percent": 45.16,
+              "gross_net_R": -3.0,
+              "average_R_per_trade": -0.097,
+              "profit_factor": 0.824,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "21-23 UTC",
+              "trades_closed": 6,
+              "wins": 3,
+              "losses": 3,
+              "unresolved": 0,
+              "win_rate_percent": 50.0,
+              "gross_net_R": 0.0,
+              "average_R_per_trade": 0.0,
+              "profit_factor": 1.0,
+              "small_sample_warning": true
+            }
+          ]
+        }
+      },
       "all": {
         "sample": "all available history",
         "trades_closed": 158,
@@ -408,6 +718,316 @@
     },
     {
       "target": "2R",
+      "diagnostics": {
+        "BUY": {
+          "h1_adx": [
+            {
+              "sample": "18-25",
+              "trades_closed": 14,
+              "wins": 4,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 28.57,
+              "gross_net_R": -2.0,
+              "average_R_per_trade": -0.143,
+              "profit_factor": 0.8,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "25-35",
+              "trades_closed": 15,
+              "wins": 3,
+              "losses": 12,
+              "unresolved": 0,
+              "win_rate_percent": 20.0,
+              "gross_net_R": -6.0,
+              "average_R_per_trade": -0.4,
+              "profit_factor": 0.5,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "35+",
+              "trades_closed": 19,
+              "wins": 5,
+              "losses": 14,
+              "unresolved": 0,
+              "win_rate_percent": 26.32,
+              "gross_net_R": -4.0,
+              "average_R_per_trade": -0.211,
+              "profit_factor": 0.714,
+              "small_sample_warning": true
+            }
+          ],
+          "h1_ema_gap_atr": [
+            {
+              "sample": "0.5-1 ATR",
+              "trades_closed": 14,
+              "wins": 1,
+              "losses": 13,
+              "unresolved": 0,
+              "win_rate_percent": 7.14,
+              "gross_net_R": -11.0,
+              "average_R_per_trade": -0.786,
+              "profit_factor": 0.154,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "<0.5 ATR",
+              "trades_closed": 15,
+              "wins": 2,
+              "losses": 13,
+              "unresolved": 0,
+              "win_rate_percent": 13.33,
+              "gross_net_R": -9.0,
+              "average_R_per_trade": -0.6,
+              "profit_factor": 0.308,
+              "small_sample_warning": true
+            },
+            {
+              "sample": ">=1 ATR",
+              "trades_closed": 19,
+              "wins": 9,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 47.37,
+              "gross_net_R": 8.0,
+              "average_R_per_trade": 0.421,
+              "profit_factor": 1.8,
+              "small_sample_warning": true
+            }
+          ],
+          "m15_rsi": [
+            {
+              "sample": "50-60",
+              "trades_closed": 11,
+              "wins": 6,
+              "losses": 5,
+              "unresolved": 0,
+              "win_rate_percent": 54.55,
+              "gross_net_R": 7.0,
+              "average_R_per_trade": 0.636,
+              "profit_factor": 2.4,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "60+",
+              "trades_closed": 37,
+              "wins": 6,
+              "losses": 31,
+              "unresolved": 0,
+              "win_rate_percent": 16.22,
+              "gross_net_R": -19.0,
+              "average_R_per_trade": -0.514,
+              "profit_factor": 0.387,
+              "small_sample_warning": false
+            }
+          ],
+          "utc_time_block": [
+            {
+              "sample": "00-06 UTC",
+              "trades_closed": 18,
+              "wins": 4,
+              "losses": 14,
+              "unresolved": 0,
+              "win_rate_percent": 22.22,
+              "gross_net_R": -6.0,
+              "average_R_per_trade": -0.333,
+              "profit_factor": 0.571,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "07-12 UTC",
+              "trades_closed": 10,
+              "wins": 3,
+              "losses": 7,
+              "unresolved": 0,
+              "win_rate_percent": 30.0,
+              "gross_net_R": -1.0,
+              "average_R_per_trade": -0.1,
+              "profit_factor": 0.857,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "13-20 UTC",
+              "trades_closed": 17,
+              "wins": 4,
+              "losses": 13,
+              "unresolved": 0,
+              "win_rate_percent": 23.53,
+              "gross_net_R": -5.0,
+              "average_R_per_trade": -0.294,
+              "profit_factor": 0.615,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "21-23 UTC",
+              "trades_closed": 3,
+              "wins": 1,
+              "losses": 2,
+              "unresolved": 0,
+              "win_rate_percent": 33.33,
+              "gross_net_R": 0.0,
+              "average_R_per_trade": 0.0,
+              "profit_factor": 1.0,
+              "small_sample_warning": true
+            }
+          ]
+        },
+        "SELL": {
+          "h1_adx": [
+            {
+              "sample": "18-25",
+              "trades_closed": 24,
+              "wins": 13,
+              "losses": 11,
+              "unresolved": 0,
+              "win_rate_percent": 54.17,
+              "gross_net_R": 15.0,
+              "average_R_per_trade": 0.625,
+              "profit_factor": 2.364,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "25-35",
+              "trades_closed": 24,
+              "wins": 7,
+              "losses": 17,
+              "unresolved": 0,
+              "win_rate_percent": 29.17,
+              "gross_net_R": -3.0,
+              "average_R_per_trade": -0.125,
+              "profit_factor": 0.824,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "35+",
+              "trades_closed": 33,
+              "wins": 8,
+              "losses": 25,
+              "unresolved": 0,
+              "win_rate_percent": 24.24,
+              "gross_net_R": -9.05,
+              "average_R_per_trade": -0.274,
+              "profit_factor": 0.639,
+              "small_sample_warning": false
+            }
+          ],
+          "h1_ema_gap_atr": [
+            {
+              "sample": "0.5-1 ATR",
+              "trades_closed": 27,
+              "wins": 10,
+              "losses": 17,
+              "unresolved": 0,
+              "win_rate_percent": 37.04,
+              "gross_net_R": 3.0,
+              "average_R_per_trade": 0.111,
+              "profit_factor": 1.176,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "<0.5 ATR",
+              "trades_closed": 19,
+              "wins": 8,
+              "losses": 11,
+              "unresolved": 0,
+              "win_rate_percent": 42.11,
+              "gross_net_R": 5.0,
+              "average_R_per_trade": 0.263,
+              "profit_factor": 1.455,
+              "small_sample_warning": true
+            },
+            {
+              "sample": ">=1 ATR",
+              "trades_closed": 35,
+              "wins": 10,
+              "losses": 25,
+              "unresolved": 0,
+              "win_rate_percent": 28.57,
+              "gross_net_R": -5.05,
+              "average_R_per_trade": -0.144,
+              "profit_factor": 0.799,
+              "small_sample_warning": false
+            }
+          ],
+          "m15_rsi": [
+            {
+              "sample": "40-50",
+              "trades_closed": 13,
+              "wins": 3,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 23.08,
+              "gross_net_R": -4.0,
+              "average_R_per_trade": -0.308,
+              "profit_factor": 0.6,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "<40",
+              "trades_closed": 68,
+              "wins": 25,
+              "losses": 43,
+              "unresolved": 0,
+              "win_rate_percent": 36.76,
+              "gross_net_R": 6.95,
+              "average_R_per_trade": 0.102,
+              "profit_factor": 1.162,
+              "small_sample_warning": false
+            }
+          ],
+          "utc_time_block": [
+            {
+              "sample": "00-06 UTC",
+              "trades_closed": 29,
+              "wins": 9,
+              "losses": 20,
+              "unresolved": 0,
+              "win_rate_percent": 31.03,
+              "gross_net_R": -2.0,
+              "average_R_per_trade": -0.069,
+              "profit_factor": 0.9,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "07-12 UTC",
+              "trades_closed": 19,
+              "wins": 10,
+              "losses": 9,
+              "unresolved": 0,
+              "win_rate_percent": 52.63,
+              "gross_net_R": 11.0,
+              "average_R_per_trade": 0.579,
+              "profit_factor": 2.222,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "13-20 UTC",
+              "trades_closed": 27,
+              "wins": 7,
+              "losses": 20,
+              "unresolved": 0,
+              "win_rate_percent": 25.93,
+              "gross_net_R": -6.05,
+              "average_R_per_trade": -0.224,
+              "profit_factor": 0.698,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "21-23 UTC",
+              "trades_closed": 6,
+              "wins": 2,
+              "losses": 4,
+              "unresolved": 0,
+              "win_rate_percent": 33.33,
+              "gross_net_R": 0.0,
+              "average_R_per_trade": 0.0,
+              "profit_factor": 1.0,
+              "small_sample_warning": true
+            }
+          ]
+        }
+      },
       "all": {
         "sample": "all available history",
         "trades_closed": 129,
@@ -809,6 +1429,316 @@
     },
     {
       "target": "3R",
+      "diagnostics": {
+        "BUY": {
+          "h1_adx": [
+            {
+              "sample": "18-25",
+              "trades_closed": 14,
+              "wins": 4,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 28.57,
+              "gross_net_R": 2.0,
+              "average_R_per_trade": 0.143,
+              "profit_factor": 1.2,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "25-35",
+              "trades_closed": 13,
+              "wins": 3,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 23.08,
+              "gross_net_R": -1.0,
+              "average_R_per_trade": -0.077,
+              "profit_factor": 0.9,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "35+",
+              "trades_closed": 19,
+              "wins": 3,
+              "losses": 16,
+              "unresolved": 0,
+              "win_rate_percent": 15.79,
+              "gross_net_R": -7.0,
+              "average_R_per_trade": -0.368,
+              "profit_factor": 0.562,
+              "small_sample_warning": true
+            }
+          ],
+          "h1_ema_gap_atr": [
+            {
+              "sample": "0.5-1 ATR",
+              "trades_closed": 14,
+              "wins": 1,
+              "losses": 13,
+              "unresolved": 0,
+              "win_rate_percent": 7.14,
+              "gross_net_R": -10.0,
+              "average_R_per_trade": -0.714,
+              "profit_factor": 0.231,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "<0.5 ATR",
+              "trades_closed": 13,
+              "wins": 2,
+              "losses": 11,
+              "unresolved": 0,
+              "win_rate_percent": 15.38,
+              "gross_net_R": -5.0,
+              "average_R_per_trade": -0.385,
+              "profit_factor": 0.545,
+              "small_sample_warning": true
+            },
+            {
+              "sample": ">=1 ATR",
+              "trades_closed": 19,
+              "wins": 7,
+              "losses": 12,
+              "unresolved": 0,
+              "win_rate_percent": 36.84,
+              "gross_net_R": 9.0,
+              "average_R_per_trade": 0.474,
+              "profit_factor": 1.75,
+              "small_sample_warning": true
+            }
+          ],
+          "m15_rsi": [
+            {
+              "sample": "50-60",
+              "trades_closed": 11,
+              "wins": 4,
+              "losses": 7,
+              "unresolved": 0,
+              "win_rate_percent": 36.36,
+              "gross_net_R": 5.0,
+              "average_R_per_trade": 0.455,
+              "profit_factor": 1.714,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "60+",
+              "trades_closed": 35,
+              "wins": 6,
+              "losses": 29,
+              "unresolved": 0,
+              "win_rate_percent": 17.14,
+              "gross_net_R": -11.0,
+              "average_R_per_trade": -0.314,
+              "profit_factor": 0.621,
+              "small_sample_warning": false
+            }
+          ],
+          "utc_time_block": [
+            {
+              "sample": "00-06 UTC",
+              "trades_closed": 16,
+              "wins": 4,
+              "losses": 12,
+              "unresolved": 0,
+              "win_rate_percent": 25.0,
+              "gross_net_R": -0.0,
+              "average_R_per_trade": -0.0,
+              "profit_factor": 1.0,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "07-12 UTC",
+              "trades_closed": 10,
+              "wins": 2,
+              "losses": 8,
+              "unresolved": 0,
+              "win_rate_percent": 20.0,
+              "gross_net_R": -2.0,
+              "average_R_per_trade": -0.2,
+              "profit_factor": 0.75,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "13-20 UTC",
+              "trades_closed": 17,
+              "wins": 3,
+              "losses": 14,
+              "unresolved": 0,
+              "win_rate_percent": 17.65,
+              "gross_net_R": -5.0,
+              "average_R_per_trade": -0.294,
+              "profit_factor": 0.643,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "21-23 UTC",
+              "trades_closed": 3,
+              "wins": 1,
+              "losses": 2,
+              "unresolved": 0,
+              "win_rate_percent": 33.33,
+              "gross_net_R": 1.0,
+              "average_R_per_trade": 0.333,
+              "profit_factor": 1.5,
+              "small_sample_warning": true
+            }
+          ]
+        },
+        "SELL": {
+          "h1_adx": [
+            {
+              "sample": "18-25",
+              "trades_closed": 24,
+              "wins": 11,
+              "losses": 13,
+              "unresolved": 0,
+              "win_rate_percent": 45.83,
+              "gross_net_R": 20.0,
+              "average_R_per_trade": 0.833,
+              "profit_factor": 2.538,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "25-35",
+              "trades_closed": 23,
+              "wins": 4,
+              "losses": 19,
+              "unresolved": 0,
+              "win_rate_percent": 17.39,
+              "gross_net_R": -7.0,
+              "average_R_per_trade": -0.304,
+              "profit_factor": 0.632,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "35+",
+              "trades_closed": 33,
+              "wins": 7,
+              "losses": 26,
+              "unresolved": 0,
+              "win_rate_percent": 21.21,
+              "gross_net_R": -5.05,
+              "average_R_per_trade": -0.153,
+              "profit_factor": 0.806,
+              "small_sample_warning": false
+            }
+          ],
+          "h1_ema_gap_atr": [
+            {
+              "sample": "0.5-1 ATR",
+              "trades_closed": 27,
+              "wins": 7,
+              "losses": 20,
+              "unresolved": 0,
+              "win_rate_percent": 25.93,
+              "gross_net_R": 1.0,
+              "average_R_per_trade": 0.037,
+              "profit_factor": 1.05,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "<0.5 ATR",
+              "trades_closed": 19,
+              "wins": 6,
+              "losses": 13,
+              "unresolved": 0,
+              "win_rate_percent": 31.58,
+              "gross_net_R": 5.0,
+              "average_R_per_trade": 0.263,
+              "profit_factor": 1.385,
+              "small_sample_warning": true
+            },
+            {
+              "sample": ">=1 ATR",
+              "trades_closed": 34,
+              "wins": 9,
+              "losses": 25,
+              "unresolved": 0,
+              "win_rate_percent": 26.47,
+              "gross_net_R": 1.95,
+              "average_R_per_trade": 0.057,
+              "profit_factor": 1.078,
+              "small_sample_warning": false
+            }
+          ],
+          "m15_rsi": [
+            {
+              "sample": "40-50",
+              "trades_closed": 13,
+              "wins": 3,
+              "losses": 10,
+              "unresolved": 0,
+              "win_rate_percent": 23.08,
+              "gross_net_R": -1.0,
+              "average_R_per_trade": -0.077,
+              "profit_factor": 0.9,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "<40",
+              "trades_closed": 67,
+              "wins": 19,
+              "losses": 48,
+              "unresolved": 0,
+              "win_rate_percent": 28.36,
+              "gross_net_R": 8.95,
+              "average_R_per_trade": 0.134,
+              "profit_factor": 1.186,
+              "small_sample_warning": false
+            }
+          ],
+          "utc_time_block": [
+            {
+              "sample": "00-06 UTC",
+              "trades_closed": 28,
+              "wins": 7,
+              "losses": 21,
+              "unresolved": 0,
+              "win_rate_percent": 25.0,
+              "gross_net_R": -0.0,
+              "average_R_per_trade": -0.0,
+              "profit_factor": 1.0,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "07-12 UTC",
+              "trades_closed": 19,
+              "wins": 8,
+              "losses": 11,
+              "unresolved": 0,
+              "win_rate_percent": 42.11,
+              "gross_net_R": 13.0,
+              "average_R_per_trade": 0.684,
+              "profit_factor": 2.182,
+              "small_sample_warning": true
+            },
+            {
+              "sample": "13-20 UTC",
+              "trades_closed": 27,
+              "wins": 5,
+              "losses": 22,
+              "unresolved": 0,
+              "win_rate_percent": 18.52,
+              "gross_net_R": -7.05,
+              "average_R_per_trade": -0.261,
+              "profit_factor": 0.68,
+              "small_sample_warning": false
+            },
+            {
+              "sample": "21-23 UTC",
+              "trades_closed": 6,
+              "wins": 2,
+              "losses": 4,
+              "unresolved": 0,
+              "win_rate_percent": 33.33,
+              "gross_net_R": 2.0,
+              "average_R_per_trade": 0.333,
+              "profit_factor": 1.5,
+              "small_sample_warning": true
+            }
+          ]
+        }
+      },
       "all": {
         "sample": "all available history",
         "trades_closed": 126,
@@ -1216,7 +2146,8 @@
     "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
     "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user's IC Markets feed.",
     "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
-    "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters."
+    "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters.",
+    "Descriptive diagnostics group completed trades by H1 ADX strength, H1 EMA-gap/ATR, M15 RSI and coarse UTC time blocks. Groups under 20 trades are flagged as small and must not be treated as reliable optimization evidence."
   ],
   "data": {
     "m5": {
@@ -1235,6 +2166,8 @@
       "last": "2026-12-18T22:00:00+00:00"
     }
   },
+  "coverageDays": 179.92,
+  "coverageTargetDays": 180,
   "signalCount": 221,
   "skipped": {
     "no_aligned_bars": 199,
