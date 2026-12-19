@@ -13,7 +13,7 @@ from pathlib import Path
 
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
-LOOKBACK_DAYS = 90
+LOOKBACK_DAYS = 180
 DATA_DIR = Path("data")
 INTERVALS = {"m5": 5, "m15": 15, "h1": 60}
 
@@ -313,6 +313,31 @@ def summarize(rows, label):
     }
 
 
+
+
+def summarize_net_cost(rows, label, slippage_per_side):
+    """Estimate results after additional per-side slippage in XAUUSD dollars/oz.
+    Bid/ask spread is already represented in execution prices; commission and swap are separate.
+    """
+    closed = [x for x in rows if x["outcome"] != "UNRESOLVED"]
+    net_r = [x["r_multiple"] - (2 * slippage_per_side / x["risk"]) for x in closed]
+    positive = [value for value in net_r if value > 0]
+    negative = [value for value in net_r if value <= 0]
+    count = len(net_r)
+    total = sum(net_r)
+    return {
+        "sample": label,
+        "trades_closed": count,
+        "wins_after_cost": len(positive),
+        "losses_after_cost": len(negative),
+        "win_rate_percent": round(100 * len(positive) / count, 2) if count else None,
+        "net_R_after_cost": round(total, 2) if count else None,
+        "average_net_R_per_trade": round(total / count, 3) if count else None,
+        "profit_factor_after_cost": round(sum(positive) / abs(sum(negative)), 3) if negative and sum(negative) else None,
+        "extra_slippage_per_side_usd_per_oz": slippage_per_side,
+        "commission_included": False
+    }
+
 def iso(ms):
     return dt.datetime.fromtimestamp(ms / 1000, UTC).isoformat()
 
@@ -326,7 +351,7 @@ def main():
             "BUY opens at ask and closes at bid; SELL opens at bid and closes at ask.",
             "Entry is the next M5 candle open after the confirmed M15 close; no future candle is used for the signal.",
             "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
-            "Commission, swap and additional slippage are excluded. Dukascopy feed is not the user's IC Markets feed.",
+            "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user's IC Markets feed.",
             "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
             "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters."
         ]
@@ -361,11 +386,28 @@ def main():
                         "all": summarize(side_full, f"{side} all available history"),
                         "holdout": summarize(side_holdout, f"{side} last 30% chronological holdout")
                     }
+                slippage_scenarios = []
+                for slip_per_side in (0.00, 0.05, 0.10, 0.20):
+                    side_costs = {}
+                    for side in ("BUY", "SELL"):
+                        side_full = [x for x in full if x["side"] == side]
+                        side_holdout = [x for x in holdout if x["side"] == side]
+                        side_costs[side] = {
+                            "all": summarize_net_cost(side_full, f"{side} all available history", slip_per_side),
+                            "holdout": summarize_net_cost(side_holdout, f"{side} last 30% chronological holdout", slip_per_side)
+                        }
+                    slippage_scenarios.append({
+                        "extra_slippage_per_side_usd_per_oz": slip_per_side,
+                        "all": summarize_net_cost(full, "all available history", slip_per_side),
+                        "holdout": summarize_net_cost(holdout, "last 30% chronological holdout", slip_per_side),
+                        "bySide": side_costs
+                    })
                 report["results"].append({
                     "target": f"{target_r}R",
                     "all": summarize(full, "all available history"),
                     "holdout": summarize(holdout, "last 30% chronological holdout"),
-                    "bySide": by_side
+                    "bySide": by_side,
+                    "executionCostScenarios": slippage_scenarios
                 })
             report["status"] = "complete" if len(signals) >= 100 else "small_sample"
             if len(signals) < 100:
