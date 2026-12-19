@@ -130,7 +130,20 @@
    </div>
   </div>
   <p class="analysis-note">Forecast و Previous فقط در صورت ارائه منبع نمایش داده می‌شوند؛ مقدار خالی به معنی «داده موجود نیست» است. داده‌های Actual پس از انتشار ممکن است با تأخیر به‌روزرسانی شوند. منطقه زمانی و زمان انتشار را با منبع رسمی تطبیق بده. تقویم به‌تنهایی سیگنال خرید یا فروش نیست.</p>
- </article>
+ </article
+
+ <article class="card analysis" id="backtestSection">
+  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">کارنامه واقعی استراتژی GOLD AI</h2><p class="info">آزمون تاریخی M5 / M15 / H1 · مقایسه اهداف 1R، 2R و 3R</p></div><div class="analysis-actions"><span id="backtestUpdated" class="eyebrow">در انتظار گزارش</span><button id="refreshBacktest">به‌روزرسانی گزارش</button></div></div>
+  <div class="two" style="margin-top:14px">
+   <div class="metric"><b id="backtestStatus">در انتظار گزارش</b><span>وضعیت آزمایش</span></div>
+   <div class="metric"><b id="backtestSignals">—</b><span>تعداد سیگنال‌های شناسایی‌شده</span></div>
+  </div>
+  <p id="backtestNote" class="analysis-note" aria-live="polite">گزارش پس از پایان دریافت داده تاریخی و اجرای بک‌تست نمایش داده می‌شود.</p>
+  <div id="backtestResults" style="display:grid;gap:12px;margin-top:12px">
+   <div class="metric"><span>هنوز گزارشی منتشر نشده است.</span></div>
+  </div>
+  <p class="analysis-note">نتایج گذشته تضمین‌کننده آینده نیستند. داده Dukascopy ممکن است با فید IC Markets متفاوت باشد؛ کمیسیون، سوآپ و لغزش اضافی نیز در گزارش لحاظ نشده‌اند. برای قضاوت، نتیجه Holdout را جدا از کل داده‌ها بررسی کن.</p>
+ </article>>
 
  <article class="card chart">
   <div class="chart-head"><h2 class="section-title">نمودار زنده XAUUSD</h2><p class="info">نمایش نمودار از ویجت TradingView؛ نماد OANDA:XAUUSD</p></div>
@@ -412,6 +425,53 @@ async function loadCalendar(){
 }
 $('refreshCalendar').addEventListener('click',loadCalendar);
 loadCalendar();
+
+
+// --- Historical strategy backtest report ---
+async function loadBacktest(){
+ const btn=$('refreshBacktest');btn.disabled=true;
+ $('backtestNote').textContent='در حال دریافت گزارش بک‌تست…';
+ try{
+  const response=await fetch('./backtest-report.json?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  $('backtestStatus').textContent=data.status==='complete'?'آزمایش تکمیل شد':data.status==='small_sample'?'نمونه کم':data.status==='no_signals'?'سیگنالی پیدا نشد':data.status==='insufficient_data'?'داده ناکافی':data.status==='error'?'خطا در آزمایش':'در حال بررسی';
+  $('backtestSignals').textContent=Number.isFinite(data.signalCount)?String(data.signalCount):'—';
+  $('backtestUpdated').textContent=data.generatedAt?'گزارش: '+formatTime(data.generatedAt):'زمان نامشخص';
+  $('backtestNote').textContent=(data.error?'خطا: '+data.error+' · ':'')+(data.sampleWarning?data.sampleWarning+' ':'')+
+   (data.holdoutStart?'شروع بخش Holdout: '+new Date(data.holdoutStart).toLocaleDateString('fa-IR')+' · ':'')+
+   (data.data?'تعداد کندل‌ها: '+Object.entries(data.data).map(([tf,v])=>tf.toUpperCase()+' '+v.bars).join('، '):'');
+  const root=$('backtestResults');root.replaceChildren();
+  if(!Array.isArray(data.results)||!data.results.length){
+   const empty=document.createElement('div');empty.className='metric';empty.textContent='هنوز نتیجه قابل‌نمایشی وجود ندارد. وضعیت اجرای آزمایش را بررسی کن.';root.append(empty);return;
+  }
+  data.results.forEach(result=>{
+   const card=document.createElement('div');card.className='metric';
+   const title=document.createElement('strong');title.textContent='هدف '+(result.target||'—');card.append(title);
+   const grid=document.createElement('div');grid.className='analysis-grid';grid.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';grid.style.marginTop='10px';
+   [['کل داده‌ها',result.all],['آزمون Holdout',result.holdout]].forEach(([label,stats])=>{
+    const cell=document.createElement('div');cell.className='metric';
+    const heading=document.createElement('b');heading.textContent=label;cell.append(heading);
+    const lines=[
+     'برد: '+(stats?.wins??'—')+' · باخت: '+(stats?.losses??'—'),
+     'درصد برد: '+(stats?.win_rate_percent==null?'—':stats.win_rate_percent+'٪'),
+     'خالص: '+(stats?.gross_net_R==null?'—':stats.gross_net_R+'R'),
+     'میانگین: '+(stats?.average_R_per_trade==null?'—':stats.average_R_per_trade+'R'),
+     'Profit Factor: '+(stats?.profit_factor==null?'—':stats.profit_factor)
+    ];
+    lines.forEach(line=>{const p=document.createElement('span');p.textContent=line;cell.append(p)});
+    grid.append(cell);
+   });
+   card.append(grid);root.append(card);
+  });
+ }catch(error){
+  $('backtestStatus').textContent='گزارش در دسترس نیست';
+  $('backtestNote').textContent='فعلاً گزارش بک‌تست بارگذاری نشد: '+error.message;
+  $('backtestResults').textContent='به‌محض انتشار backtest-report.json این بخش به‌روزرسانی می‌شود.';
+ }finally{btn.disabled=false}
+}
+$('refreshBacktest').addEventListener('click',loadBacktest);
+loadBacktest();
 
 getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
