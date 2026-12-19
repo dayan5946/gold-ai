@@ -1,42 +1,104 @@
-async function getLiveGoldPrice() {
-  if (manualPrice) return;
-
-  const status = $('liveStatus');
-
-  try {
-    const response = await fetch(
-      'https://xaus.com/api/v1/spot?compact=1',
-      { cache: 'no-store' }
-    );
-
-    if (!response.ok) {
-      throw new Error('خطا در دریافت قیمت');
-    }
-
-    const data = await response.json();
-    const price = Number(data.spot_usd_oz ?? data.xau?.price);
-
-    if (!Number.isFinite(price) || price <= 0) {
-      throw new Error('قیمت معتبر نیست');
-    }
-
-    if (manualPrice) return;
-
-    $('price').value = price.toFixed(2);
-
-    const stale = data.stale === true;
-    const time = data.price_as_of
-      ? new Date(data.price_as_of).toLocaleTimeString('fa-IR')
-      : '';
-
-    status.textContent =
-      (stale ? '🟡 قیمت آخرین داده موجود: ' : '🟢 قیمت جهانی طلا: ') +
-      price.toFixed(2) +
-      (time ? ' | زمان قیمت: ' + time : '') +
-      ' | منبع: XAUS';
-
-  } catch (error) {
-    status.textContent =
-      '🔴 دریافت قیمت ناموفق بود؛ قیمت را دستی وارد کن.';
-  }
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="داشبورد تحلیل طلا و قیمت جهانی XAUUSD">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>GOLD AI | تحلیلگر طلا</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a54;--text:#eef4fc;--muted:#9aadc4;--gold:#e8bd62;--green:#4bd39a;--red:#ff7777;--blue:#79b8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1b3450 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f3d58c,#b7802c);display:grid;place-items:center;color:#182234;font-size:23px;font-weight:bold}.brand h1{font-size:19px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);border-radius:30px;padding:6px 12px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0e1929);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px #0002}.price-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.eyebrow{font-size:12px;color:var(--muted)}.price{font-size:clamp(34px,7vw,54px);font-weight:800;letter-spacing:-1px;color:var(--gold);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}.unit{color:var(--muted);font-size:12px}.status{font-size:12px;margin-top:8px;color:var(--green)}.status.bad{color:var(--red)}.status.warn{color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px;font:inherit;font-size:13px;cursor:pointer}button.primary{background:var(--gold);color:#182234;border-color:var(--gold);font-weight:bold}button:disabled{opacity:.55;cursor:wait}.section-title{font-size:16px;margin:0 0 12px}.info{color:var(--muted);font-size:13px;margin:0}.chart{grid-column:1/-1;padding:12px;overflow:hidden}.chart iframe{width:100%;height:470px;border:0;border-radius:12px;background:#0b1220}.chart-head{padding:8px 8px 12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#0b1727;border:1px solid var(--line);border-radius:12px;padding:12px}.metric b{display:block;font-size:14px}.metric span{font-size:11px;color:var(--muted)}.manual{display:flex;gap:8px;margin-top:12px}.manual input{min-width:0;width:150px;background:#091523;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);font:inherit;direction:ltr}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:18px}.link{color:var(--blue);text-decoration:none}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.price-card,.chart{grid-column:auto}.price-card{align-items:flex-start}.chart iframe{height:390px}.top{align-items:flex-start}.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">Au</div><div><h1>GOLD AI</h1><p>داشبورد تحلیلگر طلای جهانی</p></div></div>
+ <span class="pill">XAUUSD · تایم‌فریم ۱۵ دقیقه</span>
+</header>
+<section class="grid">
+ <article class="card price-card">
+  <div>
+   <div class="eyebrow">قیمت لحظه‌ای جهانی طلا · هر اونس تروا</div>
+   <div class="price" id="price">در حال دریافت…</div>
+   <div class="unit">USD / Troy Ounce</div>
+   <div class="status" id="status" aria-live="polite">در حال اتصال به منبع قیمت…</div>
+  </div>
+  <div class="actions">
+   <button class="primary" id="refresh">به‌روزرسانی قیمت</button>
+   <button id="reset">بازگشت به قیمت زنده</button>
+  </div>
+  <div style="width:100%;border-top:1px solid var(--line);padding-top:10px">
+   <div class="eyebrow">ورود دستی قیمت (فقط برای نمایش در این داشبورد)</div>
+   <div class="manual"><input id="manualInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="مثلاً 3000"><button id="apply">ثبت قیمت دستی</button></div>
+  </div>
+ </article>
+ <article class="card">
+  <h2 class="section-title">منبع داده قیمت</h2>
+  <div class="two">
+   <div class="metric"><b>Gold-API</b><span>قیمت Spot طلا به دلار</span></div>
+   <div class="metric"><b>هر ۳۰ ثانیه</b><span>چرخه به‌روزرسانی منبع</span></div>
+  </div>
+  <p class="info" style="margin-top:12px">قیمت مرجع بازار (Spot) است؛ ممکن است با نرخ خریدوفروش و اسپرد بروکر شما تفاوت داشته باشد.</p>
+  <p class="info" style="margin-top:8px">آخرین زمان داده: <strong id="updated">منتظر دریافت…</strong></p>
+  <p class="info" style="margin-top:8px"><a class="link" href="https://gold-api.com/docs" target="_blank" rel="noopener">مستندات منبع قیمت</a></p>
+ </article>
+ <article class="card">
+  <h2 class="section-title">وضعیت تحلیلگر</h2>
+  <div class="two">
+   <div class="metric"><b>MetaTrader 5</b><span>محل اجرای اکسپرت معاملاتی</span></div>
+   <div class="metric"><b>M15</b><span>تایم‌فریم پیش‌فرض اکسپرت</span></div>
+  </div>
+  <p class="info" style="margin-top:12px">سیگنال‌های اکسپرت از داده نماد بروکر در MT5 محاسبه می‌شوند. قیمت این صفحه به‌تنهایی به اکسپرت MT5 تزریق نمی‌شود.</p>
+ </article>
+ <article class="card chart">
+  <div class="chart-head"><h2 class="section-title">نمودار زنده XAUUSD</h2><p class="info">نمایش نمودار از ویجت TradingView؛ نماد OANDA:XAUUSD</p></div>
+  <iframe title="نمودار زنده طلای جهانی از TradingView" loading="lazy" referrerpolicy="origin" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_xau&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe>
+ </article>
+</section>
+<footer class="foot">اطلاعات این داشبورد جهت اطلاع‌رسانی و تحلیل است، نه تضمین قیمت قابل معامله یا توصیه سرمایه‌گذاری.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let manualPrice=false, lastLivePrice=null, timer=null;
+const API='https://api.gold-api.com/price/XAU';
+function setStatus(message,type='ok'){const el=$('status');el.textContent=message;el.className='status'+(type==='bad'?' bad':type==='warn'?' warn':'')}
+function formatTime(value){const d=new Date(value);return Number.isNaN(d.getTime())?'نامشخص':d.toLocaleString('fa-IR',{hour12:false})}
+async function getLiveGoldPrice(){
+ if(manualPrice)return;
+ $('refresh').disabled=true;setStatus('در حال دریافت قیمت جهانی…');
+ try{
+  const response=await fetch(API,{cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  const price=Number(data.price);
+  if(data.symbol!=='XAU'||!Number.isFinite(price)||price<=0)throw new Error('پاسخ قیمت معتبر نیست');
+  lastLivePrice=price;
+  if(!manualPrice)$('price').textContent=price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const stamp=data.updatedAt||null;
+  $('updated').textContent=stamp?formatTime(stamp):'زمان از سوی منبع اعلام نشده';
+  const age=stamp?Date.now()-new Date(stamp).getTime():0;
+  if(stamp&&(!Number.isFinite(age)||age>120000))setStatus('داده دریافتی قدیمی است؛ پیش از استفاده دوباره بررسی کن.','warn');
+  else setStatus('قیمت دریافت شد · منبع: Gold-API · نماد XAU','ok');
+ }catch(err){
+  setStatus(lastLivePrice?'اتصال ناموفق؛ آخرین قیمت نمایش داده می‌شود و ممکن است قدیمی باشد.':'دریافت قیمت ناموفق بود؛ اتصال اینترنت را بررسی کن.','bad');
+ }
+ finally{$('refresh').disabled=false}
 }
+$('refresh').addEventListener('click',getLiveGoldPrice);
+$('apply').addEventListener('click',()=>{
+ const n=Number($('manualInput').value);
+ if(!Number.isFinite(n)||n<=0){setStatus('یک قیمت معتبر وارد کن.','bad');return}
+ manualPrice=true;$('price').textContent=n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ setStatus('قیمت دستی فعال است؛ این عدد از منبع زنده نیست.','warn');
+});
+$('reset').addEventListener('click',()=>{manualPrice=false;$('manualInput').value='';getLiveGoldPrice()});
+getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
