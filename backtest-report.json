@@ -1,9 +1,95 @@
 {
-  "generatedAt": "2026-12-19T17:39:22.845139+00:00",
+  "generatedAt": "2026-12-19T17:44:21.875426+00:00",
   "symbol": "XAUUSD",
   "source": "Dukascopy bid/ask historical candles",
   "lookbackDays": 90,
   "status": "complete",
+  "results": [
+    {
+      "target": "1R",
+      "all": {
+        "sample": "all available history",
+        "trades_closed": 112,
+        "wins": 52,
+        "losses": 60,
+        "unresolved": 0,
+        "win_rate_percent": 46.43,
+        "gross_net_R": -8.0,
+        "average_R_per_trade": -0.071,
+        "profit_factor": 0.867
+      },
+      "holdout": {
+        "sample": "last 30% chronological holdout",
+        "trades_closed": 26,
+        "wins": 15,
+        "losses": 11,
+        "unresolved": 0,
+        "win_rate_percent": 57.69,
+        "gross_net_R": 4.0,
+        "average_R_per_trade": 0.154,
+        "profit_factor": 1.364
+      }
+    },
+    {
+      "target": "2R",
+      "all": {
+        "sample": "all available history",
+        "trades_closed": 85,
+        "wins": 27,
+        "losses": 58,
+        "unresolved": 0,
+        "win_rate_percent": 31.76,
+        "gross_net_R": -4.48,
+        "average_R_per_trade": -0.053,
+        "profit_factor": 0.923
+      },
+      "holdout": {
+        "sample": "last 30% chronological holdout",
+        "trades_closed": 20,
+        "wins": 6,
+        "losses": 14,
+        "unresolved": 0,
+        "win_rate_percent": 30.0,
+        "gross_net_R": -2.0,
+        "average_R_per_trade": -0.1,
+        "profit_factor": 0.857
+      }
+    },
+    {
+      "target": "3R",
+      "all": {
+        "sample": "all available history",
+        "trades_closed": 78,
+        "wins": 21,
+        "losses": 57,
+        "unresolved": 0,
+        "win_rate_percent": 26.92,
+        "gross_net_R": 5.52,
+        "average_R_per_trade": 0.071,
+        "profit_factor": 1.096
+      },
+      "holdout": {
+        "sample": "last 30% chronological holdout",
+        "trades_closed": 19,
+        "wins": 5,
+        "losses": 14,
+        "unresolved": 0,
+        "win_rate_percent": 26.32,
+        "gross_net_R": 1.0,
+        "average_R_per_trade": 0.053,
+        "profit_factor": 1.071
+      }
+    }
+  ],
+  "notes": [
+    "Signals use bid/ask midpoint OHLC, with the same EMA/RSI/MACD/ATR rules as the GOLD AI dashboard.",
+    "BUY opens at ask and closes at bid; SELL opens at bid and closes at ask.",
+    "Entry is the next M5 candle open after the confirmed M15 close; no future candle is used for the signal.",
+    "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
+    "Commission, swap and additional slippage are excluded. Dukascopy feed is not the user's IC Markets feed.",
+    "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
+    "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters."
+  ],
   "data": {
     "m5": {
       "bars": 22053,
@@ -21,86 +107,814 @@
       "last": "2026-12-18T22:00:00+00:00"
     }
   },
-  "signalCount": 639,
-  "holdoutStart": "2026-11-29T00:00:00+00:00",
-  "sampleWarning": null,
-  "results": [
+  "signalCount": 169,
+  "skipped": {
+    "no_aligned_bars": 199,
+    "range_filter": 1591,
+    "no_structure_break": 324,
+    "no_next_entry_bar": 2
+  },
+  "holdoutStart": "2026-11-22T14:30:00+00:00",
+  "recentSignals": [
     {
-      "target": "1R",
-      "all": {
-        "trades_closed": 246,
-        "wins": 104,
-        "losses": 142,
-        "unresolved": 0,
-        "win_rate_percent": 42.28,
-        "gross_net_R": -38.41,
-        "average_R_per_trade": -0.156,
-        "profit_factor": 0.73
-      },
-      "holdout": {
-        "trades_closed": 65,
-        "wins": 33,
-        "losses": 32,
-        "unresolved": 0,
-        "win_rate_percent": 50.77,
-        "gross_net_R": 0.59,
-        "average_R_per_trade": 0.009,
-        "profit_factor": 1.018
-      }
+      "time": "2026-10-22T16:45:00+00:00",
+      "entryTime": "2026-10-22T16:45:00+00:00",
+      "side": "SELL",
+      "entry": 4041.942,
+      "sl": 4056.073,
+      "risk": 14.131
     },
     {
-      "target": "2R",
-      "all": {
-        "trades_closed": 178,
-        "wins": 55,
-        "losses": 123,
-        "unresolved": 0,
-        "win_rate_percent": 30.9,
-        "gross_net_R": -13.01,
-        "average_R_per_trade": -0.073,
-        "profit_factor": 0.894
-      },
-      "holdout": {
-        "trades_closed": 42,
-        "wins": 14,
-        "losses": 28,
-        "unresolved": 0,
-        "win_rate_percent": 33.33,
-        "gross_net_R": 0,
-        "average_R_per_trade": 0,
-        "profit_factor": 1
-      }
+      "time": "2026-10-22T18:45:00+00:00",
+      "entryTime": "2026-10-22T18:45:00+00:00",
+      "side": "SELL",
+      "entry": 4033.622,
+      "sl": 4046.127,
+      "risk": 12.505
     },
     {
-      "target": "3R",
-      "all": {
-        "trades_closed": 151,
-        "wins": 35,
-        "losses": 116,
-        "unresolved": 0,
-        "win_rate_percent": 23.18,
-        "gross_net_R": -11,
-        "average_R_per_trade": -0.073,
-        "profit_factor": 0.905
-      },
-      "holdout": {
-        "trades_closed": 37,
-        "wins": 9,
-        "losses": 28,
-        "unresolved": 0,
-        "win_rate_percent": 24.32,
-        "gross_net_R": -1,
-        "average_R_per_trade": -0.027,
-        "profit_factor": 0.964
-      }
+      "time": "2026-10-23T01:45:00+00:00",
+      "entryTime": "2026-10-23T01:45:00+00:00",
+      "side": "SELL",
+      "entry": 4010.555,
+      "sl": 4021.179,
+      "risk": 10.624
+    },
+    {
+      "time": "2026-10-23T04:45:00+00:00",
+      "entryTime": "2026-10-23T04:45:00+00:00",
+      "side": "SELL",
+      "entry": 4003.715,
+      "sl": 4015.583,
+      "risk": 11.868
+    },
+    {
+      "time": "2026-10-23T14:15:00+00:00",
+      "entryTime": "2026-10-23T14:15:00+00:00",
+      "side": "SELL",
+      "entry": 4007.837,
+      "sl": 4019.634,
+      "risk": 11.797
+    },
+    {
+      "time": "2026-10-23T17:30:00+00:00",
+      "entryTime": "2026-10-23T17:30:00+00:00",
+      "side": "SELL",
+      "entry": 3993.625,
+      "sl": 4006.509,
+      "risk": 12.884
+    },
+    {
+      "time": "2026-10-26T12:30:00+00:00",
+      "entryTime": "2026-10-26T12:30:00+00:00",
+      "side": "BUY",
+      "entry": 4021.315,
+      "sl": 4013.395,
+      "risk": 7.92
+    },
+    {
+      "time": "2026-10-26T15:00:00+00:00",
+      "entryTime": "2026-10-26T15:00:00+00:00",
+      "side": "BUY",
+      "entry": 4023.505,
+      "sl": 4011.235,
+      "risk": 12.27
+    },
+    {
+      "time": "2026-10-26T17:15:00+00:00",
+      "entryTime": "2026-10-26T17:15:00+00:00",
+      "side": "BUY",
+      "entry": 4026.615,
+      "sl": 4016.396,
+      "risk": 10.219
+    },
+    {
+      "time": "2026-10-28T12:15:00+00:00",
+      "entryTime": "2026-10-28T12:15:00+00:00",
+      "side": "BUY",
+      "entry": 4052.925,
+      "sl": 4045.723,
+      "risk": 7.202
+    },
+    {
+      "time": "2026-10-28T12:30:00+00:00",
+      "entryTime": "2026-10-28T12:30:00+00:00",
+      "side": "BUY",
+      "entry": 4057.125,
+      "sl": 4049.6,
+      "risk": 7.525
+    },
+    {
+      "time": "2026-10-28T20:00:00+00:00",
+      "entryTime": "2026-10-28T20:00:00+00:00",
+      "side": "BUY",
+      "entry": 4075.566,
+      "sl": 4057.563,
+      "risk": 18.003
+    },
+    {
+      "time": "2026-11-03T00:30:00+00:00",
+      "entryTime": "2026-11-03T00:30:00+00:00",
+      "side": "BUY",
+      "entry": 3957.575,
+      "sl": 3950.378,
+      "risk": 7.197
+    },
+    {
+      "time": "2026-11-03T20:15:00+00:00",
+      "entryTime": "2026-11-03T20:15:00+00:00",
+      "side": "SELL",
+      "entry": 3918.315,
+      "sl": 3927.051,
+      "risk": 8.736
+    },
+    {
+      "time": "2026-11-04T01:30:00+00:00",
+      "entryTime": "2026-11-04T01:30:00+00:00",
+      "side": "BUY",
+      "entry": 3952.936,
+      "sl": 3940.52,
+      "risk": 12.416
+    },
+    {
+      "time": "2026-11-04T05:00:00+00:00",
+      "entryTime": "2026-11-04T05:00:00+00:00",
+      "side": "BUY",
+      "entry": 3952.324,
+      "sl": 3937.399,
+      "risk": 14.925
+    },
+    {
+      "time": "2026-11-04T17:00:00+00:00",
+      "entryTime": "2026-11-04T17:00:00+00:00",
+      "side": "BUY",
+      "entry": 4066.725,
+      "sl": 4050.933,
+      "risk": 15.792
+    },
+    {
+      "time": "2026-11-04T17:45:00+00:00",
+      "entryTime": "2026-11-04T17:45:00+00:00",
+      "side": "BUY",
+      "entry": 4069.655,
+      "sl": 4055.205,
+      "risk": 14.45
+    },
+    {
+      "time": "2026-11-09T11:30:00+00:00",
+      "entryTime": "2026-11-09T11:30:00+00:00",
+      "side": "BUY",
+      "entry": 4105.845,
+      "sl": 4096.273,
+      "risk": 9.572
+    },
+    {
+      "time": "2026-11-09T11:45:00+00:00",
+      "entryTime": "2026-11-09T11:45:00+00:00",
+      "side": "BUY",
+      "entry": 4112.463,
+      "sl": 4102.752,
+      "risk": 9.711
+    },
+    {
+      "time": "2026-11-09T12:30:00+00:00",
+      "entryTime": "2026-11-09T12:30:00+00:00",
+      "side": "BUY",
+      "entry": 4114.535,
+      "sl": 4105.258,
+      "risk": 9.277
+    },
+    {
+      "time": "2026-11-09T12:45:00+00:00",
+      "entryTime": "2026-11-09T12:45:00+00:00",
+      "side": "BUY",
+      "entry": 4117.902,
+      "sl": 4108.699,
+      "risk": 9.203
+    },
+    {
+      "time": "2026-11-09T13:00:00+00:00",
+      "entryTime": "2026-11-09T13:00:00+00:00",
+      "side": "BUY",
+      "entry": 4122.345,
+      "sl": 4112.819,
+      "risk": 9.526
+    },
+    {
+      "time": "2026-11-09T19:45:00+00:00",
+      "entryTime": "2026-11-09T19:45:00+00:00",
+      "side": "BUY",
+      "entry": 4129.073,
+      "sl": 4116.676,
+      "risk": 12.397
+    },
+    {
+      "time": "2026-11-11T12:45:00+00:00",
+      "entryTime": "2026-11-11T12:45:00+00:00",
+      "side": "SELL",
+      "entry": 4041.011,
+      "sl": 4048.506,
+      "risk": 7.495
+    },
+    {
+      "time": "2026-11-11T13:30:00+00:00",
+      "entryTime": "2026-11-11T13:30:00+00:00",
+      "side": "SELL",
+      "entry": 4038.535,
+      "sl": 4046.484,
+      "risk": 7.949
+    },
+    {
+      "time": "2026-11-11T13:45:00+00:00",
+      "entryTime": "2026-11-11T13:45:00+00:00",
+      "side": "SELL",
+      "entry": 4032.768,
+      "sl": 4041.051,
+      "risk": 8.283
+    },
+    {
+      "time": "2026-11-11T14:15:00+00:00",
+      "entryTime": "2026-11-11T14:15:00+00:00",
+      "side": "SELL",
+      "entry": 4030.47,
+      "sl": 4039.279,
+      "risk": 8.809
+    },
+    {
+      "time": "2026-11-12T04:30:00+00:00",
+      "entryTime": "2026-11-12T04:30:00+00:00",
+      "side": "SELL",
+      "entry": 3975.784,
+      "sl": 3986.201,
+      "risk": 10.417
+    },
+    {
+      "time": "2026-11-12T04:45:00+00:00",
+      "entryTime": "2026-11-12T04:45:00+00:00",
+      "side": "SELL",
+      "entry": 3975.241,
+      "sl": 3985.302,
+      "risk": 10.061
+    },
+    {
+      "time": "2026-11-12T05:30:00+00:00",
+      "entryTime": "2026-11-12T05:30:00+00:00",
+      "side": "SELL",
+      "entry": 3971.24,
+      "sl": 3980.717,
+      "risk": 9.477
+    },
+    {
+      "time": "2026-11-12T07:00:00+00:00",
+      "entryTime": "2026-11-12T07:00:00+00:00",
+      "side": "SELL",
+      "entry": 3965.515,
+      "sl": 3975.695,
+      "risk": 10.18
+    },
+    {
+      "time": "2026-11-13T10:45:00+00:00",
+      "entryTime": "2026-11-13T10:45:00+00:00",
+      "side": "SELL",
+      "entry": 3893.185,
+      "sl": 3903.694,
+      "risk": 10.509
+    },
+    {
+      "time": "2026-11-13T11:00:00+00:00",
+      "entryTime": "2026-11-13T11:00:00+00:00",
+      "side": "SELL",
+      "entry": 3891.305,
+      "sl": 3901.537,
+      "risk": 10.232
+    },
+    {
+      "time": "2026-11-13T11:30:00+00:00",
+      "entryTime": "2026-11-13T11:30:00+00:00",
+      "side": "SELL",
+      "entry": 3887.83,
+      "sl": 3897.552,
+      "risk": 9.722
+    },
+    {
+      "time": "2026-11-13T13:30:00+00:00",
+      "entryTime": "2026-11-13T13:30:00+00:00",
+      "side": "SELL",
+      "entry": 3879.825,
+      "sl": 3889.048,
+      "risk": 9.223
+    },
+    {
+      "time": "2026-11-13T15:30:00+00:00",
+      "entryTime": "2026-11-13T15:30:00+00:00",
+      "side": "SELL",
+      "entry": 3877.448,
+      "sl": 3891.195,
+      "risk": 13.747
+    },
+    {
+      "time": "2026-11-13T15:45:00+00:00",
+      "entryTime": "2026-11-13T15:45:00+00:00",
+      "side": "SELL",
+      "entry": 3876.695,
+      "sl": 3890.202,
+      "risk": 13.507
+    },
+    {
+      "time": "2026-11-13T19:45:00+00:00",
+      "entryTime": "2026-11-13T19:45:00+00:00",
+      "side": "SELL",
+      "entry": 3875.278,
+      "sl": 3885.042,
+      "risk": 9.764
+    },
+    {
+      "time": "2026-11-16T16:00:00+00:00",
+      "entryTime": "2026-11-16T16:00:00+00:00",
+      "side": "SELL",
+      "entry": 3858.86,
+      "sl": 3872.669,
+      "risk": 13.809
+    },
+    {
+      "time": "2026-11-16T18:15:00+00:00",
+      "entryTime": "2026-11-16T18:15:00+00:00",
+      "side": "SELL",
+      "entry": 3845.15,
+      "sl": 3857.709,
+      "risk": 12.559
+    },
+    {
+      "time": "2026-11-16T21:00:00+00:00",
+      "entryTime": "2026-11-16T21:00:00+00:00",
+      "side": "SELL",
+      "entry": 3851.355,
+      "sl": 3861.732,
+      "risk": 10.377
+    },
+    {
+      "time": "2026-11-17T13:45:00+00:00",
+      "entryTime": "2026-11-17T13:45:00+00:00",
+      "side": "SELL",
+      "entry": 3846.09,
+      "sl": 3857.109,
+      "risk": 11.019
+    },
+    {
+      "time": "2026-11-17T18:45:00+00:00",
+      "entryTime": "2026-11-17T18:45:00+00:00",
+      "side": "SELL",
+      "entry": 3858.19,
+      "sl": 3869.979,
+      "risk": 11.789
+    },
+    {
+      "time": "2026-11-18T12:45:00+00:00",
+      "entryTime": "2026-11-18T12:45:00+00:00",
+      "side": "SELL",
+      "entry": 3751.075,
+      "sl": 3763.782,
+      "risk": 12.707
+    },
+    {
+      "time": "2026-11-18T13:00:00+00:00",
+      "entryTime": "2026-11-18T13:00:00+00:00",
+      "side": "SELL",
+      "entry": 3743.31,
+      "sl": 3756.382,
+      "risk": 13.072
+    },
+    {
+      "time": "2026-11-18T16:15:00+00:00",
+      "entryTime": "2026-11-18T16:15:00+00:00",
+      "side": "SELL",
+      "entry": 3745.941,
+      "sl": 3761.585,
+      "risk": 15.644
+    },
+    {
+      "time": "2026-11-18T16:30:00+00:00",
+      "entryTime": "2026-11-18T16:30:00+00:00",
+      "side": "SELL",
+      "entry": 3742.664,
+      "sl": 3758.57,
+      "risk": 15.906
+    },
+    {
+      "time": "2026-11-19T03:00:00+00:00",
+      "entryTime": "2026-11-19T03:00:00+00:00",
+      "side": "SELL",
+      "entry": 3709.068,
+      "sl": 3724.359,
+      "risk": 15.291
+    },
+    {
+      "time": "2026-11-19T09:30:00+00:00",
+      "entryTime": "2026-11-19T09:30:00+00:00",
+      "side": "SELL",
+      "entry": 3726.955,
+      "sl": 3740.513,
+      "risk": 13.558
+    },
+    {
+      "time": "2026-11-19T10:00:00+00:00",
+      "entryTime": "2026-11-19T10:00:00+00:00",
+      "side": "SELL",
+      "entry": 3725.945,
+      "sl": 3739.354,
+      "risk": 13.409
+    },
+    {
+      "time": "2026-11-19T12:00:00+00:00",
+      "entryTime": "2026-11-19T12:00:00+00:00",
+      "side": "SELL",
+      "entry": 3718.8,
+      "sl": 3731.281,
+      "risk": 12.481
+    },
+    {
+      "time": "2026-11-19T12:15:00+00:00",
+      "entryTime": "2026-11-19T12:15:00+00:00",
+      "side": "SELL",
+      "entry": 3716.095,
+      "sl": 3728.288,
+      "risk": 12.193
+    },
+    {
+      "time": "2026-11-19T12:45:00+00:00",
+      "entryTime": "2026-11-19T12:45:00+00:00",
+      "side": "SELL",
+      "entry": 3713.175,
+      "sl": 3725.124,
+      "risk": 11.949
+    },
+    {
+      "time": "2026-11-19T15:15:00+00:00",
+      "entryTime": "2026-11-19T15:15:00+00:00",
+      "side": "SELL",
+      "entry": 3702.605,
+      "sl": 3716.098,
+      "risk": 13.493
+    },
+    {
+      "time": "2026-11-19T21:00:00+00:00",
+      "entryTime": "2026-11-19T21:00:00+00:00",
+      "side": "SELL",
+      "entry": 3659.835,
+      "sl": 3673.234,
+      "risk": 13.399
+    },
+    {
+      "time": "2026-11-20T13:30:00+00:00",
+      "entryTime": "2026-11-20T13:30:00+00:00",
+      "side": "SELL",
+      "entry": 3559.595,
+      "sl": 3577.296,
+      "risk": 17.701
+    },
+    {
+      "time": "2026-11-20T15:30:00+00:00",
+      "entryTime": "2026-11-20T15:30:00+00:00",
+      "side": "SELL",
+      "entry": 3536.715,
+      "sl": 3559.413,
+      "risk": 22.698
+    },
+    {
+      "time": "2026-11-20T17:30:00+00:00",
+      "entryTime": "2026-11-20T17:30:00+00:00",
+      "side": "SELL",
+      "entry": 3529.745,
+      "sl": 3552.923,
+      "risk": 23.178
+    },
+    {
+      "time": "2026-11-20T18:30:00+00:00",
+      "entryTime": "2026-11-20T18:30:00+00:00",
+      "side": "SELL",
+      "entry": 3514.185,
+      "sl": 3536.605,
+      "risk": 22.42
+    },
+    {
+      "time": "2026-11-20T20:45:00+00:00",
+      "entryTime": "2026-11-20T20:45:00+00:00",
+      "side": "SELL",
+      "entry": 3505.97,
+      "sl": 3529.394,
+      "risk": 23.424
+    },
+    {
+      "time": "2026-11-23T05:30:00+00:00",
+      "entryTime": "2026-11-23T05:30:00+00:00",
+      "side": "BUY",
+      "entry": 3619.95,
+      "sl": 3605.601,
+      "risk": 14.349
+    },
+    {
+      "time": "2026-11-24T00:45:00+00:00",
+      "entryTime": "2026-11-24T00:45:00+00:00",
+      "side": "BUY",
+      "entry": 3657.555,
+      "sl": 3644.092,
+      "risk": 13.463
+    },
+    {
+      "time": "2026-11-24T01:00:00+00:00",
+      "entryTime": "2026-11-24T01:00:00+00:00",
+      "side": "BUY",
+      "entry": 3669.705,
+      "sl": 3655.708,
+      "risk": 13.997
+    },
+    {
+      "time": "2026-11-24T01:45:00+00:00",
+      "entryTime": "2026-11-24T01:45:00+00:00",
+      "side": "BUY",
+      "entry": 3677.175,
+      "sl": 3661.429,
+      "risk": 15.746
+    },
+    {
+      "time": "2026-11-25T05:30:00+00:00",
+      "entryTime": "2026-11-25T05:30:00+00:00",
+      "side": "SELL",
+      "entry": 3539.335,
+      "sl": 3553.068,
+      "risk": 13.733
+    },
+    {
+      "time": "2026-11-25T05:45:00+00:00",
+      "entryTime": "2026-11-25T05:45:00+00:00",
+      "side": "SELL",
+      "entry": 3530.425,
+      "sl": 3544.63,
+      "risk": 14.205
+    },
+    {
+      "time": "2026-11-25T06:00:00+00:00",
+      "entryTime": "2026-11-25T06:00:00+00:00",
+      "side": "SELL",
+      "entry": 3523.04,
+      "sl": 3537.408,
+      "risk": 14.368
+    },
+    {
+      "time": "2026-11-25T11:45:00+00:00",
+      "entryTime": "2026-11-25T11:45:00+00:00",
+      "side": "SELL",
+      "entry": 3510.455,
+      "sl": 3523.504,
+      "risk": 13.049
+    },
+    {
+      "time": "2026-12-01T00:00:00+00:00",
+      "entryTime": "2026-12-01T00:00:00+00:00",
+      "side": "SELL",
+      "entry": 3619.785,
+      "sl": 3628.313,
+      "risk": 8.528
+    },
+    {
+      "time": "2026-12-01T00:15:00+00:00",
+      "entryTime": "2026-12-01T00:15:00+00:00",
+      "side": "SELL",
+      "entry": 3612.435,
+      "sl": 3622.175,
+      "risk": 9.74
+    },
+    {
+      "time": "2026-12-01T02:00:00+00:00",
+      "entryTime": "2026-12-01T02:00:00+00:00",
+      "side": "SELL",
+      "entry": 3590.53,
+      "sl": 3605.574,
+      "risk": 15.044
+    },
+    {
+      "time": "2026-12-01T23:45:00+00:00",
+      "entryTime": "2026-12-01T23:45:00+00:00",
+      "side": "SELL",
+      "entry": 3598.675,
+      "sl": 3606.86,
+      "risk": 8.185
+    },
+    {
+      "time": "2026-12-02T19:15:00+00:00",
+      "entryTime": "2026-12-02T19:15:00+00:00",
+      "side": "BUY",
+      "entry": 3661.405,
+      "sl": 3649.907,
+      "risk": 11.498
+    },
+    {
+      "time": "2026-12-02T19:30:00+00:00",
+      "entryTime": "2026-12-02T19:30:00+00:00",
+      "side": "BUY",
+      "entry": 3664.165,
+      "sl": 3652.983,
+      "risk": 11.182
+    },
+    {
+      "time": "2026-12-02T20:15:00+00:00",
+      "entryTime": "2026-12-02T20:15:00+00:00",
+      "side": "BUY",
+      "entry": 3665.795,
+      "sl": 3655.55,
+      "risk": 10.245
+    },
+    {
+      "time": "2026-12-03T02:00:00+00:00",
+      "entryTime": "2026-12-03T02:00:00+00:00",
+      "side": "BUY",
+      "entry": 3663.07,
+      "sl": 3650.268,
+      "risk": 12.802
+    },
+    {
+      "time": "2026-12-03T02:15:00+00:00",
+      "entryTime": "2026-12-03T02:15:00+00:00",
+      "side": "BUY",
+      "entry": 3669.205,
+      "sl": 3655.987,
+      "risk": 13.218
+    },
+    {
+      "time": "2026-12-03T03:00:00+00:00",
+      "entryTime": "2026-12-03T03:00:00+00:00",
+      "side": "BUY",
+      "entry": 3673.242,
+      "sl": 3659.004,
+      "risk": 14.238
+    },
+    {
+      "time": "2026-12-03T06:45:00+00:00",
+      "entryTime": "2026-12-03T06:45:00+00:00",
+      "side": "BUY",
+      "entry": 3682.165,
+      "sl": 3666.753,
+      "risk": 15.412
+    },
+    {
+      "time": "2026-12-03T09:45:00+00:00",
+      "entryTime": "2026-12-03T09:45:00+00:00",
+      "side": "BUY",
+      "entry": 3675.545,
+      "sl": 3660.943,
+      "risk": 14.602
+    },
+    {
+      "time": "2026-12-04T01:00:00+00:00",
+      "entryTime": "2026-12-04T01:00:00+00:00",
+      "side": "BUY",
+      "entry": 3742.12,
+      "sl": 3731.036,
+      "risk": 11.084
+    },
+    {
+      "time": "2026-12-07T12:00:00+00:00",
+      "entryTime": "2026-12-07T12:00:00+00:00",
+      "side": "SELL",
+      "entry": 3760.665,
+      "sl": 3773.365,
+      "risk": 12.7
+    },
+    {
+      "time": "2026-12-07T12:15:00+00:00",
+      "entryTime": "2026-12-07T12:15:00+00:00",
+      "side": "SELL",
+      "entry": 3758.175,
+      "sl": 3771.027,
+      "risk": 12.852
+    },
+    {
+      "time": "2026-12-07T17:30:00+00:00",
+      "entryTime": "2026-12-07T17:30:00+00:00",
+      "side": "SELL",
+      "entry": 3749.385,
+      "sl": 3764.149,
+      "risk": 14.764
+    },
+    {
+      "time": "2026-12-14T08:15:00+00:00",
+      "entryTime": "2026-12-14T08:15:00+00:00",
+      "side": "SELL",
+      "entry": 3694.555,
+      "sl": 3705.803,
+      "risk": 11.248
+    },
+    {
+      "time": "2026-12-14T08:30:00+00:00",
+      "entryTime": "2026-12-14T08:30:00+00:00",
+      "side": "SELL",
+      "entry": 3691.755,
+      "sl": 3702.975,
+      "risk": 11.22
+    },
+    {
+      "time": "2026-12-14T15:00:00+00:00",
+      "entryTime": "2026-12-14T15:00:00+00:00",
+      "side": "SELL",
+      "entry": 3683.065,
+      "sl": 3697.468,
+      "risk": 14.403
+    },
+    {
+      "time": "2026-12-14T15:15:00+00:00",
+      "entryTime": "2026-12-14T15:15:00+00:00",
+      "side": "SELL",
+      "entry": 3677.285,
+      "sl": 3692.267,
+      "risk": 14.982
+    },
+    {
+      "time": "2026-12-14T16:00:00+00:00",
+      "entryTime": "2026-12-14T16:00:00+00:00",
+      "side": "SELL",
+      "entry": 3671.025,
+      "sl": 3685.938,
+      "risk": 14.913
+    },
+    {
+      "time": "2026-12-16T06:30:00+00:00",
+      "entryTime": "2026-12-16T06:30:00+00:00",
+      "side": "SELL",
+      "entry": 3679.448,
+      "sl": 3690.163,
+      "risk": 10.715
+    },
+    {
+      "time": "2026-12-16T08:00:00+00:00",
+      "entryTime": "2026-12-16T08:00:00+00:00",
+      "side": "SELL",
+      "entry": 3675.965,
+      "sl": 3686.805,
+      "risk": 10.84
+    },
+    {
+      "time": "2026-12-16T08:15:00+00:00",
+      "entryTime": "2026-12-16T08:15:00+00:00",
+      "side": "SELL",
+      "entry": 3671.225,
+      "sl": 3682.018,
+      "risk": 10.793
+    },
+    {
+      "time": "2026-12-16T08:30:00+00:00",
+      "entryTime": "2026-12-16T08:30:00+00:00",
+      "side": "SELL",
+      "entry": 3669.805,
+      "sl": 3680.515,
+      "risk": 10.71
+    },
+    {
+      "time": "2026-12-16T08:45:00+00:00",
+      "entryTime": "2026-12-16T08:45:00+00:00",
+      "side": "SELL",
+      "entry": 3666.625,
+      "sl": 3677.616,
+      "risk": 10.991
+    },
+    {
+      "time": "2026-12-16T09:15:00+00:00",
+      "entryTime": "2026-12-16T09:15:00+00:00",
+      "side": "SELL",
+      "entry": 3662.445,
+      "sl": 3673.18,
+      "risk": 10.735
+    },
+    {
+      "time": "2026-12-16T15:15:00+00:00",
+      "entryTime": "2026-12-16T15:15:00+00:00",
+      "side": "SELL",
+      "entry": 3631.755,
+      "sl": 3647.539,
+      "risk": 15.784
+    },
+    {
+      "time": "2026-12-18T01:30:00+00:00",
+      "entryTime": "2026-12-18T01:30:00+00:00",
+      "side": "BUY",
+      "entry": 3707.225,
+      "sl": 3696.904,
+      "risk": 10.321
+    },
+    {
+      "time": "2026-12-18T01:45:00+00:00",
+      "entryTime": "2026-12-18T01:45:00+00:00",
+      "side": "BUY",
+      "entry": 3709.535,
+      "sl": 3699.058,
+      "risk": 10.477
+    },
+    {
+      "time": "2026-12-18T21:00:00+00:00",
+      "entryTime": "2026-12-18T21:00:00+00:00",
+      "side": "SELL",
+      "entry": 3647.125,
+      "sl": 3656.174,
+      "risk": 9.049
     }
-  ],
-  "notes": [
-    "Signals use bid/ask midpoint OHLC, with EMA/RSI/MACD/ATR multi-timeframe rules.",
-    "BUY opens at ask and closes at bid; SELL opens at bid and closes at ask.",
-    "Entry is the next M5 candle open after confirmed M15 close.",
-    "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps fill at worse candle open.",
-    "Commission, swap and additional slippage are excluded. Dukascopy feed is not the IC Markets feed.",
-    "Final 30% chronological period is reported separately as holdout and was not used for parameter tuning."
   ]
 }
