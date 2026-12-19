@@ -247,11 +247,19 @@ def build_signals(m5, m15, h1):
         risk = bar15["atr"] * 1.5
         if not risk or risk <= 0:
             continue
+        ema_gap_atr_h1 = abs(b1["e20"] - b1["e50"]) / b1["atr"] if b1["atr"] else 0.0
+        adx_bucket = "18-25" if b1["adx"] < 25 else "25-35" if b1["adx"] < 35 else "35+"
+        gap_bucket = "<0.5 ATR" if ema_gap_atr_h1 < 0.5 else "0.5-1 ATR" if ema_gap_atr_h1 < 1.0 else ">=1 ATR"
+        utc_hour = dt.datetime.fromtimestamp(signal_time / 1000, UTC).hour
+        utc_block = "00-06 UTC" if utc_hour < 7 else "07-12 UTC" if utc_hour < 13 else "13-20 UTC" if utc_hour < 21 else "21-23 UTC"
+        rsi_bucket = "<40" if bar15["rsi"] < 40 else "40-50" if bar15["rsi"] < 50 else "50-60" if bar15["rsi"] < 60 else "60+"
         signals.append({
             "time": signal_time, "entry_time": entry_bar["time"], "entry_index": entry_index,
             "side": side, "entry": entry, "risk": risk,
             "sl": entry - risk if side == "BUY" else entry + risk,
-            "m15_atr": bar15["atr"],
+            "m15_atr": bar15["atr"], "h1_adx": b1["adx"], "h1_adx_bucket": adx_bucket,
+            "h1_ema_gap_atr": round(ema_gap_atr_h1, 3), "h1_gap_bucket": gap_bucket,
+            "m15_rsi": bar15["rsi"], "m15_rsi_bucket": rsi_bucket, "utc_time_block": utc_block,
             "buyer_pressure_m5": buy_m5_pressure, "seller_pressure_m5": sell_m5_pressure,
             "buyer_pressure_m15": buy_m15_pressure, "seller_pressure_m15": sell_m15_pressure,
             "buyer_pressure_h1": buy_h1_pressure, "seller_pressure_h1": sell_h1_pressure,
@@ -315,6 +323,18 @@ def summarize(rows, label):
 
 
 
+def diagnostic_breakdown(rows, field):
+    """Descriptive, non-optimizing breakdown; small groups are explicitly flagged."""
+    values = sorted({row.get(field, "unknown") for row in rows})
+    output = []
+    for value in values:
+        group = [row for row in rows if row.get(field, "unknown") == value]
+        stats = summarize(group, str(value))
+        stats["small_sample_warning"] = len(group) < 20
+        output.append(stats)
+    return output
+
+
 def summarize_net_cost(rows, label, slippage_per_side):
     """Estimate results after additional per-side slippage in XAUUSD dollars/oz.
     Bid/ask spread is already represented in execution prices; commission and swap are separate.
@@ -353,7 +373,8 @@ def main():
             "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
             "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user's IC Markets feed.",
             "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
-            "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters."
+            "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters.",
+            "Descriptive diagnostics group completed trades by H1 ADX strength, H1 EMA-gap/ATR, M15 RSI and coarse UTC time blocks. Groups under 20 trades are flagged as small and must not be treated as reliable optimization evidence."
         ]
     }
     try:
@@ -412,8 +433,18 @@ def main():
                         "holdout": summarize_net_cost(holdout, "last 30% chronological holdout", slip_per_side),
                         "bySide": side_costs
                     })
+                regime_diagnostics = {}
+                for side in ("BUY", "SELL"):
+                    side_rows = [x for x in full if x["side"] == side]
+                    regime_diagnostics[side] = {
+                        "h1_adx": diagnostic_breakdown(side_rows, "h1_adx_bucket"),
+                        "h1_ema_gap_atr": diagnostic_breakdown(side_rows, "h1_gap_bucket"),
+                        "m15_rsi": diagnostic_breakdown(side_rows, "m15_rsi_bucket"),
+                        "utc_time_block": diagnostic_breakdown(side_rows, "utc_time_block")
+                    }
                 report["results"].append({
                     "target": f"{target_r}R",
+                    "diagnostics": regime_diagnostics,
                     "all": summarize(full, "all available history"),
                     "holdout": summarize(holdout, "last 30% chronological holdout"),
                     "bySide": by_side,
