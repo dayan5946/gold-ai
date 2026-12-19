@@ -106,15 +106,21 @@
   <p class="analysis-note">اثر خبر یک برآورد قاعده‌محور است، نه پیش‌بینی قطعی. داده‌های RSS معمولاً عدد پیش‌بینی‌شده بازار را ندارند؛ در نتیجه ربات ادعای «بهتر/بدتر از پیش‌بینی» نمی‌کند. خبر مهم را در منبع اصلی باز کن و واکنش دلار، بازده اوراق و قیمت طلا را هم بررسی کن.</p>
  </article>
  <article class="card analysis" id="calendarSection">
-  <h2 class="section-title">تقویم اقتصادی آمریکا</h2>
-  <p class="info">رویدادهای مهم مرتبط با دلار و طلا · منطقه زمانی دستگاه شما</p>
-  <div class="tradingview-widget-container" style="margin-top:12px;min-height:500px">
-   <div class="tradingview-widget-container__widget"></div>
-   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-economic-calendar.js" async>
-   {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"500","locale":"en","importanceFilter":"0,1","countryFilter":"US"}
-   </script>
+  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">تقویم هوشمند اقتصاد آمریکا</h2><p class="info">رویدادهای مهم گذشته و پیش‌رو · زمان محلی دستگاه · Actual / Forecast / Previous</p></div><div class="analysis-actions"><span id="calendarUpdated" class="eyebrow">در انتظار داده</span><button id="refreshCalendar">به‌روزرسانی تقویم</button></div></div>
+  <div class="two" style="margin-top:14px">
+   <div class="metric"><b id="calendarStatus">در حال بارگذاری</b><span>وضعیت آخرین دریافت</span></div>
+   <div class="metric"><b id="calendarCount">—</b><span>رویدادهای مهم ثبت‌شده</span></div>
   </div>
-  <p class="analysis-note">زمان رویدادها از ویجت تقویم TradingView و تنظیم منطقه زمانی نمایشگر می‌آید و ممکن است تغییر کند. برای تصمیم معاملاتی، زمان را با منبع رسمی برگزارکننده تطبیق بده.</p>
+  <p id="calendarNote" class="analysis-note" aria-live="polite">در حال دریافت رویدادها…</p>
+  <div class="analysis-note" style="display:flex;gap:12px;flex-wrap:wrap">
+   منابع رسمی برای راستی‌آزمایی:
+   <a class="link" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener">تقویم FOMC</a>
+   <a class="link" href="https://www.bls.gov/schedule/news_release/" target="_blank" rel="noopener">تقویم انتشار BLS</a>
+   <a class="link" href="https://www.bea.gov/news/schedule" target="_blank" rel="noopener">تقویم BEA</a>
+   <a class="link" href="https://tradingeconomics.com/calendar" target="_blank" rel="noopener">تقویم Trading Economics</a>
+  </div>
+  <div id="calendarList" style="display:grid;gap:10px;margin-top:12px"><div class="metric"><span>در حال بارگذاری تقویم…</span></div></div>
+  <p class="analysis-note">Forecast و Previous فقط در صورت ارائه منبع نمایش داده می‌شوند؛ مقدار خالی به معنی «داده موجود نیست» است. داده‌های Actual پس از انتشار ممکن است با تأخیر به‌روزرسانی شوند. منطقه زمانی و زمان انتشار را با منبع رسمی تطبیق بده. تقویم به‌تنهایی سیگنال خرید یا فروش نیست.</p>
  </article>
 
  <article class="card chart">
@@ -332,6 +338,70 @@ async function loadNews(){
 }
 $('refreshNews').addEventListener('click',loadNews);
 loadNews();
+
+// --- Scheduled US macro calendar: actual, consensus forecast, previous ---
+const CALENDAR_URL='./calendar.json';
+function renderCalendar(data){
+ const list=$('calendarList');list.replaceChildren();
+ const now=Date.now();
+ const items=(Array.isArray(data.items)?data.items:[]).filter(x=>x&&x.date&&Number.isFinite(Date.parse(x.date)))
+  .filter(x=>Date.parse(x.date)>=now-48*60*60*1000)
+  .sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+ $('calendarCount').textContent=String(items.length);
+ $('calendarUpdated').textContent='آخرین دریافت: '+formatTime(data.updatedAt||Date.now());
+ const age=data.updatedAt?now-Date.parse(data.updatedAt):Infinity;
+ const stale=!Number.isFinite(age)||age>3*60*60*1000;
+ $('calendarStatus').textContent=data.status==='ok'?'دریافت موفق':data.status==='unavailable'?'منبع در دسترس نیست':'وضعیت نامشخص';
+ $('calendarNote').textContent=(stale?'هشدار: داده تقویم بیش از ۳ ساعت تازه نشده است. ':'')+
+  (data.error?'خطای منبع: '+data.error+' · ':'')+
+  'زمان‌ها به وقت محلی دستگاه نمایش داده می‌شوند. منبع: '+(data.source||'تقویم اقتصادی')+'.';
+ if(!items.length){
+  const empty=document.createElement('div');empty.className='metric';
+  empty.textContent='رویداد مهمی در بازه اخیر/آینده در فایل تقویم موجود نیست؛ یا دریافت منبع هنوز موفق نشده است.';
+  list.append(empty);return;
+ }
+ items.slice(0,40).forEach(item=>{
+  const d=new Date(item.date),past=d.getTime()<now;
+  const card=document.createElement('div');card.className='metric';
+  const head=document.createElement('div');head.style.display='flex';head.style.justifyContent='space-between';head.style.gap='10px';head.style.flexWrap='wrap';
+  const title=document.createElement('strong');title.textContent=item.event||item.category||'رویداد اقتصادی';
+  const badge=document.createElement('span');badge.className='eyebrow';
+  badge.textContent=(past?'منتشرشده':'پیش‌رو')+' · '+(item.importance>=3?'اهمیت بالا':'اهمیت متوسط');
+  badge.style.color=item.importance>=3?'var(--gold)':'var(--muted)';
+  head.append(title,badge);card.append(head);
+  const meta=document.createElement('div');meta.className='eyebrow';meta.style.marginTop='7px';
+  meta.textContent=d.toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'})+' · '+(item.country||'آمریکا')+(item.reference?' · '+item.reference:'');
+  card.append(meta);
+  const values=document.createElement('div');values.className='analysis-grid';values.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';values.style.marginTop='10px';
+  [['Actual',item.actual],['Forecast',item.forecast],['Previous',item.previous]].forEach(([label,value])=>{
+   const cell=document.createElement('div');cell.className='metric';
+   const strong=document.createElement('b');strong.textContent=value||'—';
+   const small=document.createElement('span');small.textContent=label;
+   cell.append(strong,small);values.append(cell);
+  });
+  card.append(values);
+  const foot=document.createElement('div');foot.style.display='flex';foot.style.gap='12px';foot.style.flexWrap='wrap';foot.style.marginTop='8px';
+  if(item.url){const a=document.createElement('a');a.className='link';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='جزئیات رویداد';foot.append(a)}
+  if(item.sourceUrl){const a=document.createElement('a');a.className='link';a.href=item.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='منبع انتشار';foot.append(a)}
+  card.append(foot);list.append(card);
+ });
+}
+async function loadCalendar(){
+ const btn=$('refreshCalendar');btn.disabled=true;$('calendarNote').textContent='در حال دریافت تقویم اقتصادی…';
+ try{
+  const response=await fetch(CALENDAR_URL+'?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.items))throw new Error('ساختار calendar.json معتبر نیست');
+  renderCalendar(data);
+ }catch(error){
+  $('calendarStatus').textContent='خطا در دریافت';
+  $('calendarNote').textContent='دریافت تقویم ناموفق بود: '+error.message+' · بعداً دوباره تلاش کن.';
+  $('calendarList').textContent='تقویم فعلاً در دسترس نیست.';
+ }finally{btn.disabled=false}
+}
+$('refreshCalendar').addEventListener('click',loadCalendar);
+loadCalendar();
 
 getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
