@@ -1,0 +1,91 @@
+{
+  "status": "research_only",
+  "method": "Chronological expanding-window walk-forward; each fold trains only on earlier observations.",
+  "label": "1 when a 1R target is reached before a 1R stop within 36 future M5 bars; otherwise 0. Same-bar SL/TP is a loss.",
+  "execution": "Next M5 open; BUY enters ask and checks bid; SELL enters bid and checks ask. Historical Dukascopy bid/ask.",
+  "features": [
+    "side",
+    "m15_rsi",
+    "m15_ema_gap_atr",
+    "m15_close_ema20_atr",
+    "m15_macd_hist_atr",
+    "m15_adx",
+    "h1_ema_gap_atr",
+    "h1_adx",
+    "h1_close_ema20_atr",
+    "m5_ema_gap_atr",
+    "m5_macd_hist_atr",
+    "m5_close_ema20_atr",
+    "pressure_m5",
+    "pressure_m15",
+    "pressure_h1",
+    "atr_percent",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "examples": 28668,
+  "positive_labels": 9151,
+  "positive_rate_percent": 31.92,
+  "skipped_timestamps": 237,
+  "fold_count": 4,
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 9526,
+      "test_start_ms": 1787450400000,
+      "test_end_ms": 1790042400000,
+      "samples": 4888,
+      "qualified": 1548,
+      "coverage_percent": 31.67,
+      "precision_at_threshold_percent": 27.91,
+      "brier_score": 0.29905,
+      "threshold": 0.6
+    },
+    {
+      "fold": 2,
+      "train_samples": 14414,
+      "test_start_ms": 1790042400000,
+      "test_end_ms": 1792634400000,
+      "samples": 4888,
+      "qualified": 427,
+      "coverage_percent": 8.74,
+      "precision_at_threshold_percent": 39.11,
+      "brier_score": 0.22742,
+      "threshold": 0.6
+    },
+    {
+      "fold": 3,
+      "train_samples": 19302,
+      "test_start_ms": 1792634400000,
+      "test_end_ms": 1795226400000,
+      "samples": 4872,
+      "qualified": 1397,
+      "coverage_percent": 28.67,
+      "precision_at_threshold_percent": 37.8,
+      "brier_score": 0.26079,
+      "threshold": 0.6
+    },
+    {
+      "fold": 4,
+      "train_samples": 24174,
+      "test_start_ms": 1795226400000,
+      "test_end_ms": 1797619500001,
+      "samples": 4494,
+      "qualified": 1920,
+      "coverage_percent": 42.72,
+      "precision_at_threshold_percent": 38.07,
+      "brier_score": 0.27282,
+      "threshold": 0.6
+    }
+  ],
+  "aggregate_oos": {
+    "samples": 19142,
+    "qualified": 5292,
+    "coverage_percent": 27.65,
+    "precision_at_threshold_percent": 35.11,
+    "brier_score": 0.26486,
+    "threshold": 0.6
+  },
+  "live_filter_enabled": false,
+  "gate": "At least 3 folds, 500 OOS examples, 100 qualified predictions at >=60%, and >=55% precision. Passing this research gate is not proof of future profitability or IC Markets execution equivalence."
+}
