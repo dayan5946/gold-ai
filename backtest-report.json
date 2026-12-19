@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:44:21.875426+00:00",
+  "generatedAt": "2026-12-19T19:04:16.421036+00:00",
   "symbol": "XAUUSD",
   "source": "Dukascopy bid/ask historical candles",
   "lookbackDays": 90,
@@ -28,6 +28,56 @@
         "gross_net_R": 4.0,
         "average_R_per_trade": 0.154,
         "profit_factor": 1.364
+      },
+      "bySide": {
+        "BUY": {
+          "all": {
+            "sample": "BUY all available history",
+            "trades_closed": 29,
+            "wins": 14,
+            "losses": 15,
+            "unresolved": 0,
+            "win_rate_percent": 48.28,
+            "gross_net_R": -1.0,
+            "average_R_per_trade": -0.034,
+            "profit_factor": 0.933
+          },
+          "holdout": {
+            "sample": "BUY last 30% chronological holdout",
+            "trades_closed": 10,
+            "wins": 5,
+            "losses": 5,
+            "unresolved": 0,
+            "win_rate_percent": 50.0,
+            "gross_net_R": -0.0,
+            "average_R_per_trade": -0.0,
+            "profit_factor": 1.0
+          }
+        },
+        "SELL": {
+          "all": {
+            "sample": "SELL all available history",
+            "trades_closed": 83,
+            "wins": 38,
+            "losses": 45,
+            "unresolved": 0,
+            "win_rate_percent": 45.78,
+            "gross_net_R": -7.0,
+            "average_R_per_trade": -0.084,
+            "profit_factor": 0.844
+          },
+          "holdout": {
+            "sample": "SELL last 30% chronological holdout",
+            "trades_closed": 16,
+            "wins": 10,
+            "losses": 6,
+            "unresolved": 0,
+            "win_rate_percent": 62.5,
+            "gross_net_R": 4.0,
+            "average_R_per_trade": 0.25,
+            "profit_factor": 1.667
+          }
+        }
       }
     },
     {
@@ -53,6 +103,56 @@
         "gross_net_R": -2.0,
         "average_R_per_trade": -0.1,
         "profit_factor": 0.857
+      },
+      "bySide": {
+        "BUY": {
+          "all": {
+            "sample": "BUY all available history",
+            "trades_closed": 24,
+            "wins": 7,
+            "losses": 17,
+            "unresolved": 0,
+            "win_rate_percent": 29.17,
+            "gross_net_R": -3.0,
+            "average_R_per_trade": -0.125,
+            "profit_factor": 0.824
+          },
+          "holdout": {
+            "sample": "BUY last 30% chronological holdout",
+            "trades_closed": 8,
+            "wins": 1,
+            "losses": 7,
+            "unresolved": 0,
+            "win_rate_percent": 12.5,
+            "gross_net_R": -5.0,
+            "average_R_per_trade": -0.625,
+            "profit_factor": 0.286
+          }
+        },
+        "SELL": {
+          "all": {
+            "sample": "SELL all available history",
+            "trades_closed": 61,
+            "wins": 20,
+            "losses": 41,
+            "unresolved": 0,
+            "win_rate_percent": 32.79,
+            "gross_net_R": -1.48,
+            "average_R_per_trade": -0.024,
+            "profit_factor": 0.964
+          },
+          "holdout": {
+            "sample": "SELL last 30% chronological holdout",
+            "trades_closed": 12,
+            "wins": 5,
+            "losses": 7,
+            "unresolved": 0,
+            "win_rate_percent": 41.67,
+            "gross_net_R": 3.0,
+            "average_R_per_trade": 0.25,
+            "profit_factor": 1.429
+          }
+        }
       }
     },
     {
@@ -78,6 +178,56 @@
         "gross_net_R": 1.0,
         "average_R_per_trade": 0.053,
         "profit_factor": 1.071
+      },
+      "bySide": {
+        "BUY": {
+          "all": {
+            "sample": "BUY all available history",
+            "trades_closed": 22,
+            "wins": 5,
+            "losses": 17,
+            "unresolved": 0,
+            "win_rate_percent": 22.73,
+            "gross_net_R": -2.0,
+            "average_R_per_trade": -0.091,
+            "profit_factor": 0.882
+          },
+          "holdout": {
+            "sample": "BUY last 30% chronological holdout",
+            "trades_closed": 8,
+            "wins": 1,
+            "losses": 7,
+            "unresolved": 0,
+            "win_rate_percent": 12.5,
+            "gross_net_R": -4.0,
+            "average_R_per_trade": -0.5,
+            "profit_factor": 0.429
+          }
+        },
+        "SELL": {
+          "all": {
+            "sample": "SELL all available history",
+            "trades_closed": 56,
+            "wins": 16,
+            "losses": 40,
+            "unresolved": 0,
+            "win_rate_percent": 28.57,
+            "gross_net_R": 7.52,
+            "average_R_per_trade": 0.134,
+            "profit_factor": 1.186
+          },
+          "holdout": {
+            "sample": "SELL last 30% chronological holdout",
+            "trades_closed": 11,
+            "wins": 4,
+            "losses": 7,
+            "unresolved": 0,
+            "win_rate_percent": 36.36,
+            "gross_net_R": 5.0,
+            "average_R_per_trade": 0.455,
+            "profit_factor": 1.714
+          }
+        }
       }
     }
   ],
