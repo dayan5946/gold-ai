@@ -58,6 +58,25 @@
   <p class="muted">کندل‌ها و قیمت از API عمومی Binance Spot دریافت می‌شوند؛ این فید، قیمت IC Markets یا قرارداد CFD نیست. اگر دسترسی منطقه‌ای یا محدودیت API وجود داشته باشد، تحلیل متوقف می‌شود و داده ساختگی جایگزین نخواهد شد.</p>
   <p class="muted">قدرت خریدار/فروشنده از OHLC و حجم کندل تخمین زده می‌شود و Order Flow واقعی یا دفتر سفارش نیست. پیشنهادهای ورود، حد ضرر و هدف صرفاً محاسباتی‌اند و بدون بک‌تست مستقل، مجوز معامله واقعی محسوب نمی‌شوند.</p>
  </article>
+
+ <article class="card wide" id="backtestPanel">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+   <div><h2 class="section-title">بک‌تست تاریخی ۱۸۰ روزه BTCUSDT</h2><p class="muted">استراتژی چندتایم‌فریمی M5 + M15 + H1 · ورود پس از بسته‌شدن سیگنال · حدضرر 1.5×ATR · هدف قابل تنظیم</p></div>
+   <span class="pill">Binance Spot · داده تاریخی</span>
+  </div>
+  <div class="metrics">
+   <div class="metric"><span>ریسک هر معامله از موجودی</span><input id="btRisk" type="number" min="0.1" max="5" step="0.1" value="1" style="width:100%;margin-top:5px;background:#14243a;color:#eef4fc;border:1px solid #263a54;border-radius:8px;padding:8px"></div>
+   <div class="metric"><span>هدف سود (R)</span><select id="btRR" style="width:100%;margin-top:5px;background:#14243a;color:#eef4fc;border:1px solid #263a54;border-radius:8px;padding:8px"><option value="1">1R</option><option value="2" selected>2R</option><option value="3">3R</option></select></div>
+   <div class="metric"><span>کارمزد هر سمت (%)</span><input id="btFee" type="number" min="0" max="1" step="0.01" value="0.10" style="width:100%;margin-top:5px;background:#14243a;color:#eef4fc;border:1px solid #263a54;border-radius:8px;padding:8px"></div>
+   <div class="metric"><span>لغزش هر سمت (%)</span><input id="btSlip" type="number" min="0" max="1" step="0.01" value="0.02" style="width:100%;margin-top:5px;background:#14243a;color:#eef4fc;border:1px solid #263a54;border-radius:8px;padding:8px"></div>
+  </div>
+  <div class="actions" style="margin-top:12px"><button class="primary" id="runBacktest">اجرای بک‌تست ۱۸۰ روزه</button><span class="muted" id="btProgress" aria-live="polite">هنوز اجرا نشده است. اجرای آزمایش ممکن است چند دقیقه طول بکشد.</span></div>
+  <div class="metrics">
+   <div class="metric"><b id="btTrades">—</b><span>تعداد معاملات</span></div><div class="metric"><b id="btWin">—</b><span>وین‌ریت</span></div><div class="metric"><b id="btNet">—</b><span>بازده خالص حساب</span></div><div class="metric"><b id="btPF">—</b><span>Profit Factor</span></div>
+   <div class="metric"><b id="btDD">—</b><span>حداکثر افت سرمایه</span></div><div class="metric"><b id="btLong">—</b><span>معاملات خرید (برد/کل)</span></div><div class="metric"><b id="btShort">—</b><span>معاملات فروش (برد/کل)</span></div><div class="metric"><b id="btAvg">—</b><span>میانگین بازده هر معامله (R)</span></div>
+  </div>
+  <p class="muted" id="btNotes">نتایج پس از دریافت کامل داده‌ها نمایش داده می‌شوند. در صورت لمس حدضرر و هدف در یک کندل، حدضرر زودتر فرض می‌شود تا نتیجه محافظه‌کارانه باشد.</p>
+ </article>
  <article class="card chart wide">
   <h2 class="section-title">نمودار زنده BTCUSDT · TradingView</h2>
   <p class="muted">نماد BINANCE:BTCUSDT · نمودار شاخصی است؛ پیش از معامله قیمت و اسپرد محل اجرای خودت را بررسی کن.</p>
@@ -82,6 +101,108 @@ async function getPrice(){const b=$('refreshPrice');b.disabled=true;try{const r=
 async function loadBars(interval,limit){const r=await fetch(API+'/klines?symbol=BTCUSDT&interval='+interval+'&limit='+limit,{cache:'no-store'});if(!r.ok)throw Error('دریافت کندل '+interval+' ناموفق بود (HTTP '+r.status+')');const raw=await r.json();if(!Array.isArray(raw)||raw.length<60)throw Error('داده کافی برای '+interval+' وجود ندارد');const now=Date.now();return raw.slice(0,-1).map(x=>({time:Number(x[0]),open:Number(x[1]),high:Number(x[2]),low:Number(x[3]),close:Number(x[4]),volume:Number(x[5]),closeTime:Number(x[6])})).filter(x=>[x.open,x.high,x.low,x.close,x.volume].every(Number.isFinite)&&x.closeTime<now)}
 function calc(b){const c=b.map(x=>x.close),e20=ema(c,20),e50=ema(c,50),rr=rsi(c),aa=atr(b),mm=macd(c),dd=adx(b),i=b.length-1;const vals=[e20[i],e50[i],rr[i],aa[i],mm.line[i],mm.sig[i]];if(vals.some(x=>!Number.isFinite(x)))throw Error('اندیکاتورهای محاسبه‌شده کامل نیستند');return {bars:b,last:i,close:c[i],e20:e20[i],e50:e50[i],rsi:rr[i],atr:aa[i],macd:mm.line[i],macdSignal:mm.sig[i],adx:dd[i]}}
 async function runAnalysis(){if(busy)return;busy=true;$('analyze').disabled=true;$('details').textContent='در حال دریافت کندل‌های بسته‌شده M5، M15 و H1 از Binance…';setWait('در حال بررسی هم‌جهتی تایم‌فریم‌ها…');try{const [a,b,c]=await Promise.all([loadBars('5m',250),loadBars('15m',220),loadBars('1h',180)]);const [m5,m15,h1]=[calc(a),calc(b),calc(c)];const age5=Date.now()-m5.bars[m5.last].closeTime,age15=Date.now()-m15.bars[m15.last].closeTime,age1=Date.now()-h1.bars[h1.last].closeTime;if(age5>15*60e3||age15>35*60e3||age1>130*60e3)throw Error('آخرین کندل بسته‌شده بیش از حد قدیمی است؛ سیگنال صادر نشد.');const d5=direction(m5),d15=direction(m15),d1=direction(h1),buyScore=[m15.e20>m15.e50,m15.close>m15.e20,m15.rsi>=52&&m15.rsi<=70,m15.macd>m15.macdSignal].filter(Boolean).length,sellScore=[m15.e20<m15.e50,m15.close<m15.e20,m15.rsi<=48&&m15.rsi>=30,m15.macd<m15.macdSignal].filter(Boolean).length,prior=m15.bars.slice(-6,-1),breakUp=prior.length===5&&m15.close>Math.max(...prior.map(x=>x.high)),breakDown=prior.length===5&&m15.close<Math.min(...prior.map(x=>x.low)),trendStrong=Number.isFinite(h1.adx)&&h1.adx>=18;const volBase=m15.bars.slice(-21,-1).map(x=>x.volume),avgVol=volBase.reduce((x,y)=>x+y,0)/Math.max(1,volBase.length),last=m15.bars[m15.last],volRatio=avgVol?last.volume/avgVol:NaN;let side='WAIT';if(trendStrong&&d1==='BUY'&&d15==='BUY'&&d5==='BUY'&&buyScore===4&&breakUp)side='BUY';if(trendStrong&&d1==='SELL'&&d15==='SELL'&&d5==='SELL'&&sellScore===4&&breakDown)side='SELL';$('trend').textContent=d15==='BUY'?'صعودی':d15==='SELL'?'نزولی':'خنثی';$('rsi').textContent=m15.rsi.toFixed(1);$('macd').textContent=m15.macd>m15.macdSignal?'مثبت':'منفی';$('atr').textContent=fmt(m15.atr);$('adx').textContent=Number.isFinite(h1.adx)?h1.adx.toFixed(1):'—';$('m5').textContent=d5;$('m15').textContent=d15;$('h1').textContent=d1;$('updated').textContent='آخرین کندل M15: '+new Date(last.time).toLocaleString('fa-IR',{hour12:false});const risk=m15.atr*1.5,entry=m15.close,sign=side==='BUY'?1:-1;if(side!=='WAIT'){$('entry').textContent=fmt(entry);$('sl').textContent=fmt(entry-sign*risk);$('tp1').textContent=fmt(entry+sign*risk);$('tp23').textContent=fmt(entry+sign*risk*2)+' / '+fmt(entry+sign*risk*3);$('signal').className='signal '+(side==='BUY'?'buy':'sell');$('signal').textContent='نامزد '+side;$('summary').textContent='هم‌جهتی سه تایم‌فریم و شکست پنج کندل قبلی دیده شد؛ پیش از معامله، قیمت صرافی/بروکر خودت را تطبیق بده.'}else{const why=!trendStrong?'ADX در H1 کمتر از ۱۸ است؛ قدرت روند کافی نیست.':d1!==d15||d15!==d5?'تایم‌فریم‌ها هم‌جهت نیستند.':d1==='BUY'&&!breakUp?'شکست سقف پنج کندل بسته‌شده M15 تأیید نشده.':d1==='SELL'&&!breakDown?'شکست کف پنج کندل بسته‌شده M15 تأیید نشده.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':'اجماع کافی نیست.';setWait(why)}const highs=m15.bars.slice(-41,-1),support=Math.min(...highs.map(x=>x.low)),resistance=Math.max(...highs.map(x=>x.high)),piv=[];for(let i=Math.max(2,m15.last-60);i<=m15.last-2;i++){const x=m15.bars[i];if(x.high>m15.bars[i-1].high&&x.high>m15.bars[i-2].high&&x.high>m15.bars[i+1].high&&x.high>m15.bars[i+2].high)piv.push({t:'R',p:x.high});if(x.low<m15.bars[i-1].low&&x.low<m15.bars[i-2].low&&x.low<m15.bars[i+1].low&&x.low<m15.bars[i+2].low)piv.push({t:'S',p:x.low})}const s=piv.filter(x=>x.t==='S'&&x.p<entry).sort((x,y)=>y.p-x.p)[0],r=piv.filter(x=>x.t==='R'&&x.p>entry).sort((x,y)=>x.p-y.p)[0];$('support').textContent=s?fmt(s.p):fmt(support)+' · کف ۳۰ کندل';$('resistance').textContent=r?fmt(r.p):fmt(resistance)+' · سقف ۳۰ کندل';const hh=piv.filter(x=>x.t==='R').slice(-2),ll=piv.filter(x=>x.t==='S').slice(-2);$('structure').textContent=hh.length===2&&ll.length===2&&hh[1].p>hh[0].p&&ll[1].p>ll[0].p?'HH / HL صعودی':hh.length===2&&ll.length===2&&hh[1].p<hh[0].p&&ll[1].p<ll[0].p?'LH / LL نزولی':'ترکیبی / خنثی';$('volume').textContent=Number.isFinite(volRatio)?volRatio.toFixed(2)+'× میانگین':'—';$('scenario').textContent='سناریوی صعودی: شکست و تثبیت بالای مقاومت '+(r?fmt(r.p):fmt(resistance))+'؛ سناریوی نزولی: شکست حمایت '+(s?fmt(s.p):fmt(support))+' با بسته‌شدن کندل. این سطوح از داده اخیر محاسبه شده‌اند.';$('details').textContent='منبع: Binance Spot · کندل بسته‌شده M5: '+a.length+'، M15: '+b.length+'، H1: '+c.length+' · حجم نسبی صرفاً حجم گزارش‌شده صرافی است و حجم کل بازار نیست. زمان تحلیل: '+new Date().toLocaleString('fa-IR',{hour12:false})+'.'}catch(e){setWait('تحلیل کامل نشد؛ تا دریافت داده معتبر وارد معامله نشو.');$('details').textContent='خطا: '+e.message;['trend','rsi','macd','atr','adx','m5','m15','h1','support','resistance','structure','volume'].forEach(id=>$(id).textContent='—')}finally{busy=false;$('analyze').disabled=false}}
+
+const DAY=86400000;
+async function fetchHistory(interval,days,onPage){
+ const end=Date.now(),start=end-days*DAY,step=({ '5m':300000,'15m':900000,'1h':3600000})[interval];
+ let cursor=start,out=[],pages=0;
+ while(cursor<end){
+  let response,attempt=0;
+  while(attempt<5){
+   response=await fetch(API+'/klines?symbol=BTCUSDT&interval='+interval+'&startTime='+cursor+'&endTime='+end+'&limit=1000',{cache:'no-store'});
+   if(response.ok)break;
+   if(response.status===429||response.status===418){await new Promise(r=>setTimeout(r,1500*(attempt+1)));attempt++;continue}
+   throw Error('API '+interval+' پاسخ '+response.status+' داد');
+  }
+  if(!response||!response.ok)throw Error('محدودیت درخواست Binance برای '+interval);
+  const rows=await response.json();if(!Array.isArray(rows)||!rows.length)break;
+  for(const x of rows){const bar={time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5],closeTime:+x[6]};if(bar.closeTime<end&&bar.time>=start&&[bar.open,bar.high,bar.low,bar.close,bar.volume].every(Number.isFinite))out.push(bar)}
+  const next=Number(rows[rows.length-1][0])+step;if(next<=cursor)throw Error('صفحه‌بندی داده تاریخی متوقف شد');cursor=next;pages++;if(onPage)onPage(pages,out.length);
+  if(rows.length<1000)break;
+  await new Promise(r=>setTimeout(r,100));
+ }
+ const unique=new Map(out.map(x=>[x.time,x]));return [...unique.values()].sort((a,b)=>a.time-b.time);
+}
+function seriesFor(b){
+ const close=b.map(x=>x.close),e20=ema(close,20),e50=ema(close,50),rv=rsi(close),av=atr(b),mc=macd(close),dx=adx(b);
+ return b.map((x,i)=>({bar:x,e20:e20[i],e50:e50[i],rsi:rv[i],atr:av[i],macd:mc.line[i],macdSignal:mc.sig[i],adx:dx[i]}));
+}
+function backtestCore(b5,b15,b1h,opts){
+ const s5=seriesFor(b5),s15=seriesFor(b15),s1=seriesFor(b1h);
+ let p5=0,p1=0,equity=100,peak=100,maxDD=0,grossWin=0,grossLoss=0,netRsum=0;
+ const trades=[];let i=60;
+ const fee=opts.fee/100,slip=opts.slip/100,riskPct=opts.risk/100,rr=opts.rr;
+ while(i<s15.length-2){
+  const cur=s15[i],t=cur.bar.closeTime;
+  while(p5+1<s5.length&&s5[p5+1].bar.closeTime<=t)p5++;
+  while(p1+1<s1h.length&&s1[p1+1].bar.closeTime<=t)p1++;
+  const x5=s5[p5],xh=s1[p1],x=cur;
+  if(!x5||!xh||![x.e20,x.e50,x.rsi,x.atr,x.macd,x.macdSignal,xh.e20,xh.e50,xh.adx,x5.e20,x5.e50].every(Number.isFinite)){i++;continue}
+  const dir5=x5.e20>x5.e50?'BUY':x5.e20<x5.e50?'SELL':'FLAT';
+  const dir15=x.e20>x.e50?'BUY':x.e20<x.e50?'SELL':'FLAT';
+  const dirH=xh.e20>xh.e50?'BUY':xh.e20<xh.e50?'SELL':'FLAT';
+  const prior=s15.slice(i-5,i),hi=Math.max(...prior.map(z=>z.bar.high)),lo=Math.min(...prior.map(z=>z.bar.low));
+  const buy=dir5==='BUY'&&dir15==='BUY'&&dirH==='BUY'&&xh.adx>=18&&x.bar.close>x.e20&&x.rsi>=52&&x.rsi<=70&&x.macd>x.macdSignal&&x.bar.close>hi;
+  const sell=dir5==='SELL'&&dir15==='SELL'&&dirH==='SELL'&&xh.adx>=18&&x.bar.close<x.e20&&x.rsi<=48&&x.rsi>=30&&x.macd<x.macdSignal&&x.bar.close<lo;
+  if(!buy&&!sell){i++;continue}
+  const side=buy?'BUY':'SELL',entryBar=s15[i+1].bar,entry=entryBar.open,dist=x.atr*1.5;
+  if(!Number.isFinite(entry)||entry<=0||!Number.isFinite(dist)||dist<=0){i++;continue}
+  const sign=buy?1:-1,stop=entry-sign*dist,target=entry+sign*dist*rr;
+  let exit=entry,reason='END',exitIndex=s15.length-1;
+  for(let j=i+1;j<s15.length;j++){
+   const bar=s15[j].bar,hitSL=buy?bar.low<=stop:bar.high>=stop,hitTP=buy?bar.high>=target:bar.low<=target;
+   if(hitSL&&hitTP){exit=stop;reason='SL (same candle conservative)';exitIndex=j;break}
+   if(hitSL){exit=stop;reason='SL';exitIndex=j;break}
+   if(hitTP){exit=target;reason='TP';exitIndex=j;break}
+  }
+  if(reason==='END')exit=s15[exitIndex].bar.close;
+  const grossR=sign*(exit-entry)/dist;
+  const costPct=2*(fee+slip),costR=costPct*entry/dist,netR=grossR-costR;
+  const netPct=netR*riskPct*100,old=equity;equity*=1+netPct/100;
+  if(netPct>0)grossWin+=netPct;else grossLoss+=Math.abs(netPct);
+  netRsum+=netR;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak*100);
+  trades.push({side,entryTime:entryBar.time,entry,exit,reason,netR,netPct,equity});
+  i=Math.max(i+1,exitIndex+1);
+ }
+ const wins=trades.filter(t=>t.netR>0),longs=trades.filter(t=>t.side==='BUY'),shorts=trades.filter(t=>t.side==='SELL');
+ return {trades,wins: wins.length,equity,returnPct:(equity/100-1)*100,profitFactor:grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),maxDD,avgR:trades.length?netRsum/trades.length:0,longs,shorts,start:b15[0]?.time,end:b15.at(-1)?.time};
+}
+async function runBacktest(){
+ const btn=$('runBacktest');if(btn.disabled)return;
+ const risk=Number($('btRisk').value),rr=Number($('btRR').value),fee=Number($('btFee').value),slip=Number($('btSlip').value);
+ if(!(risk>0&&risk<=5&&rr>0&&fee>=0&&fee<=1&&slip>=0&&slip<=1)){ $('btProgress').textContent='مقادیر تنظیمات معتبر نیستند.';return}
+ btn.disabled=true;$('btProgress').textContent='در حال دریافت داده‌های تاریخی؛ لطفاً صفحه را باز نگه دار…';
+ ['btTrades','btWin','btNet','btPF','btDD','btLong','btShort','btAvg'].forEach(id=>$(id).textContent='—');
+ try{
+  const days=180;
+  const progress=(tf)=>(pages,count)=>{$('btProgress').textContent='دریافت '+tf+' · '+count.toLocaleString('en-US')+' کندل · '+pages+' بسته داده'};
+  const [m5,m15,h1]=await Promise.all([
+   fetchHistory('5m',days,progress('M5')),
+   fetchHistory('15m',days,progress('M15')),
+   fetchHistory('1h',days,progress('H1'))
+  ]);
+  if(m5.length<10000||m15.length<3000||h1.length<700)throw Error('تاریخچه دریافتی برای بازه ۱۸۰ روزه کامل نیست؛ نتیجه گزارش نشد.');
+  $('btProgress').textContent='داده دریافت شد؛ در حال محاسبه نتایج…';
+  await new Promise(r=>setTimeout(r,30));
+  const result=backtestCore(m5,m15,h1,{risk,rr,fee,slip});
+  const pct=x=>x.toFixed(2)+'%';
+  $('btTrades').textContent=result.trades.length.toLocaleString('en-US');
+  $('btWin').textContent=result.trades.length?pct(result.wins/result.trades.length*100):'بدون معامله';
+  $('btNet').textContent=pct(result.returnPct);
+  $('btPF').textContent=Number.isFinite(result.profitFactor)?result.profitFactor.toFixed(2):'∞';
+  $('btDD').textContent=pct(result.maxDD);
+  const lW=result.longs.filter(t=>t.netR>0).length,sW=result.shorts.filter(t=>t.netR>0).length;
+  $('btLong').textContent=lW+' / '+result.longs.length;
+  $('btShort').textContent=sW+' / '+result.shorts.length;
+  $('btAvg').textContent=result.avgR.toFixed(2)+'R';
+  const dateRange=result.start&&result.end?new Date(result.start).toLocaleDateString('fa-IR')+' تا '+new Date(result.end).toLocaleDateString('fa-IR'):'—';
+  $('btProgress').textContent='بک‌تست تمام شد · '+dateRange+' · M5: '+m5.length.toLocaleString('en-US')+' | M15: '+m15.length.toLocaleString('en-US')+' | H1: '+h1.length.toLocaleString('en-US')+' کندل';
+  $('btNotes').textContent='روش: سیگنال فقط پس از بسته‌شدن M15 و با آخرین کندل بسته‌شده M5/H1؛ ورود در بازشدن کندل بعدی M15؛ استاپ 1.5×ATR و هدف '+rr+'R؛ ریسک '+risk+'% از موجودی در هر معامله؛ کارمزد '+fee+'% و لغزش '+slip+'% برای هر سمت. اگر SL و TP در یک کندل لمس شوند، SL حساب شده است. این بک‌تست از OHLC کندل M15 استفاده می‌کند و ترتیب واقعی حرکت داخل کندل را نمی‌داند؛ نتایج، اجرای زنده، Funding، اسپرد CFD و محدودیت نقدشوندگی را تضمین نمی‌کند.';
+ }catch(e){$('btProgress').textContent='بک‌تست ناموفق بود: '+e.message;$('btNotes').textContent='به‌دلیل خطا یا ناقص‌بودن تاریخچه، هیچ نتیجه‌ای به‌عنوان بک‌تست ۱۸۰ روزه تأیید نشده است.'}
+ finally{btn.disabled=false}
+}
+$('runBacktest').addEventListener('click',runBacktest);
+
 $('refreshPrice').addEventListener('click',getPrice);$('analyze').addEventListener('click',runAnalysis);getPrice();runAnalysis();setInterval(getPrice,15000);setInterval(()=>{if(!busy)runAnalysis()},60000);
 </script>
 </body></html>
