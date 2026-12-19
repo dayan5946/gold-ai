@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Conservative 90-day XAUUSD M5/M15/H1 backtest using Dukascopy bid/ask candles.
+"""Conservative 180-day XAUUSD M5/M15/H1 backtest using Dukascopy bid/ask candles.
 
 Signals are calculated on bid/ask midpoint candles, matching the GOLD AI rules.
 Execution is side-aware: BUY enters ask and exits bid; SELL enters bid and exits ask.
@@ -365,6 +365,16 @@ def main():
             tf: {"bars": len(bars), "first": iso(bars[0]["time"]), "last": iso(bars[-1]["close_time"])}
             for tf, bars in datasets.items()
         }
+        earliest = min(bars[0]["time"] for bars in datasets.values())
+        latest = max(bars[-1]["close_time"] for bars in datasets.values())
+        coverage_days = round((latest - earliest) / 86_400_000, 2)
+        report["coverageDays"] = coverage_days
+        report["coverageTargetDays"] = LOOKBACK_DAYS
+        if coverage_days < LOOKBACK_DAYS - 10:
+            raise ValueError(
+                f"Historical data coverage is only {coverage_days} days; "
+                f"expected at least {LOOKBACK_DAYS - 10} days for a {LOOKBACK_DAYS}-day test."
+            )
         signals, skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"])
         report["signalCount"] = len(signals)
         report["skipped"] = skipped
