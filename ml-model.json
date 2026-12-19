@@ -91,6 +91,6 @@
   "threshold": 0.6,
   "live_filter_enabled": false,
   "status": "research_only",
-  "trained_at_utc": "2026-12-19T20:30:29.206645+00:00",
+  "trained_at_utc": "2026-12-19T20:33:59.695479+00:00",
   "training_samples": 28668
 }
