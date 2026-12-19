@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <title>GOLD AI | تحلیلگر XAUUSD</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--line:#263a55;--muted:#9db0c8;--green:#35d39a;--red:#ff6b78;--gold:#e8bd62}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d30,#080e18);color:#edf4ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:760px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;gap:12px;margin:10px 0 20px}
+    .logo{width:48px;height:48px;border-radius:15px;background:#1b3c4b;display:grid;place-items:center;color:var(--green);font-size:25px}
+    h1{font-size:22px;margin:0}small,.muted{color:var(--muted)}.tag{margin-right:auto;border:1px solid #3b654f;color:var(--green);padding:5px 9px;border-radius:20px;font-size:12px}
+    .card{background:rgba(20,34,56,.94);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}
+    h2{font-size:16px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}input,select{width:100%;padding:12px;border-radius:11px;border:1px solid #38506e;background:#0d192a;color:white;font-size:16px}
+    button{width:100%;border:0;border-radius:12px;padding:14px;background:var(--green);color:#062318;font-weight:800;font-size:16px;margin-top:12px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#0d192a;padding:12px;border-radius:12px}.stat b{display:block;font-size:18px;margin-top:5px}
+    .signal{font-size:20px;font-weight:800}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+    .note{font-size:12px;line-height:1.8;color:var(--muted)}.hidden{display:none}
+    @media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="logo">✦</div>
+    <div><h1>GOLD AI</h1><small>XAUUSD Smart Analyst · نسخه آزمایشی</small></div>
+    <span class="tag">فقط تحلیل</span>
+  </header>
+
+  <section class="card">
+    <h2>ورود اطلاعات بازار</h2>
+    <div class="grid">
+      <div><label for="price">قیمت فعلی XAUUSD</label><input id="price" type="number" step="0.01" placeholder="مثلاً 3702.50"></div>
+      <div><label for="trend">جهت روند H1</label><select id="trend"><option value="up">صعودی</option><option value="down">نزولی</option><option value="range">رنج / نامشخص</option></select></div>
+      <div><label for="structure">ساختار M15</label><select id="structure"><option value="bull">BOS صعودی</option><option value="bear">BOS نزولی</option><option value="chochUp">CHoCH صعودی</option><option value="chochDown">CHoCH نزولی</option><option value="none">بدون شکست معتبر</option></select></div>
+      <div><label for="support">حمایت نزدیک</label><input id="support" type="number" step="0.01" placeholder="مثلاً 3690"></div>
+      <div><label for="resistance">مقاومت نزدیک</label><input id="resistance" type="number" step="0.01" placeholder="مثلاً 3710"></div>
+      <div><label for="balance">موجودی حساب (USD)</label><input id="balance" type="number" step="0.01" placeholder="مثلاً 1000"></div>
+      <div><label for="risk">ریسک هر معامله</label><select id="risk"><option value="0.5">۰.۵٪</option><option value="1">۱٪</option><option value="2" selected>۲٪</option></select></div>
+      <div><label for="sl">فاصله استاپ (دلار قیمت)</label><input id="sl" type="number" step="0.01" placeholder="مثلاً 5"></div>
+    </div>
+    <button id="analyze">تحلیل شرایط</button>
+    <p class="note">این نسخه قیمت را خودکار از بروکر نمی‌گیرد. اطلاعات را از MT5 وارد کن؛ نتیجه یک چک‌لیست قاعده‌محور است، نه سیگنال قطعی.</p>
+  </section>
+
+  <section id="result" class="card hidden" aria-live="polite">
+    <h2>نتیجه بررسی</h2>
+    <div id="signal" class="signal"></div>
+    <p id="reason" class="note"></p>
+    <div class="stats">
+      <div class="stat"><small>قیمت واردشده</small><b id="outPrice">—</b></div>
+      <div class="stat"><small>ریسک دلاری</small><b id="outRisk">—</b></div>
+      <div class="stat"><small>حمایت</small><b id="outSupport">—</b></div>
+      <div class="stat"><small>مقاومت</small><b id="outResistance">—</b></div>
+    </div>
+    <p id="lot" class="note"></p>
+  </section>
+
+  <section class="card">
+    <h2>قواعد ایمنی</h2>
+    <ul class="note">
+      <li>ربات در این نسخه سفارش باز یا بسته نمی‌کند.</li>
+      <li>برای محاسبه لات دقیق، ارزش تیک و مشخصات قرارداد نماد در بروکر لازم است؛ بنابراین فعلاً فقط مبلغ ریسک محاسبه می‌شود.</li>
+      <li>در خبرهای مهم، اسپرد غیرعادی یا داده ناقص، معامله نکن.</li>
+      <li>ابتدا نتیجه‌ها را روی دمو و با ثبت معاملات آزمایش کن.</li>
+    </ul>
+  </section>
+  <p class="note">GOLD AI · نمونه اولیه محلی · برای نصب به‌صورت PWA باید روی یک نشانی HTTPS میزبانی شود.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$('analyze').addEventListener('click', () => {
+  const price = Number($('price').value), support = Number($('support').value), resistance = Number($('resistance').value);
+  const balance = Number($('balance').value), risk = Number($('risk').value), sl = Number($('sl').value);
+  if (!(price>0) || !(balance>0) || !(sl>0)) { alert('قیمت، موجودی و فاصله استاپ را وارد کن.'); return; }
+  const trend=$('trend').value, structure=$('structure').value;
+  let verdict='فعلاً صبر', cls='gold', why='جهت روند و ساختار ورود هم‌جهت و تأییدشده نیستند.';
+  const bullish = trend==='up' && (structure==='bull'||structure==='chochUp');
+  const bearish = trend==='down' && (structure==='bear'||structure==='chochDown');
+  if (bullish) { verdict='سناریوی BUY برای بررسی'; cls='green'; why='روند H1 و ساختار M15 هم‌جهت صعودی‌اند؛ قبل از ورود، پولبک، نقدینگی و نسبت سود به زیان را دستی تأیید کن.'; }
+  if (bearish) { verdict='سناریوی SELL برای بررسی'; cls='red'; why='روند H1 و ساختار M15 هم‌جهت نزولی‌اند؛ قبل از ورود، پولبک، نقدینگی و نسبت سود به زیان را دستی تأیید کن.'; }
+  const riskCash=balance*risk/100;
+  $('signal').textContent=verdict; $('signal').className='signal '+cls; $('reason').textContent=why;
+  $('outPrice').textContent=price.toFixed(2); $('outRisk').textContent='$'+riskCash.toFixed(2);
+  $('outSupport').textContent=support>0?support.toFixed(2):'وارد نشده';
+  $('outResistance').textContent=resistance>0?resistance.toFixed(2):'وارد نشده';
+  $('lot').textContent='ریسک مجاز محاسباتی: $'+riskCash.toFixed(2)+'. حجم لات عمداً نمایش داده نمی‌شود تا ارزش تیک و مشخصات قرارداد بروکر مشخص شود.';
+  $('result').classList.remove('hidden');
+});
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
