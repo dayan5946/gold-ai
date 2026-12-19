@@ -391,21 +391,6 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
   };
   const pressure5=candlePressure(m5.bars,m5.last),pressure15=candlePressure(m15.bars,m15.last),pressure1=candlePressure(h1.bars,h1.last);
   lastStrategySnapshot={m5,m15,h1,pressure5,pressure15,pressure1};
-  let mlCheck=null;
-  try{
-   if(side==='BUY'||side==='SELL')mlCheck=await evaluateMlSignal(side,m5,m15,h1,pressure5,pressure15,pressure1);
-   else mlCheck={enabled:false,reason:'ابتدا شرایط تکنیکال باید نامزد BUY یا SELL بسازد.'};
-   $('mlStatus').textContent=mlCheck.enabled?'مدل فعال · آستانه '+Math.round(mlCheck.threshold*100)+'٪':'فقط آزمایشی';
-   $('mlBuy').textContent=mlCheck.enabled&&side==='BUY'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
-   $('mlSell').textContent=mlCheck.enabled&&side==='SELL'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
-   $('mlNote').textContent=mlCheck.enabled?'امتیاز خام '+(mlCheck.probability*100).toFixed(1)+'٪ برای '+side+' · '+(mlCheck.passed?'از آستانه عبور کرد':'زیر آستانه است')+' · مدل آموزش‌دیده: '+new Date(mlCheck.trainedAt).toLocaleString('fa-IR'):'فیلتر ML فعال نیست: '+mlCheck.reason;
-   $('mlUpdated').textContent='آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
-   if((side==='BUY'||side==='SELL')&&mlCheck.enabled&&!mlCheck.passed)side='WAIT';
-  }catch(mlError){
-   $('mlStatus').textContent='مدل در دسترس نیست';$('mlNote').textContent=mlError.message;
-   $('mlBuy').textContent='—';$('mlSell').textContent='—';
-   if(side==='BUY'||side==='SELL')side='WAIT';
-  }
   updateStrategyEngines();
   $('buyerM5').textContent=pressure5.buyer.toFixed(1)+'%';
   $('sellerM5').textContent=pressure5.seller.toFixed(1)+'%';
@@ -439,6 +424,21 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
   $('atrValue').textContent=fmt(m15.atr);
   const lastBar=m15.bars[m15.last];
   $('analysisUpdated').textContent='آخرین کندل M15: '+new Date(lastBar.time).toLocaleString('fa-IR',{hour12:false});
+  let mlCheck=null;
+  try{
+   if(side==='BUY'||side==='SELL')mlCheck=await evaluateMlSignal(side,m5,m15,h1,pressure5,pressure15,pressure1);
+   else mlCheck={enabled:false,reason:'ابتدا شرایط تکنیکال باید نامزد BUY یا SELL بسازد.'};
+   $('mlStatus').textContent=mlCheck.enabled?'مدل فعال · آستانه '+Math.round(mlCheck.threshold*100)+'٪':'فقط آزمایشی';
+   $('mlBuy').textContent=mlCheck.enabled&&side==='BUY'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
+   $('mlSell').textContent=mlCheck.enabled&&side==='SELL'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
+   $('mlNote').textContent=mlCheck.enabled?'امتیاز خام '+(mlCheck.probability*100).toFixed(1)+'٪ برای '+side+' · '+(mlCheck.passed?'از آستانه عبور کرد':'زیر آستانه است')+' · مدل آموزش‌دیده: '+new Date(mlCheck.trainedAt).toLocaleString('fa-IR'):'فیلتر ML فعال نیست: '+mlCheck.reason;
+   $('mlUpdated').textContent='آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
+   if((side==='BUY'||side==='SELL')&&mlCheck.enabled&&!mlCheck.passed)side='WAIT';
+  }catch(mlError){
+   $('mlStatus').textContent='مدل در دسترس نیست';$('mlNote').textContent=mlError.message;
+   $('mlBuy').textContent='—';$('mlSell').textContent='—';
+   if(side==='BUY'||side==='SELL')side='WAIT';
+  }
   let backtestCheck=null;
   if(side==='BUY'||side==='SELL'){
    try{backtestCheck=await validateSignalWithBacktest(side);}
