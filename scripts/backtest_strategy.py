@@ -13,7 +13,7 @@ from pathlib import Path
 
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
-LOOKBACK_DAYS = 180
+LOOKBACK_DAYS = 90
 DATA_DIR = Path("data")
 INTERVALS = {"m5": 5, "m15": 15, "h1": 60}
 
