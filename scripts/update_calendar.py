@@ -268,6 +268,9 @@ def main():
         })
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"status": payload["status"], "items": len(payload.get("items", [])), "available": successes, "failed": failures}, ensure_ascii=False))
+    # Make the GitHub Actions run fail visibly when every official source is unavailable.
+    if not successes:
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     main()
