@@ -399,7 +399,7 @@ def build_style_signals(m5, m15, h1):
 def backtest_strategy_family(name, signals, m5, split_time):
     holdout_signals = [s for s in signals if s["entry_time"] >= split_time]
     report = {"strategy": name, "signalCount": len(signals), "all": {}, "holdout": {},
-              "bySide": {}, "executionCostScenarios": [], "results": []}
+              "bySide": {}, "executionCostScenarios": [], "syntheticSpreadScenarios": synthetic_spread_scenarios(signals, m5, split_time), "results": []}
     for target_r in (1, 2, 3):
         full = simulate(signals, m5, target_r)
         holdout = simulate(holdout_signals, m5, target_r)
@@ -465,6 +465,49 @@ def simulate(signals, m5, target_r):
         next_available_time = exit_time
     return results
 
+
+def synthetic_spread_inputs(signals, m5, full_spread):
+    half = full_spread / 2.0
+    execution_bars = []
+    for bar in m5:
+        row = dict(bar)
+        for key in ("open", "high", "low", "close"):
+            row["bid_" + key] = bar[key] - half
+            row["ask_" + key] = bar[key] + half
+        execution_bars.append(row)
+    adjusted_signals = []
+    for signal in signals:
+        row = dict(signal)
+        mid_open = m5[signal["entry_index"]]["open"]
+        row["entry"] = mid_open + half if row["side"] == "BUY" else mid_open - half
+        row["sl"] = row["entry"] - row["risk"] if row["side"] == "BUY" else row["entry"] + row["risk"]
+        adjusted_signals.append(row)
+    return adjusted_signals, execution_bars
+
+
+def synthetic_spread_scenarios(signals, m5, split_time):
+    scenarios = []
+    for full_spread in (0.10, 0.20, 0.30):
+        adjusted, execution_bars = synthetic_spread_inputs(signals, m5, full_spread)
+        holdout_signals = [x for x in adjusted if x["entry_time"] >= split_time]
+        targets = []
+        for target_r in (1, 2, 3):
+            full = simulate(adjusted, execution_bars, target_r)
+            holdout = simulate(holdout_signals, execution_bars, target_r)
+            slip_rows = []
+            for slip in (0.00, 0.05, 0.10):
+                slip_rows.append({
+                    "extra_slippage_per_side_usd_per_oz": slip,
+                    "all": summarize_net_cost(full, "all history", slip),
+                    "holdout": summarize_net_cost(holdout, "holdout", slip),
+                    "bySide": {side: {
+                        "all": summarize_net_cost([x for x in full if x["side"] == side], side + " all", slip),
+                        "holdout": summarize_net_cost([x for x in holdout if x["side"] == side], side + " holdout", slip)
+                    } for side in ("BUY", "SELL")}
+                })
+            targets.append({"target": str(target_r) + "R", "slippage_scenarios": slip_rows})
+        scenarios.append({"synthetic_full_spread_usd_per_oz": full_spread, "spread_is_full_bid_ask_difference": True, "targets": targets})
+    return scenarios
 
 def path_metrics(values):
     """Equity-path diagnostics in R, ordered by trade close; initial equity is 0R."""
@@ -667,7 +710,8 @@ def main():
                     "target": f"{target_r}R", "diagnostics": regime_diagnostics,
                     "all": summarize(full, "all available history"),
                     "holdout": summarize(holdout, "last 30% chronological holdout"),
-                    "bySide": by_side, "executionCostScenarios": slippage_scenarios
+                    "bySide": by_side, "executionCostScenarios": slippage_scenarios,
+                    "syntheticSpreadScenarios": synthetic_spread_scenarios(baseline_signals, datasets["m5"], split_time)
                 })
             report["status"] = "complete" if len(baseline_signals) >= 100 else "small_sample"
             if len(baseline_signals) < 100:
