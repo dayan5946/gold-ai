@@ -223,13 +223,15 @@ def direction(bar):
     return "BUY" if bar["e20"] > bar["e50"] else "SELL" if bar["e20"] < bar["e50"] else "FLAT"
 
 
-def build_signals(m5, m15, h1):
+def build_signals(m5, m15, h1, quality_filter=False):
     m5_closes = [b["close_time"] for b in m5]
     h1_closes = [b["close_time"] for b in h1]
     m5_opens = [b["time"] for b in m5]
     m15_opens = [b["time"] for b in m15]
     signals = []
-    skipped = {"no_aligned_bars": 0, "range_filter": 0, "no_structure_break": 0, "no_next_entry_bar": 0}
+    skipped = {"no_aligned_bars": 0, "range_filter": 0, "no_structure_break": 0, "no_next_entry_bar": 0,
+               "quality_adx": 0, "quality_ema_separation": 0, "quality_m5_trend": 0,
+               "quality_overextension": 0, "quality_pressure": 0}
     for i15, bar15 in enumerate(m15):
         signal_time = bar15["close_time"]
         i5 = bisect.bisect_right(m5_closes, signal_time) - 1
@@ -261,6 +263,27 @@ def build_signals(m5, m15, h1):
         broke_down = bar15["close"] < min(x["low"] for x in lookback)
         side = "BUY" if trend == "BUY" and buy_score == 4 and buy_m5 and broke_up else (
             "SELL" if trend == "SELL" and sell_score == 4 and sell_m5 and broke_down else None)
+        if side and quality_filter:
+            # Research candidate: stronger H1 trend, aligned M5 trend,
+            # avoid chasing an extended M15 close, and require stronger candle pressure.
+            gap_atr = abs(b1["e20"] - b1["e50"]) / max(b1["atr"], 1e-12)
+            if b1["adx"] < 22:
+                skipped["quality_adx"] += 1
+                side = None
+            elif gap_atr < 0.35:
+                skipped["quality_ema_separation"] += 1
+                side = None
+            elif direction(b5) != trend:
+                skipped["quality_m5_trend"] += 1
+                side = None
+            elif abs(bar15["close"] - bar15["e20"]) > bar15["atr"]:
+                skipped["quality_overextension"] += 1
+                side = None
+            else:
+                pressure_ok = (buy_m5_pressure >= 58 and buy_m15_pressure >= 55 and buy_h1_pressure >= 55) if trend == "BUY" else (sell_m5_pressure >= 58 and sell_m15_pressure >= 55 and sell_h1_pressure >= 55)
+                if not pressure_ok:
+                    skipped["quality_pressure"] += 1
+                    side = None
         if not side:
             if (trend == "BUY" and buy_score == 4 and buy_m5) or (trend == "SELL" and sell_score == 4 and sell_m5):
                 skipped["no_structure_break"] += 1
@@ -669,7 +692,8 @@ def main():
             "Four separate historical strategy families are tested: trend following, OHLC-based liquidity sweep proxy, mean reversion and a volatility-normalized quant/regime rule. These are candidate rule sets, not representations of actual institutional order flow or proprietary fund strategies.",
             "Macro/news trading is intentionally not backtested: the repository lacks timestamped historical actual-vs-consensus releases, and replaying current RSS would introduce look-ahead bias.",
             "The final 30% chronological period is held out and reported separately. No parameters are tuned against that holdout.",
-            "OHLC candle pressure is only a price-action proxy, not true order flow, volume delta, or order-book data."
+            "OHLC candle pressure is only a price-action proxy, not true order flow, volume delta, or order-book data.",
+            "quality_filtered_composite is an experimental stricter candidate (H1 ADX>=22, H1 EMA separation>=0.35 ATR, M5 trend alignment, M15 extension<=1 ATR, and stronger candle-pressure proxy); it must pass multi-fold OOS and execution-cost gates before any live use."
         ]
     }
     try:
@@ -694,12 +718,14 @@ def main():
                 f"expected at least {LOOKBACK_DAYS - 10} days for a {LOOKBACK_DAYS}-day test."
             )
         baseline_signals, skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"])
+        quality_signals, quality_skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"], quality_filter=True)
         style_signals, style_skipped = build_style_signals(datasets["m5"], datasets["m15"], datasets["h1"])
         report["signalCount"] = len(baseline_signals)
         report["skipped"] = skipped
         report["strategySignalCounts"] = {"baseline_composite": len(baseline_signals),
+                                           "quality_filtered_composite": len(quality_signals),
                                            **{key: len(value) for key, value in style_signals.items()}}
-        report["strategySkipped"] = style_skipped
+        report["strategySkipped"] = {**style_skipped, "quality_filtered_composite": quality_skipped}
         if not baseline_signals and not any(style_signals.values()):
             report["status"] = "no_signals"
         else:
@@ -710,7 +736,8 @@ def main():
                 "reason": "No timestamped historical macro surprises/consensus dataset is available in this repository. Current RSS headlines cannot be replayed historically without look-ahead bias.",
                 "required_data": ["release timestamp", "actual", "consensus forecast", "previous", "revision", "source"]
             }
-            families = {"baseline_composite": baseline_signals, **style_signals}
+            families = {"baseline_composite": baseline_signals,
+                        "quality_filtered_composite": quality_signals, **style_signals}
             report["strategy_results"] = []
             report["walk_forward"] = {}
             for name, candidates in families.items():
