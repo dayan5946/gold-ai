@@ -430,7 +430,7 @@ def backtest_strategy_family(name, signals, m5, split_time):
     return report
 
 
-def simulate(signals, m5, target_r):
+def simulate(signals, m5, target_r, end_time=None):
     results = []
     next_available_time = -1
     for signal in signals:
@@ -440,6 +440,8 @@ def simulate(signals, m5, target_r):
         target = entry + signal["risk"] * target_r if side == "BUY" else entry - signal["risk"] * target_r
         outcome, exit_price, exit_time = "UNRESOLVED", None, None
         for bar in m5[signal["entry_index"]:]:
+            if end_time is not None and bar["close_time"] > end_time:
+                break
             if side == "BUY":
                 stop_hit, target_hit = bar["bid_low"] <= stop, bar["bid_high"] >= target
                 stop_fill = min(stop, bar["bid_open"])  # adverse gap-through
@@ -508,6 +510,52 @@ def synthetic_spread_scenarios(signals, m5, split_time):
             targets.append({"target": str(target_r) + "R", "slippage_scenarios": slip_rows})
         scenarios.append({"synthetic_full_spread_usd_per_oz": full_spread, "spread_is_full_bid_ask_difference": True, "targets": targets})
     return scenarios
+
+def walk_forward_evaluation(signals, m5, warmup_days=60, fold_days=30):
+    """Chronological rolling test: 60-day indicator warmup, then non-overlapping 30-day test folds."""
+    if not m5:
+        return {"status": "insufficient_data", "folds": []}
+    day_ms = 86_400_000
+    first_time, last_time = m5[0]["time"], m5[-1]["close_time"]
+    fold_start = first_time + warmup_days * day_ms
+    folds = []
+    fold_number = 1
+    while fold_start < last_time:
+        fold_end = min(fold_start + fold_days * day_ms, last_time)
+        fold_signals = [x for x in signals if fold_start <= x["entry_time"] < fold_end]
+        spread_results = []
+        for spread in (0.10, 0.20, 0.30):
+            adjusted, execution_bars = synthetic_spread_inputs(signals, m5, spread)
+            selected = [x for x in adjusted if fold_start <= x["entry_time"] < fold_end]
+            targets = []
+            for target_r in (1, 2, 3):
+                trades = simulate(selected, execution_bars, target_r, end_time=fold_end)
+                targets.append({
+                    "target": f"{target_r}R",
+                    "stats": summarize_net_cost(trades, "fold", 0.05),
+                    "bySide": {
+                        side: summarize_net_cost([x for x in trades if x["side"] == side], side, 0.05)
+                        for side in ("BUY", "SELL")
+                    }
+                })
+            spread_results.append({
+                "synthetic_full_spread_usd_per_oz": spread,
+                "extra_slippage_per_side_usd_per_oz": 0.05,
+                "targets": targets
+            })
+        folds.append({
+            "fold": fold_number, "test_start": iso(fold_start), "test_end": iso(fold_end),
+            "candidate_signals": len(fold_signals), "spreads": spread_results
+        })
+        fold_number += 1
+        fold_start = fold_end
+    return {
+        "status": "complete" if len(folds) >= 3 else "limited_folds",
+        "method": "60-day warmup followed by sequential, non-overlapping 30-day out-of-sample folds; no parameter fitting on test folds",
+        "warmup_days": warmup_days, "fold_days": fold_days, "fold_count": len(folds),
+        "folds": folds
+    }
+
 
 def path_metrics(values):
     """Equity-path diagnostics in R, ordered by trade close; initial equity is 0R."""
@@ -664,7 +712,9 @@ def main():
             }
             families = {"baseline_composite": baseline_signals, **style_signals}
             report["strategy_results"] = []
+            report["walk_forward"] = {}
             for name, candidates in families.items():
+                report["walk_forward"][name] = walk_forward_evaluation(candidates, datasets["m5"])
                 family = backtest_strategy_family(name, candidates, datasets["m5"], split_time)
                 family["sample_warning"] = "Fewer than 30 closed trades in all or holdout means weak evidence; do not optimize from this sample." if family["signalCount"] < 30 else None
                 report["strategy_results"].append(family)
