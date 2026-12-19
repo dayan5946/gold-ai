@@ -85,6 +85,8 @@
    <div class="metric"><b id="sellerM5">—</b><span>قدرت فروشنده M5</span></div>
    <div class="metric"><b id="buyerM15">—</b><span>قدرت خریدار M15</span></div>
    <div class="metric"><b id="sellerM15">—</b><span>قدرت فروشنده M15</span></div>
+   <div class="metric"><b id="buyerH1">—</b><span>قدرت خریدار H1</span></div>
+   <div class="metric"><b id="sellerH1">—</b><span>قدرت فروشنده H1</span></div>
   </div>
   <p class="analysis-note">قدرت خریدار/فروشنده تخمینی و مبتنی بر بدنه، سایه و محل بسته‌شدن سه کندل اخیر است؛ حجم واقعی معاملات یا جریان سفارشات را نشان نمی‌دهد.</p>
   <div class="levels">
@@ -313,6 +315,8 @@ async function runTechnicalAnalysis(){
   $('sellerM5').textContent=pressure5.seller.toFixed(1)+'%';
   $('buyerM15').textContent=pressure15.buyer.toFixed(1)+'%';
   $('sellerM15').textContent=pressure15.seller.toFixed(1)+'%';
+  $('buyerH1').textContent=pressure1.buyer.toFixed(1)+'%';
+  $('sellerH1').textContent=pressure1.seller.toFixed(1)+'%';
   $('adxValue').textContent=h1.adx.toFixed(1);
   const direction=x=>x.e20>x.e50?'BUY':x.e20<x.e50?'SELL':'FLAT';
   const d5=direction(m5),d15=direction(m15),d1=direction(h1);
@@ -321,8 +325,8 @@ async function runTechnicalAnalysis(){
   $('h1Trend').textContent=d1==='BUY'?'صعودی':d1==='SELL'?'نزولی':'خنثی';
   const buyScore=[m15.e20>m15.e50,m15.close>m15.e20,m15.rsi>=52&&m15.rsi<=70,m15.macd>m15.macdSignal].filter(Boolean).length;
   const sellScore=[m15.e20<m15.e50,m15.close<m15.e20,m15.rsi<=48&&m15.rsi>=30,m15.macd<m15.macdSignal].filter(Boolean).length;
-  const m5Buy=m5.close>m5.e20&&m5.macd>m5.macdSignal&&pressure5.buyer>=55&&pressure15.buyer>=55;
-  const m5Sell=m5.close<m5.e20&&m5.macd<m5.macdSignal&&pressure5.seller>=55&&pressure15.seller>=55;
+  const m5Buy=m5.close>m5.e20&&m5.macd>m5.macdSignal&&pressure5.buyer>=55&&pressure15.buyer>=55&&pressure1.buyer>=55;
+  const m5Sell=m5.close<m5.e20&&m5.macd<m5.macdSignal&&pressure5.seller>=55&&pressure15.seller>=55&&pressure1.seller>=55;
   const priorM15=m15.bars.slice(Math.max(0,m15.last-5),m15.last);
   const structureReady=priorM15.length===5;
   const breakUp=structureReady&&m15.close>Math.max(...priorM15.map(b=>b.high));
@@ -354,7 +358,7 @@ async function runTechnicalAnalysis(){
    const reason=!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
    paintSignal('WAIT',reason+' '+(side==='WAIT'&&backtestCheck===null?'فیلتر بک‌تست نیز اجازه صدور سیگنال نداده یا سیگنال تکنیکال کامل نشده است.':'')+' فعلاً منتظر بمان.');
   }
-  $('analysisStatus').textContent='داده کندل: biquote · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. فشار تخمینی سه کندل اخیر: M5 خریدار '+pressure5.buyer+'% / فروشنده '+pressure5.seller+'%؛ M15 خریدار '+pressure15.buyer+'% / فروشنده '+pressure15.seller+'%. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.';
+  $('analysisStatus').textContent='داده کندل: biquote · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. فشار تخمینی سه کندل اخیر: M5 خریدار '+pressure5.buyer+'% / فروشنده '+pressure5.seller+'%؛ M15 خریدار '+pressure15.buyer+'% / فروشنده '+pressure15.seller+'%؛ H1 خریدار '+pressure1.buyer+'% / فروشنده '+pressure1.seller+'%. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.';
  }catch(error){
   resetMtf();
   ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
