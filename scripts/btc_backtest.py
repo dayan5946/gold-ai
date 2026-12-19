@@ -77,7 +77,38 @@ def candles(interval):
     except Exception as e:
         print(f"REST API unavailable for {interval}: {e}; trying official data archive.")
     df=_archive_candles(interval)
-    if df.empty: raise RuntimeError(f"No historical {interval} candles returned from REST API or official archive.")
+    if not df.empty:
+        return df
+    print(f"Official Binance archive unavailable for {interval}; trying Coinbase public BTC-USD candles (different spot venue).")
+    return _coinbase_candles(interval)
+
+def _coinbase_candles(interval):
+    # Coinbase Exchange public candle endpoint: max 300 candles per request.
+    seconds={"5m":300,"15m":900,"1h":3600}[interval]
+    url="https://api.exchange.coinbase.com/products/BTC-USD/candles"
+    start=int(START_DT.timestamp())
+    end=int(END_DT.timestamp())
+    out=[]
+    cursor=start
+    session=requests.Session()
+    session.headers.update({"User-Agent":"GOLD-AI-historical-backtest/1.0","Accept":"application/json"})
+    while cursor<end:
+        nxt=min(end,cursor+seconds*300)
+        params={"granularity":seconds,"start":datetime.fromtimestamp(cursor,timezone.utc).isoformat(),"end":datetime.fromtimestamp(nxt,timezone.utc).isoformat()}
+        response=session.get(url,params=params,timeout=30)
+        response.raise_for_status()
+        batch=response.json()
+        if not isinstance(batch,list): raise RuntimeError("Coinbase returned an unexpected candle response.")
+        # Coinbase rows: [time, low, high, open, close, volume], newest first.
+        for row in batch:
+            if len(row)<6: continue
+            ts=int(row[0])*1000
+            if START<=ts<END:
+                out.append([ts,row[3],row[2],row[1],row[4],row[5],ts+seconds*1000-1,0,0,0,0,0])
+        cursor=nxt
+        time.sleep(.12)
+    df=_frame(out)
+    if df.empty: raise RuntimeError(f"No historical {interval} candles returned by Binance archives or Coinbase.")
     return df
 
 def indicators(df):
@@ -145,7 +176,7 @@ def main():
         i=max(i+1,exit_i+1)
     wins=[t for t in trades if t["net_R"]>0]; longs=[t for t in trades if t["side"]=="BUY"]; shorts=[t for t in trades if t["side"]=="SELL"]
     gp=sum(t["net_pct"] for t in trades if t["net_pct"]>0); gl=-sum(t["net_pct"] for t in trades if t["net_pct"]<0)
-    result={"symbol":SYMBOL,"period_days":DAYS,"start_utc":raw["15m"].time.iloc[0].isoformat(),"end_utc":raw["15m"].time.iloc[-1].isoformat(),"candles":{"M5":len(raw["5m"]),"M15":len(raw["15m"]),"H1":len(raw["1h"])},"settings":{"risk_per_trade_pct":risk*100,"target_R":rr,"stop_ATR":1.5,"fee_per_side_pct":fee*100,"slippage_per_side_pct":slip*100},"trades":len(trades),"wins":len(wins),"win_rate_pct":100*len(wins)/len(trades) if trades else None,"return_pct":equity-100,"profit_factor":gp/gl if gl else (None if gp==0 else "Infinity"),"max_drawdown_pct":maxdd,"avg_net_R":sum(t["net_R"] for t in trades)/len(trades) if trades else None,"longs":{"trades":len(longs),"wins":sum(t["net_R"]>0 for t in longs)},"shorts":{"trades":len(shorts),"wins":sum(t["net_R"]>0 for t in shorts)},"trade_log":trades,"caveats":["M15 OHLC cannot resolve intrabar ordering; SL is assumed first if SL and TP are both touched.","Spot candle volume is exchange-specific, not total-market volume.","Fees and slippage are assumptions; funding, spread, latency and CFD execution are excluded.","This is a historical simulation, not a forward test or guarantee."]}
+    result={"symbol":"BTC spot benchmark (Binance BTCUSDT when available; Coinbase BTC-USD fallback)","period_days":DAYS,"start_utc":raw["15m"].time.iloc[0].isoformat(),"end_utc":raw["15m"].time.iloc[-1].isoformat(),"candles":{"M5":len(raw["5m"]),"M15":len(raw["15m"]),"H1":len(raw["1h"])},"settings":{"risk_per_trade_pct":risk*100,"target_R":rr,"stop_ATR":1.5,"fee_per_side_pct":fee*100,"slippage_per_side_pct":slip*100},"trades":len(trades),"wins":len(wins),"win_rate_pct":100*len(wins)/len(trades) if trades else None,"return_pct":equity-100,"profit_factor":gp/gl if gl else (None if gp==0 else "Infinity"),"max_drawdown_pct":maxdd,"avg_net_R":sum(t["net_R"] for t in trades)/len(trades) if trades else None,"longs":{"trades":len(longs),"wins":sum(t["net_R"]>0 for t in longs)},"shorts":{"trades":len(shorts),"wins":sum(t["net_R"]>0 for t in shorts)},"trade_log":trades,"caveats":["M15 OHLC cannot resolve intrabar ordering; SL is assumed first if SL and TP are both touched.","Spot candle volume is exchange-specific, not total-market volume.", "If Binance REST and official archives are unavailable, the script falls back to Coinbase BTC-USD; results then represent Coinbase spot, not Binance BTCUSDT or IC Markets CFD.","Fees and slippage are assumptions; funding, spread, latency and CFD execution are excluded.","This is a historical simulation, not a forward test or guarantee."]}
     with open("btc-backtest-result.json","w") as f: json.dump(result,f,indent=2)
     print(json.dumps({k:v for k,v in result.items() if k!="trade_log"},indent=2))
 
