@@ -1,56 +1,55 @@
 #!/usr/bin/env python3
-"""Conservative multi-timeframe XAUUSD backtest for GOLD AI.
+"""Conservative 90-day XAUUSD M5/M15/H1 backtest using Dukascopy bid/ask candles.
 
-Uses the same EMA/RSI/MACD/ATR signal rules as index.html.
-Entries are at the next M5 bar open after a confirmed M15 close.
-If SL and TP are both touched in one candle, SL is assumed first.
-Results are gross mid-price results; spread, commission and slippage are excluded.
+Signals are calculated on bid/ask midpoint candles, matching the GOLD AI rules.
+Execution is side-aware: BUY enters ask and exits bid; SELL enters bid and exits ask.
+If SL and TP are both touched in one M5 candle, SL is assumed first.
 """
 import bisect
+import csv
 import datetime as dt
 import json
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
-BASE = "https://biquote.io/api/XAUUSD/ohlc"
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
-LOOKBACK_DAYS = 30
-START = NOW - dt.timedelta(days=LOOKBACK_DAYS)
-END = NOW
-INTERVALS = {"5m": 5, "15m": 15, "1h": 60}
+LOOKBACK_DAYS = 90
+DATA_DIR = Path("data")
+INTERVALS = {"m5": 5, "m15": 15, "h1": 60}
 
 
-def fetch_bars(interval):
-    params = urllib.parse.urlencode({
-        "interval": interval,
-        "from": START.isoformat().replace("+00:00", "Z"),
-        "to": END.isoformat().replace("+00:00", "Z"),
-        "limit": 1000,
-    })
-    url = f"{BASE}?{params}"
-    req = urllib.request.Request(url, headers={"User-Agent": "GOLD-AI-Backtest/1.0", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=35) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if not isinstance(payload, dict) or not isinstance(payload.get("bars"), list):
-        raise ValueError(f"Unexpected {interval} OHLC response")
-    step = INTERVALS[interval] * 60_000
+def load_side(interval, side):
+    path = DATA_DIR / f"xauusd-{interval}-{side}.csv"
+    if not path.exists():
+        raise FileNotFoundError(f"Missing Dukascopy data file: {path}")
     rows = {}
-    for row in payload["bars"]:
-        if not isinstance(row, dict) or row.get("isOpen"):
-            continue
-        stamp = dt.datetime.fromisoformat(str(row.get("openTime", "")).replace("Z", "+00:00"))
-        stamp_ms = int(stamp.timestamp() * 1000)
-        values = [float(row[k]) for k in ("open", "high", "low", "close")]
-        if not all(map(lambda x: x == x and abs(x) != float("inf"), values)):
-            continue
-        rows[stamp_ms] = {
-            "time": stamp_ms, "close_time": stamp_ms + step,
-            "open": values[0], "high": values[1], "low": values[2], "close": values[3],
-            "backfilled": bool(row.get("backfilled", False)),
-        }
-    return sorted(rows.values(), key=lambda x: x["time"])
+    with path.open(newline="", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
+        required = {"timestamp", "open", "high", "low", "close"}
+        if not required.issubset(set(reader.fieldnames or [])):
+            raise ValueError(f"Unexpected CSV columns in {path}: {reader.fieldnames}")
+        for row in reader:
+            timestamp = int(float(row["timestamp"]))
+            values = [float(row[k]) for k in ("open", "high", "low", "close")]
+            if not all(v == v and abs(v) != float("inf") for v in values):
+                continue
+            rows[timestamp] = dict(zip(("open", "high", "low", "close"), values))
+    return rows
+
+
+def load_mid_bars(interval):
+    bid, ask = load_side(interval, "bid"), load_side(interval, "ask")
+    step = INTERVALS[interval] * 60_000
+    bars = []
+    for timestamp in sorted(set(bid) & set(ask)):
+        b, a = bid[timestamp], ask[timestamp]
+        mid = {k: (b[k] + a[k]) / 2 for k in ("open", "high", "low", "close")}
+        bars.append({
+            "time": timestamp, "close_time": timestamp + step, **mid,
+            "bid_open": b["open"], "bid_high": b["high"], "bid_low": b["low"], "bid_close": b["close"],
+            "ask_open": a["open"], "ask_high": a["high"], "ask_low": a["low"], "ask_close": a["close"],
+        })
+    return bars
 
 
 def ema(values, period):
@@ -58,7 +57,7 @@ def ema(values, period):
     k = 2 / (period + 1)
     seed = []
     for i, value in enumerate(values):
-        if out[i - 1] is None if i > 0 else True:
+        if i == 0 or out[i - 1] is None:
             seed.append(value)
             if len(seed) == period:
                 out[i] = sum(seed) / period
@@ -79,31 +78,31 @@ def rsi(values, period=14):
         loss += max(-change, 0)
     avg_gain, avg_loss = gain / period, loss / period
 
-    def value():
+    def current():
         return 100.0 if avg_loss == 0 else 100 - 100 / (1 + avg_gain / avg_loss)
 
-    out[period] = value()
+    out[period] = current()
     for i in range(period + 1, len(values)):
         change = values[i] - values[i - 1]
         avg_gain = (avg_gain * (period - 1) + max(change, 0)) / period
         avg_loss = (avg_loss * (period - 1) + max(-change, 0)) / period
-        out[i] = value()
+        out[i] = current()
     return out
 
 
 def atr(bars, period=14):
     out = [None] * len(bars)
-    tr = []
+    true_ranges = []
     for i, bar in enumerate(bars):
         previous = bars[i - 1]["close"] if i else bar["open"]
-        tr.append(max(bar["high"] - bar["low"], abs(bar["high"] - previous), abs(bar["low"] - previous)))
-    if len(tr) <= period:
+        true_ranges.append(max(bar["high"] - bar["low"], abs(bar["high"] - previous), abs(bar["low"] - previous)))
+    if len(true_ranges) <= period:
         return out
-    current = sum(tr[1:period + 1]) / period
-    out[period] = current
-    for i in range(period + 1, len(tr)):
-        current = (current * (period - 1) + tr[i]) / period
-        out[i] = current
+    value = sum(true_ranges[1:period + 1]) / period
+    out[period] = value
+    for i in range(period + 1, len(true_ranges)):
+        value = (value * (period - 1) + true_ranges[i]) / period
+        out[i] = value
     return out
 
 
@@ -112,22 +111,22 @@ def macd(values):
     line = [fast[i] - slow[i] if fast[i] is not None and slow[i] is not None else None for i in range(len(values))]
     signal = [None] * len(line)
     seed, previous, k = [], None, 2 / 10
-    for i, item in enumerate(line):
-        if item is None:
+    for i, value in enumerate(line):
+        if value is None:
             continue
         if previous is None:
-            seed.append(item)
+            seed.append(value)
             if len(seed) == 9:
                 previous = sum(seed) / 9
                 signal[i] = previous
         else:
-            previous = item * k + previous * (1 - k)
+            previous = value * k + previous * (1 - k)
             signal[i] = previous
     return line, signal
 
 
 def enrich(bars):
-    closes = [b["close"] for b in bars]
+    closes = [bar["close"] for bar in bars]
     e20, e50 = ema(closes, 20), ema(closes, 50)
     rsi_values, atr_values = rsi(closes), atr(bars)
     macd_line, macd_signal = macd(closes)
@@ -146,44 +145,44 @@ def direction(bar):
 
 
 def build_signals(m5, m15, h1):
-    m5_close_times = [b["close_time"] for b in m5]
-    m15_close_times = [b["close_time"] for b in m15]
-    h1_close_times = [b["close_time"] for b in h1]
+    m5_closes = [b["close_time"] for b in m5]
+    h1_closes = [b["close_time"] for b in h1]
+    m5_opens = [b["time"] for b in m5]
     signals = []
     skipped = {"no_aligned_bars": 0, "no_next_entry_bar": 0}
-    for i15, bar15 in enumerate(m15):
-        t = bar15["close_time"]
-        i5 = bisect.bisect_right(m5_close_times, t) - 1
-        i1 = bisect.bisect_right(h1_close_times, t) - 1
+    for bar15 in m15:
+        signal_time = bar15["close_time"]
+        i5 = bisect.bisect_right(m5_closes, signal_time) - 1
+        i1 = bisect.bisect_right(h1_closes, signal_time) - 1
         if i5 < 0 or i1 < 0 or not ready(bar15) or not ready(m5[i5]) or not ready(h1[i1]):
             skipped["no_aligned_bars"] += 1
             continue
         b5, b1 = m5[i5], h1[i1]
-        d1 = direction(b1)
+        trend = direction(b1)
         buy_score = sum((bar15["e20"] > bar15["e50"], bar15["close"] > bar15["e20"],
                          52 <= bar15["rsi"] <= 70, bar15["macd"] > bar15["macd_signal"]))
         sell_score = sum((bar15["e20"] < bar15["e50"], bar15["close"] < bar15["e20"],
                           30 <= bar15["rsi"] <= 48, bar15["macd"] < bar15["macd_signal"]))
-        m5_buy = b5["close"] > b5["e20"] and b5["macd"] > b5["macd_signal"]
-        m5_sell = b5["close"] < b5["e20"] and b5["macd"] < b5["macd_signal"]
-        side = "BUY" if d1 == "BUY" and buy_score == 4 and m5_buy else "SELL" if d1 == "SELL" and sell_score == 4 and m5_sell else None
+        buy_m5 = b5["close"] > b5["e20"] and b5["macd"] > b5["macd_signal"]
+        sell_m5 = b5["close"] < b5["e20"] and b5["macd"] < b5["macd_signal"]
+        side = "BUY" if trend == "BUY" and buy_score == 4 and buy_m5 else (
+            "SELL" if trend == "SELL" and sell_score == 4 and sell_m5 else None)
         if not side:
             continue
-        # The signal is known only at t; enter at the first M5 open at/after t.
-        entry_index = bisect.bisect_left([b["time"] for b in m5], t)
-        if entry_index >= len(m5) or m5[entry_index]["time"] - t > 5 * 60_000:
+        entry_index = bisect.bisect_left(m5_opens, signal_time)
+        if entry_index >= len(m5) or m5[entry_index]["time"] - signal_time > 5 * 60_000:
             skipped["no_next_entry_bar"] += 1
             continue
         entry_bar = m5[entry_index]
+        entry = entry_bar["ask_open"] if side == "BUY" else entry_bar["bid_open"]
         risk = bar15["atr"] * 1.5
         if not risk or risk <= 0:
             continue
-        entry = entry_bar["open"]
         signals.append({
-            "time": t, "entry_time": entry_bar["time"], "entry_index": entry_index,
+            "time": signal_time, "entry_time": entry_bar["time"], "entry_index": entry_index,
             "side": side, "entry": entry, "risk": risk,
             "sl": entry - risk if side == "BUY" else entry + risk,
-            "atr_m15": bar15["atr"], "m5_time": b5["time"], "m15_time": bar15["time"], "h1_time": b1["time"],
+            "m15_atr": bar15["atr"],
         })
     return signals, skipped
 
@@ -191,113 +190,115 @@ def build_signals(m5, m15, h1):
 def simulate(signals, m5, target_r):
     results = []
     next_available_time = -1
-    for sig in signals:
-        if sig["entry_time"] < next_available_time:
+    for signal in signals:
+        if signal["entry_time"] < next_available_time:
             continue
-        side = sig["side"]
-        target = sig["entry"] + sig["risk"] * target_r if side == "BUY" else sig["entry"] - sig["risk"] * target_r
-        outcome = "OPEN"
-        exit_price = None
-        exit_time = None
-        for bar in m5[sig["entry_index"]:]:
+        side, entry, stop = signal["side"], signal["entry"], signal["sl"]
+        target = entry + signal["risk"] * target_r if side == "BUY" else entry - signal["risk"] * target_r
+        outcome, exit_price, exit_time = "UNRESOLVED", None, None
+        for bar in m5[signal["entry_index"]:]:
             if side == "BUY":
-                stop_hit, target_hit = bar["low"] <= sig["sl"], bar["high"] >= target
+                stop_hit, target_hit = bar["bid_low"] <= stop, bar["bid_high"] >= target
+                stop_fill = min(stop, bar["bid_open"])  # adverse gap-through
             else:
-                stop_hit, target_hit = bar["high"] >= sig["sl"], bar["low"] <= target
+                stop_hit, target_hit = bar["ask_high"] >= stop, bar["ask_low"] <= target
+                stop_fill = max(stop, bar["ask_open"])  # adverse gap-through
             if stop_hit and target_hit:
-                outcome, exit_price = "SL_SAME_BAR", sig["sl"]
+                outcome, exit_price = "SL_SAME_BAR", stop_fill
             elif stop_hit:
-                outcome, exit_price = "SL", sig["sl"]
+                outcome, exit_price = "SL", stop_fill
             elif target_hit:
                 outcome, exit_price = "TP", target
-            if outcome != "OPEN":
+            if outcome != "UNRESOLVED":
                 exit_time = bar["close_time"]
                 break
-        if outcome == "OPEN":
-            results.append({**sig, "target_r": target_r, "outcome": "UNRESOLVED", "exit_price": None, "exit_time": None, "r_multiple": None})
+        if outcome == "UNRESOLVED":
+            results.append({**signal, "target_r": target_r, "outcome": outcome, "exit_price": None, "exit_time": None, "r_multiple": None})
             next_available_time = 2**63 - 1
             continue
-        r_multiple = target_r if outcome == "TP" else -1.0
-        results.append({**sig, "target_r": target_r, "target": target, "outcome": outcome, "exit_price": exit_price,
-                        "exit_time": exit_time, "r_multiple": r_multiple})
+        r_multiple = (exit_price - entry) / signal["risk"] if side == "BUY" else (entry - exit_price) / signal["risk"]
+        results.append({**signal, "target_r": target_r, "target": target, "outcome": outcome,
+                        "exit_price": exit_price, "exit_time": exit_time, "r_multiple": r_multiple})
         next_available_time = exit_time
     return results
 
 
-def summarize(rows, target_r):
+def summarize(rows, label):
     closed = [x for x in rows if x["outcome"] != "UNRESOLVED"]
     wins = [x for x in closed if x["outcome"] == "TP"]
     losses = [x for x in closed if x["outcome"] != "TP"]
     gross_r = sum(x["r_multiple"] for x in closed)
+    gross_wins = sum(x["r_multiple"] for x in wins)
+    gross_losses = abs(sum(x["r_multiple"] for x in losses))
     count = len(closed)
     return {
-        "target": f"{target_r}R",
-        "trades_closed": count,
-        "wins": len(wins),
-        "losses": len(losses),
+        "sample": label, "trades_closed": count, "wins": len(wins), "losses": len(losses),
         "unresolved": sum(x["outcome"] == "UNRESOLVED" for x in rows),
         "win_rate_percent": round(100 * len(wins) / count, 2) if count else None,
         "gross_net_R": round(gross_r, 2) if count else None,
         "average_R_per_trade": round(gross_r / count, 3) if count else None,
-        "profit_factor": round(sum(x["r_multiple"] for x in wins) / abs(sum(x["r_multiple"] for x in losses)), 3) if losses and wins else None,
+        "profit_factor": round(gross_wins / gross_losses, 3) if gross_losses else None,
     }
+
+
+def iso(ms):
+    return dt.datetime.fromtimestamp(ms / 1000, UTC).isoformat()
 
 
 def main():
     report = {
-        "generatedAt": NOW.isoformat(),
-        "symbol": "XAUUSD",
-        "source": "biquote OHLC mid-price",
-        "lookbackRequestedDays": LOOKBACK_DAYS,
-        "status": "unavailable",
+        "generatedAt": NOW.isoformat(), "symbol": "XAUUSD", "source": "Dukascopy bid/ask historical candles",
+        "lookbackDays": LOOKBACK_DAYS, "status": "error", "results": [],
         "notes": [
-            "This is a historical simulation, not a promise of future performance.",
-            "Entry is next M5 bar open after a confirmed M15 close.",
-            "If SL and TP are touched in the same M5 candle, SL is counted first.",
-            "Historical bid/ask spread, commission, swap and slippage are not included; results are gross mid-price.",
-            "biquote is a CFD/MT5 feed and may differ from the user's IC Markets feed.",
-            "The API documents rolling OHLC windows; the actual returned date coverage is reported below."
-        ],
-        "results": []
+            "Signals use bid/ask midpoint OHLC, with the same EMA/RSI/MACD/ATR rules as the GOLD AI dashboard.",
+            "BUY opens at ask and closes at bid; SELL opens at bid and closes at ask.",
+            "Entry is the next M5 candle open after the confirmed M15 close; no future candle is used for the signal.",
+            "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
+            "Commission, swap and additional slippage are excluded. Dukascopy feed is not the user's IC Markets feed.",
+            "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters."
+        ]
     }
     try:
-        datasets = {tf: fetch_bars(tf) for tf in INTERVALS}
+        datasets = {tf: enrich(load_mid_bars(tf)) for tf in INTERVALS}
+        for tf, bars in datasets.items():
+            if len(bars) < 100:
+                raise ValueError(f"Insufficient paired bid/ask {tf} bars: {len(bars)}")
         report["data"] = {
-            tf: {
-                "bars": len(rows),
-                "first": dt.datetime.fromtimestamp(rows[0]["time"] / 1000, UTC).isoformat() if rows else None,
-                "last": dt.datetime.fromtimestamp(rows[-1]["close_time"] / 1000, UTC).isoformat() if rows else None,
-                "backfilledBars": sum(1 for b in rows if b["backfilled"])
-            } for tf, rows in datasets.items()
+            tf: {"bars": len(bars), "first": iso(bars[0]["time"]), "last": iso(bars[-1]["close_time"])}
+            for tf, bars in datasets.items()
         }
-        if any(len(datasets[tf]) < minimum for tf, minimum in (("5m", 100), ("15m", 60), ("1h", 60))):
-            report["status"] = "insufficient_data"
-            report["error"] = "Returned history is too short for a minimally useful multi-timeframe test."
+        signals, skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"])
+        report["signalCount"] = len(signals)
+        report["skipped"] = skipped
+        if not signals:
+            report["status"] = "no_signals"
         else:
-            enriched = {tf: enrich(rows) for tf, rows in datasets.items()}
-            signals, skipped = build_signals(enriched["5m"], enriched["15m"], enriched["1h"])
-            report["signalCount"] = len(signals)
-            report["skipped"] = skipped
+            split_time = datasets["m15"][int(len(datasets["m15"]) * 0.70)]["close_time"]
+            report["holdoutStart"] = iso(split_time)
             report["results"] = []
             for target_r in (1, 2, 3):
-                trades = simulate(signals, enriched["5m"], target_r)
-                report["results"].append(summarize(trades, target_r))
-            report["status"] = "complete" if len(signals) >= 30 else "small_sample"
-            report["sampleWarning"] = None if len(signals) >= 30 else "Fewer than 30 signals: metrics are descriptive only and not statistically reliable."
-            report["signals"] = [
-                {
-                    "time": dt.datetime.fromtimestamp(s["time"] / 1000, UTC).isoformat(),
-                    "entryTime": dt.datetime.fromtimestamp(s["entry_time"] / 1000, UTC).isoformat(),
-                    "side": s["side"], "entry": round(s["entry"], 3), "sl": round(s["sl"], 3),
-                    "risk": round(s["risk"], 3)
-                } for s in signals[-100:]
+                full = simulate(signals, datasets["m5"], target_r)
+                holdout_signals = [s for s in signals if s["entry_time"] >= split_time]
+                holdout = simulate(holdout_signals, datasets["m5"], target_r)
+                report["results"].append({
+                    "target": f"{target_r}R",
+                    "all": summarize(full, "all available history"),
+                    "holdout": summarize(holdout, "last 30% chronological holdout")
+                })
+            report["status"] = "complete" if len(signals) >= 100 else "small_sample"
+            if len(signals) < 100:
+                report["sampleWarning"] = "Fewer than 100 signals in this test window: treat win rate and expectancy as preliminary, not statistically reliable."
+            report["recentSignals"] = [
+                {"time": iso(s["time"]), "entryTime": iso(s["entry_time"]), "side": s["side"],
+                 "entry": round(s["entry"], 3), "sl": round(s["sl"], 3), "risk": round(s["risk"], 3)}
+                for s in signals[-100:]
             ]
     except Exception as exc:
         report["status"] = "error"
         report["error"] = str(exc)[:500]
     Path("backtest-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report.get(k) for k in ("status", "data", "signalCount", "results", "sampleWarning", "error")}, ensure_ascii=False))
-    if report["status"] in ("error", "unavailable"):
+    if report["status"] == "error":
         raise SystemExit(1)
 
 
