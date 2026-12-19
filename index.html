@@ -245,8 +245,11 @@ function formatTime(value){const d=new Date(value);return Number.isNaN(d.getTime
 async function getLiveGoldPrice(){
  if(manualPrice)return;
  $('refresh').disabled=true;setStatus('در حال دریافت قیمت جهانی…');
+ let timeoutId=null;
  try{
-  const response=await fetch(API,{cache:'no-store',headers:{'Accept':'application/json'}});
+  const controller=new AbortController();
+  timeoutId=setTimeout(()=>controller.abort(),12000);
+  const response=await fetch(API,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const data=await response.json();
   const price=Number(data.price);
@@ -260,9 +263,10 @@ async function getLiveGoldPrice(){
   if(stamp&&(!Number.isFinite(age)||age>120000))setStatus('داده دریافتی قدیمی است؛ پیش از استفاده دوباره بررسی کن.','warn');
   else setStatus('قیمت دریافت شد · منبع: Gold-API · نماد XAU','ok');
  }catch(err){
-  setStatus(lastLivePrice?'اتصال ناموفق؛ آخرین قیمت نمایش داده می‌شود و ممکن است قدیمی باشد.':'دریافت قیمت ناموفق بود؛ اتصال اینترنت را بررسی کن.','bad');
+  const detail=err&&err.name==='AbortError'?'مهلت اتصال ۱۲ ثانیه‌ای تمام شد':(err&&err.message?err.message:'خطای ناشناخته');
+  setStatus((lastLivePrice?'اتصال ناموفق؛ آخرین قیمت نمایش داده می‌شود و ممکن است قدیمی باشد.':'دریافت قیمت ناموفق بود.')+' ('+detail+')','bad');
  }
- finally{$('refresh').disabled=false}
+ finally{if(timeoutId!==null)clearTimeout(timeoutId);$('refresh').disabled=false}
 }
 $('refresh').addEventListener('click',getLiveGoldPrice);
 $('apply').addEventListener('click',()=>{
