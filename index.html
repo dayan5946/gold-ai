@@ -181,7 +181,10 @@ async function runTechnicalAnalysis(){
    .map(b=>({time:Date.parse(b.openTime),open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close)}))
    .filter(b=>Number.isFinite(b.time)).sort((a,b)=>a.time-b.time);
   if(bars.length<60)throw new Error('تعداد کندل بسته‌شده کافی نیست؛ تعداد دریافت‌شده: '+bars.length);
-  const closes=bars.map(b=>b.close),last=bars.length-1;
+  const last=bars.length-1;
+  const candleAge=Date.now()-(bars[last].time+15*60*1000);
+  if(!Number.isFinite(candleAge)||candleAge>30*60*1000)throw new Error('آخرین کندل بیش از ۳۰ دقیقه قدیمی است؛ برای جلوگیری از سیگنال روی داده کهنه، تحلیل متوقف شد.');
+  const closes=bars.map(b=>b.close);
   const e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes);
   const values=[e20[last],e50[last],rsi[last],atr[last],macd.line[last],macd.signal[last]];
   if(values.some(v=>!Number.isFinite(v)))throw new Error('برای محاسبه اندیکاتورها داده کافی یا معتبر وجود ندارد');
@@ -208,8 +211,10 @@ async function runTechnicalAnalysis(){
   if(tickResponse&&tickResponse.ok){
    const tick=await tickResponse.json();
    if(Number.isFinite(Number(tick.mid)))tickInfo+=' · قیمت میانی: '+fmt(Number(tick.mid));
-   if(tick.stale||Number(tick.quoteAgeSeconds)>300)tickInfo+=' · هشدار: مظنه زنده قدیمی است';
+   const tickAge=tick.timestamp?Date.now()-Date.parse(tick.timestamp):Infinity;
+   if(!Number.isFinite(tickAge)||tickAge>180000)tickInfo+=' · هشدار: زمان آخرین مظنه قدیمی یا نامشخص است';
    else tickInfo+=' · مظنه زنده به‌روز است';
+   if(tick.source)tickInfo+=' · تامین‌کننده: '+tick.source;
   }else tickInfo+=' · مظنه لحظه‌ای در دسترس نبود';
   $('analysisStatus').textContent=tickInfo+'. داده از فید CFD/MT5 است؛ با قیمت و اسپرد بروکر خودت تطبیق بده.';
  }catch(error){
