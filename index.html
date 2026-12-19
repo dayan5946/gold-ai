@@ -39,7 +39,7 @@
 <main class="wrap">
 <header class="top">
  <div class="brand"><div class="logo">Au</div><div><h1>GOLD AI</h1><p>داشبورد تحلیلگر طلای جهانی</p></div></div>
- <span class="pill">XAUUSD · تحلیل چندتایم‌فریمی</span>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">XAUUSD · تحلیل چندتایم‌فریمی</span><a class="pill link" href="./bitcoin.html">₿ تحلیل بیت‌کوین</a></div>
 </header>
 <section class="grid">
  <article class="card price-card">
@@ -97,8 +97,7 @@
    <div class="metric"><b id="m15Trend">—</b><span>جهت M15 · تأیید</span></div>
    <div class="metric"><b id="h1Trend">—</b><span>جهت H1 · روند اصلی</span></div>
    <div class="metric"><b id="mtfStatus">—</b><span>هم‌جهتی تایم‌فریم‌ها</span></div>
-  </div>
-  </div>
+  </div>  </div>
   <div class="analysis-grid" style="margin-top:10px">
    <div class="metric"><b id="buyerM5">—</b><span>قدرت خریدار M5</span></div>
    <div class="metric"><b id="sellerM5">—</b><span>قدرت فروشنده M5</span></div>
@@ -497,8 +496,7 @@ async function runTechnicalAnalysis(){
    else mlCheck={enabled:false,reason:'ابتدا شرایط تکنیکال باید نامزد BUY یا SELL بسازد.'};
    $('mlStatus').textContent=mlCheck.enabled?'مدل فعال · آستانه '+Math.round(mlCheck.threshold*100)+'٪':'فقط آزمایشی';
    $('mlBuy').textContent=mlCheck.enabled&&side==='BUY'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
-   $('mlSell').textContent=mlCheck.enabled&&side==='SELL'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
-   $('mlNote').textContent=mlCheck.enabled?'امتیاز خام '+(mlCheck.probability*100).toFixed(1)+'٪ برای '+side+' · '+(mlCheck.passed?'از آستانه عبور کرد':'زیر آستانه است')+' · مدل آموزش‌دیده: '+new Date(mlCheck.trainedAt).toLocaleString('fa-IR'):'فیلتر ML فعال نیست: '+mlCheck.reason;
+   $('mlSell').textContent=mlCheck.enabled&&side==='SELL'?(mlCheck.probability*100).toFixed(1)+'٪':'—';   $('mlNote').textContent=mlCheck.enabled?'امتیاز خام '+(mlCheck.probability*100).toFixed(1)+'٪ برای '+side+' · '+(mlCheck.passed?'از آستانه عبور کرد':'زیر آستانه است')+' · مدل آموزش‌دیده: '+new Date(mlCheck.trainedAt).toLocaleString('fa-IR'):'فیلتر ML فعال نیست: '+mlCheck.reason;
    $('mlUpdated').textContent='آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
    if((side==='BUY'||side==='SELL')&&mlCheck.enabled&&!mlCheck.passed)side='WAIT';
   }catch(mlError){
