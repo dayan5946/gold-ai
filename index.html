@@ -71,6 +71,7 @@
    <div class="metric"><b id="rsiValue">—</b><span>RSI (14)</span></div>
    <div class="metric"><b id="macdValue">—</b><span>MACD (12,26,9)</span></div>
    <div class="metric"><b id="atrValue">—</b><span>ATR (14)</span></div>
+   <div class="metric"><b id="adxValue">—</b><span>ADX H1 (14)</span></div>
   </div>
   <div class="analysis-grid" style="margin-top:10px">
    <div class="metric"><b id="m5Trend">—</b><span>جهت M5 · ورود</span></div>
@@ -85,7 +86,7 @@
    <div class="level"><span>هدف دوم / سوم · 2R / 3R</span><b id="tp23Value">—</b></div>
   </div>
   <p id="analysisStatus" class="analysis-note" aria-live="polite">منبع کندل و مظنه: biquote (فید CFD/MT5، قیمت میانی). قیمت مرجع ممکن است با بروکر شما متفاوت باشد.</p>
-  <p class="analysis-note">قواعد سیگنال: H1 جهت روند، M15 چهار شرط تکنیکال، M5 تأیید مومنتوم؛ حد ضرر با 1.5 برابر ATR در M15. فقط تحلیل می‌کند و سفارش واقعی ثبت نمی‌کند.</p>
+  <p class="analysis-note">قواعد سیگنال: H1 جهت روند و ADX حداقل ۱۸، شکست سقف/کف پنج کندل قبلی M15، چهار شرط تکنیکال M15 و تأیید مومنتوم M5؛ حد ضرر با 1.5 برابر ATR در M15. فقط تحلیل می‌کند و سفارش واقعی ثبت نمی‌کند.</p>
  </article>
 
  <article class="card analysis" id="newsSection">
@@ -226,6 +227,24 @@ function macdSeries(closes){
  for(let i=0;i<line.length;i++){if(line[i]===null)continue;if(prev===null){seed.push(line[i]);if(seed.length===9){prev=seed.reduce((a,b)=>a+b,0)/9;signal[i]=prev;}}else{prev=line[i]*k+prev*(1-k);signal[i]=prev;}}
  return {line,signal};
 }
+
+function adxSeries(bars,period=14){
+ const n=bars.length,out=Array(n).fill(null),tr=Array(n).fill(0),plus=Array(n).fill(0),minus=Array(n).fill(0);
+ for(let i=1;i<n;i++){
+  const up=bars[i].high-bars[i-1].high,down=bars[i-1].low-bars[i].low;
+  plus[i]=up>down&&up>0?up:0;minus[i]=down>up&&down>0?down:0;
+  tr[i]=Math.max(bars[i].high-bars[i].low,Math.abs(bars[i].high-bars[i-1].close),Math.abs(bars[i].low-bars[i-1].close));
+ }
+ let st=tr.slice(1,period+1).reduce((a,b)=>a+b,0),sp=plus.slice(1,period+1).reduce((a,b)=>a+b,0),sm=minus.slice(1,period+1).reduce((a,b)=>a+b,0),dx=[];
+ for(let i=period;i<n;i++){
+  if(i>period){st=st-st/period+tr[i];sp=sp-sp/period+plus[i];sm=sm-sm/period+minus[i];}
+  const p=st?100*sp/st:0,m=st?100*sm/st:0,den=p+m,v=den?100*Math.abs(p-m)/den:0;
+  dx.push(v);
+  if(dx.length===period)out[i]=dx.reduce((a,b)=>a+b,0)/period;
+  else if(dx.length>period&&out[i-1]!==null)out[i]=(out[i-1]*(period-1)+v)/period;
+ }
+ return out;
+}
 function paintSignal(kind,summary){
  const tag=$('signalTag');tag.className='signal-tag '+(kind==='BUY'?'buy':kind==='SELL'?'sell':'wait');
  tag.textContent=kind==='BUY'?'سیگنال BUY':kind==='SELL'?'سیگنال SELL':'WAIT · بدون ورود';
@@ -247,11 +266,12 @@ async function runTechnicalAnalysis(){
    if(bars.length<(i===2?60:55))throw new Error('کندل بسته‌شده کافی در '+specs[i].tf+'؛ تعداد: '+bars.length);
    const last=bars.length-1, age=Date.now()-(bars[last].time+(i===0?5:i===1?15:60)*60*1000);
    if(!Number.isFinite(age)||age>specs[i].age)throw new Error('داده '+specs[i].tf+' قدیمی است؛ برای جلوگیری از سیگنال اشتباه، تحلیل متوقف شد.');
-   const closes=bars.map(b=>b.close),e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes);
+   const closes=bars.map(b=>b.close),e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes),adx=adxSeries(bars);
    if([e20[last],e50[last],rsi[last],atr[last],macd.line[last],macd.signal[last]].some(v=>!Number.isFinite(v)))throw new Error('اندیکاتورهای '+specs[i].tf+' کامل نیستند');
-   return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last]};
+   return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last]};
   });
   const [m5,m15,h1]=series;
+  $('adxValue').textContent=h1.adx.toFixed(1);
   const direction=x=>x.e20>x.e50?'BUY':x.e20<x.e50?'SELL':'FLAT';
   const d5=direction(m5),d15=direction(m15),d1=direction(h1);
   $('m5Trend').textContent=d5==='BUY'?'صعودی':d5==='SELL'?'نزولی':'خنثی';
@@ -261,9 +281,14 @@ async function runTechnicalAnalysis(){
   const sellScore=[m15.e20<m15.e50,m15.close<m15.e20,m15.rsi<=48&&m15.rsi>=30,m15.macd<m15.macdSignal].filter(Boolean).length;
   const m5Buy=m5.close>m5.e20&&m5.macd>m5.macdSignal;
   const m5Sell=m5.close<m5.e20&&m5.macd<m5.macdSignal;
+  const priorM15=m15.bars.slice(Math.max(0,m15.last-5),m15.last);
+  const structureReady=priorM15.length===5;
+  const breakUp=structureReady&&m15.close>Math.max(...priorM15.map(b=>b.high));
+  const breakDown=structureReady&&m15.close<Math.min(...priorM15.map(b=>b.low));
+  const trendStrong=h1.adx>=18;
   let side='WAIT';
-  if(d1==='BUY'&&buyScore===4&&m5Buy)side='BUY';
-  if(d1==='SELL'&&sellScore===4&&m5Sell)side='SELL';
+  if(trendStrong&&breakUp&&d1==='BUY'&&buyScore===4&&m5Buy)side='BUY';
+  if(trendStrong&&breakDown&&d1==='SELL'&&sellScore===4&&m5Sell)side='SELL';
   const aligned=(side==='BUY'&&d5==='BUY'&&d15==='BUY'&&d1==='BUY')||(side==='SELL'&&d5==='SELL'&&d15==='SELL'&&d1==='SELL');
   $('mtfStatus').textContent=aligned?'هماهنگ':'ناهماهنگ';
   $('trendValue').textContent=d15==='BUY'?'صعودی':d15==='SELL'?'نزولی':'خنثی';
@@ -279,7 +304,7 @@ async function runTechnicalAnalysis(){
    paintSignal(side,'تأیید کامل: روند H1 + چهار شرط M15 + مومنتوم M5؛ ورود مرجع از بسته‌شدن M15.');
   }else{
    ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
-   const reason=d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
+   const reason=!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
    paintSignal('WAIT',reason+' فعلاً منتظر بمان.');
   }
   $('analysisStatus').textContent='داده کندل: biquote · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. هر سه بازه از نظر تازگی بررسی شدند. فید CFD/MT5 است و ممکن است با بروکر تو تفاوت داشته باشد.';
