@@ -81,6 +81,29 @@
   <p id="analysisStatus" class="analysis-note" aria-live="polite">منبع کندل و مظنه: biquote (فید CFD/MT5، قیمت میانی). قیمت مرجع ممکن است با بروکر شما متفاوت باشد.</p>
   <p class="analysis-note">قواعد سیگنال: EMA20/50، بسته‌شدن قیمت نسبت به EMA20، RSI و تقاطع MACD؛ حد ضرر با 1.5 برابر ATR. این نسخه فقط تحلیل می‌کند و سفارش واقعی ثبت نمی‌کند.</p>
  </article>
+
+ <article class="card analysis" id="newsSection">
+  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">تحلیل خبری و بنیادی طلا</h2><p class="info">خبرهای خودکار از منابع عمومی و رسمی · همراه با زمان و لینک منبع</p></div><div class="analysis-actions"><span id="newsUpdated" class="eyebrow">در انتظار دریافت خبر</span><button id="refreshNews">به‌روزرسانی خبرها</button></div></div>
+  <div class="two" style="margin-top:14px">
+   <div class="metric"><b id="newsBias">در انتظار داده</b><span>جمع‌بندی اثر خبرهای اخیر بر طلا (قاعده‌محور)</span></div>
+   <div class="metric"><b id="newsCount">—</b><span>خبرهای مرتبط دریافت‌شده</span></div>
+  </div>
+  <p id="newsStatus" class="analysis-note" aria-live="polite">خبرها از RSS دریافت می‌شوند. اگر منبع در دسترس نباشد، خبر قدیمی به‌عنوان خبر تازه نمایش داده نمی‌شود.</p>
+  <div id="newsList" style="display:grid;gap:10px;margin-top:12px"><div class="metric"><span>در حال بارگذاری خبرها…</span></div></div>
+  <p class="analysis-note">برچسب اثر خبر، تخمین ساده بر اساس واژه‌ها و موضوع خبر است؛ ممکن است مفهوم یا لحن متن را کامل تشخیص ندهد. پیش از معامله، متن اصلی و واکنش قیمت را بررسی کن.</p>
+ </article>
+ <article class="card analysis" id="calendarSection">
+  <h2 class="section-title">تقویم اقتصادی آمریکا</h2>
+  <p class="info">رویدادهای مهم مرتبط با دلار و طلا · منطقه زمانی تهران</p>
+  <div class="tradingview-widget-container" style="margin-top:12px;min-height:500px">
+   <div class="tradingview-widget-container__widget"></div>
+   <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-economic-calendar.js" async>
+   {"colorTheme":"dark","isTransparent":true,"width":"100%","height":"500","locale":"en","importanceFilter":"0,1","countryFilter":"US","timezone":"Asia/Tehran"}
+   </script>
+  </div>
+  <p class="analysis-note">زمان رویدادها از ویجت تقویم TradingView می‌آید و ممکن است تغییر کند. برای تصمیم معاملاتی، زمان را با منبع رسمی برگزارکننده تطبیق بده.</p>
+ </article>
+
  <article class="card chart">
   <div class="chart-head"><h2 class="section-title">نمودار زنده XAUUSD</h2><p class="info">نمایش نمودار از ویجت TradingView؛ نماد OANDA:XAUUSD</p></div>
   <iframe title="نمودار زنده طلای جهانی از TradingView" loading="lazy" referrerpolicy="origin" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_xau&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe>
@@ -224,6 +247,56 @@ async function runTechnicalAnalysis(){
 }
 $('analyzeNow').addEventListener('click',runTechnicalAnalysis);
 runTechnicalAnalysis();
+
+
+// --- Automated public RSS news and transparent rule-based gold impact ---
+const NEWS_URL='./news.json';
+function classifyGoldImpact(item){
+ const t=(item.title+' '+(item.description||'')).toLowerCase();
+ const bearish=['hawkish','rate hike','rate hikes','higher rates','stronger dollar','strong dollar','rising yields','inflation rises','hot inflation','inflation accelerates','strong jobs','wage growth','tightening'];
+ const bullish=['dovish','rate cut','rate cuts','lower rates','weaker dollar','weak dollar','falling yields','inflation cools','cooling inflation','safe haven','geopolitical risk','recession fears','weak jobs'];
+ const b=bearish.reduce((n,w)=>n+(t.includes(w)?1:0),0),u=bullish.reduce((n,w)=>n+(t.includes(w)?1:0),0);
+ if(b>u)return {label:'احتمالاً فشار بر طلا',tone:'bad',score:-1};
+ if(u>b)return {label:'احتمالاً حمایت از طلا',tone:'good',score:1};
+ return {label:'اثر نامشخص / خنثی',tone:'warn',score:0};
+}
+function renderNews(items,updatedAt){
+ const list=$('newsList');list.replaceChildren();
+ const fresh=items.filter(x=>x&&x.title&&x.url&&/^https:\/\//i.test(x.url));
+ $('newsCount').textContent=String(fresh.length);
+ if(!fresh.length){list.textContent='فعلاً خبر مرتبطی دریافت نشد. بعداً دوباره تلاش کن.';$('newsBias').textContent='داده کافی نیست';return}
+ let total=0;
+ fresh.forEach(item=>{
+  const impact=classifyGoldImpact(item);total+=impact.score;
+  const card=document.createElement('div');card.className='metric';
+  const head=document.createElement('div');head.style.display='flex';head.style.justifyContent='space-between';head.style.gap='10px';head.style.flexWrap='wrap';
+  const title=document.createElement('a');title.className='link';title.href=item.url;title.target='_blank';title.rel='noopener noreferrer';title.textContent=item.title;
+  const tag=document.createElement('span');tag.className='eyebrow';tag.textContent=impact.label;tag.style.color=impact.tone==='bad'?'var(--red)':impact.tone==='good'?'var(--green)':'var(--gold)';
+  head.append(title,tag);card.append(head);
+  const meta=document.createElement('div');meta.className='eyebrow';meta.style.marginTop='7px';meta.textContent=(item.source||'منبع نامشخص')+' · '+(item.publishedAt?formatTime(item.publishedAt):'زمان انتشار نامشخص');card.append(meta);
+  if(item.description){const desc=document.createElement('p');desc.className='info';desc.style.marginTop='7px';desc.textContent=item.description.slice(0,320);card.append(desc)}
+  list.append(card);
+ });
+ const bias=total>=2?'تمایل خبری مثبت برای طلا':total<=-2?'تمایل خبری منفی برای طلا':'ترکیبی یا بدون جهت قوی';
+ $('newsBias').textContent=bias;
+ $('newsUpdated').textContent='به‌روزرسانی: '+formatTime(updatedAt||Date.now());
+}
+async function loadNews(){
+ const btn=$('refreshNews');btn.disabled=true;$('newsStatus').textContent='در حال دریافت فهرست خبرها…';
+ try{
+  const response=await fetch(NEWS_URL+'?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.items))throw new Error('ساختار فایل خبر معتبر نیست');
+  renderNews(data.items,data.updatedAt);
+  $('newsStatus').textContent='منبع: فایل خبری به‌روزشده خودکار از RSS عمومی. این جمع‌بندی صرفاً غربال اولیه خبرهاست.';
+ }catch(error){
+  $('newsStatus').textContent='دریافت خبر ناموفق بود: '+error.message+' · اگر تازه سایت را منتشر کرده‌ای، چند دقیقه بعد دوباره امتحان کن.';
+  $('newsBias').textContent='خبر در دسترس نیست';$('newsCount').textContent='—';
+ }finally{btn.disabled=false}
+}
+$('refreshNews').addEventListener('click',loadNews);
+loadNews();
 
 getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
