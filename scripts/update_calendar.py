@@ -17,7 +17,7 @@ UTC = dt.timezone.utc
 ET = ZoneInfo("America/New_York")
 NOW = dt.datetime.now(UTC)
 START = NOW - dt.timedelta(days=3)
-END = NOW + dt.timedelta(days=21)
+END = NOW + dt.timedelta(days=45)
 OUT = Path("calendar.json")
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GOLD-AI-EconomicCalendar/1.0)", "Accept": "text/calendar,text/html,application/xhtml+xml"}
 MONTHS = {name: i for i, name in enumerate(("January","February","March","April","May","June","July","August","September","October","November","December"), 1)}
@@ -71,8 +71,7 @@ def decode_ics(value):
     return re.sub(r"\\([,;\\])", r"\1", value).replace("\\n", " ").strip()
 
 def get_bls_events():
-    url = "https://www.bls.gov/schedule/news_release/bls.ics"
-    raw = fetch(url)
+    """Read the BLS monthly HTML schedules; the ICS feed is not consistently parseable."""
     output = []
     important = (
         ("Consumer Price Index", "Inflation / CPI", 3),
@@ -82,29 +81,40 @@ def get_bls_events():
         ("Employment Cost Index", "Wages / Employment Cost", 2),
         ("Productivity and Costs", "Productivity", 2),
     )
-    for item in parse_ics(raw):
-        if "DTSTART" not in item or "SUMMARY" not in item:
-            continue
-        key, raw_date = item["DTSTART"]
-        summary = decode_ics(item["SUMMARY"][1])
-        match = next((x for x in important if x[0].lower() in summary.lower()), None)
-        if not match:
-            continue
-        params = key.split(";")[1:]
-        tz_name = next((p.split("=",1)[1] for p in params if p.startswith("TZID=")), None)
-        try:
-            if raw_date.endswith("Z"):
-                date = dt.datetime.strptime(raw_date, "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
-            elif "T" in raw_date:
-                date = dt.datetime.strptime(raw_date, "%Y%m%dT%H%M%S").replace(tzinfo=ZoneInfo(tz_name) if tz_name else ET).astimezone(UTC)
-            else:
-                day = dt.datetime.strptime(raw_date, "%Y%m%d").date()
-                date = as_utc(dt.datetime.combine(day, dt.time(8,30)))
-            if not in_window(date):
+    month_cursor = dt.date(START.year, START.month, 1)
+    last_month = dt.date(END.year, END.month, 1)
+    while month_cursor <= last_month:
+        year, month = month_cursor.year, month_cursor.month
+        page_url = f"https://www.bls.gov/schedule/{year}/{month:02d}_sched_list.htm"
+        raw = fetch(page_url)
+        parser = TableParser()
+        parser.feed(raw)
+        for row in parser.rows:
+            joined = " | ".join(row)
+            date_match = re.search(rf"\\b({MONTH_PATTERN})\\s+(\\d{{1,2}}),\\s*(\\d{{4}})\\b", joined)
+            time_match = re.search(r"\\b(\\d{{1,2}}):(\\d{{2}})\\s*(AM|PM)\\b", joined, re.I)
+            if not date_match:
                 continue
-            output.append(event_record(date, summary, match[1], match[2], "U.S. Bureau of Labor Statistics", url, "https://www.bls.gov/schedule/"))
-        except (ValueError, KeyError):
-            continue
+            title = next((cell for cell in row if any(x[0].lower() in cell.lower() for x in important)), "")
+            if not title:
+                continue
+            match = next(x for x in important if x[0].lower() in title.lower())
+            try:
+                day_month, day, event_year = MONTHS[date_match.group(1)], int(date_match.group(2)), int(date_match.group(3))
+                if time_match:
+                    hour = int(time_match.group(1)) % 12 + (12 if time_match.group(3).upper() == "PM" else 0)
+                    minute = int(time_match.group(2))
+                else:
+                    hour, minute = 8, 30
+                date = as_utc(dt.datetime(event_year, day_month, day, hour, minute))
+            except ValueError:
+                continue
+            if in_window(date):
+                output.append(event_record(date, title, match[1], match[2], "U.S. Bureau of Labor Statistics", page_url, "https://www.bls.gov/schedule/"))
+        if month == 12:
+            month_cursor = dt.date(year + 1, 1, 1)
+        else:
+            month_cursor = dt.date(year, month + 1, 1)
     return output
 
 class TableParser(HTMLParser):
