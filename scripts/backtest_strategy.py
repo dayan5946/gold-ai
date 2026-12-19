@@ -125,19 +125,56 @@ def macd(values):
     return line, signal
 
 
+
+def adx(bars, period=14):
+    """Wilder ADX; returns None until a full smoothed DX window exists."""
+    n = len(bars)
+    out = [None] * n
+    if n <= period * 2:
+        return out
+    tr, plus_dm, minus_dm = [0.0] * n, [0.0] * n, [0.0] * n
+    for i in range(1, n):
+        up = bars[i]["high"] - bars[i - 1]["high"]
+        down = bars[i - 1]["low"] - bars[i]["low"]
+        plus_dm[i] = up if up > down and up > 0 else 0.0
+        minus_dm[i] = down if down > up and down > 0 else 0.0
+        tr[i] = max(bars[i]["high"] - bars[i]["low"],
+                    abs(bars[i]["high"] - bars[i - 1]["close"]),
+                    abs(bars[i]["low"] - bars[i - 1]["close"]))
+    smooth_tr = sum(tr[1:period + 1])
+    smooth_plus = sum(plus_dm[1:period + 1])
+    smooth_minus = sum(minus_dm[1:period + 1])
+    dx_values = []
+    for i in range(period, n):
+        if i > period:
+            smooth_tr = smooth_tr - smooth_tr / period + tr[i]
+            smooth_plus = smooth_plus - smooth_plus / period + plus_dm[i]
+            smooth_minus = smooth_minus - smooth_minus / period + minus_dm[i]
+        pdi = 100 * smooth_plus / smooth_tr if smooth_tr else 0.0
+        mdi = 100 * smooth_minus / smooth_tr if smooth_tr else 0.0
+        denom = pdi + mdi
+        dx = 100 * abs(pdi - mdi) / denom if denom else 0.0
+        dx_values.append(dx)
+        if len(dx_values) == period:
+            out[i] = sum(dx_values) / period
+        elif len(dx_values) > period and out[i - 1] is not None:
+            out[i] = (out[i - 1] * (period - 1) + dx) / period
+    return out
+
 def enrich(bars):
     closes = [bar["close"] for bar in bars]
     e20, e50 = ema(closes, 20), ema(closes, 50)
     rsi_values, atr_values = rsi(closes), atr(bars)
     macd_line, macd_signal = macd(closes)
+    adx_values = adx(bars)
     for i, bar in enumerate(bars):
         bar.update(e20=e20[i], e50=e50[i], rsi=rsi_values[i], atr=atr_values[i],
-                   macd=macd_line[i], macd_signal=macd_signal[i])
+                   macd=macd_line[i], macd_signal=macd_signal[i], adx=adx_values[i])
     return bars
 
 
 def ready(bar):
-    return all(bar.get(k) is not None for k in ("e20", "e50", "rsi", "atr", "macd", "macd_signal"))
+    return all(bar.get(k) is not None for k in ("e20", "e50", "rsi", "atr", "macd", "macd_signal", "adx"))
 
 
 def direction(bar):
@@ -149,7 +186,7 @@ def build_signals(m5, m15, h1):
     h1_closes = [b["close_time"] for b in h1]
     m5_opens = [b["time"] for b in m5]
     signals = []
-    skipped = {"no_aligned_bars": 0, "no_next_entry_bar": 0}
+    skipped = {"no_aligned_bars": 0, "range_filter": 0, "no_structure_break": 0, "no_next_entry_bar": 0}
     for bar15 in m15:
         signal_time = bar15["close_time"]
         i5 = bisect.bisect_right(m5_closes, signal_time) - 1
@@ -165,9 +202,21 @@ def build_signals(m5, m15, h1):
                           30 <= bar15["rsi"] <= 48, bar15["macd"] < bar15["macd_signal"]))
         buy_m5 = b5["close"] > b5["e20"] and b5["macd"] > b5["macd_signal"]
         sell_m5 = b5["close"] < b5["e20"] and b5["macd"] < b5["macd_signal"]
-        side = "BUY" if trend == "BUY" and buy_score == 4 and buy_m5 else (
-            "SELL" if trend == "SELL" and sell_score == 4 and sell_m5 else None)
+        # Avoid sideways H1 regimes: ADX(14) must show at least modest trend strength.
+        if b1["adx"] < 18:
+            skipped["range_filter"] += 1
+            continue
+        # Require a confirmed M15 close beyond the prior five completed M15 candle extremes.
+        lookback = m15[max(0, bisect.bisect_left([x["time"] for x in m15], bar15["time"]) - 5):bisect.bisect_left([x["time"] for x in m15], bar15["time"])]
+        if len(lookback) < 5:
+            continue
+        broke_up = bar15["close"] > max(x["high"] for x in lookback)
+        broke_down = bar15["close"] < min(x["low"] for x in lookback)
+        side = "BUY" if trend == "BUY" and buy_score == 4 and buy_m5 and broke_up else (
+            "SELL" if trend == "SELL" and sell_score == 4 and sell_m5 and broke_down else None)
         if not side:
+            if (trend == "BUY" and buy_score == 4 and buy_m5) or (trend == "SELL" and sell_score == 4 and sell_m5):
+                skipped["no_structure_break"] += 1
             continue
         entry_index = bisect.bisect_left(m5_opens, signal_time)
         if entry_index >= len(m5) or m5[entry_index]["time"] - signal_time > 5 * 60_000:
@@ -255,6 +304,7 @@ def main():
             "Entry is the next M5 candle open after the confirmed M15 close; no future candle is used for the signal.",
             "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
             "Commission, swap and additional slippage are excluded. Dukascopy feed is not the user's IC Markets feed.",
+            "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
             "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters."
         ]
     }
