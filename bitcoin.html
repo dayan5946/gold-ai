@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="تحلیل چندتایم‌فریمی بیت‌کوین BTCUSDT">
+<title>GOLD AI | تحلیلگر بیت‌کوین</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263a54;--text:#eef4fc;--muted:#9aadc4;--gold:#e8bd62;--green:#4bd39a;--red:#ff7777;--blue:#79b8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1b3450 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}.wrap{max-width:1080px;margin:auto;padding:22px 16px 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f3d58c,#b7802c);display:grid;place-items:center;color:#182234;font-size:23px;font-weight:bold}.brand h1{font-size:19px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill,.btn{border:1px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--muted);font-size:12px;text-decoration:none;background:var(--panel2)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:linear-gradient(145deg,var(--panel),#0e1929);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}.wide{grid-column:1/-1}.eyebrow,.muted{color:var(--muted);font-size:12px}.price{font-size:clamp(34px,7vw,54px);font-weight:800;color:var(--gold);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}.status{font-size:12px;color:var(--green);margin-top:5px}.bad{color:var(--red)}.warn{color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:11px;font:inherit;font-size:13px;cursor:pointer}button.primary{background:var(--gold);color:#182234;border-color:var(--gold);font-weight:bold}button:disabled{opacity:.55}.section-title{font-size:16px;margin:0 0 10px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.metric,.level{background:#0b1727;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}.metric b,.level b{display:block;font-size:14px;direction:ltr;text-align:right;overflow-wrap:anywhere}.metric span,.level span{display:block;color:var(--muted);font-size:11px}.signal{display:inline-block;border-radius:30px;padding:7px 14px;background:#3a3424;color:#f0ca78;font-size:13px;font-weight:bold}.signal.buy{background:#123d32;color:#65e0ae}.signal.sell{background:#48252b;color:#ff9292}.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.chart iframe{width:100%;height:440px;border:0;border-radius:12px;background:#0b1220}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:18px}.link{color:var(--blue)}@media(max-width:680px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.chart iframe{height:390px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">₿</div><div><h1>GOLD AI · BTC</h1><p>تحلیلگر چندتایم‌فریمی بیت‌کوین</p></div></div>
+ <div class="actions"><a class="pill" href="./index.html">بازگشت به تحلیل طلا</a><span class="pill">BTCUSDT · بازار ۲۴ ساعته</span></div>
+</header>
+<section class="grid">
+ <article class="card wide">
+  <div class="eyebrow">قیمت لحظه‌ای بیت‌کوین · Binance Spot</div>
+  <div class="price" id="price">در حال دریافت…</div>
+  <div class="status" id="priceStatus" aria-live="polite">در حال اتصال به منبع قیمت…</div>
+  <div class="actions" style="margin-top:12px"><button class="primary" id="refreshPrice">به‌روزرسانی قیمت</button><button id="analyze">اجرای تحلیل M5 / M15 / H1</button></div>
+  <p class="muted" id="priceTime">منبع: Binance public market data · قیمت Spot ممکن است با قیمت CFD یا صرافی دیگر متفاوت باشد.</p>
+ </article>
+ <article class="card wide">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2 class="section-title">جمع‌بندی تحلیل تکنیکال BTCUSDT</h2><p class="muted">M5 برای مومنتوم · M15 برای تأیید · H1 برای روند اصلی · فقط کندل بسته‌شده</p></div><span class="eyebrow" id="updated">هنوز تحلیل انجام نشده</span></div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><span id="signal" class="signal">WAIT · در انتظار داده</span><span class="muted" id="summary">برای دریافت کندل‌های واقعی، تحلیل را اجرا کن.</span></div>
+  <div class="metrics">
+   <div class="metric"><b id="trend">—</b><span>روند EMA20 / EMA50 · M15</span></div>
+   <div class="metric"><b id="rsi">—</b><span>RSI (14) · M15</span></div>
+   <div class="metric"><b id="macd">—</b><span>MACD · M15</span></div>
+   <div class="metric"><b id="atr">—</b><span>ATR (14) · M15</span></div>
+   <div class="metric"><b id="adx">—</b><span>ADX (14) · H1</span></div>
+   <div class="metric"><b id="m5">—</b><span>جهت M5</span></div>
+   <div class="metric"><b id="m15">—</b><span>جهت M15</span></div>
+   <div class="metric"><b id="h1">—</b><span>جهت H1</span></div>
+  </div>
+  <div class="levels">
+   <div class="level"><span>ورود مرجع</span><b id="entry">—</b></div><div class="level"><span>حد ضرر</span><b id="sl">—</b></div><div class="level"><span>هدف اول · 1R</span><b id="tp1">—</b></div><div class="level"><span>هدف دوم / سوم</span><b id="tp23">—</b></div>
+  </div>
+  <p class="muted" id="details" aria-live="polite">هنوز کندلی دریافت نشده است.</p>
+ </article>
+ <article class="card">
+  <h2 class="section-title">ساختار بازار و سطوح</h2>
+  <div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+   <div class="metric"><b id="support">—</b><span>حمایت نزدیک · M15</span></div>
+   <div class="metric"><b id="resistance">—</b><span>مقاومت نزدیک · M15</span></div>
+   <div class="metric"><b id="structure">—</b><span>ساختار سوئینگ</span></div>
+   <div class="metric"><b id="volume">—</b><span>حجم نسبی آخرین کندل</span></div>
+  </div>
+  <p class="muted" id="scenario">سناریوها پس از دریافت کندل‌ها محاسبه می‌شوند.</p>
+ </article>
+ <article class="card">
+  <h2 class="section-title">محدودیت‌ها و منبع داده</h2>
+  <p class="muted">کندل‌ها و قیمت از API عمومی Binance Spot دریافت می‌شوند؛ این فید، قیمت IC Markets یا قرارداد CFD نیست. اگر دسترسی منطقه‌ای یا محدودیت API وجود داشته باشد، تحلیل متوقف می‌شود و داده ساختگی جایگزین نخواهد شد.</p>
+  <p class="muted">قدرت خریدار/فروشنده از OHLC و حجم کندل تخمین زده می‌شود و Order Flow واقعی یا دفتر سفارش نیست. پیشنهادهای ورود، حد ضرر و هدف صرفاً محاسباتی‌اند و بدون بک‌تست مستقل، مجوز معامله واقعی محسوب نمی‌شوند.</p>
+ </article>
+ <article class="card chart wide">
+  <h2 class="section-title">نمودار زنده BTCUSDT · TradingView</h2>
+  <p class="muted">نماد BINANCE:BTCUSDT · نمودار شاخصی است؛ پیش از معامله قیمت و اسپرد محل اجرای خودت را بررسی کن.</p>
+  <iframe title="نمودار بیت‌کوین BTCUSDT از TradingView" loading="lazy" referrerpolicy="origin" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe>
+ </article>
+</section>
+<footer class="foot">GOLD AI · ابزار تحلیل و آموزش؛ نه تضمین سود و نه اجرای خودکار سفارش.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const API='https://api.binance.com/api/v3';
+let livePrice=null, busy=false;
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+function ema(a,p){const out=Array(a.length).fill(null),k=2/(p+1);let seed=[],prev=null;for(let i=0;i<a.length;i++){if(!Number.isFinite(a[i]))continue;if(prev===null){seed.push(a[i]);if(seed.length===p){prev=seed.reduce((x,y)=>x+y,0)/p;out[i]=prev;}}else{prev=a[i]*k+prev*(1-k);out[i]=prev;}}return out}
+function rsi(a,p=14){const o=Array(a.length).fill(null);if(a.length<=p)return o;let g=0,l=0;for(let i=1;i<=p;i++){const d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=p;l/=p;o[p]=l===0?100:100-100/(1+g/l);for(let i=p+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;o[i]=l===0?100:100-100/(1+g/l)}return o}
+function atr(b,p=14){const tr=b.map((x,i)=>{const prev=i?b[i-1].close:x.open;return Math.max(x.high-x.low,Math.abs(x.high-prev),Math.abs(x.low-prev))}),o=Array(b.length).fill(null);if(b.length<=p)return o;let v=tr.slice(1,p+1).reduce((x,y)=>x+y,0)/p;o[p]=v;for(let i=p+1;i<b.length;i++){v=(v*(p-1)+tr[i])/p;o[i]=v}return o}
+function macd(a){const e12=ema(a,12),e26=ema(a,26),line=a.map((_,i)=>e12[i]!==null&&e26[i]!==null?e12[i]-e26[i]:null),sig=Array(a.length).fill(null);let seed=[],prev=null,k=0.2;for(let i=0;i<line.length;i++){if(line[i]===null)continue;if(prev===null){seed.push(line[i]);if(seed.length===9){prev=seed.reduce((x,y)=>x+y,0)/9;sig[i]=prev}}else{prev=line[i]*k+prev*(1-k);sig[i]=prev}}return {line,sig}}
+function adx(b,p=14){const n=b.length,tr=Array(n).fill(0),plus=Array(n).fill(0),minus=Array(n).fill(0),out=Array(n).fill(null);for(let i=1;i<n;i++){const up=b[i].high-b[i-1].high,dn=b[i-1].low-b[i].low;plus[i]=up>dn&&up>0?up:0;minus[i]=dn>up&&dn>0?dn:0;tr[i]=Math.max(b[i].high-b[i].low,Math.abs(b[i].high-b[i-1].close),Math.abs(b[i].low-b[i-1].close))}let st=tr.slice(1,p+1).reduce((x,y)=>x+y,0),sp=plus.slice(1,p+1).reduce((x,y)=>x+y,0),sm=minus.slice(1,p+1).reduce((x,y)=>x+y,0),dx=[];for(let i=p;i<n;i++){if(i>p){st+=tr[i]-st/p;sp+=plus[i]-sp/p;sm+=minus[i]-sm/p}const a=st?100*sp/st:0,z=st?100*sm/st:0,v=a+z?100*Math.abs(a-z)/(a+z):0;dx.push(v);if(dx.length===p)out[i]=dx.reduce((x,y)=>x+y,0)/p;else if(dx.length>p&&out[i-1]!==null)out[i]=(out[i-1]*(p-1)+v)/p}return out}
+function direction(x){return x.e20>x.e50?'BUY':x.e20<x.e50?'SELL':'FLAT'}
+function setWait(msg){$('signal').className='signal';$('signal').textContent='WAIT · بدون ورود';$('summary').textContent=msg;['entry','sl','tp1','tp23'].forEach(id=>$(id).textContent='—')}
+async function getPrice(){const b=$('refreshPrice');b.disabled=true;try{const r=await fetch(API+'/ticker/price?symbol=BTCUSDT',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json(),p=Number(d.price);if(!Number.isFinite(p)||p<=0)throw Error('قیمت نامعتبر');livePrice=p;$('price').textContent=fmt(p);$('priceStatus').textContent='قیمت زنده دریافت شد · Binance Spot';$('priceStatus').className='status';$('priceTime').textContent='آخرین دریافت: '+new Date().toLocaleString('fa-IR',{hour12:false})+' · منبع: Binance';}catch(e){$('priceStatus').textContent='دریافت قیمت ناموفق: '+e.message+' · قیمت قبلی ممکن است قدیمی باشد.';$('priceStatus').className='status bad'}finally{b.disabled=false}}
+async function loadBars(interval,limit){const r=await fetch(API+'/klines?symbol=BTCUSDT&interval='+interval+'&limit='+limit,{cache:'no-store'});if(!r.ok)throw Error('دریافت کندل '+interval+' ناموفق بود (HTTP '+r.status+')');const raw=await r.json();if(!Array.isArray(raw)||raw.length<60)throw Error('داده کافی برای '+interval+' وجود ندارد');const now=Date.now();return raw.slice(0,-1).map(x=>({time:Number(x[0]),open:Number(x[1]),high:Number(x[2]),low:Number(x[3]),close:Number(x[4]),volume:Number(x[5]),closeTime:Number(x[6])})).filter(x=>[x.open,x.high,x.low,x.close,x.volume].every(Number.isFinite)&&x.closeTime<now)}
+function calc(b){const c=b.map(x=>x.close),e20=ema(c,20),e50=ema(c,50),rr=rsi(c),aa=atr(b),mm=macd(c),dd=adx(b),i=b.length-1;const vals=[e20[i],e50[i],rr[i],aa[i],mm.line[i],mm.sig[i]];if(vals.some(x=>!Number.isFinite(x)))throw Error('اندیکاتورهای محاسبه‌شده کامل نیستند');return {bars:b,last:i,close:c[i],e20:e20[i],e50:e50[i],rsi:rr[i],atr:aa[i],macd:mm.line[i],macdSignal:mm.sig[i],adx:dd[i]}}
+async function runAnalysis(){if(busy)return;busy=true;$('analyze').disabled=true;$('details').textContent='در حال دریافت کندل‌های بسته‌شده M5، M15 و H1 از Binance…';setWait('در حال بررسی هم‌جهتی تایم‌فریم‌ها…');try{const [a,b,c]=await Promise.all([loadBars('5m',250),loadBars('15m',220),loadBars('1h',180)]);const [m5,m15,h1]=[calc(a),calc(b),calc(c)];const age5=Date.now()-m5.bars[m5.last].closeTime,age15=Date.now()-m15.bars[m15.last].closeTime,age1=Date.now()-h1.bars[h1.last].closeTime;if(age5>15*60e3||age15>35*60e3||age1>130*60e3)throw Error('آخرین کندل بسته‌شده بیش از حد قدیمی است؛ سیگنال صادر نشد.');const d5=direction(m5),d15=direction(m15),d1=direction(h1),buyScore=[m15.e20>m15.e50,m15.close>m15.e20,m15.rsi>=52&&m15.rsi<=70,m15.macd>m15.macdSignal].filter(Boolean).length,sellScore=[m15.e20<m15.e50,m15.close<m15.e20,m15.rsi<=48&&m15.rsi>=30,m15.macd<m15.macdSignal].filter(Boolean).length,prior=m15.bars.slice(-6,-1),breakUp=prior.length===5&&m15.close>Math.max(...prior.map(x=>x.high)),breakDown=prior.length===5&&m15.close<Math.min(...prior.map(x=>x.low)),trendStrong=Number.isFinite(h1.adx)&&h1.adx>=18;const volBase=m15.bars.slice(-21,-1).map(x=>x.volume),avgVol=volBase.reduce((x,y)=>x+y,0)/Math.max(1,volBase.length),last=m15.bars[m15.last],volRatio=avgVol?last.volume/avgVol:NaN;let side='WAIT';if(trendStrong&&d1==='BUY'&&d15==='BUY'&&d5==='BUY'&&buyScore===4&&breakUp)side='BUY';if(trendStrong&&d1==='SELL'&&d15==='SELL'&&d5==='SELL'&&sellScore===4&&breakDown)side='SELL';$('trend').textContent=d15==='BUY'?'صعودی':d15==='SELL'?'نزولی':'خنثی';$('rsi').textContent=m15.rsi.toFixed(1);$('macd').textContent=m15.macd>m15.macdSignal?'مثبت':'منفی';$('atr').textContent=fmt(m15.atr);$('adx').textContent=Number.isFinite(h1.adx)?h1.adx.toFixed(1):'—';$('m5').textContent=d5;$('m15').textContent=d15;$('h1').textContent=d1;$('updated').textContent='آخرین کندل M15: '+new Date(last.time).toLocaleString('fa-IR',{hour12:false});const risk=m15.atr*1.5,entry=m15.close,sign=side==='BUY'?1:-1;if(side!=='WAIT'){$('entry').textContent=fmt(entry);$('sl').textContent=fmt(entry-sign*risk);$('tp1').textContent=fmt(entry+sign*risk);$('tp23').textContent=fmt(entry+sign*risk*2)+' / '+fmt(entry+sign*risk*3);$('signal').className='signal '+(side==='BUY'?'buy':'sell');$('signal').textContent='نامزد '+side;$('summary').textContent='هم‌جهتی سه تایم‌فریم و شکست پنج کندل قبلی دیده شد؛ پیش از معامله، قیمت صرافی/بروکر خودت را تطبیق بده.'}else{const why=!trendStrong?'ADX در H1 کمتر از ۱۸ است؛ قدرت روند کافی نیست.':d1!==d15||d15!==d5?'تایم‌فریم‌ها هم‌جهت نیستند.':d1==='BUY'&&!breakUp?'شکست سقف پنج کندل بسته‌شده M15 تأیید نشده.':d1==='SELL'&&!breakDown?'شکست کف پنج کندل بسته‌شده M15 تأیید نشده.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':'اجماع کافی نیست.';setWait(why)}const highs=m15.bars.slice(-41,-1),support=Math.min(...highs.map(x=>x.low)),resistance=Math.max(...highs.map(x=>x.high)),piv=[];for(let i=Math.max(2,m15.last-60);i<=m15.last-2;i++){const x=m15.bars[i];if(x.high>m15.bars[i-1].high&&x.high>m15.bars[i-2].high&&x.high>m15.bars[i+1].high&&x.high>m15.bars[i+2].high)piv.push({t:'R',p:x.high});if(x.low<m15.bars[i-1].low&&x.low<m15.bars[i-2].low&&x.low<m15.bars[i+1].low&&x.low<m15.bars[i+2].low)piv.push({t:'S',p:x.low})}const s=piv.filter(x=>x.t==='S'&&x.p<entry).sort((x,y)=>y.p-x.p)[0],r=piv.filter(x=>x.t==='R'&&x.p>entry).sort((x,y)=>x.p-y.p)[0];$('support').textContent=s?fmt(s.p):fmt(support)+' · کف ۳۰ کندل';$('resistance').textContent=r?fmt(r.p):fmt(resistance)+' · سقف ۳۰ کندل';const hh=piv.filter(x=>x.t==='R').slice(-2),ll=piv.filter(x=>x.t==='S').slice(-2);$('structure').textContent=hh.length===2&&ll.length===2&&hh[1].p>hh[0].p&&ll[1].p>ll[0].p?'HH / HL صعودی':hh.length===2&&ll.length===2&&hh[1].p<hh[0].p&&ll[1].p<ll[0].p?'LH / LL نزولی':'ترکیبی / خنثی';$('volume').textContent=Number.isFinite(volRatio)?volRatio.toFixed(2)+'× میانگین':'—';$('scenario').textContent='سناریوی صعودی: شکست و تثبیت بالای مقاومت '+(r?fmt(r.p):fmt(resistance))+'؛ سناریوی نزولی: شکست حمایت '+(s?fmt(s.p):fmt(support))+' با بسته‌شدن کندل. این سطوح از داده اخیر محاسبه شده‌اند.';$('details').textContent='منبع: Binance Spot · کندل بسته‌شده M5: '+a.length+'، M15: '+b.length+'، H1: '+c.length+' · حجم نسبی صرفاً حجم گزارش‌شده صرافی است و حجم کل بازار نیست. زمان تحلیل: '+new Date().toLocaleString('fa-IR',{hour12:false})+'.'}catch(e){setWait('تحلیل کامل نشد؛ تا دریافت داده معتبر وارد معامله نشو.');$('details').textContent='خطا: '+e.message;['trend','rsi','macd','atr','adx','m5','m15','h1','support','resistance','structure','volume'].forEach(id=>$(id).textContent='—')}finally{busy=false;$('analyze').disabled=false}}
+$('refreshPrice').addEventListener('click',getPrice);$('analyze').addEventListener('click',runAnalysis);getPrice();runAnalysis();setInterval(getPrice,15000);setInterval(()=>{if(!busy)runAnalysis()},60000);
+</script>
+</body></html>
