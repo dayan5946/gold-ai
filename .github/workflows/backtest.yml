@@ -38,15 +38,26 @@ jobs:
           done
       - name: Run bid/ask-aware multi-timeframe backtest
         run: python scripts/backtest_strategy.py
-      - name: Commit report
+      - name: Commit report safely without overwriting concurrent main changes
         run: |
+          cp backtest-report.json /tmp/gold-ai-backtest-report.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add backtest-report.json
-          if git diff --cached --quiet; then
-            echo "No report changes"
-          else
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/gold-ai-backtest-report.json backtest-report.json
+            git add backtest-report.json
+            if git diff --cached --quiet; then
+              echo "No report changes"
+              exit 0
+            fi
             git commit -m "Update GOLD AI strategy backtest report"
-            git pull --rebase origin main
-            git push
-          fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main update; retrying from latest main (attempt $attempt)"
+            sleep 2
+          done
+          echo "Could not publish backtest report after 3 attempts"
+          exit 1
