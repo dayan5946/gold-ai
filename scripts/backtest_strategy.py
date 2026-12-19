@@ -372,7 +372,7 @@ def build_style_signals(m5, m15, h1):
 def backtest_strategy_family(name, signals, m5, split_time):
     holdout_signals = [s for s in signals if s["entry_time"] >= split_time]
     report = {"strategy": name, "signalCount": len(signals), "all": {}, "holdout": {},
-              "bySide": {}, "executionCostScenarios": []}
+              "bySide": {}, "executionCostScenarios": [], "results": []}
     for target_r in (1, 2, 3):
         full = simulate(signals, m5, target_r)
         holdout = simulate(holdout_signals, m5, target_r)
