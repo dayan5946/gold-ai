@@ -294,11 +294,15 @@ async function validateSignalWithBacktest(side){
  if(!all||!holdout)throw new Error('گزارش هزینه واقعی و آزمون مستقل برای '+side+' ناقص است؛ سیگنال مسدود شد.');
  if(!Number.isFinite(all.trades_closed)||all.trades_closed<40||!Number.isFinite(holdout.trades_closed)||holdout.trades_closed<20)
   throw new Error('تعداد معاملات مستقل '+side+' برای تأیید کافی نیست؛ سیگنال مسدود شد.');
- const passed=stats=>Number.isFinite(stats.net_R_after_cost)&&stats.net_R_after_cost>0&&
+ // Hard quality target: at least 55% wins AFTER modeled spread and extra slippage,
+ // plus positive expectancy and PF > 1.05 in both full history and untouched holdout.
+ // This is a gate, not a promise that the strategy can achieve the target.
+ const passed=stats=>Number.isFinite(stats.win_rate_percent)&&stats.win_rate_percent>=55&&
+  Number.isFinite(stats.net_R_after_cost)&&stats.net_R_after_cost>0&&
   Number.isFinite(stats.profit_factor_after_cost)&&stats.profit_factor_after_cost>1.05&&
   Number.isFinite(stats.average_net_R_per_trade)&&stats.average_net_R_per_trade>0;
  if(!passed(all)||!passed(holdout))
-  throw new Error('عملکرد '+side+' پس از لحاظ لغزش ۰٫۱۰ دلاری در کل دوره و آزمون مستقل مثبت نیست؛ سیگنال مسدود شد.');
+  throw new Error('هدف کیفیت هنوز تأیید نشده: حداقل ۵۵٪ برد پس از هزینه‌ها، سود خالص مثبت و Profit Factor بالاتر از ۱٫۰۵ باید هم در کل داده‌ها و هم در آزمون مستقل برقرار باشد؛ سیگنال '+side+' مسدود شد.');
  return {allowed:true,stats:holdout,generatedAt:report.generatedAt,slippageStress:0.10};
 }
 async function runTechnicalAnalysis(){
