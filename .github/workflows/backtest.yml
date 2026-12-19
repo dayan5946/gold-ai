@@ -36,18 +36,26 @@ jobs:
               npx --yes dukascopy-node@1.52.0 -i xauusd -from "$FROM" -to "$TO" -t "$TF" -p "$SIDE" -f csv -dir ./data -fn "xauusd-$TF-$SIDE" --retries 3 --batch-size 5 --batch-pause 1000
             done
           done
+      - name: Install machine-learning dependencies
+        run: python -m pip install --disable-pip-version-check numpy scikit-learn
       - name: Run bid/ask-aware multi-timeframe backtest
         run: python scripts/backtest_strategy.py
-      - name: Commit report safely without overwriting concurrent main changes
+      - name: Train and walk-forward evaluate the ML filter
+        run: python scripts/train_ml_model.py
+      - name: Commit reports and model safely without overwriting concurrent main changes
         run: |
           cp backtest-report.json /tmp/gold-ai-backtest-report.json
+          cp ml-report.json /tmp/gold-ai-ml-report.json
+          cp ml-model.json /tmp/gold-ai-ml-model.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/gold-ai-backtest-report.json backtest-report.json
-            git add backtest-report.json
+            cp /tmp/gold-ai-ml-report.json ml-report.json
+            cp /tmp/gold-ai-ml-model.json ml-model.json
+            git add backtest-report.json ml-report.json ml-model.json
             if git diff --cached --quiet; then
               echo "No report changes"
               exit 0
