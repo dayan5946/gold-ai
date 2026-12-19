@@ -80,6 +80,7 @@ $('analyze').addEventListener('click', () => {
   let verdict='فعلاً صبر', cls='gold', why='جهت روند و ساختار ورود هم‌جهت و تأییدشده نیستند.';
   const bullish = trend==='up' && (structure==='bull'||structure==='chochUp');
   const bearish = trend==='down' && (structure==='bear'||structure==='chochDown');
+  <p id="liveStatus" class="note">در انتظار دریافت قیمت زنده طلا...</p>
   if (bullish) { verdict='سناریوی BUY برای بررسی'; cls='green'; why='روند H1 و ساختار M15 هم‌جهت صعودی‌اند؛ قبل از ورود، پولبک، نقدینگی و نسبت سود به زیان را دستی تأیید کن.'; }
   if (bearish) { verdict='سناریوی SELL برای بررسی'; cls='red'; why='روند H1 و ساختار M15 هم‌جهت نزولی‌اند؛ قبل از ورود، پولبک، نقدینگی و نسبت سود به زیان را دستی تأیید کن.'; }
   const riskCash=balance*risk/100;
