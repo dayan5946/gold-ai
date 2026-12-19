@@ -373,7 +373,7 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
    if(!Number.isFinite(age)||age>specs[i].age)throw new Error('داده '+specs[i].tf+' قدیمی است؛ برای جلوگیری از سیگنال اشتباه، تحلیل متوقف شد.');
    const closes=bars.map(b=>b.close),e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes),adx=adxSeries(bars);
    if([e20[last],e50[last],rsi[last],atr[last],macd.line[last],macd.signal[last]].some(v=>!Number.isFinite(v)))throw new Error('اندیکاتورهای '+specs[i].tf+' کامل نیستند');
-   return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last]};
+   return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last],e20Series:e20,e50Series:e50,rsiSeries:rsi,atrSeries:atr,macdSeries:macd.line,macdSignalSeries:macd.signal,adxSeries:adx,intervalMinutes:[5,15,60][i]};
   });
   const [m5,m15,h1]=series;
   const candlePressure=(bars,endIndex,window=3)=>{
@@ -424,9 +424,18 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
   $('atrValue').textContent=fmt(m15.atr);
   const lastBar=m15.bars[m15.last];
   $('analysisUpdated').textContent='آخرین کندل M15: '+new Date(lastBar.time).toLocaleString('fa-IR',{hour12:false});
+  const mlAsOf=m15.bars[m15.last].time+15*60*1000;
+  const mlAligned=(source)=>{
+   let at=-1;
+   for(let j=0;j<source.bars.length;j++)if(source.bars[j].time+source.intervalMinutes*60000<=mlAsOf)at=j;else break;
+   if(at<0)throw new Error('کندل هم‌زمان برای ورودی ML وجود ندارد');
+   return {bars:source.bars,last:at,close:source.bars[at].close,e20:source.e20Series[at],e50:source.e50Series[at],rsi:source.rsiSeries[at],atr:source.atrSeries[at],macd:source.macdSeries[at],macdSignal:source.macdSignalSeries[at],adx:source.adxSeries[at]};
+  };
+  const mlM5=mlAligned(m5),mlM15=mlAligned(m15),mlH1=mlAligned(h1);
+  const mlPressure5=candlePressure(mlM5.bars,mlM5.last),mlPressure15=candlePressure(mlM15.bars,mlM15.last),mlPressure1=candlePressure(mlH1.bars,mlH1.last);
   let mlCheck=null;
   try{
-   if(side==='BUY'||side==='SELL')mlCheck=await evaluateMlSignal(side,m5,m15,h1,pressure5,pressure15,pressure1);
+   if(side==='BUY'||side==='SELL')mlCheck=await evaluateMlSignal(side,mlM5,mlM15,mlH1,mlPressure5,mlPressure15,mlPressure1);
    else mlCheck={enabled:false,reason:'ابتدا شرایط تکنیکال باید نامزد BUY یا SELL بسازد.'};
    $('mlStatus').textContent=mlCheck.enabled?'مدل فعال · آستانه '+Math.round(mlCheck.threshold*100)+'٪':'فقط آزمایشی';
    $('mlBuy').textContent=mlCheck.enabled&&side==='BUY'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
