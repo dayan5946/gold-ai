@@ -125,7 +125,7 @@ def build_dataset():
 def fit_model(X, y):
     scaler = StandardScaler()
     scaled = scaler.fit_transform(X)
-    model = LogisticRegression(C=0.15, max_iter=1000, class_weight="balanced", random_state=42)
+    model = LogisticRegression(C=0.15, max_iter=1000, random_state=42)
     model.fit(scaled, y)
     return scaler, model
 
