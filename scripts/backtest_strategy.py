@@ -267,6 +267,142 @@ def build_signals(m5, m15, h1):
     return signals, skipped
 
 
+
+def build_entry_signal(side, bar15, entry_bar, entry_index, signal_time, risk, h1_bar, strategy):
+    if not risk or risk <= 0:
+        return None
+    return {
+        "time": signal_time, "entry_time": entry_bar["time"], "entry_index": entry_index,
+        "side": side, "entry": entry_bar["ask_open"] if side == "BUY" else entry_bar["bid_open"],
+        "risk": risk, "sl": (entry_bar["ask_open"] if side == "BUY" else entry_bar["bid_open"]) - risk if side == "BUY" else (entry_bar["bid_open"] if side == "SELL" else 0) + risk,
+        "strategy": strategy, "m15_atr": bar15["atr"], "h1_adx": h1_bar["adx"],
+    }
+
+
+def bollinger(values, index, period=20, deviations=2.0):
+    if index + 1 < period:
+        return None, None, None
+    window = values[index - period + 1:index + 1]
+    mean = sum(window) / period
+    variance = sum((x - mean) ** 2 for x in window) / period
+    width = deviations * variance ** 0.5
+    return mean, mean + width, mean - width
+
+
+def build_style_signals(m5, m15, h1):
+    """Independent, causal strategy candidates. No macro strategy is fabricated without historical macro data."""
+    m5_closes = [b["close_time"] for b in m5]
+    h1_closes = [b["close_time"] for b in h1]
+    m5_opens = [b["time"] for b in m5]
+    closes15 = [b["close"] for b in m15]
+    outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": []}
+    skipped = {key: 0 for key in outputs}
+    for i15, bar15 in enumerate(m15):
+        signal_time = bar15["close_time"]
+        i5 = bisect.bisect_right(m5_closes, signal_time) - 1
+        i1 = bisect.bisect_right(h1_closes, signal_time) - 1
+        if i5 < 0 or i1 < 0 or not ready(bar15) or not ready(m5[i5]) or not ready(h1[i1]):
+            continue
+        b5, b1 = m5[i5], h1[i1]
+        entry_index = bisect.bisect_left(m5_opens, signal_time)
+        if entry_index >= len(m5) or m5[entry_index]["time"] - signal_time > 5 * 60_000:
+            continue
+        entry_bar = m5[entry_index]
+        pressure_buy, pressure_sell = candle_pressure(m15, i15)
+        prior = m15[max(0, i15 - 20):i15]
+        if len(prior) < 20:
+            continue
+        prior_high = max(x["high"] for x in prior)
+        prior_low = min(x["low"] for x in prior)
+        prev = m15[i15 - 1] if i15 else None
+        side = None
+        risk = bar15["atr"] * 1.5
+
+        # Trend following: H1 trend + ADX, M15 pullback/reclaim of EMA20 and momentum confirmation.
+        if prev and b1["adx"] >= 20 and direction(b1) != "FLAT":
+            if (direction(b1) == "BUY" and bar15["close"] > bar15["e20"] and prev["close"] <= prev["e20"]
+                    and bar15["macd"] > bar15["macd_signal"] and 50 <= bar15["rsi"] <= 68 and pressure_buy >= 52):
+                side = "BUY"
+            elif (direction(b1) == "SELL" and bar15["close"] < bar15["e20"] and prev["close"] >= prev["e20"]
+                    and bar15["macd"] < bar15["macd_signal"] and 32 <= bar15["rsi"] <= 50 and pressure_sell >= 52):
+                side = "SELL"
+            if side:
+                row = build_entry_signal(side, bar15, entry_bar, entry_index, signal_time, risk, b1, "trend_following")
+                if row: outputs["trend_following"].append(row)
+        else:
+            skipped["trend_following"] += 1
+
+        # Liquidity sweep: take prior 20-bar high/low, close back inside, confirm candle pressure.
+        side = None
+        if bar15["low"] < prior_low and bar15["close"] > prior_low and pressure_buy >= 55:
+            side = "BUY"
+        elif bar15["high"] > prior_high and bar15["close"] < prior_high and pressure_sell >= 55:
+            side = "SELL"
+        if side:
+            row = build_entry_signal(side, bar15, entry_bar, entry_index, signal_time, bar15["atr"] * 1.25, b1, "liquidity_sweep")
+            if row: outputs["liquidity_sweep"].append(row)
+
+        # Mean reversion: only in low-ADX regime, outer Bollinger band + RSI extreme + close back inside.
+        mean, upper, lower = bollinger(closes15, i15)
+        side = None
+        if mean is not None and b1["adx"] < 18:
+            if bar15["low"] < lower and bar15["close"] > lower and bar15["rsi"] <= 35:
+                side = "BUY"
+            elif bar15["high"] > upper and bar15["close"] < upper and bar15["rsi"] >= 65:
+                side = "SELL"
+        if side:
+            row = build_entry_signal(side, bar15, entry_bar, entry_index, signal_time, bar15["atr"] * 1.25, b1, "mean_reversion")
+            if row: outputs["mean_reversion"].append(row)
+
+        # Quant/regime model: volatility-normalized trend breakout, not an ML model.
+        side = None
+        gap_atr = abs(b1["e20"] - b1["e50"]) / b1["atr"] if b1["atr"] else 0
+        if b1["adx"] >= 25 and gap_atr >= 0.5:
+            if direction(b1) == "BUY" and bar15["close"] > prior_high and bar15["macd"] > bar15["macd_signal"] and pressure_buy >= 55:
+                side = "BUY"
+            elif direction(b1) == "SELL" and bar15["close"] < prior_low and bar15["macd"] < bar15["macd_signal"] and pressure_sell >= 55:
+                side = "SELL"
+        if side:
+            row = build_entry_signal(side, bar15, entry_bar, entry_index, signal_time, bar15["atr"] * 1.5, b1, "quant_regime")
+            if row: outputs["quant_regime"].append(row)
+
+    return outputs, skipped
+
+
+def backtest_strategy_family(name, signals, m5, split_time):
+    holdout_signals = [s for s in signals if s["entry_time"] >= split_time]
+    report = {"strategy": name, "signalCount": len(signals), "all": {}, "holdout": {},
+              "bySide": {}, "executionCostScenarios": []}
+    for target_r in (1, 2, 3):
+        full = simulate(signals, m5, target_r)
+        holdout = simulate(holdout_signals, m5, target_r)
+        by_side = {}
+        for side in ("BUY", "SELL"):
+            by_side[side] = {
+                "all": summarize([x for x in full if x["side"] == side], f"{side} all"),
+                "holdout": summarize([x for x in holdout if x["side"] == side], f"{side} holdout"),
+            }
+        costs = []
+        for slip in (0.00, 0.05, 0.10, 0.20):
+            costs.append({
+                "extra_slippage_per_side_usd_per_oz": slip,
+                "all": summarize_net_cost(full, "all", slip),
+                "holdout": summarize_net_cost(holdout, "holdout", slip),
+                "bySide": {
+                    side: {
+                        "all": summarize_net_cost([x for x in full if x["side"] == side], f"{side} all", slip),
+                        "holdout": summarize_net_cost([x for x in holdout if x["side"] == side], f"{side} holdout", slip),
+                    } for side in ("BUY", "SELL")
+                }
+            })
+        report["results"].append({
+            "target": f"{target_r}R", "all": summarize(full, "all"),
+            "holdout": summarize(holdout, "holdout"), "bySide": by_side,
+            "executionCostScenarios": costs,
+        })
+    return report
+
+
 def simulate(signals, m5, target_r):
     results = []
     next_available_time = -1
@@ -365,7 +501,7 @@ def iso(ms):
 def main():
     report = {
         "generatedAt": NOW.isoformat(), "symbol": "XAUUSD", "source": "Dukascopy bid/ask historical candles",
-        "lookbackDays": LOOKBACK_DAYS, "status": "error", "results": [],
+        "lookbackDays": LOOKBACK_DAYS, "status": "error", "results": [], "strategy_results": [],
         "notes": [
             "Signals use bid/ask midpoint OHLC, with the same EMA/RSI/MACD/ATR rules as the GOLD AI dashboard.",
             "BUY opens at ask and closes at bid; SELL opens at bid and closes at ask.",
@@ -374,7 +510,10 @@ def main():
             "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user's IC Markets feed.",
             "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
             "The final 30% of the chronological signal period is reported separately as a holdout sample; it is not used to tune parameters.",
-            "Descriptive diagnostics group completed trades by H1 ADX strength, H1 EMA-gap/ATR, M15 RSI and coarse UTC time blocks. Groups under 20 trades are flagged as small and must not be treated as reliable optimization evidence."
+            "Four separate historical strategy families are tested: trend following, OHLC-based liquidity sweep proxy, mean reversion and a volatility-normalized quant/regime rule. These are candidate rule sets, not representations of actual institutional order flow or proprietary fund strategies.",
+            "Macro/news trading is intentionally not backtested: the repository lacks timestamped historical actual-vs-consensus releases, and replaying current RSS would introduce look-ahead bias.",
+            "The final 30% chronological period is held out and reported separately. No parameters are tuned against that holdout.",
+            "OHLC candle pressure is only a price-action proxy, not true order flow, volume delta, or order-book data."
         ]
     }
     try:
@@ -396,26 +535,41 @@ def main():
                 f"Historical data coverage is only {coverage_days} days; "
                 f"expected at least {LOOKBACK_DAYS - 10} days for a {LOOKBACK_DAYS}-day test."
             )
-        signals, skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"])
-        report["signalCount"] = len(signals)
+        baseline_signals, skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"])
+        style_signals, style_skipped = build_style_signals(datasets["m5"], datasets["m15"], datasets["h1"])
+        report["signalCount"] = len(baseline_signals)
         report["skipped"] = skipped
-        if not signals:
+        report["strategySignalCounts"] = {"baseline_composite": len(baseline_signals),
+                                           **{key: len(value) for key, value in style_signals.items()}}
+        report["strategySkipped"] = style_skipped
+        if not baseline_signals and not any(style_signals.values()):
             report["status"] = "no_signals"
         else:
             split_time = datasets["m15"][int(len(datasets["m15"]) * 0.70)]["close_time"]
             report["holdoutStart"] = iso(split_time)
+            report["macro_strategy"] = {
+                "status": "not_backtested",
+                "reason": "No timestamped historical macro surprises/consensus dataset is available in this repository. Current RSS headlines cannot be replayed historically without look-ahead bias.",
+                "required_data": ["release timestamp", "actual", "consensus forecast", "previous", "revision", "source"]
+            }
+            families = {"baseline_composite": baseline_signals, **style_signals}
+            report["strategy_results"] = []
+            for name, candidates in families.items():
+                family = backtest_strategy_family(name, candidates, datasets["m5"], split_time)
+                family["sample_warning"] = "Fewer than 30 closed trades in all or holdout means weak evidence; do not optimize from this sample." if family["signalCount"] < 30 else None
+                report["strategy_results"].append(family)
+            # Preserve the original baseline results for the live signal safety gate.
+            base = backtest_strategy_family("baseline_composite", baseline_signals, datasets["m5"], split_time)
             report["results"] = []
             for target_r in (1, 2, 3):
-                full = simulate(signals, datasets["m5"], target_r)
-                holdout_signals = [s for s in signals if s["entry_time"] >= split_time]
+                full = simulate(baseline_signals, datasets["m5"], target_r)
+                holdout_signals = [sig for sig in baseline_signals if sig["entry_time"] >= split_time]
                 holdout = simulate(holdout_signals, datasets["m5"], target_r)
                 by_side = {}
                 for side in ("BUY", "SELL"):
-                    side_full = [x for x in full if x["side"] == side]
-                    side_holdout = [x for x in holdout if x["side"] == side]
                     by_side[side] = {
-                        "all": summarize(side_full, f"{side} all available history"),
-                        "holdout": summarize(side_holdout, f"{side} last 30% chronological holdout")
+                        "all": summarize([x for x in full if x["side"] == side], f"{side} all available history"),
+                        "holdout": summarize([x for x in holdout if x["side"] == side], f"{side} last 30% chronological holdout")
                     }
                 slippage_scenarios = []
                 for slip_per_side in (0.00, 0.05, 0.10, 0.20):
@@ -443,20 +597,18 @@ def main():
                         "utc_time_block": diagnostic_breakdown(side_rows, "utc_time_block")
                     }
                 report["results"].append({
-                    "target": f"{target_r}R",
-                    "diagnostics": regime_diagnostics,
+                    "target": f"{target_r}R", "diagnostics": regime_diagnostics,
                     "all": summarize(full, "all available history"),
                     "holdout": summarize(holdout, "last 30% chronological holdout"),
-                    "bySide": by_side,
-                    "executionCostScenarios": slippage_scenarios
+                    "bySide": by_side, "executionCostScenarios": slippage_scenarios
                 })
-            report["status"] = "complete" if len(signals) >= 100 else "small_sample"
-            if len(signals) < 100:
-                report["sampleWarning"] = "Fewer than 100 signals in this test window: treat win rate and expectancy as preliminary, not statistically reliable."
+            report["status"] = "complete" if len(baseline_signals) >= 100 else "small_sample"
+            if len(baseline_signals) < 100:
+                report["sampleWarning"] = "Fewer than 100 baseline signals: preliminary results only."
             report["recentSignals"] = [
-                {"time": iso(s["time"]), "entryTime": iso(s["entry_time"]), "side": s["side"],
-                 "entry": round(s["entry"], 3), "sl": round(s["sl"], 3), "risk": round(s["risk"], 3)}
-                for s in signals[-100:]
+                {"time": iso(sig["time"]), "entryTime": iso(sig["entry_time"]), "side": sig["side"],
+                 "entry": round(sig["entry"], 3), "sl": round(sig["sl"], 3), "risk": round(sig["risk"], 3)}
+                for sig in baseline_signals[-100:]
             ]
     except Exception as exc:
         report["status"] = "error"
