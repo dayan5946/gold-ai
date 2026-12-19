@@ -85,7 +85,7 @@
    <div class="level"><span>هدف اول · 1R</span><b id="tp1Value">—</b></div>
    <div class="level"><span>هدف دوم / سوم · 2R / 3R</span><b id="tp23Value">—</b></div>
   </div>
-  <p id="analysisStatus" class="analysis-note" aria-live="polite">منبع کندل و مظنه: biquote (فید CFD/MT5، قیمت میانی). قیمت مرجع ممکن است با بروکر شما متفاوت باشد.</p>
+  <p id="analysisStatus" class="analysis-note" aria-live="polite">منبع کندل تحلیل: biquote (فید CFD مستقل). این داده با نمودار ICMARKETS در TradingView یکی نیست و ممکن است با قیمت اجرای MT5 تفاوت داشته باشد.</p>
   <p class="analysis-note">قواعد سیگنال: H1 جهت روند و ADX حداقل ۱۸، شکست سقف/کف پنج کندل قبلی M15، چهار شرط تکنیکال M15 و تأیید مومنتوم M5؛ حد ضرر با 1.5 برابر ATR در M15. فقط تحلیل می‌کند و سفارش واقعی ثبت نمی‌کند.</p>
  </article>
 
@@ -131,7 +131,7 @@
    </div>
   </div>
   <p class="analysis-note">Forecast و Previous فقط در صورت ارائه منبع نمایش داده می‌شوند؛ مقدار خالی به معنی «داده موجود نیست» است. داده‌های Actual پس از انتشار ممکن است با تأخیر به‌روزرسانی شوند. منطقه زمانی و زمان انتشار را با منبع رسمی تطبیق بده. تقویم به‌تنهایی سیگنال خرید یا فروش نیست.</p>
- </article
+ </article>
 
  <article class="card analysis" id="backtestSection">
   <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">کارنامه واقعی استراتژی GOLD AI</h2><p class="info">آزمون تاریخی M5 / M15 / H1 · مقایسه اهداف 1R، 2R و 3R</p></div><div class="analysis-actions"><span id="backtestUpdated" class="eyebrow">در انتظار گزارش</span><button id="refreshBacktest">به‌روزرسانی گزارش</button></div></div>
@@ -144,11 +144,11 @@
    <div class="metric"><span>هنوز گزارشی منتشر نشده است.</span></div>
   </div>
   <p class="analysis-note">نتایج گذشته تضمین‌کننده آینده نیستند. داده Dukascopy ممکن است با فید IC Markets متفاوت باشد؛ کمیسیون، سوآپ و لغزش اضافی نیز در گزارش لحاظ نشده‌اند. برای قضاوت، نتیجه Holdout را جدا از کل داده‌ها بررسی کن.</p>
- </article>>
+ </article>
 
  <article class="card chart">
-  <div class="chart-head"><h2 class="section-title">نمودار زنده XAUUSD</h2><p class="info">نمایش نمودار از ویجت TradingView؛ نماد OANDA:XAUUSD</p></div>
-  <iframe title="نمودار زنده طلای جهانی از TradingView" loading="lazy" referrerpolicy="origin" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_xau&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe>
+  <div class="chart-head"><h2 class="section-title">نمودار زنده XAUUSD</h2><p class="info">نمودار TradingView با نماد ICMARKETS:XAUUSD · قیمت نمایشی و شاخصی است، نه تضمین قیمت اجرای سفارش</p></div>
+  <iframe title="نمودار زنده طلای جهانی از TradingView" loading="lazy" referrerpolicy="origin" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_xau&symbol=ICMARKETS%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe>
  </article>
 </section>
 <footer class="foot">اطلاعات این داشبورد جهت اطلاع‌رسانی و تحلیل است، نه تضمین قیمت قابل معامله یا توصیه سرمایه‌گذاری.</footer>
@@ -307,7 +307,7 @@ async function runTechnicalAnalysis(){
    const reason=!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
    paintSignal('WAIT',reason+' فعلاً منتظر بمان.');
   }
-  $('analysisStatus').textContent='داده کندل: biquote · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. هر سه بازه از نظر تازگی بررسی شدند. فید CFD/MT5 است و ممکن است با بروکر تو تفاوت داشته باشد.';
+  $('analysisStatus').textContent='داده کندل: biquote · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. هر سه بازه از نظر تازگی بررسی شدند. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.';
  }catch(error){
   resetMtf();
   ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
