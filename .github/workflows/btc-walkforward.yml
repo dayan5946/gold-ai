@@ -1,0 +1,26 @@
+name: BTC strategy optimization and out-of-sample validation
+on:
+  push:
+    paths:
+      - ".github/workflows/btc-walkforward.yml"
+      - "scripts/btc_walkforward.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - name: Optimize on first 60%, validate on untouched final 40%
+        run: python scripts/btc_walkforward.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: btc-walkforward-validation
+          path: btc-walkforward-result.json
+          retention-days: 30
