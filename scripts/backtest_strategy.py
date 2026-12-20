@@ -9,11 +9,20 @@ import bisect
 import csv
 import datetime as dt
 import json
+import os
 from pathlib import Path
 
 UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
 LOOKBACK_DAYS = 180
+try:
+    COMMISSION_USD_PER_LOT_ROUND_TURN = float(os.environ.get("XAUUSD_COMMISSION_USD_PER_LOT_ROUND_TURN", "0") or 0)
+    CONTRACT_SIZE_OZ = float(os.environ.get("XAUUSD_CONTRACT_SIZE_OZ", "100") or 100)
+except ValueError as exc:
+    raise SystemExit(f"Invalid commission configuration: {exc}")
+if COMMISSION_USD_PER_LOT_ROUND_TURN < 0 or CONTRACT_SIZE_OZ <= 0:
+    raise SystemExit("Commission must be >= 0 and contract size must be > 0")
+COMMISSION_PER_ROUND_TURN_USD_PER_OZ = COMMISSION_USD_PER_LOT_ROUND_TURN / CONTRACT_SIZE_OZ
 DATA_DIR = Path("data")
 INTERVALS = {"m1": 1, "m5": 5, "m15": 15, "h1": 60}
 
@@ -862,7 +871,7 @@ def summarize_net_cost(rows, label, slippage_per_side):
     Bid/ask spread is already represented in execution prices; commission and swap are separate.
     """
     closed = sorted((x for x in rows if x["outcome"] != "UNRESOLVED"), key=lambda x: x["exit_time"])
-    net_r = [x["r_multiple"] - (2 * slippage_per_side / x["risk"]) for x in closed]
+    net_r = [x["r_multiple"] - ((2 * slippage_per_side + COMMISSION_PER_ROUND_TURN_USD_PER_OZ) / x["risk"]) for x in closed]
     positive = [value for value in net_r if value > 0]
     negative = [value for value in net_r if value <= 0]
     count = len(net_r)
@@ -877,7 +886,10 @@ def summarize_net_cost(rows, label, slippage_per_side):
         "average_net_R_per_trade": round(total / count, 3) if count else None,
         "profit_factor_after_cost": round(sum(positive) / abs(sum(negative)), 3) if negative and sum(negative) else None,
         "extra_slippage_per_side_usd_per_oz": slippage_per_side,
-        "commission_included": False,
+        "commission_included": COMMISSION_USD_PER_LOT_ROUND_TURN > 0,
+        "commission_usd_per_lot_round_turn": COMMISSION_USD_PER_LOT_ROUND_TURN,
+        "contract_size_oz": CONTRACT_SIZE_OZ,
+        "commission_round_turn_usd_per_oz": COMMISSION_PER_ROUND_TURN_USD_PER_OZ,
         "max_drawdown_R": path_metrics(net_r)[0] if count else None,
         "longest_losing_streak": path_metrics(net_r)[1] if count else None,
         **holding_metrics(closed),
@@ -890,14 +902,18 @@ def iso(ms):
 def main():
     report = {
         "generatedAt": NOW.isoformat(), "symbol": "XAUUSD", "source": "Dukascopy bid/ask historical candles",
-        "execution_validation": "research_only", "execution_broker": None, "commission_included": False,
+        "execution_validation": "research_only", "execution_broker": None,
+        "commission_included": COMMISSION_USD_PER_LOT_ROUND_TURN > 0,
+        "commission_usd_per_lot_round_turn": COMMISSION_USD_PER_LOT_ROUND_TURN,
+        "contract_size_oz": CONTRACT_SIZE_OZ,
+        "commission_round_turn_usd_per_oz": COMMISSION_PER_ROUND_TURN_USD_PER_OZ,
         "lookbackDays": LOOKBACK_DAYS, "status": "error", "results": [], "strategy_results": [],
         "notes": [
             "Signals use bid/ask midpoint OHLC, with the same EMA/RSI/MACD/ATR rules as the GOLD AI dashboard.",
             "BUY opens at ask and closes at bid; SELL opens at bid and closes at ask.",
             "Entry is the next M5 candle open after the confirmed M15 close; no future candle is used for the signal.",
             "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
-            "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user IC Markets feed; this report is research-only and cannot authorize live signals.",
+            "Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately. Optional round-turn commission is converted from USD/lot to USD/oz using configured contract size. Swap is excluded. Dukascopy is not the user IC Markets feed; this report remains research-only and cannot authorize live signals.",
             "Data-quality audit reports duplicate/invalid rows, bid/ask timestamp mismatches, and large timestamp discontinuities. Weekend and market-closure gaps are expected and are not automatically treated as missing trading bars.",
             "Risk diagnostics include realized R-equity maximum drawdown, longest losing streak, and average/median holding duration. They are trade-sequence diagnostics, not portfolio-level sizing or margin simulations.",
             "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
