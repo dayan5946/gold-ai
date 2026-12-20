@@ -566,12 +566,13 @@ async function runTechnicalAnalysis(){
    const bars=[...byTime.values()].sort((a,b)=>a.time-b.time);
    if(bars.length<(i===2?60:55))throw new Error('کندل بسته‌شده معتبر کافی در '+specs[i].tf+'؛ تعداد: '+bars.length);
    const last=bars.length-1, age=Date.now()-(bars[last].time+(i===0?5:i===1?15:60)*60*1000);
-   if(!Number.isFinite(age)||age>specs[i].age)throw new Error('داده '+specs[i].tf+' قدیمی است؛ برای جلوگیری از سیگنال اشتباه، تحلیل متوقف شد.');
+   if(!Number.isFinite(age)||age< -60000)throw new Error('زمان آخرین کندل '+specs[i].tf+' معتبر نیست.');
    const closes=bars.map(b=>b.close),e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes),adx=adxSeries(bars);const supertrend=supertrendSeries(bars,10,3);
    if([e20[last],e50[last],rsi[last],atr[last],macd.line[last],macd.signal[last],adx[last],supertrend.direction[last],supertrend.line[last]].some(v=>!Number.isFinite(v)))throw new Error('اندیکاتورهای '+specs[i].tf+' کامل نیستند');
-   return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last],e20Series:e20,e50Series:e50,rsiSeries:rsi,atrSeries:atr,macdSeries:macd.line,macdSignalSeries:macd.signal,adxSeries:adx,supertrendDirection:supertrend.direction[last],supertrendLine:supertrend.line[last],supertrendDirectionSeries:supertrend.direction,supertrendLineSeries:supertrend.line,intervalMinutes:[5,15,60][i]};
+   return {bars,last,ageMs:age,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last],e20Series:e20,e50Series:e50,rsiSeries:rsi,atrSeries:atr,macdSeries:macd.line,macdSignalSeries:macd.signal,adxSeries:adx,supertrendDirection:supertrend.direction[last],supertrendLine:supertrend.line[last],supertrendDirectionSeries:supertrend.direction,supertrendLineSeries:supertrend.line,intervalMinutes:[5,15,60][i]};
   });
   const [rawM5,rawM15,rawH1]=series;
+  const dataFresh=series.every((x,i)=>Number.isFinite(x.ageMs)&&x.ageMs<=specs[i].age);
   const commonAsOf=rawM15.bars[rawM15.last].time+15*60000;
   const alignSeries=(source)=>{
    let idx=-1;for(let j=0;j<source.bars.length;j++){if(source.bars[j].time+source.intervalMinutes*60000<=commonAsOf)idx=j;else break;}
@@ -624,8 +625,8 @@ async function runTechnicalAnalysis(){
   const breakDown=structureReady&&m15.close<Math.min(...priorM15.map(b=>b.low));
   const trendStrong=h1.adx>=18;
   let side='WAIT';
-  if(trendStrong&&breakUp&&d1==='BUY'&&buyScore===4&&m5Buy)side='BUY';
-  if(trendStrong&&breakDown&&d1==='SELL'&&sellScore===4&&m5Sell)side='SELL';
+  if(dataFresh&&trendStrong&&breakUp&&d1==='BUY'&&buyScore===4&&m5Buy)side='BUY';
+  if(dataFresh&&trendStrong&&breakDown&&d1==='SELL'&&sellScore===4&&m5Sell)side='SELL';
   const aligned=(side==='BUY'&&d5==='BUY'&&d15==='BUY'&&d1==='BUY')||(side==='SELL'&&d5==='SELL'&&d15==='SELL'&&d1==='SELL');
   $('mtfStatus').textContent=aligned?'هماهنگ':'ناهماهنگ';
   $('trendValue').textContent=d15==='BUY'?'صعودی':d15==='SELL'?'نزولی':'خنثی';
@@ -669,10 +670,10 @@ async function runTechnicalAnalysis(){
    paintSignal(side,'تأیید تکنیکال + آزمون تاریخی '+side+'؛ Holdout: '+backtestCheck.stats.trades_closed+' معامله، برد '+backtestCheck.stats.win_rate_percent+'٪، PF پس از هزینه '+backtestCheck.stats.profit_factor_after_cost+'، خالص '+backtestCheck.stats.net_R_after_cost+'R و میانگین '+backtestCheck.stats.average_net_R_per_trade+'R. این تأیید تضمین سود نیست.');
   }else{
    ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
-   const reason=!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
+   const reason=!dataFresh?'کندل‌ها قدیمی‌اند؛ اعداد اندیکاتورها از آخرین کندل معتبر نمایش داده می‌شوند، اما تا تازه‌شدن هر سه تایم‌فریم سیگنال صادر نمی‌شود.':!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
    paintSignal('WAIT',reason+' '+(side==='WAIT'&&backtestCheck===null?'فیلتر بک‌تست نیز اجازه صدور سیگنال نداده یا سیگنال تکنیکال کامل نشده است.':'')+' فعلاً منتظر بمان.');
   }
-  $('analysisStatus').textContent='داده کندل: biquote · زمان‌بندی هم‌تراز بر مبنای بسته‌شدن M15 · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. فشار تخمینی قیمت از سه کندل اخیر (نه حجم واقعی): M5 خریدار '+pressure5.buyer+'% / فروشنده '+pressure5.seller+'%؛ M15 خریدار '+pressure15.buyer+'% / فروشنده '+pressure15.seller+'%؛ H1 خریدار '+pressure1.buyer+'% / فروشنده '+pressure1.seller+'%. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.'+(backtestBlockReason?' · سیگنال مسدود شد: '+backtestBlockReason:'');
+  $('analysisStatus').textContent='داده کندل: biquote · '+(dataFresh?'تازه':'قدیمی؛ فقط نمایش اندیکاتورها، بدون سیگنال')+' · آخرین داده‌ها: M5 '+Math.round(rawM5.ageMs/60000)+' دقیقه / M15 '+Math.round(rawM15.ageMs/60000)+' دقیقه / H1 '+Math.round(rawH1.ageMs/60000)+' دقیقه قبل · زمان‌بندی هم‌تراز بر مبنای بسته‌شدن M15 · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. فشار تخمینی قیمت از سه کندل اخیر (نه حجم واقعی): M5 خریدار '+pressure5.buyer+'% / فروشنده '+pressure5.seller+'%؛ M15 خریدار '+pressure15.buyer+'% / فروشنده '+pressure15.seller+'%؛ H1 خریدار '+pressure1.buyer+'% / فروشنده '+pressure1.seller+'%. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.'+(backtestBlockReason?' · سیگنال مسدود شد: '+backtestBlockReason:'');
  }catch(error){
   resetMtf();
   ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
