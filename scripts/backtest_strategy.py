@@ -131,6 +131,35 @@ def atr(bars, period=14):
     return out
 
 
+def supertrend(bars, period=10, multiplier=3.0):
+    """Causal Supertrend(10,3) direction and trailing line from closed OHLC bars."""
+    atr_values = atr(bars, period)
+    line, direction_values = [None] * len(bars), [None] * len(bars)
+    upper = lower = None
+    trend = 1
+    for i, bar in enumerate(bars):
+        value = atr_values[i]
+        if value is None:
+            continue
+        midpoint = (bar["high"] + bar["low"]) / 2
+        basic_upper = midpoint + multiplier * value
+        basic_lower = midpoint - multiplier * value
+        if upper is None or lower is None:
+            upper, lower, trend = basic_upper, basic_lower, 1
+        else:
+            previous_upper, previous_lower = upper, lower
+            previous_close = bars[i - 1]["close"]
+            upper = basic_upper if basic_upper < previous_upper or previous_close > previous_upper else previous_upper
+            lower = basic_lower if basic_lower > previous_lower or previous_close < previous_lower else previous_lower
+            if trend == -1 and bar["close"] > upper:
+                trend = 1
+            elif trend == 1 and bar["close"] < lower:
+                trend = -1
+        direction_values[i] = trend
+        line[i] = lower if trend == 1 else upper
+    return line, direction_values
+
+
 def macd(values):
     fast, slow = ema(values, 12), ema(values, 26)
     line = [fast[i] - slow[i] if fast[i] is not None and slow[i] is not None else None for i in range(len(values))]
@@ -192,9 +221,10 @@ def enrich(bars):
     rsi_values, atr_values = rsi(closes), atr(bars)
     macd_line, macd_signal = macd(closes)
     adx_values = adx(bars)
+    supertrend_line, supertrend_direction = supertrend(bars, 10, 3.0)
     for i, bar in enumerate(bars):
         bar.update(e20=e20[i], e50=e50[i], rsi=rsi_values[i], atr=atr_values[i],
-                   macd=macd_line[i], macd_signal=macd_signal[i], adx=adx_values[i])
+                   macd=macd_line[i], macd_signal=macd_signal[i], adx=adx_values[i],\n                   supertrend=supertrend_line[i], supertrend_direction=supertrend_direction[i])
     return bars
 
 
@@ -345,9 +375,9 @@ def build_style_signals(m5, m15, h1):
     h1_closes = [b["close_time"] for b in h1]
     m5_opens = [b["time"] for b in m5]
     closes15 = [b["close"] for b in m15]
-    outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": [], "confluence_score_60": [], "confluence_score_75": [], "breakout_pullback": []}
+    outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": [], "confluence_score_60": [], "confluence_score_75": [], "breakout_pullback": [], "supertrend_10_3": []}
     skipped = {key: 0 for key in outputs}
-    skipped["breakout_pullback"] = 0
+    skipped["breakout_pullback"] = 0\n    skipped["supertrend_10_3"] = 0
     for i15, bar15 in enumerate(m15):
         signal_time = bar15["close_time"]
         i5 = bisect.bisect_right(m5_closes, signal_time) - 1
@@ -539,6 +569,36 @@ def build_style_signals(m5, m15, h1):
                         "breakout_age_m15_bars": age,
                         "pullback_tolerance": round(tolerance, 5)})
             outputs["breakout_pullback"].append(row)
+
+    # Supertrend(10,3): M15 direction flip, with closed M5 and H1 direction
+    # aligned and H1 ADX>=18. Entry is next M5 open; stop uses 1.5x M15 ATR.
+    for i15, bar15 in enumerate(m15):
+        signal_time = bar15["close_time"]
+        i5 = bisect.bisect_right(m5_closes, signal_time) - 1
+        i1 = bisect.bisect_right(h1_closes, signal_time) - 1
+        entry_index = bisect.bisect_left(m5_opens, signal_time)
+        if (i15 < 1 or i5 < 0 or i1 < 0 or entry_index >= len(m5)
+                or m5[entry_index]["time"] - signal_time > 5 * 60_000
+                or not ready(bar15) or not ready(m5[i5]) or not ready(h1[i1])
+                or bar15.get("supertrend_direction") is None
+                or m15[i15 - 1].get("supertrend_direction") is None
+                or m5[i5].get("supertrend_direction") is None
+                or h1[i1].get("supertrend_direction") is None):
+            skipped["supertrend_10_3"] += 1
+            continue
+        current = bar15["supertrend_direction"]
+        previous = m15[i15 - 1]["supertrend_direction"]
+        if current == previous or current != m5[i5]["supertrend_direction"] or current != h1[i1]["supertrend_direction"] or h1[i1]["adx"] < 18:
+            skipped["supertrend_10_3"] += 1
+            continue
+        side = "BUY" if current == 1 else "SELL"
+        row = build_entry_signal(side, bar15, m5[entry_index], entry_index,
+                                 signal_time, bar15["atr"] * 1.5, h1[i1],
+                                 "supertrend_10_3")
+        if row:
+            row.update({"supertrend_line_m15": round(bar15["supertrend"], 5),
+                        "supertrend_parameters": "10,3"})
+            outputs["supertrend_10_3"].append(row)
 
     return outputs, skipped
 
@@ -820,6 +880,7 @@ def main():
             "quality_filtered_composite is an experimental stricter candidate (H1 ADX>=22, H1 EMA separation>=0.35 ATR, M5 trend alignment, M15 extension<=1 ATR, and stronger candle-pressure proxy); it must pass multi-fold OOS and execution-cost gates before any live use.",
             "confluence_score_60 and confluence_score_75 reproduce the dashboard's chart-only weighted score on historical closed M5/M15/H1 bars. Macro/news points are excluded because no timestamped historical surprise archive is available; maximum chart-only score is 90. Both thresholds are research candidates, not live entry rules.",
             "breakout_pullback reproduces the dashboard breakout/retest logic causally on M15: close beyond prior 20-bar high/low, retest within 1-6 bars, rejection close, H1 EMA direction and >=55% M5 candle-pressure proxy. It is a candidate rule, not proven edge; Dukascopy bid/ask execution and slippage scenarios are applied."
+            "supertrend_10_3 tests a causal M15 Supertrend(10,3) direction flip only when closed M5 and H1 Supertrend directions agree and H1 ADX>=18; entry next M5 open, stop 1.5x M15 ATR. This is a separate candidate, not an assumed improvement."
         ]
     }
     try:
