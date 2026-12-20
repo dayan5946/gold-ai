@@ -1,0 +1,74 @@
+name: Validate GOLD AI source
+on:
+  push:
+    paths:
+      - "index.html"
+      - "scripts/**.py"
+      - "*.json"
+      - "data/*.json"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "scripts/**.py"
+      - "*.json"
+      - "data/*.json"
+      - ".github/workflows/validate.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.current = None
+                  self.inline = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs = dict(attrs)
+                      self.current = [] if "src" not in attrs else None
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      self.inline.append("".join(self.current))
+                      self.current = None
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          if not parser.inline:
+              raise SystemExit("No inline JavaScript found")
+          for i, source in enumerate(parser.inline):
+              Path(f"/tmp/gold-ai-inline-{i}.js").write_text(source, encoding="utf-8")
+          print(f"Extracted {len(parser.inline)} inline script(s)")
+          PY
+          for file in /tmp/gold-ai-inline-*.js; do node --check "$file"; done
+      - name: Compile Python scripts
+        run: python -m compileall -q scripts
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = list(Path(".").glob("*.json")) + list(Path("data").glob("*.json"))
+          for path in files:
+              json.loads(path.read_text(encoding="utf-8"))
+              print("OK", path)
+          if not files:
+              raise SystemExit("No JSON files found")
+          PY
