@@ -353,8 +353,10 @@ async function getLiveGoldPrice(){
     if(!response.ok)throw new Error('HTTP '+response.status);
     const data=await response.json(),parsed=source.parse(data),price=parsed.price;
     if(!parsed.valid||!Number.isFinite(price)||price<=0)throw new Error('داده قیمت معتبر نیست');
-    const stamp=parsed.stamp||null,age=stamp?Date.now()-new Date(stamp).getTime():0;
-    if(stamp&&(!Number.isFinite(age)||age>5*60*1000))throw new Error('زمان داده بیش از ۵ دقیقه قدیمی است');
+    const stamp=parsed.stamp||null;
+    if(!stamp)throw new Error('منبع زمان آخرین به‌روزرسانی قیمت را اعلام نکرد؛ داده برای نمایش به‌عنوان قیمت تازه پذیرفته نشد');
+    const age=Date.now()-new Date(stamp).getTime();
+    if(!Number.isFinite(age)||age< -60*1000||age>5*60*1000)throw new Error('زمان داده بیش از ۵ دقیقه قدیمی یا نامعتبر است');
     lastLivePrice=price;
     if(typeof monitorOpenTrades==='function')monitorOpenTrades();
     if(!manualPrice)$('price').textContent=price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
