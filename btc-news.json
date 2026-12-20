@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-20T14:04:21.254571+00:00",
+  "updatedAt": "2026-12-20T15:00:01.674247+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "How the fight against financial crime is helping criminals",
+      "description": "A leaked address and a Bitcoin balance can make someone a target for violent crime, and UK tax officials should explain how they’re addressing that risk.",
+      "link": "https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-20T14:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Here’s what happened in crypto today",
       "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
@@ -98,14 +106,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-18T23:42:28+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Fed Officials Signal More 2027 Rate Hikes to Fight Inflation - Bitcoin News",
-      "description": "Fed Officials Signal More 2027 Rate Hikes to Fight Inflation Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOT3ByMGNkeS1KVWZ3YkdWalBqRGUtR0tyUUlrdXAzYzFuOXdUaFpvaVgyRXAxVkllYktzaElfVEl0T3JXVHFRQ0k5X2xZRjJFZmlVN05PVEo1Y1U0MVVrbzJESTJJQjZzQlFzR2pGV29rS2RSYzZ4eGczX1NhZHN0Mi1BM0VrMk1uU1lacUV6OGlKMEl1b0E?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T23:40:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Binance restricts KuCoin transactions following EU sanctions",
@@ -476,14 +476,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "How Rate Decisions Connect to Crypto Markets - The Star Press",
-      "description": "How Rate Decisions Connect to Crypto Markets The Star Press",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQURHUXB2ZzFIQkVweVBuc25yMDB3WS1MVHBqUDlhVkdVR29ZTlQyQzJNd2tTSENkVHJGcFV0RXFDUHJRSS1vMDZ4dzd0SG1udF9ZY1pNTEJLcHAwRmU4S2JCTW9KS0FfcEozeGVxUlFjY3BacGN1STFsRm1NUUt0U3FlUEhJb2JFM2FveS1BVHk1Uk52VUZaTWZRd0pUbzFfMkpFLVNfVUV3Z3dqRzM1V0JHaTJuQW1yZEk5cUk4RDlHMGVQRlg5TnpzZw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-17T18:28:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats",
       "description": "The Ethereum layer-2 network is targeting the first quarter of 2027 for accounts that can use quantum-resistant signatures.",
       "link": "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
@@ -562,14 +554,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-17T13:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
-      "description": "Fireblocks detected AI-powered attack tools in more than half of the API key compromise incidents it investigated since September.",
-      "link": "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T12:30:46+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
