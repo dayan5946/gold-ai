@@ -246,7 +246,7 @@
  
  <article class="card analysis" id="capitalFlowSection">
   <div class="signal-head">
-   <div><h2 class="section-title" style="margin-bottom:3px">جریان سرمایه و موقعیت معامله‌گران بزرگ طلا</h2><p class="info">گزارش رسمی CFTC · موقعیت صندوق‌ها و معامله‌گران غیرتجاری · Open Interest</p></div>
+   <div><h2 class="section-title" style="margin-bottom:3px">جریان سرمایه و موقعیت معامله‌گران بزرگ طلا</h2><p class="info">گزارش هفتگی CFTC + جریان ماهانه ETFهای فیزیکی طلا از World Gold Council</p></div>
    <div class="analysis-actions"><span id="capitalFlowUpdated" class="eyebrow">در انتظار داده</span><button id="refreshCapitalFlow" type="button">به‌روزرسانی جریان سرمایه</button></div>
   </div>
   <div class="capital-flow-grid">
@@ -255,15 +255,18 @@
    <div class="metric"><b id="cotNetChange">—</b><span>تغییر خالص نسبت به هفته قبل</span></div>
    <div class="metric"><b id="cotOpenInterest">—</b><span>Open Interest · قرارداد</span></div>
    <div class="metric"><b id="cotOiChange">—</b><span>تغییر Open Interest هفتگی</span></div>
+   <div class="metric"><b id="wgcEtfFlow">در انتظار داده</b><span>جریان خالص ETF جهانی طلا · USD</span></div>
+   <div class="metric"><b id="wgcEtfDate">—</b><span>تاریخ / گزارش ETF</span></div>
    <div class="metric"><b id="cotBias">در انتظار داده</b><span>برداشت اولیه از موقعیت سفته‌بازان</span></div>
   </div>
-  <p id="capitalFlowStatus" class="analysis-note" aria-live="polite">در حال دریافت آخرین گزارش هفتگی CFTC…</p>
+  <p id="capitalFlowStatus" class="analysis-note" aria-live="polite">در حال دریافت فایل به‌روزشده CFTC و World Gold Council…</p>
   <div class="analysis-note" style="display:flex;gap:12px;flex-wrap:wrap">
    <a class="link" href="https://publicreporting.cftc.gov/Commitments-of-Traders/Legacy-Futures-Only/6dca-aqww" target="_blank" rel="noopener">گزارش رسمی CFTC · Futures Only</a>
    <a class="link" href="https://www.gold.org/goldhub/data/gold-etf-holdings" target="_blank" rel="noopener">World Gold Council · جریان ETFهای طلا</a>
    <a class="link" href="https://www.cmegroup.com/markets/metals/precious/gold.html" target="_blank" rel="noopener">CME · حجم و قراردادهای باز طلا</a>
   </div>
-  <p class="analysis-note">محدودیت مهم: CFTC فقط موقعیت قراردادهای آتی را به‌صورت هفتگی گزارش می‌کند؛ خالص موقعیت غیرتجاری معادل ورود نقدینگی لحظه‌ای به بازار Spot نیست. آمار ETF در لینک World Gold Council و داده‌های CME در منبع رسمی قابل بررسی‌اند؛ فعلاً این دو منبع در داشبورد لینک مستقیم دارند و عدد خودکارشان نمایش داده نمی‌شود. این بخش فعلاً فیلتر سیگنال نیست.</p>
+  <p id="wgcEtfStatus" class="analysis-note">وضعیت دریافت جریان ETF: در انتظار داده</p>
+  <p class="analysis-note">به‌روزرسانی خودکار فایل: هفتگی از GitHub Actions. CFTC موقعیت آتی COMEX را گزارش می‌کند، نه جریان نقدی لحظه‌ای Spot. آمار ETF ماهانه است. اگر منبع رسمی داده قابل استخراج ندهد، داشبورد عدد ساختگی نشان نمی‌دهد. این شاخص‌ها هنوز فیلتر سیگنال نیستند.</p>
  </article>
  <article class="card chart">
   <div class="chart-head"><h2 class="section-title">نمودار زنده XAUUSD</h2><p class="info">نمودار TradingView با نماد ICMARKETS:XAUUSD · قیمت نمایشی و شاخصی است، نه تضمین قیمت اجرای سفارش</p></div>
@@ -860,62 +863,52 @@ loadCalendar();
 
 
 
-// --- Institutional positioning / CFTC weekly gold COT ---
-const COT_API='https://publicreporting.cftc.gov/resource/6dca-aqww.json';
-function formatContracts(value){
- const n=Number(value);
- return Number.isFinite(n)?Math.round(n).toLocaleString('en-US'):'—';
-}
-function paintCotValue(id,value,kind){
- const el=$(id);if(!el)return;
- el.textContent=value;
+// --- Official weekly CFTC positioning + monthly WGC ETF flows ---
+const CAPITAL_FLOW_URL='./data/capital-flow.json';
+function formatContracts(value){const n=Number(value);return Number.isFinite(n)?Math.round(n).toLocaleString('en-US'):'—';}
+function paintFlowValue(id,value,kind){
+ const el=$(id);if(!el)return;el.textContent=value;
  el.classList.remove('flow-positive','flow-negative','flow-neutral');
- if(kind==='positive')el.classList.add('flow-positive');
- else if(kind==='negative')el.classList.add('flow-negative');
- else if(kind==='neutral')el.classList.add('flow-neutral');
+ if(kind==='positive')el.classList.add('flow-positive');else if(kind==='negative')el.classList.add('flow-negative');else if(kind==='neutral')el.classList.add('flow-neutral');
 }
+function flowDirection(value){return value>0?'positive':value<0?'negative':'neutral';}
 async function loadCapitalFlow(){
  const btn=$('refreshCapitalFlow');if(btn)btn.disabled=true;
- $('capitalFlowStatus').textContent='در حال دریافت گزارش رسمی هفتگی CFTC…';
+ $('capitalFlowStatus').textContent='در حال دریافت آخرین فایل داده‌های رسمی…';
  try{
-  const params=new URLSearchParams({
-   '$select':'report_date_as_yyyy_mm_dd,noncomm_positions_long_all,noncomm_positions_short_all,open_interest_all',
-   '$where':"cftc_contract_market_code='088691'",
-   '$order':'report_date_as_yyyy_mm_dd DESC',
-   '$limit':'2'
-  });
-  const response=await fetch(COT_API+'?'+params.toString(),{cache:'no-store',headers:{'Accept':'application/json'}});
-  if(!response.ok)throw new Error('CFTC HTTP '+response.status);
-  const rows=await response.json();
-  if(!Array.isArray(rows)||rows.length<1)throw new Error('گزارش معتبر قرارداد طلای COMEX پیدا نشد');
-  const parse=(row,key)=>{
-   const n=Number(String(row[key]??'').replace(/,/g,''));
-   if(!Number.isFinite(n))throw new Error('فیلد عددی '+key+' در گزارش معتبر نیست');
-   return n;
-  };
-  const latest=rows[0],longNow=parse(latest,'noncomm_positions_long_all'),shortNow=parse(latest,'noncomm_positions_short_all'),oiNow=parse(latest,'open_interest_all');
-  const netNow=longNow-shortNow;
-  $('cotReportDate').textContent=latest.report_date_as_yyyy_mm_dd?new Date(latest.report_date_as_yyyy_mm_dd).toLocaleDateString('fa-IR'):'—';
-  $('cotNetPosition').textContent=formatContracts(netNow);
-  $('cotOpenInterest').textContent=formatContracts(oiNow);
-  paintCotValue('cotNetPosition',formatContracts(netNow),netNow>0?'positive':netNow<0?'negative':'neutral');
-  let netChange=null,oiChange=null;
-  if(rows.length>1){
-   const prev=rows[1],netPrev=parse(prev,'noncomm_positions_long_all')-parse(prev,'noncomm_positions_short_all'),oiPrev=parse(prev,'open_interest_all');
-   netChange=netNow-netPrev;oiChange=oiNow-oiPrev;
+  const response=await fetch(CAPITAL_FLOW_URL+'?v='+Date.now(),{cache:'no-store',headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();if(!data||typeof data!=='object')throw new Error('ساختار فایل داده معتبر نیست');
+  const cot=data.cftc||{};
+  if(cot.status==='ok'){
+   const net=Number(cot.net_position),oi=Number(cot.open_interest),nc=Number(cot.net_change),oc=Number(cot.oi_change);
+   if(!Number.isFinite(net)||!Number.isFinite(oi))throw new Error('مقادیر CFTC ناقص است');
+   $('cotReportDate').textContent=cot.report_date?new Date(cot.report_date+'T00:00:00Z').toLocaleDateString('fa-IR',{timeZone:'UTC'}):'—';
+   paintFlowValue('cotNetPosition',formatContracts(net),flowDirection(net));
+   paintFlowValue('cotOpenInterest',formatContracts(oi),'neutral');
+   paintFlowValue('cotNetChange',Number.isFinite(nc)?(nc>0?'+':'')+formatContracts(nc):'—',Number.isFinite(nc)?flowDirection(nc):'neutral');
+   paintFlowValue('cotOiChange',Number.isFinite(oc)?(oc>0?'+':'')+formatContracts(oc):'—',Number.isFinite(oc)?flowDirection(oc):'neutral');
+   paintFlowValue('cotBias',net>0?'خالص موقعیت خرید':net<0?'خالص موقعیت فروش':'تقریباً خنثی',flowDirection(net));
+   $('capitalFlowStatus').textContent='CFTC: گزارش '+(cot.report_date||'بدون تاریخ')+' · موقعیت‌ها مربوط به سه‌شنبه و انتشار معمولاً جمعه است. این شاخص جریان نقدی لحظه‌ای Spot نیست.';
+  }else{
+   ['cotReportDate','cotNetPosition','cotNetChange','cotOpenInterest','cotOiChange'].forEach(id=>$(id).textContent='—');
+   $('cotBias').textContent='داده در دسترس نیست';
+   $('capitalFlowStatus').textContent='داده CFTC فعلاً در دسترس نیست: '+(cot.error||'منبع گزارش خطا داده است');
   }
-  $('cotNetChange').textContent=netChange===null?'گزارش قبلی موجود نیست':(netChange>0?'+':'')+formatContracts(netChange);
-  $('cotOiChange').textContent=oiChange===null?'گزارش قبلی موجود نیست':(oiChange>0?'+':'')+formatContracts(oiChange);
-  paintCotValue('cotNetChange',netChange===null?'—':(netChange>0?'+':'')+formatContracts(netChange),netChange===null?'neutral':netChange>0?'positive':netChange<0?'negative':'neutral');
-  paintCotValue('cotOiChange',oiChange===null?'—':(oiChange>0?'+':'')+formatContracts(oiChange),oiChange===null?'neutral':oiChange>0?'positive':oiChange<0?'negative':'neutral');
-  const bias=netNow>0?'خالص موقعیت خرید':netNow<0?'خالص موقعیت فروش':'تقریباً خنثی';
-  $('cotBias').textContent=bias;
-  paintCotValue('cotBias',bias,netNow>0?'positive':netNow<0?'negative':'neutral');
-  $('capitalFlowUpdated').textContent='دریافت: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
-  $('capitalFlowStatus').textContent='منبع: CFTC · Legacy Futures Only · قرارداد COMEX Gold. خالص موقعیت غیرتجاری = Long منهای Short. '+(rows.length>1?'مقایسه با گزارش قبلی انجام شد.':'برای مقایسه هفتگی، گزارش قبلی در دسترس نبود.')+' گزارش COT معمولاً جمعه منتشر می‌شود و وضعیت موقعیت‌ها مربوط به سه‌شنبه همان هفته است.';
+  const etf=data.wgc_etf||{};
+  if(etf.status==='ok'&&Number.isFinite(Number(etf.flow_usd_bn))){
+   const flow=Number(etf.flow_usd_bn);
+   paintFlowValue('wgcEtfFlow',(flow>0?'ورود خالص ':flow<0?'خروج خالص ':'بدون تغییر ')+Math.abs(flow).toFixed(3)+' میلیارد دلار',flowDirection(flow));
+   $('wgcEtfDate').textContent=etf.published||etf.title||'آخرین گزارش WGC';
+   $('wgcEtfStatus').textContent='منبع: World Gold Council · '+(etf.title||'گزارش جریان ETF جهانی')+' · '+(etf.source_url||'');
+  }else{
+   $('wgcEtfFlow').textContent='فعلاً قابل دریافت نیست';$('wgcEtfFlow').classList.remove('flow-positive','flow-negative');
+   $('wgcEtfDate').textContent='—';
+   $('wgcEtfStatus').textContent='عدد ETF فقط در صورت استخراج معتبر از گزارش رسمی WGC نمایش داده می‌شود؛ '+(etf.error||'گزارش جدید هنوز پردازش نشده است');
+  }
+  $('capitalFlowUpdated').textContent=data.generated_at?'به‌روزرسانی داده: '+formatTime(data.generated_at):'زمان داده نامشخص';
  }catch(error){
-  $('capitalFlowStatus').textContent='دریافت گزارش CFTC ناموفق بود: '+error.message+' · از لینک رسمی CFTC برای مشاهده گزارش استفاده کن.';
-  $('cotBias').textContent='داده در دسترس نیست';
+  $('capitalFlowStatus').textContent='دریافت فایل جریان سرمایه ناموفق بود: '+error.message+' · لینک منابع رسمی پایین پنل در دسترس است.';
   $('capitalFlowUpdated').textContent='اتصال ناموفق';
  }finally{if(btn)btn.disabled=false}
 }
