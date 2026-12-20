@@ -1,0 +1,33 @@
+name: Refresh gold capital flow data
+
+on:
+  schedule:
+    - cron: "30 19 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and validate official data
+        run: python scripts/refresh_capital_flow.py
+      - name: Commit refreshed data
+        run: |
+          if git diff --quiet -- data/capital-flow.json; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/capital-flow.json
+          git commit -m "Refresh CFTC and WGC gold capital flow data"
+          git push
