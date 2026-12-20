@@ -219,28 +219,26 @@ def get_fomc_events():
     return output
 
 def get_fred_macro_snapshot():
-    """Read recent public FRED observations without an API key."""
-    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10,DTWEXBGS,DFII10"
-    rows = list(csv.DictReader(io.StringIO(fetch(url))))
+    """Read public FRED CSV series separately; no API key is required."""
     labels = {
         "DGS10": ("بازده اوراق خزانه ۱۰ساله", "%", "yield"),
         "DTWEXBGS": ("شاخص گسترده دلار آمریکا", "index", "dollar"),
         "DFII10": ("بازده واقعی اوراق ۱۰ساله (TIPS)", "%", "real_yield"),
     }
     latest = {}
-    for row in reversed(rows):
-        date = row.get("observation_date") or ""
-        if not date:
-            continue
-        for series, (label, unit, key) in labels.items():
-            value = row.get(series, ".")
-            if key not in latest and value not in ("", ".", None):
+    for series, (label, unit, key) in labels.items():
+        url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series
+        rows = list(csv.DictReader(io.StringIO(fetch(url))))
+        for row in reversed(rows):
+            value = row.get(series, "")
+            if value not in ("", ".", None):
                 try:
-                    latest[key] = {"label": label, "value": float(value), "unit": unit, "date": date}
+                    latest[key] = {"label": label, "value": float(value), "unit": unit, "date": row.get("observation_date", "")}
                 except (TypeError, ValueError):
                     pass
-        if len(latest) == len(labels):
-            break
+                break
+    if not latest:
+        raise ValueError("FRED returned no usable observations")
     return {"source": "FRED · Federal Reserve Bank of St. Louis", "sourceUrl": "https://fred.stlouisfed.org/graph/", "updatedAt": NOW.isoformat(), "indicators": latest, "note": "آخرین مشاهده منتشرشده؛ ممکن است روزانه و با تأخیر باشد، نه قیمت لحظه‌ای."}
 def load_previous():
     try:
