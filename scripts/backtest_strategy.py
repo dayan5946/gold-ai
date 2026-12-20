@@ -104,7 +104,14 @@ def rsi(values, period=14):
     avg_gain, avg_loss = gain / period, loss / period
 
     def current():
-        return 100.0 if avg_loss == 0 else 100 - 100 / (1 + avg_gain / avg_loss)
+        # Keep historical backtest RSI identical to the live dashboard on edge cases.
+        if avg_gain == 0 and avg_loss == 0:
+            return 50.0
+        if avg_loss == 0:
+            return 100.0
+        if avg_gain == 0:
+            return 0.0
+        return 100 - 100 / (1 + avg_gain / avg_loss)
 
     out[period] = current()
     for i in range(period + 1, len(values)):
