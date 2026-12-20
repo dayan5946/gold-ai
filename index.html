@@ -142,6 +142,9 @@
    <div class="chart-engine-cell"><b>آخرین FVG قابل شناسایی</b><span id="chartFvg">—</span></div>
    <div class="chart-engine-cell"><b>Order Block احتمالی</b><span id="chartOb">—</span></div>
    <div class="chart-engine-cell"><b>وضعیت نقدینگی</b><span id="chartSweep">—</span></div>
+   <div class="chart-engine-cell"><b>شکست جعلی M15</b><span id="chartFakeBreakout">—</span></div>
+   <div class="chart-engine-cell"><b>تأیید چندتایم‌فریمی Sweep</b><span id="chartSweepConfirm">—</span></div>
+   <div class="chart-engine-cell"><b>شکست ساختار M15</b><span id="chartBosChoch">—</span></div>
   </div>
   <p id="chartScenario" class="analysis-note">سناریوهای صعودی و نزولی پس از دریافت کندل‌های بسته‌شده ساخته می‌شوند.</p>
   <p class="analysis-note">FVG و Order Block در این موتور از روی OHLC تخمین زده می‌شوند؛ تشخیص نواحی تقریبی است و جایگزین حجم سفارشات، داده عمق بازار یا تأیید دستی چارت IC Markets نیست.</p>
@@ -662,7 +665,24 @@ function updateChartStructureEngine(){
  const priorHigh=prior.length?Math.max(...prior.map(x=>x.high)):NaN,priorLow=prior.length?Math.min(...prior.map(x=>x.low)):NaN;
  const sweepLow=Number.isFinite(priorLow)&&last.low<priorLow&&last.close>priorLow;
  const sweepHigh=Number.isFinite(priorHigh)&&last.high>priorHigh&&last.close<priorHigh;
- $('chartSweep').textContent=sweepLow?'Sweep کف ۲۰ کندل و بسته‌شدن دوباره بالای کف · احتمال جذب نقدینگی خرید':sweepHigh?'Sweep سقف ۲۰ کندل و بسته‌شدن دوباره زیر سقف · احتمال جذب نقدینگی فروش':'شکست و برگشت معتبر از سقف/کف ۲۰ کندل اخیر دیده نشد';
+ const range=Math.max(last.high-last.low,1e-9),body=Math.abs(last.close-last.open);
+ const closeLocation=(last.close-last.low)/range;
+ const fakeBull=sweepLow&&last.close>last.open&&closeLocation>=0.60&&body/range>=0.30;
+ const fakeBear=sweepHigh&&last.close<last.open&&closeLocation<=0.40&&body/range>=0.30;
+ $('chartSweep').textContent=sweepLow?'Sweep کف ۲۰ کندل و بازگشت به بالای سطح · احتمال جذب نقدینگی خرید':sweepHigh?'Sweep سقف ۲۰ کندل و بازگشت به زیر سطح · احتمال جذب نقدینگی فروش':'Sweep معتبر در آخرین کندل بسته‌شده دیده نشد';
+ $('chartFakeBreakout').textContent=fakeBull?'شکست نزولی ناموفق؛ بسته‌شدن صعودی درون محدوده · تأیید اولیه خرید':fakeBear?'شکست صعودی ناموفق؛ بسته‌شدن نزولی درون محدوده · تأیید اولیه فروش':(sweepLow||sweepHigh)?'Sweep دیده شد، اما بدنه/محل بسته‌شدن برای تأیید کافی نیست':'شکست جعلی تأییدشده‌ای دیده نشد';
+ const sweepSide=fakeBull?'BUY':fakeBear?'SELL':sweepLow?'BUY':sweepHigh?'SELL':'NONE';
+ const checkSweep=(tf)=>{const x=snap[tf],idx=x.last,bs=x.bars,priorBars=bs.slice(Math.max(0,idx-20),idx);if(!priorBars.length)return 'NONE';const hi=Math.max(...priorBars.map(z=>z.high)),lo=Math.min(...priorBars.map(z=>z.low)),bar=bs[idx];return bar.low<lo&&bar.close>lo?'BUY':bar.high>hi&&bar.close<hi?'SELL':'NONE';};
+ const m5Sweep=checkSweep('m5'),h1Sweep=checkSweep('h1');
+ $('chartSweepConfirm').textContent=sweepSide==='NONE'?'منتظر Sweep در M15':[
+  'M15 '+sweepSide,
+  m5Sweep===sweepSide?'M5 هم‌جهت':m5Sweep==='NONE'?'M5 بدون Sweep':'M5 مخالف',
+  h1Sweep===sweepSide?'H1 هم‌جهت':h1Sweep==='NONE'?'H1 بدون Sweep':'H1 مخالف',
+  '· فقط تأیید کمکی'
+ ].join(' / ');
+ const lastPriorHigh=priorHigh,lastPriorLow=priorLow;
+ $('chartBosChoch').textContent=last.close>lastPriorHigh?'شکست صعودی محدوده ۲۰ کندل · BOS احتمالی':last.close<lastPriorLow?'شکست نزولی محدوده ۲۰ کندل · BOS احتمالی':'بسته‌شدن بیرون از محدوده قبلی ثبت نشد؛ ساختار فعلاً بدون BOS تازه';
+
  const highs=pivots.filter(x=>x.type==='R').slice(-2),lows=pivots.filter(x=>x.type==='S').slice(-2);
  const higherHigh=highs.length===2&&highs[1].price>highs[0].price,higherLow=lows.length===2&&lows[1].price>lows[0].price;
  const lowerHigh=highs.length===2&&highs[1].price<highs[0].price,lowerLow=lows.length===2&&lows[1].price<lows[0].price;
