@@ -14,7 +14,7 @@ async function get(tf,n){
  const step=tf==='15m'?900:3600;
  const sources=[
   {name:'Binance',url:'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval='+tf+'&limit='+n,parse:a=>a.slice(0,-1).map(x=>({time:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5],ct:+x[6]}))},
-  {name:'Binance Vision',url:'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval='+tf+'&limit='+n,parse:a=>a.slice(0,-1).map(x=>({time:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],ct:+x[6]}))},
+  {name:'Binance Vision',url:'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval='+tf+'&limit='+n,parse:a=>a.slice(0,-1).map(x=>({time:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],v:+x[5],ct:+x[6]}))},
   {name:'Coinbase',url:'https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity='+step,parse:a=>a.map(x=>({time:+x[0]*1000,o:+x[3],h:+x[2],l:+x[1],c:+x[4],v:+x[5],ct:(+x[0]+step)*1000})).filter(x=>x.ct<Date.now()).sort((a,b)=>a.time-b.time).slice(-n)}
  ];
  for(const source of sources){
