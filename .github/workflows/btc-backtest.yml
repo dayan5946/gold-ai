@@ -19,8 +19,12 @@ jobs:
       - run: pip install pandas requests
       - name: Run 180-day BTCUSDT backtest
         run: python scripts/btc_backtest.py
+      - name: Optimize on first 60%, validate on untouched final 40%
+        run: python scripts/btc_walkforward.py
       - uses: actions/upload-artifact@v4
         with:
           name: btc-180-day-backtest-result
-          path: btc-backtest-result.json
+          path: |
+            btc-backtest-result.json
+            btc-walkforward-result.json
           retention-days: 30
