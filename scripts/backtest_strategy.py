@@ -257,8 +257,7 @@ def build_signals(m5, m15, h1, quality_filter=False):
         # Require a confirmed M15 close beyond the prior five completed M15 candle extremes.
         m15_index = bisect.bisect_left(m15_opens, bar15["time"])
         lookback = m15[max(0, m15_index - 5):m15_index]
-        if len(lookback) < 5:
-            continue
+        if len(lookback) < 5:            continue
         broke_up = bar15["close"] > max(x["high"] for x in lookback)
         broke_down = bar15["close"] < min(x["low"] for x in lookback)
         side = "BUY" if trend == "BUY" and buy_score == 4 and buy_m5 and broke_up else (
@@ -337,6 +336,106 @@ def bollinger(values, index, period=20, deviations=2.0):
     variance = sum((x - mean) ** 2 for x in window) / period
     width = deviations * variance ** 0.5
     return mean, mean + width, mean - width
+
+
+
+def build_pullback_liquidity_signals(m5, m15, h1):
+    """Trend-aligned pullback after a recent liquidity sweep and M15 structure reclaim.
+
+    Causal rules:
+    - H1 trend and ADX >= 20 set directional context.
+    - A sweep of the prior 20 completed M15 bars must occur within the last
+      four completed M15 candles (the sweep candle itself is excluded from
+      the prior range).
+    - Current M15 candle must reclaim EMA20, retest it within 0.15 ATR, and
+      close beyond the highest/lowest intervening candle to confirm structure.
+    - Entry is the next M5 open; stop sits beyond the sweep extreme plus
+      0.10 ATR. Candidates requiring more than 2.2 ATR risk are rejected.
+    - OHLC-derived pressure is only a price-action proxy, not real order flow.
+    """
+    m5_closes = [b["close_time"] for b in m5]
+    h1_closes = [b["close_time"] for b in h1]
+    m5_opens = [b["time"] for b in m5]
+    signals = []
+    skipped = {"no_aligned_bars": 0, "no_recent_sweep": 0, "no_pullback_reclaim": 0,
+               "no_structure_confirmation": 0, "risk_too_wide": 0, "no_next_entry_bar": 0}
+    for i15, bar15 in enumerate(m15):
+        signal_time = bar15["close_time"]
+        i5 = bisect.bisect_right(m5_closes, signal_time) - 1
+        i1 = bisect.bisect_right(h1_closes, signal_time) - 1
+        if i5 < 0 or i1 < 0 or not ready(bar15) or not ready(m5[i5]) or not ready(h1[i1]):
+            skipped["no_aligned_bars"] += 1
+            continue
+        b1 = h1[i1]
+        if b1["adx"] < 20 or direction(b1) == "FLAT":
+            continue
+        if i15 < 21:
+            continue
+        pressure_buy, pressure_sell = candle_pressure(m15, i15)
+        side = direction(b1)
+        sweep_index = None
+        sweep_extreme = None
+        # Find the most recent sweep in the preceding three closed bars.
+        for candidate in range(i15 - 1, max(-1, i15 - 4), -1):
+            prior = m15[candidate - 20:candidate]
+            if len(prior) < 20:
+                continue
+            prior_high = max(x["high"] for x in prior)
+            prior_low = min(x["low"] for x in prior)
+            swept_low = m15[candidate]["low"] < prior_low and m15[candidate]["close"] > prior_low
+            swept_high = m15[candidate]["high"] > prior_high and m15[candidate]["close"] < prior_high
+            if side == "BUY" and swept_low:
+                sweep_index, sweep_extreme = candidate, m15[candidate]["low"]
+                break
+            if side == "SELL" and swept_high:
+                sweep_index, sweep_extreme = candidate, m15[candidate]["high"]
+                break
+        if sweep_index is None:
+            skipped["no_recent_sweep"] += 1
+            continue
+        intervening = m15[sweep_index + 1:i15]
+        if not intervening:
+            skipped["no_structure_confirmation"] += 1
+            continue
+        if side == "BUY":
+            structure_level = max(x["high"] for x in intervening)
+            retest = bar15["low"] <= bar15["e20"] + 0.15 * bar15["atr"]
+            reclaimed = bar15["close"] > bar15["e20"] and bar15["close"] > structure_level
+            pressure_ok = pressure_buy >= 52
+            risk = bar15["close"] - (sweep_extreme - 0.10 * bar15["atr"])
+        else:
+            structure_level = min(x["low"] for x in intervening)
+            retest = bar15["high"] >= bar15["e20"] - 0.15 * bar15["atr"]
+            reclaimed = bar15["close"] < bar15["e20"] and bar15["close"] < structure_level
+            pressure_ok = pressure_sell >= 52
+            risk = (sweep_extreme + 0.10 * bar15["atr"]) - bar15["close"]
+        if not retest or not reclaimed or not pressure_ok:
+            skipped["no_pullback_reclaim"] += 1
+            continue
+        if risk <= 0 or risk > 2.2 * bar15["atr"]:
+            skipped["risk_too_wide"] += 1
+            continue
+        entry_index = bisect.bisect_left(m5_opens, signal_time)
+        if entry_index >= len(m5) or m5[entry_index]["time"] - signal_time > 5 * 60_000:
+            skipped["no_next_entry_bar"] += 1
+            continue
+        entry_bar = m5[entry_index]
+        entry = entry_bar["ask_open"] if side == "BUY" else entry_bar["bid_open"]
+        # Recalculate stop distance from executable next-bar entry.
+        risk = entry - (sweep_extreme - 0.10 * bar15["atr"]) if side == "BUY" else (sweep_extreme + 0.10 * bar15["atr"]) - entry
+        if risk <= 0 or risk > 2.2 * bar15["atr"]:
+            skipped["risk_too_wide"] += 1
+            continue
+        signals.append({
+            "time": signal_time, "entry_time": entry_bar["time"], "entry_index": entry_index,
+            "side": side, "entry": entry, "risk": risk,
+            "sl": entry - risk if side == "BUY" else entry + risk,
+            "strategy": "pullback_liquidity_structure", "m15_atr": bar15["atr"],
+            "h1_adx": b1["adx"], "sweep_time": iso(m15[sweep_index]["time"]),
+            "sweep_extreme": sweep_extreme, "structure_level": structure_level,
+            "buyer_pressure_m15": pressure_buy, "seller_pressure_m15": pressure_sell,
+        })
+    return signals, skipped
 
 
 def build_style_signals(m5, m15, h1):
@@ -557,8 +656,7 @@ def walk_forward_evaluation(signals, m5, warmup_days=60, fold_days=30):
                     "target": f"{target_r}R",
                     "stats": summarize_net_cost(trades, "fold", 0.05),
                     "bySide": {
-                        side: summarize_net_cost([x for x in trades if x["side"] == side], side, 0.05)
-                        for side in ("BUY", "SELL")
+                        side: summarize_net_cost([x for x in trades if x["side"] == side], side, 0.05)                        for side in ("BUY", "SELL")
                     }
                 })
             spread_results.append({
@@ -693,6 +791,7 @@ def main():
             "Macro/news trading is intentionally not backtested: the repository lacks timestamped historical actual-vs-consensus releases, and replaying current RSS would introduce look-ahead bias.",
             "The final 30% chronological period is held out and reported separately. No parameters are tuned against that holdout.",
             "OHLC candle pressure is only a price-action proxy, not true order flow, volume delta, or order-book data.",
+            "pullback_liquidity_structure is a separate causal candidate: H1 trend/ADX context, recent 20-bar liquidity sweep, M15 EMA20 retest/reclaim, intervening structure break, next-M5 executable entry, and stop beyond the sweep extreme. It is not assumed profitable until the chronological holdout, walk-forward folds, and spread/slippage scenarios pass."
             "quality_filtered_composite is an experimental stricter candidate (H1 ADX>=22, H1 EMA separation>=0.35 ATR, M5 trend alignment, M15 extension<=1 ATR, and stronger candle-pressure proxy); it must pass multi-fold OOS and execution-cost gates before any live use."
         ]
     }
@@ -720,12 +819,15 @@ def main():
         baseline_signals, skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"])
         quality_signals, quality_skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"], quality_filter=True)
         style_signals, style_skipped = build_style_signals(datasets["m5"], datasets["m15"], datasets["h1"])
+        pullback_liquidity_signals, pullback_liquidity_skipped = build_pullback_liquidity_signals(datasets["m5"], datasets["m15"], datasets["h1"])
         report["signalCount"] = len(baseline_signals)
         report["skipped"] = skipped
         report["strategySignalCounts"] = {"baseline_composite": len(baseline_signals),
                                            "quality_filtered_composite": len(quality_signals),
-                                           **{key: len(value) for key, value in style_signals.items()}}
-        report["strategySkipped"] = {**style_skipped, "quality_filtered_composite": quality_skipped}
+                                           **{key: len(value) for key, value in style_signals.items()},
+                                           "pullback_liquidity_structure": len(pullback_liquidity_signals)}
+        report["strategySkipped"] = {**style_skipped, "quality_filtered_composite": quality_skipped,
+                                     "pullback_liquidity_structure": pullback_liquidity_skipped}
         if not baseline_signals and not any(style_signals.values()):
             report["status"] = "no_signals"
         else:
@@ -737,7 +839,8 @@ def main():
                 "required_data": ["release timestamp", "actual", "consensus forecast", "previous", "revision", "source"]
             }
             families = {"baseline_composite": baseline_signals,
-                        "quality_filtered_composite": quality_signals, **style_signals}
+                        "quality_filtered_composite": quality_signals, **style_signals,
+                        "pullback_liquidity_structure": pullback_liquidity_signals}
             report["strategy_results"] = []
             report["walk_forward"] = {}
             for name, candidates in families.items():
