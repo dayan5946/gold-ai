@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-20T22:21:12.935120+00:00",
-  "checkedAt": "2026-12-20T22:21:12.935120+00:00",
+  "updatedAt": "2026-12-20T22:52:24.016427+00:00",
+  "checkedAt": "2026-12-20T22:52:24.016427+00:00",
   "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
   "sourceUrl": "https://www.bls.gov/schedule/",
   "status": "ok",
@@ -192,5 +192,6 @@
     "Federal Reserve"
   ],
   "sourcesFailed": [],
-  "note": "زمان انتشار از تقویم رسمی نهادهاست. Actual، Forecast و Previous عمداً خالی‌اند؛ این منابع اجماع بازار را منتشر نمی‌کنند. زمان‌ها پس از تبدیل از Eastern Time به UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند."
+  "note": "در صورت پیکربندی کلید API، Actual و Previous از داده‌های رسمی و Forecast از اجماع نظرسنجی Trading Economics دریافت می‌شود. در نبود کلید یا داده، فیلدها خالی می‌مانند و حدس زده نمی‌شوند. زمان‌ها در UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند.",
+  "consensusProvider": null
 }
