@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-20T11:48:40.571312+00:00",
+  "updatedAt": "2026-12-20T13:09:55.562339+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-20T12:15:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Microsoft accelerates post-quantum encryption development: Reuters",
+      "description": "Microsoft ​will advance its transition ​to hybrid cryptography to end-2027 from 2029.",
+      "link": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-20T11:53:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
       "description": "Developers have scheduled two upgrades for the Hegótá fork next year",
@@ -100,14 +116,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T21:58:56+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
       "description": "The decentralized AI network says it has secured its core infrastructure against quantum threats without requiring TAO holders to migrate their wallets.",
       "link": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -146,6 +154,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T20:42:03+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin likely to remain subdued next year after a painful 2026 - Reuters",
+      "description": "Bitcoin likely to remain subdued next year after a painful 2026 Reuters",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdmVtd1pVZkR0RlkwNnItcXZZVTdhemJaVF92YUY4Y2FpMFdIVHQ5dTR6WUowQnVMcFBnNHEyUDBsa1ZRdnpBdDRBSUhlWUhCZF9EZlZUQmhpSDBoeWU2VlhPMWo1V2ZpbkxtRDdJTVhScDg3VXdNd3FSQV84QmlvX2p4b2ZqX0R0eTlIbjlfU2RtQmxNNHR5YllFNzlzbHE4a0tCNlZR?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-18T20:26:13+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades",
@@ -562,14 +578,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-17T12:30:46+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
-      "description": "The proposal would let validators use quantum-resistant signatures to prove block finality without changing how users sign transactions.",
-      "link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T11:39:11+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
