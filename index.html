@@ -80,7 +80,7 @@
  </article>
  <article class="card analysis">
   <div class="signal-head">
-   <div><h2 class="section-title" style="margin-bottom:3px">تحلیل تکنیکال خودکار · XAUUSD</h2><p class="info">M1 برای زمان‌بندی ورود · M5 برای تأیید حرکت · M15 برای موقعیت · H1 برای روند · فقط کندل بسته‌شده</p></div>
+   <div><h2 class="section-title" style="margin-bottom:3px">تحلیل تکنیکال خودکار · XAUUSD</h2><p class="info">M5 برای تأیید حرکت · M15 برای موقعیت · H1 برای روند · فقط کندل بسته‌شده</p></div>
    <div class="analysis-actions"><span id="analysisUpdated" class="eyebrow">هنوز تحلیل انجام نشده</span><button class="primary" id="analyzeNow">تحلیل مجدد</button></div>
   </div>
   <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px">
@@ -95,7 +95,7 @@
    <div class="metric"><b id="adxValue">—</b><span>ADX H1 (14)</span></div>
   </div>
   <div class="analysis-grid" style="margin-top:10px">
-   <div class="metric"><b id="m5Trend">—</b><span>جهت M1 · زمان‌بندی ورود</span></div>
+   <div class="metric"><b id="m5Trend">—</b><span>جهت M5 · تأیید حرکت</span></div>
    <div class="metric"><b id="m15Trend">—</b><span>جهت M15 · تأیید</span></div>
    <div class="metric"><b id="h1Trend">—</b><span>جهت H1 · روند اصلی</span></div>
    <div class="metric"><b id="mtfStatus">—</b><span>هم‌جهتی تایم‌فریم‌ها</span></div>
@@ -114,17 +114,6 @@
    <div class="level"><span>حد ضرر</span><b id="slValue">—</b></div>
    <div class="level"><span>هدف اول · 1R</span><b id="tp1Value">—</b></div>
    <div class="level"><span>هدف دوم / سوم · 2R / 3R</span><b id="tp23Value">—</b></div>
-  </div>
-  <div class="metric" id="earlyM1Panel" style="margin-top:12px;border-color:#8a6a32">
-   <strong>هشدار زودهنگام M1 · مستقل از تأیید M15</strong>
-   <div id="m1Status" style="margin-top:6px;color:var(--gold)">در انتظار داده یک‌دقیقه‌ای</div>
-   <div class="levels" style="margin-top:10px">
-    <div class="level"><span>ورود مرجع M1</span><b id="m1Entry">—</b></div>
-    <div class="level"><span>حد ضرر تخمینی</span><b id="m1Sl">—</b></div>
-    <div class="level"><span>هدف اول · 1R</span><b id="m1Tp1">—</b></div>
-    <div class="level"><span>هدف دوم · 2R</span><b id="m1Tp2">—</b></div>
-   </div>
-   <p class="analysis-note">این هشدار از کندل بسته‌شده M1 و نشانه‌های برگشت کوتاه‌مدت ساخته می‌شود؛ به‌تنهایی مجوز ورود نیست و ممکن است خلاف روند اصلی باشد.</p>
   </div>
   <p id="analysisStatus" class="analysis-note" aria-live="polite">وضعیت تحلیل: صفحه بارگذاری شده؛ در انتظار اجرای تحلیل M5، M15 و H1… اگر این پیام تغییر نکرد، دکمه «تحلیل مجدد» را بزن. منبع کندل: biquote (فید CFD مستقل، نه قیمت اجرایی IC Markets).</p>
   <p class="analysis-note">قواعد سیگنال: H1 جهت روند و ADX حداقل ۱۸، شکست سقف/کف پنج کندل قبلی M15، چهار شرط تکنیکال M15 و تأیید مومنتوم M5؛ حد ضرر با 1.5 برابر ATR در M15. فقط تحلیل می‌کند و سفارش واقعی ثبت نمی‌کند.</p>
@@ -559,39 +548,6 @@ async function runTechnicalAnalysis(){
    return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last],e20Series:e20,e50Series:e50,rsiSeries:rsi,atrSeries:atr,macdSeries:macd.line,macdSignalSeries:macd.signal,adxSeries:adx,supertrendDirection:supertrend.direction[last],supertrendLine:supertrend.line[last],supertrendDirectionSeries:supertrend.direction,supertrendLineSeries:supertrend.line,intervalMinutes:[5,15,60][i]};
   });
   const [m5,m15,h1]=series;
-  // M1 is an independent early-warning layer; it never overrides the M5/M15/H1 confirmed-signal gate.
-  let m1=null,m1Pressure=null,m1Side='WAIT',m1Reason='داده M1 هنوز دریافت نشده است.';
-  try{
-   const r1=await fetch('https://biquote.io/api/XAUUSD/ohlc?interval=1m&limit=180',{cache:'no-store'});
-   if(!r1.ok)throw new Error('HTTP '+r1.status);
-   const p1=await r1.json();
-   if(!Array.isArray(p1.bars))throw new Error('ساختار کندل M1 نامعتبر است');
-   const b1=p1.bars.filter(b=>!b.isOpen&&Number.isFinite(Number(b.open))&&Number.isFinite(Number(b.high))&&Number.isFinite(Number(b.low))&&Number.isFinite(Number(b.close))&&b.openTime)
-    .map(b=>({time:Date.parse(b.openTime),open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close)}))
-    .filter(b=>Number.isFinite(b.time)).sort((a,b)=>a.time-b.time);
-   if(b1.length<55)throw new Error('کندل بسته‌شده M1 کافی نیست');
-   const i1=b1.length-1,age1=Date.now()-(b1[i1].time+60000);
-   if(!Number.isFinite(age1)||age1>5*60000)throw new Error('داده M1 قدیمی است');
-   const cl1=b1.map(b=>b.close),e9=emaSeries(cl1,9),e21=emaSeries(cl1,21),rsi1=rsiSeries(cl1),atr1=atrSeries(b1),macd1=macdSeries(cl1);
-   const pressure1m=candlePressure(b1,i1,3);
-   m1={bars:b1,last:i1,close:cl1[i1],e9:e9[i1],e21:e21[i1],rsi:rsi1[i1],atr:atr1[i1],macd:macd1.line[i1],macdSignal:macd1.signal[i1]};
-   m1Pressure=pressure1m;
-   const prev=i1-1,prevRsi=rsi1[prev],prevMacd=macd1.line[prev]-macd1.signal[prev],nowMacd=macd1.line[i1]-macd1.signal[i1];
-   const bullCross=(prevRsi<50&&rsi1[i1]>=50)||(prevMacd<=0&&nowMacd>0);
-   const bearCross=(prevRsi>50&&rsi1[i1]<=50)||(prevMacd>=0&&nowMacd<0);
-   const bullCandle=b1[i1].close>b1[i1].open&&pressure1m.buyer>=60&&b1[i1].close>e9[i1]&&e9[i1]>e21[i1];
-   const bearCandle=b1[i1].close<b1[i1].open&&pressure1m.seller>=60&&b1[i1].close<e9[i1]&&e9[i1]<e21[i1];
-   if(bullCandle&&bullCross){m1Side='BUY';m1Reason='برگشت صعودی M1: EMA9 بالای EMA21، فشار خرید حداقل ۶۰٪ و عبور RSI یا MACD به بالا.';}
-   else if(bearCandle&&bearCross){m1Side='SELL';m1Reason='برگشت نزولی M1: EMA9 زیر EMA21، فشار فروش حداقل ۶۰٪ و عبور RSI یا MACD به پایین.';}
-   else m1Reason='شرایط برگشت M1 کامل نیست؛ منتظر بسته‌شدن کندل‌های بعدی بمان.';
-  }catch(m1Error){m1Reason='هشدار M1 در دسترس نیست: '+m1Error.message;}
-  $('m1Status').textContent=m1Side==='WAIT'?m1Reason:'⚠️ هشدار اولیه '+m1Side+' · '+m1Reason;
-  if(m1&&m1Side!=='WAIT'){
-   const risk=Math.max(m1.atr*1.2,0.10),sign=m1Side==='BUY'?1:-1;
-   $('m1Entry').textContent=fmt(m1.close);$('m1Sl').textContent=fmt(m1.close-sign*risk);
-   $('m1Tp1').textContent=fmt(m1.close+sign*risk);$('m1Tp2').textContent=fmt(m1.close+sign*risk*2);
-  }else ['m1Entry','m1Sl','m1Tp1','m1Tp2'].forEach(id=>$(id).textContent='—');
-
   const stText=x=>x.supertrendDirection===1?'صعودی':x.supertrendDirection===-1?'نزولی':'نامشخص';
   const stAgree=m5.supertrendDirection===m15.supertrendDirection&&m15.supertrendDirection===h1.supertrendDirection&&m15.supertrendDirection!==null;
   $('supertrendStatus').textContent='M5 '+stText(m5)+' · M15 '+stText(m15)+' · H1 '+stText(h1)+' · '+(stAgree?'هم‌جهت':'ناهماهنگ')+'؛ خط M15: '+fmt(m15.supertrendLine);
@@ -610,38 +566,8 @@ async function runTechnicalAnalysis(){
    const buyer=total?100*weighted/total:50;
    return {buyer:Number(buyer.toFixed(1)),seller:Number((100-buyer).toFixed(1))};
   };
-  // M1 timing layer: use only completed candles; M5/M15/H1 remain the context filters.
-  let m1=null,m1Side='WAIT',m1Reason='داده M1 هنوز دریافت نشده است.';
-  try{
-   const r1=await fetch('https://biquote.io/api/XAUUSD/ohlc?interval=1m&limit=180',{cache:'no-store'});
-   if(!r1.ok)throw new Error('HTTP '+r1.status);
-   const p1=await r1.json();
-   if(!Array.isArray(p1.bars))throw new Error('ساختار کندل M1 نامعتبر است');
-   const b1=p1.bars.filter(b=>!b.isOpen&&Number.isFinite(Number(b.open))&&Number.isFinite(Number(b.high))&&Number.isFinite(Number(b.low))&&Number.isFinite(Number(b.close))&&b.openTime)
-    .map(b=>({time:Date.parse(b.openTime),open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close)}))
-    .filter(b=>Number.isFinite(b.time)).sort((a,b)=>a.time-b.time);
-   if(b1.length<55)throw new Error('کندل بسته‌شده M1 کافی نیست');
-   const i1=b1.length-1,age1=Date.now()-(b1[i1].time+60000);
-   if(!Number.isFinite(age1)||age1>5*60000)throw new Error('داده M1 قدیمی است');
-   const cl1=b1.map(b=>b.close),e9=emaSeries(cl1,9),e21=emaSeries(cl1,21),rsi1=rsiSeries(cl1),atr1=atrSeries(b1),macd1=macdSeries(cl1);
-   const prev=i1-1,prevRsi=rsi1[prev],prevMacd=macd1.line[prev]-macd1.signal[prev],nowMacd=macd1.line[i1]-macd1.signal[i1];
-   const bullCross=(prevRsi<50&&rsi1[i1]>=50)||(prevMacd<=0&&nowMacd>0);
-   const bearCross=(prevRsi>50&&rsi1[i1]<=50)||(prevMacd>=0&&nowMacd<0);
-   const p=candlePressure(b1,i1,3);
-   const bull=b1[i1].close>b1[i1].open&&p.buyer>=60&&b1[i1].close>e9[i1]&&e9[i1]>e21[i1]&&bullCross;
-   const bear=b1[i1].close<b1[i1].open&&p.seller>=60&&b1[i1].close<e9[i1]&&e9[i1]<e21[i1]&&bearCross;
-   m1={bars:b1,last:i1,close:cl1[i1],e9:e9[i1],e21:e21[i1],rsi:rsi1[i1],atr:atr1[i1],pressure:p};
-   if(bull)m1Side='BUY';else if(bear)m1Side='SELL';
-   m1Reason=m1Side==='BUY'?'برگشت صعودی M1 تأیید شد':m1Side==='SELL'?'برگشت نزولی M1 تأیید شد':'هنوز تأیید ورود یک‌دقیقه‌ای وجود ندارد';
-  }catch(e){m1Reason='داده زمان‌بندی M1 در دسترس نیست: '+e.message;}
-  $('m1Status').textContent=m1Side==='WAIT'?m1Reason:'هشدار اولیه '+m1Side+' · '+m1Reason;
-  if(m1&&m1Side!=='WAIT'){
-   const risk=Math.max(m1.atr*1.2,0.10),sign=m1Side==='BUY'?1:-1;
-   $('m1Entry').textContent=fmt(m1.close);$('m1Sl').textContent=fmt(m1.close-sign*risk);
-   $('m1Tp1').textContent=fmt(m1.close+sign*risk);$('m1Tp2').textContent=fmt(m1.close+sign*risk*2);
-  }else ['m1Entry','m1Sl','m1Tp1','m1Tp2'].forEach(id=>$(id).textContent='—');
   const pressure5=candlePressure(m5.bars,m5.last),pressure15=candlePressure(m15.bars,m15.last),pressure1=candlePressure(h1.bars,h1.last);
-  lastStrategySnapshot={m5,m15,h1,pressure5,pressure15,pressure1,m1,m1Side,m1Reason};
+  lastStrategySnapshot={m5,m15,h1,pressure5,pressure15,pressure1};
   updateBreakoutPullbackIndicator(lastStrategySnapshot);
   updateStrategyEngines();
   updateChartStructureEngine();
@@ -660,7 +586,6 @@ async function runTechnicalAnalysis(){
   const buyScore=[m15.e20>m15.e50,m15.close>m15.e20,m15.rsi>=52&&m15.rsi<=70,m15.macd>m15.macdSignal].filter(Boolean).length;
   const sellScore=[m15.e20<m15.e50,m15.close<m15.e20,m15.rsi<=48&&m15.rsi>=30,m15.macd<m15.macdSignal].filter(Boolean).length;
   const m5Buy=m5.close>m5.e20&&m5.macd>m5.macdSignal&&pressure5.buyer>=55&&pressure15.buyer>=55&&pressure1.buyer>=55;
-  const m1Buy=m1Side==='BUY',m1Sell=m1Side==='SELL';
   const m5Sell=m5.close<m5.e20&&m5.macd<m5.macdSignal&&pressure5.seller>=55&&pressure15.seller>=55&&pressure1.seller>=55;
   const priorM15=m15.bars.slice(Math.max(0,m15.last-5),m15.last);
   const structureReady=priorM15.length===5;
@@ -668,8 +593,8 @@ async function runTechnicalAnalysis(){
   const breakDown=structureReady&&m15.close<Math.min(...priorM15.map(b=>b.low));
   const trendStrong=h1.adx>=18;
   let side='WAIT';
-  if(trendStrong&&breakUp&&d1==='BUY'&&buyScore===4&&m5Buy&&m1Buy)side='BUY';
-  if(trendStrong&&breakDown&&d1==='SELL'&&sellScore===4&&m5Sell&&m1Sell)side='SELL';
+  if(trendStrong&&breakUp&&d1==='BUY'&&buyScore===4&&m5Buy)side='BUY';
+  if(trendStrong&&breakDown&&d1==='SELL'&&sellScore===4&&m5Sell)side='SELL';
   const aligned=(side==='BUY'&&d5==='BUY'&&d15==='BUY'&&d1==='BUY')||(side==='SELL'&&d5==='SELL'&&d15==='SELL'&&d1==='SELL');
   $('mtfStatus').textContent=aligned?'هماهنگ':'ناهماهنگ';
   $('trendValue').textContent=d15==='BUY'?'صعودی':d15==='SELL'?'نزولی':'خنثی';
