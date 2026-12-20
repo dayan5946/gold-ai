@@ -59,6 +59,21 @@
   <p class="muted">قدرت خریدار/فروشنده از OHLC و حجم کندل تخمین زده می‌شود و Order Flow واقعی یا دفتر سفارش نیست. پیشنهادهای ورود، حد ضرر و هدف صرفاً محاسباتی‌اند و بدون بک‌تست مستقل، مجوز معامله واقعی محسوب نمی‌شوند.</p>
  </article>
 
+ <article class="card wide" id="btcTrendlineEngine">
+  <h2 class="section-title">موتور خط روند، روند و نقدینگی</h2>
+  <div class="metrics">
+   <div class="metric"><b id="tlBias">در انتظار داده</b><span>جهت خط روند M15</span></div>
+   <div class="metric"><b id="tlLine">—</b><span>قیمت فعلی خط روند</span></div>
+   <div class="metric"><b id="tlTouches">—</b><span>تعداد برخورد معتبر</span></div>
+   <div class="metric"><b id="tlLiquidity">—</b><span>وضعیت نقدینگی</span></div>
+   <div class="metric"><b id="tlTrend">—</b><span>تأیید روند M15 / H1</span></div>
+   <div class="metric"><b id="tlScore">—</b><span>امتیاز کیفیت از ۱۰۰</span></div>
+   <div class="metric"><b id="tlSignal">WAIT</b><span>خروجی موتور خط روند</span></div>
+   <div class="metric"><b id="tlEntry">—</b><span>ورود مرجع / حدضرر</span></div>
+  </div>
+  <p class="muted" id="tlReason">برای صدور سیگنال، پولبک به خط روند، کندل برگشتی، هم‌جهتی روند و جمع‌آوری نقدینگی بررسی می‌شود.</p>
+  <p class="muted">این موتور مستقل است؛ سیگنال آن تا زمان بک‌تست اختصاصی و اعتبارسنجی خارج از نمونه، صرفاً آزمایشی است و سفارش خودکار ثبت نمی‌کند.</p>
+ </article>
  <article class="card wide" id="backtestPanel">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
    <div><h2 class="section-title">بک‌تست تاریخی ۱۸۰ روزه BTCUSDT</h2><p class="muted">استراتژی چندتایم‌فریمی M5 + M15 + H1 · ورود پس از بسته‌شدن سیگنال · حدضرر 1.5×ATR · هدف قابل تنظیم</p></div>
@@ -250,5 +265,5 @@ $('runBacktest').addEventListener('click',runBacktest);
 $('refreshPrice').addEventListener('click',getPrice);$('analyze').addEventListener('click',runAnalysis);getPrice();connectPriceStream('binance');runAnalysis();setInterval(()=>{if(!priceConnected)getPrice()},30000);setInterval(()=>{if(!busy)runAnalysis()},60000);
 </script>
 <script src="./btc-enhancements.js?v=1" defer></script>
-<script src="./btc-trendline-engine.js?v=1" defer></script>
+<script src="./btc-trendline-engine.js?v=2" defer></script>
 </body></html>
