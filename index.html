@@ -992,6 +992,26 @@ loadNews();
 
 // --- Scheduled US macro calendar: actual, consensus forecast, previous ---
 const CALENDAR_URL='./calendar.json';
+function calendarNumeric(value){
+ if(value===null||value===undefined||value==='')return null;
+ const cleaned=String(value).replace(/,/g,'').replace(/%/g,'').replace(/\s/g,'');
+ const match=cleaned.match(/[-+]?\d+(?:\.\d+)?/);
+ return match?Number(match[0]):null;
+}
+function calendarSurprise(item){
+ const actual=calendarNumeric(item.actual),forecast=calendarNumeric(item.forecast);
+ if(actual===null||forecast===null)return null;
+ const delta=actual-forecast;
+ const tolerance=Math.max(0.000001,Math.abs(forecast)*0.000001);
+ const direction=Math.abs(delta)<=tolerance?'مطابق پیش‌بینی':delta>0?'بالاتر از پیش‌بینی':'پایین‌تر از پیش‌بینی';
+ const lower=(String(item.event||'')+' '+String(item.category||'')).toLowerCase();
+ const lowerIsGoldPositive=/cpi|pce|inflation|price index|producer price|wage|employment cost/.test(lower)?delta<0:
+  /unemployment rate|jobless claims/.test(lower)?delta>0:
+  /nfp|employment situation|payroll|job openings|jolts|gdp|retail sales/.test(lower)?delta<0:null;
+ let goldHint='اثر بر طلا نیازمند بررسی ترکیب داده، بازده اوراق و دلار است.';
+ if(lowerIsGoldPositive!==null)goldHint=lowerIsGoldPositive?'غافلگیری بالقوه حمایتی برای طلا':'غافلگیری بالقوه فشارآور بر طلا';
+ return {delta,direction,goldHint};
+}
 function renderCalendar(data){
  const list=$('calendarList');list.replaceChildren();
  const now=Date.now();
@@ -1033,6 +1053,19 @@ function renderCalendar(data){
    cell.append(strong,small);values.append(cell);
   });
   card.append(values);
+  const surprise=calendarSurprise(item);
+  if(surprise){
+   const comparison=document.createElement('div');comparison.className='analysis-note';
+   comparison.style.marginTop='9px';
+   const deltaText=(surprise.delta>0?'+':'')+surprise.delta.toLocaleString('en-US',{maximumFractionDigits:4})+(item.unit?' '+item.unit:'');
+   comparison.textContent='مقایسه با اجماع: '+surprise.direction+' · اختلاف واقعی و پیش‌بینی: '+deltaText+'. '+surprise.goldHint+'';
+   card.append(comparison);
+  }else if(item.dataType==='trading_economics_calendar'){
+   const comparison=document.createElement('div');comparison.className='analysis-note';
+   comparison.style.marginTop='9px';
+   comparison.textContent='مقایسه غافلگیری پس از انتشار و دریافت هر دو مقدار Actual و Forecast فعال می‌شود؛ فعلاً عدد کامل موجود نیست.';
+   card.append(comparison);
+  }
   const foot=document.createElement('div');foot.style.display='flex';foot.style.gap='12px';foot.style.flexWrap='wrap';foot.style.marginTop='8px';
   if(item.url){const a=document.createElement('a');a.className='link';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='جزئیات رویداد';foot.append(a)}
   if(item.sourceUrl){const a=document.createElement('a');a.className='link';a.href=item.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='منبع انتشار';foot.append(a)}
