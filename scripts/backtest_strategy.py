@@ -222,9 +222,11 @@ def enrich(bars):
     macd_line, macd_signal = macd(closes)
     adx_values = adx(bars)
     supertrend_line, supertrend_direction = supertrend(bars, 10, 3.0)
+    e9, e21 = ema(closes, 9), ema(closes, 21)
     for i, bar in enumerate(bars):
-        bar.update(e20=e20[i], e50=e50[i], rsi=rsi_values[i], atr=atr_values[i],
-                   macd=macd_line[i], macd_signal=macd_signal[i], adx=adx_values[i],
+        bar.update(e20=e20[i], e50=e50[i], e9=e9[i], e21=e21[i],
+                   rsi=rsi_values[i], atr=atr_values[i], macd=macd_line[i],
+                   macd_signal=macd_signal[i], adx=adx_values[i],
                    supertrend=supertrend_line[i], supertrend_direction=supertrend_direction[i])
     return bars
 
@@ -254,15 +256,16 @@ def direction(bar):
     return "BUY" if bar["e20"] > bar["e50"] else "SELL" if bar["e20"] < bar["e50"] else "FLAT"
 
 
-def build_signals(m5, m15, h1, quality_filter=False):
+def build_signals(m5, m15, h1, quality_filter=False, m1=None, require_m1=False):
     m5_closes = [b["close_time"] for b in m5]
     h1_closes = [b["close_time"] for b in h1]
     m5_opens = [b["time"] for b in m5]
+    m1_closes = [b["close_time"] for b in m1] if m1 else []
     m15_opens = [b["time"] for b in m15]
     signals = []
     skipped = {"no_aligned_bars": 0, "range_filter": 0, "no_structure_break": 0, "no_next_entry_bar": 0,
                "quality_adx": 0, "quality_ema_separation": 0, "quality_m5_trend": 0,
-               "quality_overextension": 0, "quality_pressure": 0}
+               "quality_overextension": 0, "quality_pressure": 0, "m1_confirmation": 0}
     for i15, bar15 in enumerate(m15):
         signal_time = bar15["close_time"]
         i5 = bisect.bisect_right(m5_closes, signal_time) - 1
@@ -294,6 +297,23 @@ def build_signals(m5, m15, h1, quality_filter=False):
         broke_down = bar15["close"] < min(x["low"] for x in lookback)
         side = "BUY" if trend == "BUY" and buy_score == 4 and buy_m5 and broke_up else (
             "SELL" if trend == "SELL" and sell_score == 4 and sell_m5 and broke_down else None)
+        if side and require_m1:
+            i_m1 = bisect.bisect_right(m1_closes, signal_time) - 1
+            if i_m1 < 1 or not ready(m1[i_m1]) or not ready(m1[i_m1 - 1]):
+                skipped["m1_confirmation"] += 1
+                side = None
+            else:
+                now, prev = m1[i_m1], m1[i_m1 - 1]
+                pb, ps = candle_pressure(m1, i_m1)
+                pm = prev["macd"] - prev["macd_signal"]
+                nm = now["macd"] - now["macd_signal"]
+                bc = (prev["rsi"] < 50 <= now["rsi"]) or (pm <= 0 < nm)
+                sc = (prev["rsi"] > 50 >= now["rsi"]) or (pm >= 0 > nm)
+                mb = now["close"] > now["open"] and pb >= 60 and now["close"] > now["e9"] and now["e9"] > now["e21"] and bc
+                ms = now["close"] < now["open"] and ps >= 60 and now["close"] < now["e9"] and now["e9"] < now["e21"] and sc
+                if not ((side == "BUY" and mb) or (side == "SELL" and ms)):
+                    skipped["m1_confirmation"] += 1
+                    side = None
         if side and quality_filter:
             # Research candidate: stronger H1 trend, aligned M5 trend,
             # avoid chasing an extended M15 close, and require stronger candle pressure.
@@ -886,7 +906,7 @@ def main():
         ]
     }
     try:
-        loaded = {tf: load_mid_bars(tf) for tf in INTERVALS}
+        loaded = {tf: load_mid_bars(tf) for tf in ("m1", *INTERVALS)}
         datasets = {tf: enrich(value[0]) for tf, value in loaded.items()}
         report["data_quality"] = {tf: value[1] for tf, value in loaded.items()}
         for tf, bars in datasets.items():
@@ -907,6 +927,7 @@ def main():
                 f"expected at least {LOOKBACK_DAYS - 10} days for a {LOOKBACK_DAYS}-day test."
             )
         baseline_signals, skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"])
+        m1_signals, m1_skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"], m1=datasets["m1"], require_m1=True)
         quality_signals, quality_skipped = build_signals(datasets["m5"], datasets["m15"], datasets["h1"], quality_filter=True)
         style_signals, style_skipped = build_style_signals(datasets["m5"], datasets["m15"], datasets["h1"])
         report["signalCount"] = len(baseline_signals)
