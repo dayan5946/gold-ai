@@ -455,7 +455,7 @@ function paintSignal(kind,summary){
  tag.textContent=kind==='BUY'?'سیگنال BUY':kind==='SELL'?'سیگنال SELL':'WAIT · بدون ورود';
  $('signalSummary').textContent=summary;
 }
-async function validateSignalWithBacktest(side){
+async async function validateSignalWithBacktest(side){
  const response=await fetch('./backtest-report.json?v='+Date.now(),{cache:'no-store'});
  if(!response.ok)throw new Error('گزارش بک‌تست تاریخی در دسترس نیست');
  const report=await response.json();
