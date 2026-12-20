@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-20T07:49:32.705138+00:00",
+  "updatedAt": "2026-12-20T08:26:23.118807+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+      "description": "Investors 40 and above make up about 80 percent of crypto holdings in Korea.",
+      "link": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-20T07:43:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Solana gains with US Federal Reserve rate expectations in focus as crypto liquidity tightens - Traders Union",
       "description": "Solana gains with US Federal Reserve rate expectations in focus as crypto liquidity tightens Traders Union",
@@ -562,14 +570,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-17T10:51:54+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Zcash activates quantum-resistant payments in latest network upgrade",
-      "description": "Zcash holders can now move their funds to addresses secured by hash-based signatures as the network begins phasing out its older privacy pool.",
-      "link": "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T09:26:02+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
