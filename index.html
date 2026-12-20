@@ -523,7 +523,7 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
 let analysisInFlight=false,lastAnalysisAt=0;
 function parseCandleTimestamp(value){
  if(typeof value==='number'&&Number.isFinite(value))return value<1e12?value*1000:value;
- if(typeof value==='string'&&/^\\d{10,13}$/.test(value.trim())){const n=Number(value);return n<1e12?n*1000:n;}
+ if(typeof value==='string'&&/^\d{10,13}$/.test(value.trim())){const n=Number(value);return n<1e12?n*1000:n;}
  return Date.parse(value);
 }
 async function fetchCandles(url){
