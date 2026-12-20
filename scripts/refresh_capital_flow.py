@@ -17,7 +17,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 OUT = Path("data/capital-flow.json")
-UA = "GOLD-AI-capital-flow/1.0 (public data refresh)"
+UA = "GOLD-AI-capital-flow/1.1 (public data refresh)"
 
 
 def get(url: str) -> bytes:
