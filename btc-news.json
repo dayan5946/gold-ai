@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-20T08:26:23.118807+00:00",
+  "updatedAt": "2026-12-20T09:19:08.335327+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+      "description": "Developers have scheduled two upgrades for the Hegótá fork next year",
+      "link": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-20T09:05:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
       "description": "Investors 40 and above make up about 80 percent of crypto holdings in Korea.",
@@ -561,14 +569,6 @@
       "link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-17T11:39:11+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "EU adopts 22nd Russia sanctions package targeting crypto firms",
-      "description": "The European Union has expanded its Russia sanctions to target crypto payment networks linked to A7 and ban transactions with platforms in Kyrgyzstan.",
-      "link": "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T10:51:54+00:00",
       "category": "بازار رمزارز"
     },
     {
