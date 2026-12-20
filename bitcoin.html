@@ -217,7 +217,7 @@ function backtestCore(b5,b15,b1h,opts){
  while(i<s15.length-2){
   const cur=s15[i],t=cur.bar.closeTime;
   while(p5+1<s5.length&&s5[p5+1].bar.closeTime<=t)p5++;
-  while(p1+1<s1h.length&&s1[p1+1].bar.closeTime<=t)p1++;
+  while(p1+1<s1.length&&s1[p1+1].bar.closeTime<=t)p1++;
   const x5=s5[p5],xh=s1[p1],x=cur;
   if(!x5||!xh||![x.e20,x.e50,x.rsi,x.atr,x.macd,x.macdSignal,xh.e20,xh.e50,xh.adx,x5.e20,x5.e50].every(Number.isFinite)){i++;continue}
   const dir5=x5.e20>x5.e50?'BUY':x5.e20<x5.e50?'SELL':'FLAT';
