@@ -1,6 +1,10 @@
 name: Refresh gold capital flow data
 
 on:
+  push:
+    paths:
+      - "scripts/refresh_capital_flow.py"
+      - ".github/workflows/capital-flow.yml"
   schedule:
     - cron: "30 19 * * 1"
   workflow_dispatch:
