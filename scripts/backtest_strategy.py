@@ -345,8 +345,9 @@ def build_style_signals(m5, m15, h1):
     h1_closes = [b["close_time"] for b in h1]
     m5_opens = [b["time"] for b in m5]
     closes15 = [b["close"] for b in m15]
-    outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": [], "confluence_score_60": [], "confluence_score_75": []}
+    outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": [], "confluence_score_60": [], "confluence_score_75": [], "breakout_pullback": []}
     skipped = {key: 0 for key in outputs}
+    skipped["breakout_pullback"] = 0
     for i15, bar15 in enumerate(m15):
         signal_time = bar15["close_time"]
         i5 = bisect.bisect_right(m5_closes, signal_time) - 1
@@ -463,6 +464,81 @@ def build_style_signals(m5, m15, h1):
                     outputs[family_name].append(row)
             else:
                 skipped[family_name] += 1
+
+
+    # Causal dashboard-equivalent breakout/retest candidate:
+    # close beyond prior 20 M15 bars, retest within 1-6 completed candles,
+    # rejection close, H1 EMA direction and >=55% M5 candle-pressure proxy.
+    for i15, bar15 in enumerate(m15):
+        signal_time = bar15["close_time"]
+        i5 = bisect.bisect_right(m5_closes, signal_time) - 1
+        i1 = bisect.bisect_right(h1_closes, signal_time) - 1
+        if i5 < 0 or i1 < 0 or not ready(bar15) or not ready(m5[i5]) or not ready(h1[i1]):
+            skipped["breakout_pullback"] += 1
+            continue
+        entry_index = bisect.bisect_left(m5_opens, signal_time)
+        if entry_index >= len(m5) or m5[entry_index]["time"] - signal_time > 5 * 60_000 or i15 < 21:
+            skipped["breakout_pullback"] += 1
+            continue
+
+        tolerance = max(bar15["atr"] * 0.20, 0.10)
+        break_buffer = max(bar15["atr"] * 0.05, 0.03)
+        setup = None
+        for breakout_index in range(i15 - 1, max(19, i15 - 8) - 1, -1):
+            prior_breakout = m15[breakout_index - 20:breakout_index]
+            if len(prior_breakout) != 20:
+                continue
+            level_high = max(x["high"] for x in prior_breakout)
+            level_low = min(x["low"] for x in prior_breakout)
+            breakout_bar = m15[breakout_index]
+            if breakout_bar["close"] > level_high + break_buffer:
+                later = m15[breakout_index + 1:i15]
+                if any(x["close"] < level_high - tolerance for x in later):
+                    continue
+                setup = ("BUY", level_high, breakout_index)
+                break
+            if breakout_bar["close"] < level_low - break_buffer:
+                later = m15[breakout_index + 1:i15]
+                if any(x["close"] > level_low + tolerance for x in later):
+                    continue
+                setup = ("SELL", level_low, breakout_index)
+                break
+
+        if setup is None:
+            skipped["breakout_pullback"] += 1
+            continue
+        side, level, breakout_index = setup
+        age = i15 - breakout_index
+        if age < 1 or age > 6:
+            skipped["breakout_pullback"] += 1
+            continue
+
+        if side == "BUY":
+            retest = (bar15["low"] <= level + tolerance
+                      and bar15["low"] >= level - tolerance * 1.5
+                      and bar15["close"] > level and bar15["close"] > bar15["open"])
+            trend_ok = direction(h1[i1]) == "BUY"
+            pressure_buy, _ = candle_pressure(m5, i5)
+            momentum_ok = pressure_buy >= 55
+        else:
+            retest = (bar15["high"] >= level - tolerance
+                      and bar15["high"] <= level + tolerance * 1.5
+                      and bar15["close"] < level and bar15["close"] < bar15["open"])
+            trend_ok = direction(h1[i1]) == "SELL"
+            _, pressure_sell = candle_pressure(m5, i5)
+            momentum_ok = pressure_sell >= 55
+
+        if not (retest and trend_ok and momentum_ok):
+            skipped["breakout_pullback"] += 1
+            continue
+        row = build_entry_signal(side, bar15, m5[entry_index], entry_index,
+                                 signal_time, bar15["atr"] * 1.5, h1[i1],
+                                 "breakout_pullback")
+        if row:
+            row.update({"breakout_level": round(level, 5),
+                        "breakout_age_m15_bars": age,
+                        "pullback_tolerance": round(tolerance, 5)})
+            outputs["breakout_pullback"].append(row)
 
     return outputs, skipped
 
@@ -742,7 +818,8 @@ def main():
             "The final 30% chronological period is held out and reported separately. No parameters are tuned against that holdout.",
             "OHLC candle pressure is only a price-action proxy, not true order flow, volume delta, or order-book data.",
             "quality_filtered_composite is an experimental stricter candidate (H1 ADX>=22, H1 EMA separation>=0.35 ATR, M5 trend alignment, M15 extension<=1 ATR, and stronger candle-pressure proxy); it must pass multi-fold OOS and execution-cost gates before any live use.",
-            "confluence_score_60 and confluence_score_75 reproduce the dashboard's chart-only weighted score on historical closed M5/M15/H1 bars. Macro/news points are excluded because no timestamped historical surprise archive is available; maximum chart-only score is 90. Both thresholds are research candidates, not live entry rules."
+            "confluence_score_60 and confluence_score_75 reproduce the dashboard's chart-only weighted score on historical closed M5/M15/H1 bars. Macro/news points are excluded because no timestamped historical surprise archive is available; maximum chart-only score is 90. Both thresholds are research candidates, not live entry rules.",
+            "breakout_pullback reproduces the dashboard breakout/retest logic causally on M15: close beyond prior 20-bar high/low, retest within 1-6 bars, rejection close, H1 EMA direction and >=55% M5 candle-pressure proxy. It is a candidate rule, not proven edge; Dukascopy bid/ask execution and slippage scenarios are applied."
         ]
     }
     try:
