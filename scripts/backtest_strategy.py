@@ -903,6 +903,7 @@ def main():
             "confluence_score_60 and confluence_score_75 reproduce the dashboard's chart-only weighted score on historical closed M5/M15/H1 bars. Macro/news points are excluded because no timestamped historical surprise archive is available; maximum chart-only score is 90. Both thresholds are research candidates, not live entry rules.",
             "breakout_pullback reproduces the dashboard breakout/retest logic causally on M15: close beyond prior 20-bar high/low, retest within 1-6 bars, rejection close, H1 EMA direction and >=55% M5 candle-pressure proxy. It is a candidate rule, not proven edge; Dukascopy bid/ask execution and slippage scenarios are applied.",
             "supertrend_10_3 tests a causal M15 Supertrend(10,3) direction flip only when closed M5 and H1 Supertrend directions agree and H1 ADX>=18; entry next M5 open, stop 1.5x M15 ATR. This is a separate candidate, not an assumed improvement."
+            "m1_entry_filter applies a confirmed, closed M1 candle direction/pressure/EMA alignment and momentum-cross filter to baseline M15 signals. For a fair paired comparison, both baseline and M1-filtered signals enter at the next M5 open; this tests M1 as a signal filter, not exact M1 execution. Dukascopy data and excluded commission mean research-only."
         ]
     }
     try:
@@ -933,10 +934,11 @@ def main():
         report["signalCount"] = len(baseline_signals)
         report["skipped"] = skipped
         report["strategySignalCounts"] = {"baseline_composite": len(baseline_signals),
+                                           "m1_entry_filter": len(m1_signals),
                                            "quality_filtered_composite": len(quality_signals),
                                            **{key: len(value) for key, value in style_signals.items()}}
-        report["strategySkipped"] = {**style_skipped, "quality_filtered_composite": quality_skipped}
-        if not baseline_signals and not any(style_signals.values()):
+        report["strategySkipped"] = {**style_skipped, "m1_entry_filter": m1_skipped, "quality_filtered_composite": quality_skipped}
+        if not baseline_signals and not m1_signals and not any(style_signals.values()):
             report["status"] = "no_signals"
         else:
             split_time = datasets["m15"][int(len(datasets["m15"]) * 0.70)]["close_time"]
@@ -947,6 +949,7 @@ def main():
                 "required_data": ["release timestamp", "actual", "consensus forecast", "previous", "revision", "source"]
             }
             families = {"baseline_composite": baseline_signals,
+                        "m1_entry_filter": m1_signals,
                         "quality_filtered_composite": quality_signals, **style_signals}
             report["strategy_results"] = []
             report["walk_forward"] = {}
