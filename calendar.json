@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-20T22:55:54.865490+00:00",
+  "updatedAt": "2026-12-20T22:59:23.899101+00:00",
   "macroIndicators": {
     "source": "FRED · Federal Reserve Bank of St. Louis",
     "sourceUrl": "https://fred.stlouisfed.org/graph/",
-    "updatedAt": "2026-12-20T22:55:54.865490+00:00",
+    "updatedAt": "2026-12-20T22:59:23.899101+00:00",
     "indicators": {
       "yield": {
         "label": "بازده اوراق خزانه ۱۰ساله",
@@ -27,7 +27,7 @@
     "note": "آخرین مشاهده منتشرشده؛ ممکن است روزانه و با تأخیر باشد، نه قیمت لحظه‌ای."
   },
   "macroIndicatorsError": null,
-  "checkedAt": "2026-12-20T22:55:54.865490+00:00",
+  "checkedAt": "2026-12-20T22:59:23.899101+00:00",
   "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
   "sourceUrl": "https://www.bls.gov/schedule/",
   "status": "ok",
