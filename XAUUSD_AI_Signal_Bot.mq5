@@ -57,7 +57,7 @@ int OnInit()
    hRSI      = iRSI(_Symbol, InpSignalTimeframe, InpRSIPeriod, PRICE_CLOSE);
    hMACD     = iMACD(_Symbol, InpSignalTimeframe, 12, 26, 9, PRICE_CLOSE);
    hATR      = iATR(_Symbol, InpSignalTimeframe, InpATRPeriod);
-   hADX      = iADX(_Symbol, InpSignalTimeframe, InpADXPeriod);
+   hADX      = iADX(_Symbol, InpTrendTimeframe, InpADXPeriod);
 
    if(hFastEMA == INVALID_HANDLE || hSlowEMA == INVALID_HANDLE ||
       hTrendEMA == INVALID_HANDLE || hTrendEMA2 == INVALID_HANDLE ||
