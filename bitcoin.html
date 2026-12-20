@@ -60,6 +60,7 @@
  </article>
 
  <article class="card wide" id="btcTrendlineEngine">
+  <p class="muted" id="tlDataSource">موتور آماده است؛ در حال دریافت کندل‌های M15 و H1…</p>
   <h2 class="section-title">موتور خط روند، روند و نقدینگی</h2>
   <div class="metrics">
    <div class="metric"><b id="tlBias">در انتظار داده</b><span>جهت خط روند M15</span></div>
@@ -265,5 +266,5 @@ $('runBacktest').addEventListener('click',runBacktest);
 $('refreshPrice').addEventListener('click',getPrice);$('analyze').addEventListener('click',runAnalysis);getPrice();connectPriceStream('binance');runAnalysis();setInterval(()=>{if(!priceConnected)getPrice()},30000);setInterval(()=>{if(!busy)runAnalysis()},60000);
 </script>
 <script src="./btc-enhancements.js?v=1" defer></script>
-<script src="./btc-trendline-engine.js?v=3" defer></script>
+<script src="./btc-trendline-engine.js?v=4" defer></script>
 </body></html>
