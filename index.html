@@ -537,11 +537,21 @@ function parseCandleTimestamp(value){
  return Date.parse(value);
 }
 async function fetchCandles(url){
- const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
- try{const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  return await response.json();
- }finally{clearTimeout(timeout);}
+ const urls=[url,url.replace('https://biquote.io/','https://api.biquote.io/')];
+ const errors=[];
+ for(const endpoint of urls){
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch(endpoint,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const payload=await response.json();
+   const bars=Array.isArray(payload?.bars)?payload.bars:Array.isArray(payload?.data?.bars)?payload.data.bars:null;
+   if(!bars)throw new Error('پاسخ API آرایه bars ندارد');
+   return {...payload,bars};
+  }catch(error){errors.push(endpoint.replace('https://','')+': '+(error?.message||String(error)));}
+  finally{clearTimeout(timeout);}
+ }
+ throw new Error('دریافت کندل از هر دو نشانی biquote ناموفق بود؛ '+errors.join(' | '));
 }
 async function runTechnicalAnalysis(){
  const button=$('analyzeNow'),status=$('analysisStatus');
@@ -678,7 +688,7 @@ async function runTechnicalAnalysis(){
   resetMtf();
   ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
   paintSignal('WAIT','تحلیل چندتایم‌فریمی کامل نشد؛ تا دریافت داده معتبر هیچ سیگنالی صادر نمی‌شود.');
-  status.textContent='خطا در تحلیل: '+(error&&error.message?error.message:String(error));
+  status.textContent='خطا در تحلیل: '+(error&&error.message?error.message:String(error))+' · زمان: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
  }finally{analysisInFlight=false;if(button)button.disabled=false}
 }
 $('analyzeNow').addEventListener('click',runTechnicalAnalysis);
