@@ -128,9 +128,10 @@
    <div class="strategy-cell"><b>۴ · بازگشت به میانگین</b><span id="reversionEngine">در انتظار RSI و ADX</span></div>
    <div class="strategy-cell"><b>۵ · مدل کمی و رژیم بازار</b><span id="quantEngine">در انتظار شاخص‌های آماری</span></div>
    <div class="strategy-cell"><b>جمع‌بندی چندروشی</b><span id="consensusEngine">هنوز اجماع محاسبه نشده</span></div>
+   <div class="strategy-cell"><b>امتیاز کیفیت سناریو (آزمایشی)</b><span id="qualityScoreEngine">پس از تحلیل M5/M15/H1 محاسبه می‌شود.</span></div>
   </div>
   <p class="strategy-caution">محدودیت داده: فشار خرید/فروش و Sweep از روی OHLC تخمین زده می‌شود و Order Flow واقعی، حجم نهادی یا دفتر سفارش نیست. تحلیل خبری نیز تا وقتی داده اجماع و Actual معتبر موجود نباشد، فقط جهت‌نمای اولیه است.</p>
-  <p class="analysis-note">این موتورهای جدید فعلاً لایه تشخیصی و آزمایشی‌اند و به‌تنهایی مجوز ورود صادر نمی‌کنند؛ تا زمانی که هر روش جداگانه و سپس ترکیب آن‌ها با هزینه‌های IC Markets در بک‌تست خارج از نمونه تأیید نشود، فیلتر محافظه‌کار فعلی سیگنال دست‌نخورده باقی می‌ماند.</p>
+  <p class="analysis-note">این موتورهای جدید فعلاً لایه تشخیصی و آزمایشی‌اند و به‌تنهایی مجوز ورود صادر نمی‌کنند؛ تا زمانی که هر روش جداگانه و سپس ترکیب آن‌ها با هزینه‌های IC Markets در بک‌تست خارج از نمونه تأیید نشود، فیلتر محافظه‌کار فعلی سیگنال دست‌نخورده باقی می‌ماند. امتیاز کیفیت ۰ تا ۱۰۰ فقط میزان هم‌راستایی قواعد را نشان می‌دهد و احتمال برد یا تضمین سود نیست.</p>
  </article>
 
  <article class="card analysis" id="chartStructureEngine">
@@ -623,6 +624,36 @@ function updateStrategyEngines(){
  const total=votes.reduce((a,b)=>a+b,0),buy=total>=2,sell=total<=-2;
  const summary=buy?'تمایل ترکیبی صعودی؛ هنوز فقط نامزد بررسی است':sell?'تمایل ترکیبی نزولی؛ هنوز فقط نامزد بررسی است':'اجماع کافی بین موتورهای مستقل وجود ندارد؛ WAIT';
  $('consensusEngine').textContent=summary+' · امتیاز خام '+total.toFixed(1);
+
+ // Experimental confluence score (0-100), NOT a win probability.
+ // Weights: EMA trend 25, ADX 10, M5 pressure 15, M15 pressure 15,
+ // M15 liquidity sweep 20, macro bias 10, 20-bar breakout 5.
+ const m5Bars=m5.bars.slice(Math.max(0,m5.last-20),m5.last);
+ const m5Last=m5.bars[m5.last];
+ const m5High=m5Bars.length?Math.max(...m5Bars.map(b=>b.high)):NaN;
+ const m5Low=m5Bars.length?Math.min(...m5Bars.map(b=>b.low)):NaN;
+ const m5SweepBuy=Number.isFinite(m5Low)&&m5Last.low<m5Low&&m5Last.close>m5Low;
+ const m5SweepSell=Number.isFinite(m5High)&&m5Last.high>m5High&&m5Last.close<m5High;
+ const buyBreak=Number.isFinite(priorHigh)&&last.close>priorHigh;
+ const sellBreak=Number.isFinite(priorLow)&&last.close<priorLow;
+ const pressurePoints=v=>v>=60?15:v>=55?10:0;
+ const scoreSide=side=>{
+  let score=0;
+  if(d1===side&&d15===side)score+=25;
+  if(d1===side&&d15===side&&adx>=25)score+=10;else if(d1===side&&d15===side&&adx>=20)score+=6;
+  score+=pressurePoints(side==='BUY'?pressure5.buyer:pressure5.seller);
+  score+=pressurePoints(side==='BUY'?pressure15.buyer:pressure15.seller);
+  if(side==='BUY'&&sweepLow)score+=20;
+  if(side==='SELL'&&sweepHigh)score+=20;
+  if((side==='BUY'&&macro>0)||(side==='SELL'&&macro<0))score+=10;
+  if((side==='BUY'&&buyBreak)||(side==='SELL'&&sellBreak))score+=5;
+  return Math.min(100,score);
+ };
+ const buyScore=scoreSide('BUY'),sellScore=scoreSide('SELL');
+ const topSide=buyScore>sellScore?'BUY':sellScore>buyScore?'SELL':'NONE';
+ const topScore=Math.max(buyScore,sellScore);
+ const scoreLabel=topSide==='NONE'?'دو جهت امتیاز برابر دارند؛ WAIT':topScore>=75?'هم‌راستایی بالا؛ فقط نامزد بررسی':topScore>=60?'هم‌راستایی متوسط؛ تأیید بیشتر لازم است':'هم‌راستایی ناکافی؛ WAIT';
+ $('qualityScoreEngine').textContent='خرید '+buyScore+'/100 · فروش '+sellScore+'/100 · '+scoreLabel+' · امتیاز احتمال برد نیست';
  $('strategyUpdated').textContent='به‌روزرسانی: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
 }
 
