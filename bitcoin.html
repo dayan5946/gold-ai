@@ -164,24 +164,46 @@ async function runAnalysis(){if(busy)return;busy=true;$('analyze').disabled=true
 
 const DAY=86400000;
 async function fetchHistory(interval,days,onPage){
- const end=Date.now(),start=end-days*DAY,step=({ '5m':300000,'15m':900000,'1h':3600000})[interval];
- let cursor=start,out=[],pages=0;
- while(cursor<end){
-  let response,attempt=0;
-  while(attempt<5){
-   response=await fetch(API+'/klines?symbol=BTCUSDT&interval='+interval+'&startTime='+cursor+'&endTime='+end+'&limit=1000',{cache:'no-store'});
-   if(response.ok)break;
-   if(response.status===429||response.status===418){await new Promise(r=>setTimeout(r,1500*(attempt+1)));attempt++;continue}
-   throw Error('API '+interval+' پاسخ '+response.status+' داد');
-  }
-  if(!response||!response.ok)throw Error('محدودیت درخواست Binance برای '+interval);
-  const rows=await response.json();if(!Array.isArray(rows)||!rows.length)break;
-  for(const x of rows){const bar={time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5],closeTime:+x[6]};if(bar.closeTime<end&&bar.time>=start&&[bar.open,bar.high,bar.low,bar.close,bar.volume].every(Number.isFinite))out.push(bar)}
-  const next=Number(rows[rows.length-1][0])+step;if(next<=cursor)throw Error('صفحه‌بندی داده تاریخی متوقف شد');cursor=next;pages++;if(onPage)onPage(pages,out.length);
-  if(rows.length<1000)break;
-  await new Promise(r=>setTimeout(r,100));
+ const end=Date.now(),start=end-days*DAY,step=({'5m':300000,'15m':900000,'1h':3600000})[interval];
+ if(!step)throw Error('تایم‌فریم نامعتبر است: '+interval);
+ const endpoints=['https://api.binance.com/api/v3/klines','https://data-api.binance.vision/api/v3/klines'];
+ let lastError='خطای نامشخص';
+ for(const endpoint of endpoints){
+  try{
+   let cursor=start,out=[],pages=0;
+   while(cursor<end){
+    const url=endpoint+'?symbol=BTCUSDT&interval='+interval+'&startTime='+cursor+'&endTime='+end+'&limit=1000';
+    let response=null,attempt=0;
+    while(attempt<5){
+     try{
+      response=await fetch(url,{cache:'no-store'});
+      if(response.ok)break;
+      if(response.status===429||response.status===418){await new Promise(r=>setTimeout(r,1200*(attempt+1)));attempt++;continue}
+      throw Error('HTTP '+response.status);
+     }catch(err){if(attempt>=4)throw err;lastError=err.message;await new Promise(r=>setTimeout(r,700*(attempt+1)));attempt++}
+    }
+    if(!response||!response.ok)throw Error('محدودیت درخواست یا پاسخ ناموفق');
+    const rows=await response.json();
+    if(!Array.isArray(rows))throw Error('پاسخ تاریخچه نامعتبر است');
+    if(!rows.length)break;
+    for(const x of rows){
+     const bar={time:+x[0],open:+x[1],high:+x[2],low:+x[3],close:+x[4],volume:+x[5],closeTime:+x[6]};
+     if(bar.closeTime<end&&bar.time>=start&&[bar.open,bar.high,bar.low,bar.close,bar.volume].every(Number.isFinite)&&bar.high>=bar.low)out.push(bar);
+    }
+    const next=Number(rows[rows.length-1][0])+step;
+    if(!Number.isFinite(next)||next<=cursor)throw Error('صفحه‌بندی داده تاریخی متوقف شد');
+    cursor=next;pages++;if(onPage)onPage(pages,out.length,endpoint.includes('data-api')?'Binance جایگزین':'Binance');
+    if(rows.length<1000)break;
+    await new Promise(r=>setTimeout(r,180));
+   }
+   const unique=new Map(out.map(x=>[x.time,x]));
+   const result=[...unique.values()].sort((a,b)=>a.time-b.time);
+   const minimum=interval==='5m'?10000:interval==='15m'?3000:700;
+   if(result.length<minimum)throw Error('تاریخچه '+interval+' ناقص است: '+result.length+' کندل');
+   return result;
+  }catch(err){lastError=err.message}
  }
- const unique=new Map(out.map(x=>[x.time,x]));return [...unique.values()].sort((a,b)=>a.time-b.time);
+ throw Error('دریافت تاریخچه '+interval+' از هر دو منبع ناموفق بود: '+lastError);
 }
 function seriesFor(b){
  const close=b.map(x=>x.close),e20=ema(close,20),e50=ema(close,50),rv=rsi(close),av=atr(b),mc=macd(close),dx=adx(b);
@@ -231,11 +253,11 @@ async function runBacktest(){
  const btn=$('runBacktest');if(btn.disabled)return;
  const risk=Number($('btRisk').value),rr=Number($('btRR').value),fee=Number($('btFee').value),slip=Number($('btSlip').value);
  if(!(risk>0&&risk<=5&&rr>0&&fee>=0&&fee<=1&&slip>=0&&slip<=1)){ $('btProgress').textContent='مقادیر تنظیمات معتبر نیستند.';return}
- btn.disabled=true;$('btProgress').textContent='در حال دریافت داده‌های تاریخی؛ لطفاً صفحه را باز نگه دار…';
+ btn.disabled=true;btn.textContent='در حال اجرای بک‌تست…';$('btProgress').textContent='در حال دریافت داده‌های تاریخی؛ لطفاً صفحه را باز نگه دار…';
  ['btTrades','btWin','btNet','btPF','btDD','btLong','btShort','btAvg'].forEach(id=>$(id).textContent='—');
  try{
   const days=180;
-  const progress=(tf)=>(pages,count)=>{$('btProgress').textContent='دریافت '+tf+' · '+count.toLocaleString('en-US')+' کندل · '+pages+' بسته داده'};
+  const progress=(tf)=>(pages,count,source)=>{$('btProgress').textContent='دریافت '+tf+' · '+count.toLocaleString('en-US')+' کندل · '+pages+' بسته داده · '+(source||'Binance')};
   const [m5,m15,h1]=await Promise.all([
    fetchHistory('5m',days,progress('M5')),
    fetchHistory('15m',days,progress('M15')),
@@ -259,7 +281,7 @@ async function runBacktest(){
   $('btProgress').textContent='بک‌تست تمام شد · '+dateRange+' · M5: '+m5.length.toLocaleString('en-US')+' | M15: '+m15.length.toLocaleString('en-US')+' | H1: '+h1.length.toLocaleString('en-US')+' کندل';
   $('btNotes').textContent='روش: سیگنال فقط پس از بسته‌شدن M15 و با آخرین کندل بسته‌شده M5/H1؛ ورود در بازشدن کندل بعدی M15؛ استاپ 1.5×ATR و هدف '+rr+'R؛ ریسک '+risk+'% از موجودی در هر معامله؛ کارمزد '+fee+'% و لغزش '+slip+'% برای هر سمت. اگر SL و TP در یک کندل لمس شوند، SL حساب شده است. این بک‌تست از OHLC کندل M15 استفاده می‌کند و ترتیب واقعی حرکت داخل کندل را نمی‌داند؛ نتایج، اجرای زنده، Funding، اسپرد CFD و محدودیت نقدشوندگی را تضمین نمی‌کند.';
  }catch(e){$('btProgress').textContent='بک‌تست ناموفق بود: '+e.message;$('btNotes').textContent='به‌دلیل خطا یا ناقص‌بودن تاریخچه، هیچ نتیجه‌ای به‌عنوان بک‌تست ۱۸۰ روزه تأیید نشده است.'}
- finally{btn.disabled=false}
+ finally{btn.disabled=false;btn.textContent='اجرای بک‌تست ۱۸۰ روزه'}
 }
 $('runBacktest').addEventListener('click',runBacktest);
 
