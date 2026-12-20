@@ -219,27 +219,42 @@ def get_fomc_events():
     return output
 
 def get_fred_macro_snapshot():
-    """Read public FRED CSV series separately; no API key is required."""
+    """Read public FRED CSV series and retain two observations for change direction."""
     labels = {
-        "DGS10": ("بازده اوراق خزانه ۱۰ساله", "%", "yield"),
-        "DTWEXBGS": ("شاخص گسترده دلار آمریکا", "index", "dollar"),
-        "DFII10": ("بازده واقعی اوراق ۱۰ساله (TIPS)", "%", "real_yield"),
+        "DGS10": ("بازده اوراق خزانه ۱۰ساله", "%", "yield", 7, 0.03),
+        "DTWEXBGS": ("شاخص گسترده دلار آمریکا", "index", "dollar", 14, 0.10),
+        "DFII10": ("بازده واقعی اوراق ۱۰ساله (TIPS)", "%", "real_yield", 7, 0.02),
     }
     latest = {}
-    for series, (label, unit, key) in labels.items():
+    for series, (label, unit, key, max_age_days, threshold) in labels.items():
         url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series
         rows = list(csv.DictReader(io.StringIO(fetch(url))))
+        observations = []
         for row in reversed(rows):
             value = row.get(series, "")
-            if value not in ("", ".", None):
-                try:
-                    latest[key] = {"label": label, "value": float(value), "unit": unit, "date": row.get("observation_date", "")}
-                except (TypeError, ValueError):
-                    pass
+            date = row.get("observation_date", "")
+            if value in ("", ".", None) or not date:
+                continue
+            try:
+                observations.append({"value": float(value), "date": date})
+            except (TypeError, ValueError):
+                continue
+            if len(observations) == 2:
                 break
+        if observations:
+            current = observations[0]
+            previous = observations[1] if len(observations) > 1 else None
+            change = round(current["value"] - previous["value"], 6) if previous else None
+            latest[key] = {"label": label, "value": current["value"], "unit": unit,
+                           "date": current["date"], "previousValue": previous["value"] if previous else None,
+                           "previousDate": previous["date"] if previous else None, "change": change,
+                           "maxAgeDays": max_age_days, "directionThreshold": threshold}
     if not latest:
         raise ValueError("FRED returned no usable observations")
-    return {"source": "FRED · Federal Reserve Bank of St. Louis", "sourceUrl": "https://fred.stlouisfed.org/graph/", "updatedAt": NOW.isoformat(), "indicators": latest, "note": "آخرین مشاهده منتشرشده؛ ممکن است روزانه و با تأخیر باشد، نه قیمت لحظه‌ای."}
+    return {"source": "FRED · Federal Reserve Bank of St. Louis",
+            "sourceUrl": "https://fred.stlouisfed.org/graph/", "updatedAt": NOW.isoformat(),
+            "indicators": latest,
+            "note": "آخرین دو مشاهده منتشرشده برای محاسبه تغییر؛ داده‌ها روزانه/با تأخیرند و قیمت لحظه‌ای نیستند."}
 def load_previous():
     try:
         return json.loads(OUT.read_text(encoding="utf-8"))
