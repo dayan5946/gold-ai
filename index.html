@@ -220,7 +220,16 @@
  </article>
 
  <article class="card analysis" id="backtestSection">
-  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">کارنامه واقعی استراتژی GOLD AI</h2><p class="info">آزمون تاریخی M5 / M15 / H1 · مقایسه اهداف 1R، 2R و 3R</p></div><div class="analysis-actions"><span id="backtestUpdated" class="eyebrow">در انتظار گزارش</span><button id="refreshBacktest">به‌روزرسانی گزارش</button></div></div>
+  <div class="signal-head"><div><h2 class="section-title" style="margin-bottom:3px">کارنامه واقعی استراتژی GOLD AI</h2><p class="info">آزمون تاریخی M5 / M15 / H1 · دوره ۱۸۰ روزه</p></div><div class="analysis-actions"><span id="backtestUpdated" class="eyebrow">در انتظار گزارش</span><button id="refreshBacktest" type="button">به‌روزرسانی گزارش</button></div></div>
+  <div class="metric" style="margin-top:12px;display:grid;gap:9px">
+   <strong>اجرای بک‌تست تازه از داخل ربات</strong>
+   <label for="backtestWorkerUrl">آدرس Worker امن (پس از راه‌اندازی)</label>
+   <input id="backtestWorkerUrl" type="url" inputmode="url" placeholder="https://نام-ورکر.نام-حساب.workers.dev" autocomplete="url" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+   <label for="backtestAccessKey">کلید دسترسی Worker</label>
+   <input id="backtestAccessKey" type="password" placeholder="کلید محرمانه‌ای که خودت در Cloudflare می‌سازی" autocomplete="off" style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+   <button id="startBacktest" type="button">شروع بک‌تست ۱۸۰ روزه</button>
+   <span class="info">کلید دسترسی در این صفحه ذخیره نمی‌شود. توکن GitHub فقط در تنظیمات محرمانه Worker قرار می‌گیرد.</span>
+  </div>
   <div class="two" style="margin-top:14px">
    <div class="metric"><b id="backtestStatus">در انتظار گزارش</b><span>وضعیت آزمایش</span></div>
    <div class="metric"><b id="backtestSignals">—</b><span>تعداد سیگنال‌های شناسایی‌شده</span></div>
@@ -902,6 +911,49 @@ async function loadBacktest(){
  }finally{btn.disabled=false}
 }
 $('refreshBacktest').addEventListener('click',loadBacktest);
+
+// Start a fresh 180-day run through a private Cloudflare Worker.
+// The GitHub token is never placed in this public page.
+const workerUrlInput=$('backtestWorkerUrl');
+workerUrlInput.value=localStorage.getItem('goldAiBacktestWorkerUrl')||'';
+workerUrlInput.addEventListener('change',()=>localStorage.setItem('goldAiBacktestWorkerUrl',workerUrlInput.value.trim()));
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function startBacktest(){
+ const btn=$('startBacktest'),workerUrl=workerUrlInput.value.trim().replace(/\/+$/,''),accessKey=$('backtestAccessKey').value.trim();
+ if(!workerUrl||!/^https:\/\//i.test(workerUrl)){ $('backtestNote').textContent='ابتدا آدرس Worker امن را وارد کن.';return; }
+ if(!accessKey){ $('backtestNote').textContent='کلید دسترسی Worker را وارد کن.';return; }
+ btn.disabled=true;$('refreshBacktest').disabled=true;
+ $('backtestStatus').textContent='در صف اجرا';
+ $('backtestNote').textContent='درخواست شروع بک‌تست ارسال می‌شود…';
+ const requestedAt=Date.now();
+ try{
+  const response=await fetch(workerUrl,{method:'POST',headers:{'Content-Type':'application/json','X-GOLD-AI-KEY':accessKey},body:JSON.stringify({action:'run-backtest'})});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(payload.error||('Worker HTTP '+response.status));
+  $('backtestNote').textContent='درخواست پذیرفته شد؛ دریافت داده‌های تاریخی و اجرای آزمایش ممکن است چند دقیقه طول بکشد.';
+  let run=null;
+  for(let attempt=0;attempt<72;attempt++){
+   await sleep(5000);
+   const runsResponse=await fetch('https://api.github.com/repos/dayan5946/gold-ai/actions/workflows/backtest.yml/runs?per_page=5',{cache:'no-store'});
+   if(!runsResponse.ok)throw new Error('خواندن وضعیت GitHub Actions ناموفق بود: HTTP '+runsResponse.status);
+   const runsData=await runsResponse.json();
+   run=(runsData.workflow_runs||[]).find(item=>item.event==='workflow_dispatch'&&Date.parse(item.created_at)>=requestedAt-90000);
+   if(run){
+    $('backtestStatus').textContent=run.status==='completed'?(run.conclusion==='success'?'آزمایش تکمیل شد':'اجرای ناموفق'):'در حال اجرا';
+    $('backtestNote').textContent='وضعیت GitHub Actions: '+run.status+(run.conclusion?' · نتیجه: '+run.conclusion:'')+' · شماره اجرا: '+run.run_number;
+    if(run.status==='completed'){
+     if(run.conclusion!=='success')throw new Error('اجرای GitHub Actions ناموفق بود. گزارش جزئیات را در صفحه اجرای workflow بررسی کن.');
+     await loadBacktest();$('backtestNote').textContent='بک‌تست تازه با موفقیت تمام شد؛ گزارش جدید بارگذاری شد.';return;
+    }
+   }
+  }
+  throw new Error('اجرای بک‌تست هنوز تمام نشده است. صفحه را بعداً به‌روزرسانی کن؛ اجرای GitHub ممکن است همچنان ادامه داشته باشد.');
+ }catch(error){
+  $('backtestStatus').textContent='شروع یا اجرای ناموفق';
+  $('backtestNote').textContent='بک‌تست اجرا نشد: '+error.message;
+ }finally{btn.disabled=false;$('refreshBacktest').disabled=false;$('backtestAccessKey').value='';}
+}
+$('startBacktest').addEventListener('click',startBacktest);
 loadBacktest();
 
 getLiveGoldPrice();timer=setInterval(getLiveGoldPrice,30000);
