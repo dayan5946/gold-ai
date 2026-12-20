@@ -76,10 +76,13 @@ def candles(interval):
         if len(df)>0: return df
     except Exception as e:
         print(f"REST API unavailable for {interval}: {e}; trying official data archive.")
-    df=_archive_candles(interval)
-    if not df.empty:
-        return df
-    print(f"Official Binance archive unavailable for {interval}; trying Coinbase public BTC-USD candles (different spot venue).")
+    try:
+        df=_archive_candles(interval)
+        if not df.empty:
+            return df
+    except Exception as e:
+        print(f"Official Binance archive unavailable for {interval}: {e}; trying Coinbase public BTC-USD candles.")
+    print(f"Using Coinbase public BTC-USD candles for {interval}; this is a different spot venue.")
     return _coinbase_candles(interval)
 
 def _coinbase_candles(interval):
