@@ -1,0 +1,15 @@
+{
+  "generated_at": null,
+  "cftc": {
+    "status": "pending",
+    "source": "CFTC Legacy Futures Only",
+    "source_url": "https://publicreporting.cftc.gov/Commitments-of-Traders/Legacy-Futures-Only/6dca-aqww",
+    "note": "در انتظار نخستین اجرای موفق گردش‌کار؛ هیچ عددی تا دریافت داده رسمی نمایش داده نمی‌شود."
+  },
+  "wgc_etf": {
+    "status": "pending",
+    "source": "World Gold Council",
+    "source_url": "https://www.gold.org/goldhub/data/gold-etfs-holdings-and-flows",
+    "note": "در انتظار نخستین گزارش قابل‌استخراج از منبع رسمی WGC."
+  }
+}
