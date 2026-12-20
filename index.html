@@ -458,6 +458,8 @@ async function validateSignalWithBacktest(side){
  if(!Number.isFinite(generated)||Date.now()-generated>8*24*60*60*1000)throw new Error('گزارش بک‌تست قدیمی است؛ تا اجرای آزمایش تازه سیگنال صادر نمی‌شود.');
  if(report.status!=='complete'||report.symbol!=='XAUUSD'||Number(report.lookbackDays)<180||Number(report.coverageDays)<170)
   throw new Error('گزارش معتبر ۱۸۰روزه برای XAUUSD موجود نیست؛ سیگنال مسدود شد.');
+ if(report.execution_validation!=='broker_matched' || report.execution_broker!=='IC Markets' || report.commission_included!==true)
+  throw new Error('گزارش فعلی فقط داده Dukascopy دارد و کمیسیون حساب IC Markets در آن لحاظ نشده؛ تا آزمون با داده و هزینه واقعی بروکر، سیگنال معاملاتی صادر نمی‌شود.');
  if(!Array.isArray(report.results))throw new Error('نتیجه معتبر بک‌تست پیدا نشد');
  const oneR=report.results.find(x=>x.target==='1R');
  const stress=oneR&&Array.isArray(oneR.executionCostScenarios)
