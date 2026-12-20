@@ -247,29 +247,35 @@ function setStatus(message,type='ok'){const el=$('status');el.textContent=messag
 function formatTime(value){const d=new Date(value);return Number.isNaN(d.getTime())?'نامشخص':d.toLocaleString('fa-IR',{hour12:false})}
 async function getLiveGoldPrice(){
  if(manualPrice)return;
- $('refresh').disabled=true;setStatus('در حال دریافت قیمت جهانی…');
- let timeoutId=null;
+ $('refresh').disabled=true;setStatus('در حال دریافت قیمت جهانی از منبع اصلی…');
+ const sources=[
+  {name:'Gold-API',url:API,parse:d=>({price:Number(d.price),stamp:d.updatedAt,valid:d.symbol==='XAU'})},
+  {name:'XAUS (منبع جایگزین)',url:'https://xaus.com/api/v1/spot?compact=1',parse:d=>({price:Number(d.xau&&d.xau.price||d.spot_usd_oz),stamp:d.updated_at,valid:!d.data_state||d.data_state.status==='fresh'||d.data_state.status==='stale'})}
+ ];
+ const errors=[];
  try{
-  const controller=new AbortController();
-  timeoutId=setTimeout(()=>controller.abort(),12000);
-  const response=await fetch(API,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json();
-  const price=Number(data.price);
-  if(data.symbol!=='XAU'||!Number.isFinite(price)||price<=0)throw new Error('پاسخ قیمت معتبر نیست');
-  lastLivePrice=price;
-  if(typeof monitorOpenTrades==='function')monitorOpenTrades();
-  if(!manualPrice)$('price').textContent=price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const stamp=data.updatedAt||null;
-  $('updated').textContent=stamp?formatTime(stamp):'زمان از سوی منبع اعلام نشده';
-  const age=stamp?Date.now()-new Date(stamp).getTime():0;
-  if(stamp&&(!Number.isFinite(age)||age>120000))setStatus('داده دریافتی قدیمی است؛ پیش از استفاده دوباره بررسی کن.','warn');
-  else setStatus('قیمت دریافت شد · منبع: Gold-API · نماد XAU','ok');
+  for(const source of sources){
+   const controller=new AbortController();const timeoutId=setTimeout(()=>controller.abort(),10000);
+   try{
+    const response=await fetch(source.url,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const data=await response.json(),parsed=source.parse(data),price=parsed.price;
+    if(!parsed.valid||!Number.isFinite(price)||price<=0)throw new Error('داده قیمت معتبر نیست');
+    const stamp=parsed.stamp||null,age=stamp?Date.now()-new Date(stamp).getTime():0;
+    if(stamp&&(!Number.isFinite(age)||age>5*60*1000))throw new Error('زمان داده بیش از ۵ دقیقه قدیمی است');
+    lastLivePrice=price;
+    if(typeof monitorOpenTrades==='function')monitorOpenTrades();
+    if(!manualPrice)$('price').textContent=price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    $('updated').textContent=stamp?formatTime(stamp):'زمان از سوی منبع اعلام نشده';
+    setStatus('قیمت دریافت شد · منبع: '+source.name+' · XAU/USD','ok');
+    return;
+   }catch(error){errors.push(source.name+': '+(error&&error.name==='AbortError'?'مهلت اتصال تمام شد':error.message));}
+   finally{clearTimeout(timeoutId);}
+  }
+  throw new Error(errors.join(' | '));
  }catch(err){
-  const detail=err&&err.name==='AbortError'?'مهلت اتصال ۱۲ ثانیه‌ای تمام شد':(err&&err.message?err.message:'خطای ناشناخته');
-  setStatus((lastLivePrice?'اتصال ناموفق؛ آخرین قیمت نمایش داده می‌شود و ممکن است قدیمی باشد.':'دریافت قیمت ناموفق بود.')+' ('+detail+')','bad');
- }
- finally{if(timeoutId!==null)clearTimeout(timeoutId);$('refresh').disabled=false}
+  setStatus((lastLivePrice?'اتصال به منابع ناموفق؛ آخرین قیمت نمایش داده می‌شود و ممکن است قدیمی باشد.':'دریافت قیمت ناموفق بود.')+' ('+err.message+')','bad');
+ }finally{$('refresh').disabled=false}
 }
 $('refresh').addEventListener('click',getLiveGoldPrice);
 $('apply').addEventListener('click',()=>{
