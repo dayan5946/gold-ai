@@ -7,6 +7,7 @@ if(!card){
  card.innerHTML='<h2 class="section-title">موتور خط روند، روند و نقدینگی</h2><p class="muted" id="tlDataSource">در حال اتصال به منابع کندل…</p><div class="metrics"><div class="metric"><b id="tlBias">در انتظار داده</b><span>جهت خط روند M15</span></div><div class="metric"><b id="tlLine">—</b><span>قیمت فعلی خط روند</span></div><div class="metric"><b id="tlTouches">—</b><span>تعداد برخورد معتبر</span></div><div class="metric"><b id="tlLiquidity">—</b><span>وضعیت نقدینگی</span></div><div class="metric"><b id="tlTrend">—</b><span>تأیید روند M15 / H1</span></div><div class="metric"><b id="tlScore">—</b><span>امتیاز کیفیت از ۱۰۰</span></div><div class="metric"><b id="tlSignal">WAIT</b><span>خروجی موتور خط روند</span></div><div class="metric"><b id="tlEntry">—</b><span>ورود مرجع / حدضرر</span></div></div><p class="muted" id="tlReason">برای صدور سیگنال، پولبک به خط روند، کندل برگشتی، هم‌جهتی روند و جمع‌آوری نقدینگی بررسی می‌شود.</p><p class="muted">این موتور مستقل است؛ سیگنال آن تا زمان بک‌تست اختصاصی و اعتبارسنجی خارج از نمونه، صرفاً آزمایشی است و سفارش خودکار ثبت نمی‌کند.</p>';
  root.querySelector('footer.foot')?.before(card);if(!card.isConnected)root.append(card);
 }
+if(!document.getElementById('tlDataSource')){const p=document.createElement('p');p.className='muted';p.id='tlDataSource';p.textContent='در حال اتصال به منابع کندل…';card.querySelector('h2')?.after(p)}
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—';
 async function get(tf,n){
  const errors=[];
