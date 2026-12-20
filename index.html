@@ -541,7 +541,7 @@ async function runTechnicalAnalysis(){
    const entry=m15.close,risk=m15.atr*1.5,sign=side==='BUY'?1:-1;
    $('entryValue').textContent=fmt(entry);$('slValue').textContent=fmt(entry-sign*risk);
    $('tp1Value').textContent=fmt(entry+sign*risk);$('tp23Value').textContent=fmt(entry+sign*risk*2)+' / '+fmt(entry+sign*risk*3);
-   paintSignal(side,'تأیید تکنیکال + آزمون تاریخی '+side+'؛ Holdout: '+backtestCheck.stats.trades_closed+' معامله، PF '+backtestCheck.stats.profit_factor+'، میانگین '+backtestCheck.stats.average_R_per_trade+'R. این تأیید تضمین سود نیست.');
+   paintSignal(side,'تأیید تکنیکال + آزمون تاریخی '+side+'؛ Holdout: '+backtestCheck.stats.trades_closed+' معامله، برد '+backtestCheck.stats.win_rate_percent+'٪، PF پس از هزینه '+backtestCheck.stats.profit_factor_after_cost+'، خالص '+backtestCheck.stats.net_R_after_cost+'R و میانگین '+backtestCheck.stats.average_net_R_per_trade+'R. این تأیید تضمین سود نیست.');
   }else{
    ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
    const reason=!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
