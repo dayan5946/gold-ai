@@ -148,6 +148,7 @@
    <div class="chart-engine-cell"><b>شکست ساختار M15</b><span id="chartBosChoch">—</span></div>
    <div class="chart-engine-cell"><b>اندیکاتور شکست و پولبک M15</b><span id="breakoutPullbackSignal">در انتظار تحلیل</span></div>
    <div class="chart-engine-cell"><b>سطح شکست و ناحیه پولبک</b><span id="breakoutPullbackLevel">—</span></div>
+   <div class="chart-engine-cell"><b>سوپرترند چندتایم‌فریمی (10,3)</b><span id="supertrendStatus">در انتظار تحلیل M5/M15/H1</span></div>
   </div>
   <p id="chartScenario" class="analysis-note">سناریوهای صعودی و نزولی پس از دریافت کندل‌های بسته‌شده ساخته می‌شوند.</p>
   <p class="analysis-note">FVG و Order Block در این موتور از روی OHLC تخمین زده می‌شوند؛ تشخیص نواحی تقریبی است و جایگزین حجم سفارشات، داده عمق بازار یا تأیید دستی چارت IC Markets نیست.</p>
@@ -375,6 +376,25 @@ function macdSeries(closes){
  return {line,signal};
 }
 
+function supertrendSeries(bars,period=10,multiplier=3){
+ const atr=atrSeries(bars,period),out=Array(bars.length).fill(null),direction=Array(bars.length).fill(null);
+ let upper=null,lower=null,trend=1;
+ for(let i=0;i<bars.length;i++){
+  if(!Number.isFinite(atr[i]))continue;
+  const mid=(bars[i].high+bars[i].low)/2,basicUpper=mid+multiplier*atr[i],basicLower=mid-multiplier*atr[i];
+  if(upper===null||lower===null){upper=basicUpper;lower=basicLower;trend=1;}
+  else{
+   const previousUpper=upper,previousLower=lower,previousClose=bars[i-1].close;
+   upper=(basicUpper<previousUpper||previousClose>previousUpper)?basicUpper:previousUpper;
+   lower=(basicLower>previousLower||previousClose<previousLower)?basicLower:previousLower;
+   if(trend===-1&&bars[i].close>upper)trend=1;
+   else if(trend===1&&bars[i].close<lower)trend=-1;
+  }
+  direction[i]=trend;out[i]=trend===1?lower:upper;
+ }
+ return {line:out,direction};
+}
+
 function adxSeries(bars,period=14){
  const n=bars.length,out=Array(n).fill(null),tr=Array(n).fill(0),plus=Array(n).fill(0),minus=Array(n).fill(0);
  for(let i=1;i<n;i++){
@@ -488,11 +508,16 @@ async function runTechnicalAnalysis(){
    if(bars.length<(i===2?60:55))throw new Error('کندل بسته‌شده کافی در '+specs[i].tf+'؛ تعداد: '+bars.length);
    const last=bars.length-1, age=Date.now()-(bars[last].time+(i===0?5:i===1?15:60)*60*1000);
    if(!Number.isFinite(age)||age>specs[i].age)throw new Error('داده '+specs[i].tf+' قدیمی است؛ برای جلوگیری از سیگنال اشتباه، تحلیل متوقف شد.');
-   const closes=bars.map(b=>b.close),e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes),adx=adxSeries(bars);
+   const closes=bars.map(b=>b.close),e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes),adx=adxSeries(bars);const supertrend=supertrendSeries(bars,10,3);
    if([e20[last],e50[last],rsi[last],atr[last],macd.line[last],macd.signal[last]].some(v=>!Number.isFinite(v)))throw new Error('اندیکاتورهای '+specs[i].tf+' کامل نیستند');
-   return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last],e20Series:e20,e50Series:e50,rsiSeries:rsi,atrSeries:atr,macdSeries:macd.line,macdSignalSeries:macd.signal,adxSeries:adx,intervalMinutes:[5,15,60][i]};
+   return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last],e20Series:e20,e50Series:e50,rsiSeries:rsi,atrSeries:atr,macdSeries:macd.line,macdSignalSeries:macd.signal,adxSeries:adx,supertrendDirection:supertrend.direction[last],supertrendLine:supertrend.line[last],supertrendDirectionSeries:supertrend.direction,supertrendLineSeries:supertrend.line,intervalMinutes:[5,15,60][i]};
   });
   const [m5,m15,h1]=series;
+  const stText=x=>x.supertrendDirection===1?'صعودی':x.supertrendDirection===-1?'نزولی':'نامشخص';
+  const stAgree=m5.supertrendDirection===m15.supertrendDirection&&m15.supertrendDirection===h1.supertrendDirection&&m15.supertrendDirection!==null;
+  $('supertrendStatus').textContent='M5 '+stText(m5)+' · M15 '+stText(m15)+' · H1 '+stText(h1)+' · '+(stAgree?'هم‌جهت':'ناهماهنگ')+'؛ خط M15: '+fmt(m15.supertrendLine);
+  $('supertrendStatus').title='سوپرترند ATR(10) با ضریب 3؛ فقط کندل‌های بسته‌شده.';
+ 
   const candlePressure=(bars,endIndex,window=3)=>{
    const slice=bars.slice(Math.max(0,endIndex-window+1),endIndex+1);
    let weighted=0,total=0;
