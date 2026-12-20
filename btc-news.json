@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:00:01.674247+00:00",
+  "updatedAt": "2026-12-20T15:53:29.799708+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -106,6 +106,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-18T23:42:28+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Fed Officials Signal More 2027 Rate Hikes to Fight Inflation - Bitcoin News",
+      "description": "Fed Officials Signal More 2027 Rate Hikes to Fight Inflation Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOT3ByMGNkeS1KVWZ3YkdWalBqRGUtR0tyUUlrdXAzYzFuOXdUaFpvaVgyRXAxVkllYktzaElfVEl0T3JXVHFRQ0k5X2xZRjJFZmlVN05PVEo1Y1U0MVVrbzJESTJJQjZzQlFzR2pGV29rS2RSYzZ4eGczX1NhZHN0Mi1BM0VrMk1uU1lacUV6OGlKMEl1b0E?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-18T23:40:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Binance restricts KuCoin transactions following EU sanctions",
