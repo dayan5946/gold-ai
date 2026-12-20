@@ -1,0 +1,27 @@
+name: BTC trendline engine 180-day backtest
+on:
+  push:
+    paths:
+      - ".github/workflows/btc-trendline-backtest.yml"
+      - "scripts/btc_trendline_backtest.py"
+      - "scripts/btc_backtest.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - name: Run causal 180-day trendline and liquidity backtest
+        run: python scripts/btc_trendline_backtest.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: btc-trendline-180-day-backtest
+          path: btc-trendline-backtest.json
+          retention-days: 30
