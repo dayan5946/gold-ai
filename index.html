@@ -627,13 +627,16 @@ function updateStrategyEngines(){
 
  // Experimental confluence score (0-100), NOT a win probability.
  // Weights: EMA trend 25, ADX 10, M5 pressure 15, M15 pressure 15,
- // M15 liquidity sweep 20, macro bias 10, 20-bar breakout 5.
- const m5Bars=m5.bars.slice(Math.max(0,m5.last-20),m5.last);
- const m5Last=m5.bars[m5.last];
- const m5High=m5Bars.length?Math.max(...m5Bars.map(b=>b.high)):NaN;
- const m5Low=m5Bars.length?Math.min(...m5Bars.map(b=>b.low)):NaN;
- const m5SweepBuy=Number.isFinite(m5Low)&&m5Last.low<m5Low&&m5Last.close>m5Low;
- const m5SweepSell=Number.isFinite(m5High)&&m5Last.high>m5High&&m5Last.close<m5High;
+ // multi-timeframe liquidity sweep 20 (M15=12, M5=4, H1=4),
+ // macro bias 10, 20-bar breakout 5.
+ const sweepOn=(tf,side)=>{
+  const bars=tf.bars,idx=tf.last,priorBars=bars.slice(Math.max(0,idx-20),idx),bar=bars[idx];
+  if(!bar||!priorBars.length)return false;
+  const hi=Math.max(...priorBars.map(b=>b.high)),lo=Math.min(...priorBars.map(b=>b.low));
+  return side==='BUY'?bar.low<lo&&bar.close>lo:bar.high>hi&&bar.close<hi;
+ };
+ const m5SweepBuy=sweepOn(m5,'BUY'),m5SweepSell=sweepOn(m5,'SELL');
+ const h1SweepBuy=sweepOn(h1,'BUY'),h1SweepSell=sweepOn(h1,'SELL');
  const buyBreak=Number.isFinite(priorHigh)&&last.close>priorHigh;
  const sellBreak=Number.isFinite(priorLow)&&last.close<priorLow;
  const pressurePoints=v=>v>=60?15:v>=55?10:0;
@@ -643,8 +646,12 @@ function updateStrategyEngines(){
   if(d1===side&&d15===side&&adx>=25)score+=10;else if(d1===side&&d15===side&&adx>=20)score+=6;
   score+=pressurePoints(side==='BUY'?pressure5.buyer:pressure5.seller);
   score+=pressurePoints(side==='BUY'?pressure15.buyer:pressure15.seller);
-  if(side==='BUY'&&sweepLow)score+=20;
-  if(side==='SELL'&&sweepHigh)score+=20;
+  if(side==='BUY'&&sweepLow)score+=12;
+  if(side==='SELL'&&sweepHigh)score+=12;
+  if(side==='BUY'&&m5SweepBuy)score+=4;
+  if(side==='SELL'&&m5SweepSell)score+=4;
+  if(side==='BUY'&&h1SweepBuy)score+=4;
+  if(side==='SELL'&&h1SweepSell)score+=4;
   if((side==='BUY'&&macro>0)||(side==='SELL'&&macro<0))score+=10;
   if((side==='BUY'&&buyBreak)||(side==='SELL'&&sellBreak))score+=5;
   return Math.min(100,score);
