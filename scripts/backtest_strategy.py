@@ -378,7 +378,7 @@ def build_style_signals(m5, m15, h1):
     closes15 = [b["close"] for b in m15]
     outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": [], "confluence_score_60": [], "confluence_score_75": [], "breakout_pullback": [], "supertrend_10_3": []}
     skipped = {key: 0 for key in outputs}
-    skipped["breakout_pullback"] = 0\n    skipped["supertrend_10_3"] = 0
+    # Both strategy counters are initialized in the outputs dictionary above.
     for i15, bar15 in enumerate(m15):
         signal_time = bar15["close_time"]
         i5 = bisect.bisect_right(m5_closes, signal_time) - 1
