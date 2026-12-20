@@ -1,7 +1,10 @@
 {
-  "generatedAt": "2026-12-20T20:03:25.048592+00:00",
+  "generatedAt": "2026-12-20T21:01:27.855228+00:00",
   "symbol": "XAUUSD",
   "source": "Dukascopy bid/ask historical candles",
+  "execution_validation": "research_only",
+  "execution_broker": null,
+  "commission_included": false,
   "lookbackDays": 180,
   "status": "complete",
   "results": [
@@ -56234,7 +56237,7 @@
     "BUY opens at ask and closes at bid; SELL opens at bid and closes at ask.",
     "Entry is the next M5 candle open after the confirmed M15 close; no future candle is used for the signal.",
     "If SL and TP are both touched in one M5 candle, SL is assumed first; adverse stop gaps are filled at the worse candle open.",
-    "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user's IC Markets feed.",
+    "Commission and swap are excluded. Bid/ask spread is modeled from Dukascopy; extra slippage sensitivity is reported separately at 0.00, 0.05, 0.10 and 0.20 USD/oz per side. Dukascopy feed is not the user IC Markets feed; this report is research-only and cannot authorize live signals.",
     "Data-quality audit reports duplicate/invalid rows, bid/ask timestamp mismatches, and large timestamp discontinuities. Weekend and market-closure gaps are expected and are not automatically treated as missing trading bars.",
     "Risk diagnostics include realized R-equity maximum drawdown, longest losing streak, and average/median holding duration. They are trade-sequence diagnostics, not portfolio-level sizing or margin simulations.",
     "H1 ADX(14) must be >=18 to filter sideways markets; M15 close must break the prior five completed M15 candle highs/lows in the signal direction.",
@@ -56245,7 +56248,8 @@
     "OHLC candle pressure is only a price-action proxy, not true order flow, volume delta, or order-book data.",
     "quality_filtered_composite is an experimental stricter candidate (H1 ADX>=22, H1 EMA separation>=0.35 ATR, M5 trend alignment, M15 extension<=1 ATR, and stronger candle-pressure proxy); it must pass multi-fold OOS and execution-cost gates before any live use.",
     "confluence_score_60 and confluence_score_75 reproduce the dashboard's chart-only weighted score on historical closed M5/M15/H1 bars. Macro/news points are excluded because no timestamped historical surprise archive is available; maximum chart-only score is 90. Both thresholds are research candidates, not live entry rules.",
-    "breakout_pullback reproduces the dashboard breakout/retest logic causally on M15: close beyond prior 20-bar high/low, retest within 1-6 bars, rejection close, H1 EMA direction and >=55% M5 candle-pressure proxy. It is a candidate rule, not proven edge; Dukascopy bid/ask execution and slippage scenarios are applied.supertrend_10_3 tests a causal M15 Supertrend(10,3) direction flip only when closed M5 and H1 Supertrend directions agree and H1 ADX>=18; entry next M5 open, stop 1.5x M15 ATR. This is a separate candidate, not an assumed improvement."
+    "breakout_pullback reproduces the dashboard breakout/retest logic causally on M15: close beyond prior 20-bar high/low, retest within 1-6 bars, rejection close, H1 EMA direction and >=55% M5 candle-pressure proxy. It is a candidate rule, not proven edge; Dukascopy bid/ask execution and slippage scenarios are applied.",
+    "supertrend_10_3 tests a causal M15 Supertrend(10,3) direction flip only when closed M5 and H1 Supertrend directions agree and H1 ADX>=18; entry next M5 open, stop 1.5x M15 ATR. This is a separate candidate, not an assumed improvement."
   ],
   "data_quality": {
     "m5": {
