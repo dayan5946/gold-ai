@@ -18,8 +18,6 @@ jobs:
         with:
           python-version: "3.x"
       - name: Fetch US economic calendar
-        env:
-          TRADING_ECONOMICS_API_KEY: ${{ secrets.TRADING_ECONOMICS_API_KEY }}
         run: python scripts/update_calendar.py
       - name: Commit refreshed calendar
         run: |
