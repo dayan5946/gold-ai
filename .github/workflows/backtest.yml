@@ -32,6 +32,7 @@ jobs:
           mkdir -p data
           FROM=$(date -u -d "180 days ago" +%F)
           TO=$(date -u +%F)
+          echo "Downloading M1, M5, M15 and H1 bid/ask datasets"
           for TF in m1 m5 m15 h1; do
             for SIDE in bid ask; do
               npx --yes dukascopy-node@1.52.0 -i xauusd -from "$FROM" -to "$TO" -t "$TF" -p "$SIDE" -f csv -dir ./data -fn "xauusd-$TF-$SIDE" --retries 3 --batch-size 5 --batch-pause 1000
