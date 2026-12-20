@@ -146,6 +146,8 @@
    <div class="chart-engine-cell"><b>شکست جعلی M15</b><span id="chartFakeBreakout">—</span></div>
    <div class="chart-engine-cell"><b>تأیید چندتایم‌فریمی Sweep</b><span id="chartSweepConfirm">—</span></div>
    <div class="chart-engine-cell"><b>شکست ساختار M15</b><span id="chartBosChoch">—</span></div>
+   <div class="chart-engine-cell"><b>اندیکاتور شکست و پولبک M15</b><span id="breakoutPullbackSignal">در انتظار تحلیل</span></div>
+   <div class="chart-engine-cell"><b>سطح شکست و ناحیه پولبک</b><span id="breakoutPullbackLevel">—</span></div>
   </div>
   <p id="chartScenario" class="analysis-note">سناریوهای صعودی و نزولی پس از دریافت کندل‌های بسته‌شده ساخته می‌شوند.</p>
   <p class="analysis-note">FVG و Order Block در این موتور از روی OHLC تخمین زده می‌شوند؛ تشخیص نواحی تقریبی است و جایگزین حجم سفارشات، داده عمق بازار یا تأیید دستی چارت IC Markets نیست.</p>
@@ -506,6 +508,7 @@ async function runTechnicalAnalysis(){
   };
   const pressure5=candlePressure(m5.bars,m5.last),pressure15=candlePressure(m15.bars,m15.last),pressure1=candlePressure(h1.bars,h1.last);
   lastStrategySnapshot={m5,m15,h1,pressure5,pressure15,pressure1};
+  updateBreakoutPullbackIndicator(lastStrategySnapshot);
   updateStrategyEngines();
   updateChartStructureEngine();
   $('buyerM5').textContent=pressure5.buyer.toFixed(1)+'%';
@@ -665,6 +668,56 @@ function updateStrategyEngines(){
 }
 
 
+// --- Breakout + retest/pullback indicator (closed M15 candles only) ---
+function updateBreakoutPullbackIndicator(snap){
+ const signalEl=$('breakoutPullbackSignal'),levelEl=$('breakoutPullbackLevel');
+ if(!signalEl||!levelEl||!snap)return;
+ const bars=snap.m15.bars,end=snap.m15.last,atr=snap.m15.atr,last=bars[end];
+ const h1Buy=snap.h1.e20>snap.h1.e50,h1Sell=snap.h1.e20<snap.h1.e50;
+ const pressureBuy=snap.pressure5.buyer>=55&&last.close>last.open;
+ const pressureSell=snap.pressure5.seller>=55&&last.close<last.open;
+ const tolerance=Math.max(atr*0.20,0.10),breakBuffer=Math.max(atr*0.05,0.03);
+ let setup=null;
+ // Search recent confirmed closes that broke the preceding 20-candle range.
+ for(let j=end-1;j>=Math.max(20,end-8);j--){
+  const prior=bars.slice(j-20,j);
+  if(prior.length!==20)continue;
+  const hi=Math.max(...prior.map(b=>b.high)),lo=Math.min(...prior.map(b=>b.low));
+  const b=bars[j];
+  if(b.close>hi+breakBuffer){
+   const later=bars.slice(j+1,end);
+   if(later.some(x=>x.close<hi-tolerance))continue;
+   setup={side:'BUY',level:hi,breakIndex:j};break;
+  }
+  if(b.close<lo-breakBuffer){
+   const later=bars.slice(j+1,end);
+   if(later.some(x=>x.close>lo+tolerance))continue;
+   setup={side:'SELL',level:lo,breakIndex:j};break;
+  }
+ }
+ if(!setup){
+  signalEl.textContent='شکست معتبر اخیر پیدا نشد؛ فعلاً WAIT';
+  levelEl.textContent='—';
+  return;
+ }
+ const age=end-setup.breakIndex,level=setup.level;
+ const inRetest=setup.side==='BUY'
+  ? last.low<=level+tolerance&&last.low>=level-tolerance*1.5&&last.close>level&&last.close>last.open
+  : last.high>=level-tolerance&&last.high<=level+tolerance*1.5&&last.close<level&&last.close<last.open;
+ const trendOK=setup.side==='BUY'?h1Buy:h1Sell;
+ const momentumOK=setup.side==='BUY'?pressureBuy:pressureSell;
+ levelEl.textContent='شکست '+level.toFixed(2)+' · محدوده '+(level-tolerance).toFixed(2)+' تا '+(level+tolerance).toFixed(2);
+ if(age<1||age>6){
+  signalEl.textContent='شکست '+(setup.side==='BUY'?'صعودی':'نزولی')+' دیده شد؛ پولبک معتبر هنوز ثبت نشده · WAIT';
+ }else if(!inRetest){
+  signalEl.textContent='قیمت هنوز پولبک تأییدشده به سطح شکست نداده · WAIT';
+ }else if(!trendOK||!momentumOK){
+  signalEl.textContent='پولبک لمس شده، اما تأیید روند H1 یا مومنتوم M5 ناقص است · بدون سیگنال';
+ }else{
+  signalEl.textContent=(setup.side==='BUY'?'سیگنال BUY':'سیگنال SELL')+' · شکست + پولبک + کندل برگشتی تأیید شد · فقط هشدار آزمایشی';
+ }
+}
+ 
 // --- Dedicated chart-structure engine: swing levels, FVG, OB proxy and sweeps ---
 function updateChartStructureEngine(){
  const snap=lastStrategySnapshot;if(!snap)return;
