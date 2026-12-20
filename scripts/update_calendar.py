@@ -7,7 +7,9 @@ All event times are stored in UTC after conversion from America/New_York.
 import datetime as dt
 import html
 import json
+import os
 import re
+import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -216,6 +218,69 @@ def get_fomc_events():
             output.append(event_record(date, title, "سیاست پولی / نرخ بهره", 3, "Federal Reserve", url, url))
     return output
 
+def get_trading_economics_events():
+    """Fetch consensus, actual and previous values from Trading Economics when a secret API key is configured."""
+    api_key = os.environ.get("TRADING_ECONOMICS_API_KEY", "").strip()
+    if not api_key:
+        return None
+    start = START.date().isoformat()
+    end = END.date().isoformat()
+    query = urllib.parse.urlencode({"c": api_key, "f": "json"})
+    url = f"https://api.tradingeconomics.com/calendar/country/united%20states/{start}/{end}?{query}"
+    raw = fetch(url)
+    rows = json.loads(raw)
+    if not isinstance(rows, list):
+        raise ValueError("Trading Economics response is not a JSON list")
+    output = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        raw_date = str(row.get("Date") or "").strip()
+        if not raw_date:
+            continue
+        try:
+            event_date = dt.datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+            if event_date.tzinfo is None:
+                event_date = event_date.replace(tzinfo=UTC)
+            event_date = event_date.astimezone(UTC)
+        except ValueError:
+            continue
+        if not in_window(event_date):
+            continue
+        title = str(row.get("Event") or row.get("Category") or "Economic release").strip()
+        if not title:
+            continue
+        source_url = str(row.get("SourceURL") or "https://tradingeconomics.com/calendar")
+        detail = str(row.get("URL") or "")
+        if detail.startswith("/"):
+            detail = "https://tradingeconomics.com" + detail
+        elif not detail.startswith("https://"):
+            detail = "https://tradingeconomics.com/calendar"
+        try:
+            importance = int(row.get("Importance") or 1)
+        except (TypeError, ValueError):
+            importance = 1
+        output.append({
+            "date": event_date.isoformat(),
+            "event": title[:180],
+            "category": str(row.get("Category") or "U.S. macroeconomic release"),
+            "country": str(row.get("Country") or "United States"),
+            "reference": str(row.get("Reference") or ""),
+            "actual": str(row.get("Actual") or "").strip(),
+            "forecast": str(row.get("Forecast") or "").strip(),
+            "previous": str(row.get("Previous") or "").strip(),
+            "revised": str(row.get("Revised") or "").strip(),
+            "importance": max(1, min(3, importance)),
+            "source": "Trading Economics · consensus survey",
+            "sourceUrl": source_url,
+            "url": detail,
+            "dataType": "trading_economics_calendar",
+            "lastUpdate": str(row.get("LastUpdate") or ""),
+            "unit": str(row.get("Unit") or ""),
+            "currency": str(row.get("Currency") or "")
+        })
+    return output
+
 def load_previous():
     try:
         return json.loads(OUT.read_text(encoding="utf-8"))
@@ -229,6 +294,8 @@ def main():
         ("BEA", get_bea_events),
         ("Federal Reserve", get_fomc_events),
     ]
+    if os.environ.get("TRADING_ECONOMICS_API_KEY", "").strip():
+        sources.insert(0, ("Trading Economics", get_trading_economics_events))
     items, successes, failures = [], [], []
     for name, loader in sources:
         try:
@@ -264,7 +331,8 @@ def main():
             "items": items,
             "sourcesAvailable": successes,
             "sourcesFailed": failures,
-            "note": "زمان انتشار از تقویم رسمی نهادهاست. Actual، Forecast و Previous عمداً خالی‌اند؛ این منابع اجماع بازار را منتشر نمی‌کنند. زمان‌ها پس از تبدیل از Eastern Time به UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند."
+            "note": "در صورت پیکربندی کلید API، Actual و Previous از داده‌های رسمی و Forecast از اجماع نظرسنجی Trading Economics دریافت می‌شود. در نبود کلید یا داده، فیلدها خالی می‌مانند و حدس زده نمی‌شوند. زمان‌ها در UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند.",
+            "consensusProvider": "Trading Economics" if "Trading Economics" in successes else None
         }
     else:
         payload = previous if previous else {
