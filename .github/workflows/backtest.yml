@@ -17,7 +17,6 @@ on:
       - "scripts/backtest_strategy.py"
       - "scripts/train_ml_model.py"
       - ".github/workflows/backtest.yml"
-  workflow_dispatch:
   schedule:
     - cron: "23 2 * * 1"
 permissions:
