@@ -99,7 +99,7 @@
    <div class="metric"><b id="m15Trend">—</b><span>جهت M15 · تأیید</span></div>
    <div class="metric"><b id="h1Trend">—</b><span>جهت H1 · روند اصلی</span></div>
    <div class="metric"><b id="mtfStatus">—</b><span>هم‌جهتی تایم‌فریم‌ها</span></div>
-  </div>  </div>
+  </div>
   <div class="analysis-grid" style="margin-top:10px">
    <div class="metric"><b id="buyerM5">—</b><span>قدرت خریدار M5</span></div>
    <div class="metric"><b id="sellerM5">—</b><span>قدرت فروشنده M5</span></div>
@@ -455,7 +455,7 @@ function paintSignal(kind,summary){
  tag.textContent=kind==='BUY'?'سیگنال BUY':kind==='SELL'?'سیگنال SELL':'WAIT · بدون ورود';
  $('signalSummary').textContent=summary;
 }
-async async function validateSignalWithBacktest(side){
+async function validateSignalWithBacktest(side){
  const response=await fetch('./backtest-report.json?v='+Date.now(),{cache:'no-store'});
  if(!response.ok)throw new Error('گزارش بک‌تست تاریخی در دسترس نیست');
  const report=await response.json();
