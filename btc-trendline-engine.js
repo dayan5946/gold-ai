@@ -1,10 +1,12 @@
 (()=>{'use strict';
-if(document.getElementById('btcTrendlineEngine')) return;
 const $=id=>document.getElementById(id);
-const root=document.querySelector('main.wrap')||document.body;
-const card=document.createElement('article');card.className='card wide';card.id='btcTrendlineEngine';
-card.innerHTML='<h2 class="section-title">موتور خط روند، روند و نقدینگی</h2><div class="metrics"><div class="metric"><b id="tlBias">در انتظار داده</b><span>جهت خط روند M15</span></div><div class="metric"><b id="tlLine">—</b><span>قیمت فعلی خط روند</span></div><div class="metric"><b id="tlTouches">—</b><span>تعداد برخورد معتبر</span></div><div class="metric"><b id="tlLiquidity">—</b><span>وضعیت نقدینگی</span></div><div class="metric"><b id="tlTrend">—</b><span>تأیید روند M15 / H1</span></div><div class="metric"><b id="tlScore">—</b><span>امتیاز کیفیت از ۱۰۰</span></div><div class="metric"><b id="tlSignal">WAIT</b><span>خروجی موتور خط روند</span></div><div class="metric"><b id="tlEntry">—</b><span>ورود مرجع / حدضرر</span></div></div><p class="muted" id="tlReason">برای صدور سیگنال، پولبک به خط روند، کندل برگشتی، هم‌جهتی روند و جمع‌آوری نقدینگی بررسی می‌شود.</p><p class="muted">این موتور مستقل است؛ سیگنال آن تا زمان بک‌تست اختصاصی و اعتبارسنجی خارج از نمونه، صرفاً آزمایشی است و سفارش خودکار ثبت نمی‌کند.</p>';
-root.querySelector('footer.foot')?.before(card);if(!card.isConnected)root.append(card);
+let card=document.getElementById('btcTrendlineEngine');
+if(!card){
+ const root=document.querySelector('main.wrap')||document.body;
+ card=document.createElement('article');card.className='card wide';card.id='btcTrendlineEngine';
+ card.innerHTML='<h2 class="section-title">موتور خط روند، روند و نقدینگی</h2><div class="metrics"><div class="metric"><b id="tlBias">در انتظار داده</b><span>جهت خط روند M15</span></div><div class="metric"><b id="tlLine">—</b><span>قیمت فعلی خط روند</span></div><div class="metric"><b id="tlTouches">—</b><span>تعداد برخورد معتبر</span></div><div class="metric"><b id="tlLiquidity">—</b><span>وضعیت نقدینگی</span></div><div class="metric"><b id="tlTrend">—</b><span>تأیید روند M15 / H1</span></div><div class="metric"><b id="tlScore">—</b><span>امتیاز کیفیت از ۱۰۰</span></div><div class="metric"><b id="tlSignal">WAIT</b><span>خروجی موتور خط روند</span></div><div class="metric"><b id="tlEntry">—</b><span>ورود مرجع / حدضرر</span></div></div><p class="muted" id="tlReason">برای صدور سیگنال، پولبک به خط روند، کندل برگشتی، هم‌جهتی روند و جمع‌آوری نقدینگی بررسی می‌شود.</p><p class="muted">این موتور مستقل است؛ سیگنال آن تا زمان بک‌تست اختصاصی و اعتبارسنجی خارج از نمونه، صرفاً آزمایشی است و سفارش خودکار ثبت نمی‌کند.</p>';
+ root.querySelector('footer.foot')?.before(card);if(!card.isConnected)root.append(card);
+}
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'—';
 async function get(tf,n){let errors=[];for(const base of ['https://api.binance.com/api/v3/klines','https://data-api.binance.vision/api/v3/klines'])try{const r=await fetch(base+'?symbol=BTCUSDT&interval='+tf+'&limit='+n,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const a=await r.json(),b=a.slice(0,-1).map(x=>({time:+x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4],ct:+x[6]})).filter(x=>x.ct<Date.now());if(b.length>=80)return b;throw Error('کندل کافی نیست')}catch(e){errors.push(e.message)}throw Error(errors.join(' / ')}
 function ema(a,p){let v=null,s=[],o=[];for(const x of a){if(v===null){s.push(x);if(s.length===p){v=s.reduce((x,y)=>x+y,0)/p;o.push(v)}else o.push(null)}else{v=x*2/(p+1)+v*(1-2/(p+1));o.push(v)}}return o}
