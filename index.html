@@ -275,6 +275,23 @@
   <p id="wgcEtfStatus" class="analysis-note">وضعیت دریافت جریان ETF: در انتظار داده</p>
   <p class="analysis-note">به‌روزرسانی خودکار فایل: هفتگی از GitHub Actions. CFTC موقعیت آتی COMEX را گزارش می‌کند، نه جریان نقدی لحظه‌ای Spot. آمار ETF ماهانه است. اگر منبع رسمی داده قابل استخراج ندهد، داشبورد عدد ساختگی نشان نمی‌دهد. این شاخص‌ها هنوز فیلتر سیگنال نیستند.</p>
  </article>
+ <article class="card analysis" id="orderFlowSection">
+  <div class="signal-head">
+   <div><h2 class="section-title" style="margin-bottom:3px">اوردر فلو طلا · Footprint</h2><p class="info">تعداد معاملات خرید/فروش و حجم خرید/فروش در هر کندل</p></div>
+   <span id="orderFlowStatus" class="eyebrow">نیازمند فید معاملات واقعی</span>
+  </div>
+  <div class="capital-flow-grid">
+   <div class="metric"><b id="ofBuyTrades">—</b><span>تعداد معاملات خرید · Buy Trades</span></div>
+   <div class="metric"><b id="ofSellTrades">—</b><span>تعداد معاملات فروش · Sell Trades</span></div>
+   <div class="metric"><b id="ofBuyVolume">—</b><span>حجم خرید · Buy Volume</span></div>
+   <div class="metric"><b id="ofSellVolume">—</b><span>حجم فروش · Sell Volume</span></div>
+   <div class="metric"><b id="ofDelta">—</b><span>دلتا · Buy Volume − Sell Volume</span></div>
+   <div class="metric"><b id="ofSource">OHLC فقط</b><span>منبع داده فعلی</span></div>
+  </div>
+  <p id="orderFlowNote" class="analysis-note" aria-live="polite">فید فعلی GOLD AI از biquote فقط کندل‌های OHLC می‌دهد و تعداد معاملات، حجم معامله‌شده و سمت تهاجمی خریدار/فروشنده را ارائه نمی‌کند. بنابراین هیچ عدد ساختگی یا تخمینی به‌عنوان معاملات واقعی نمایش داده نمی‌شود.</p>
+  <p class="analysis-note">برای فعال‌کردن این بخش، اتصال به فید Time &amp; Sales و داده Bid/Ask معاملات آتی طلای COMEX (GC) یا ارائه‌دهنده دارای داده تیک و سمت معامله لازم است. داده COMEX نماینده کل بازار Spot یا قیمت اجرایی IC Markets نیست؛ منبع و بازار در کنار هر مقدار مشخص خواهند شد. تا آن زمان این بخش در امتیاز و صدور سیگنال دخالت نمی‌کند.</p>
+  <div class="analysis-note"><a class="link" href="https://www.cmegroup.com/markets/metals/precious/gold.html" target="_blank" rel="noopener">مشخصات و داده‌های بازار آتی طلای CME/COMEX</a></div>
+ </article>
  <article class="card chart">
   <div class="chart-head"><h2 class="section-title">نمودار زنده XAUUSD</h2><p class="info">نمودار TradingView با نماد ICMARKETS:XAUUSD · قیمت نمایشی و شاخصی است، نه تضمین قیمت اجرای سفارش</p></div>
   <iframe title="نمودار زنده طلای جهانی از TradingView" loading="lazy" referrerpolicy="origin" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_xau&symbol=ICMARKETS%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1220&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe>
