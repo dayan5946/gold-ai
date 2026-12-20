@@ -5,6 +5,8 @@ Official schedules provide release dates/times, not market consensus forecasts o
 All event times are stored in UTC after conversion from America/New_York.
 """
 import datetime as dt
+import csv
+import io
 import html
 import json
 import os
@@ -281,6 +283,30 @@ def get_trading_economics_events():
         })
     return output
 
+def get_fred_macro_snapshot():
+    """Read recent public FRED observations without an API key."""
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10,DTWEXBGS,DFII10"
+    rows = list(csv.DictReader(io.StringIO(fetch(url))))
+    labels = {
+        "DGS10": ("بازده اوراق خزانه ۱۰ساله", "%", "yield"),
+        "DTWEXBGS": ("شاخص گسترده دلار آمریکا", "index", "dollar"),
+        "DFII10": ("بازده واقعی اوراق ۱۰ساله (TIPS)", "%", "real_yield"),
+    }
+    latest = {}
+    for row in reversed(rows):
+        date = row.get("observation_date") or ""
+        if not date:
+            continue
+        for series, (label, unit, key) in labels.items():
+            value = row.get(series, ".")
+            if key not in latest and value not in ("", ".", None):
+                try:
+                    latest[key] = {"label": label, "value": float(value), "unit": unit, "date": date}
+                except (TypeError, ValueError):
+                    pass
+        if len(latest) == len(labels):
+            break
+    return {"source": "FRED · Federal Reserve Bank of St. Louis", "sourceUrl": "https://fred.stlouisfed.org/graph/", "updatedAt": NOW.isoformat(), "indicators": latest, "note": "آخرین مشاهده منتشرشده؛ ممکن است روزانه و با تأخیر باشد، نه قیمت لحظه‌ای."}
 def load_previous():
     try:
         return json.loads(OUT.read_text(encoding="utf-8"))
@@ -320,10 +346,20 @@ def main():
         key = (item["date"], item["event"].lower(), item["source"])
         unique[key] = item
     items = sorted(unique.values(), key=lambda x: x["date"])[:250]
+    macro_snapshot = None
+    macro_error = None
+    try:
+        macro_snapshot = get_fred_macro_snapshot()
+        print("FRED macro indicators: " + ", ".join(macro_snapshot.get("indicators", {}).keys()))
+    except Exception as exc:
+        macro_error = f"{type(exc).__name__}: {str(exc)[:180]}"
+        print(f"FRED macro indicators unavailable: {exc}")
     if successes:
         status = "partial" if failures else "ok"
         payload = {
             "updatedAt": NOW.isoformat(),
+            "macroIndicators": macro_snapshot,
+            "macroIndicatorsError": macro_error,
             "checkedAt": NOW.isoformat(),
             "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
             "sourceUrl": "https://www.bls.gov/schedule/",
