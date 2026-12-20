@@ -1,15 +1,27 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-12-20T19:31:58.508524+00:00",
   "cftc": {
-    "status": "pending",
+    "status": "ok",
     "source": "CFTC Legacy Futures Only",
     "source_url": "https://publicreporting.cftc.gov/Commitments-of-Traders/Legacy-Futures-Only/6dca-aqww",
-    "note": "در انتظار نخستین اجرای موفق گردش‌کار؛ هیچ عددی تا دریافت داده رسمی نمایش داده نمی‌شود."
+    "report_date": "2026-12-16",
+    "noncommercial_long": 217323,
+    "noncommercial_short": 48766,
+    "net_position": 168557,
+    "open_interest": 365321,
+    "net_change": 844,
+    "oi_change": 501,
+    "previous_report_date": "2026-12-14"
   },
   "wgc_etf": {
-    "status": "pending",
+    "status": "ok",
     "source": "World Gold Council",
-    "source_url": "https://www.gold.org/goldhub/data/gold-etfs-holdings-and-flows",
-    "note": "در انتظار نخستین گزارش قابل‌استخراج از منبع رسمی WGC."
+    "source_url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
+    "title": "November outflows end buying streak | World Gold Council",
+    "published": "2026-12-08",
+    "flow_usd_bn": -1.6,
+    "direction": "outflow",
+    "unit": "USD billion",
+    "note": "Monthly global physically-backed gold ETF fund flows reported by WGC; positive=inflow, negative=outflow."
   }
 }
