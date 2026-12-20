@@ -224,7 +224,8 @@ def enrich(bars):
     supertrend_line, supertrend_direction = supertrend(bars, 10, 3.0)
     for i, bar in enumerate(bars):
         bar.update(e20=e20[i], e50=e50[i], rsi=rsi_values[i], atr=atr_values[i],
-                   macd=macd_line[i], macd_signal=macd_signal[i], adx=adx_values[i],\n                   supertrend=supertrend_line[i], supertrend_direction=supertrend_direction[i])
+                   macd=macd_line[i], macd_signal=macd_signal[i], adx=adx_values[i],
+                   supertrend=supertrend_line[i], supertrend_direction=supertrend_direction[i])
     return bars
 
 
