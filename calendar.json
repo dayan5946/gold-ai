@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-20T22:52:24.016427+00:00",
-  "checkedAt": "2026-12-20T22:52:24.016427+00:00",
+  "updatedAt": "2026-12-20T22:55:54.865490+00:00",
+  "macroIndicators": {
+    "source": "FRED · Federal Reserve Bank of St. Louis",
+    "sourceUrl": "https://fred.stlouisfed.org/graph/",
+    "updatedAt": "2026-12-20T22:55:54.865490+00:00",
+    "indicators": {
+      "yield": {
+        "label": "بازده اوراق خزانه ۱۰ساله",
+        "value": 4.99,
+        "unit": "%",
+        "date": "2026-12-17"
+      },
+      "dollar": {
+        "label": "شاخص گسترده دلار آمریکا",
+        "value": 125.1602,
+        "unit": "index",
+        "date": "2026-12-11"
+      },
+      "real_yield": {
+        "label": "بازده واقعی اوراق ۱۰ساله (TIPS)",
+        "value": 2.86,
+        "unit": "%",
+        "date": "2026-12-17"
+      }
+    },
+    "note": "آخرین مشاهده منتشرشده؛ ممکن است روزانه و با تأخیر باشد، نه قیمت لحظه‌ای."
+  },
+  "macroIndicatorsError": null,
+  "checkedAt": "2026-12-20T22:55:54.865490+00:00",
   "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
   "sourceUrl": "https://www.bls.gov/schedule/",
   "status": "ok",
@@ -192,6 +219,5 @@
     "Federal Reserve"
   ],
   "sourcesFailed": [],
-  "note": "در صورت پیکربندی کلید API، Actual و Previous از داده‌های رسمی و Forecast از اجماع نظرسنجی Trading Economics دریافت می‌شود. در نبود کلید یا داده، فیلدها خالی می‌مانند و حدس زده نمی‌شوند. زمان‌ها در UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند.",
-  "consensusProvider": null
+  "note": "تقویم از برنامه‌های رسمی BLS، BEA و Federal Reserve ساخته می‌شود. منابع رسمی معمولاً Forecast اجماع بازار را منتشر نمی‌کنند؛ بنابراین Forecast خالی می‌ماند و حدس زده نمی‌شود. شاخص‌های کلان از فایل عمومی FRED و بدون کلید API دریافت می‌شوند. زمان‌ها در UTC ذخیره و در دستگاه محلی نمایش داده می‌شوند."
 }
