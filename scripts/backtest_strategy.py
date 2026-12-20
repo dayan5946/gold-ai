@@ -345,7 +345,7 @@ def build_style_signals(m5, m15, h1):
     h1_closes = [b["close_time"] for b in h1]
     m5_opens = [b["time"] for b in m5]
     closes15 = [b["close"] for b in m15]
-    outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": []}
+    outputs = {"trend_following": [], "liquidity_sweep": [], "mean_reversion": [], "quant_regime": [], "confluence_score_60": [], "confluence_score_75": []}
     skipped = {key: 0 for key in outputs}
     for i15, bar15 in enumerate(m15):
         signal_time = bar15["close_time"]
@@ -415,6 +415,54 @@ def build_style_signals(m5, m15, h1):
         if side:
             row = build_entry_signal(side, bar15, entry_bar, entry_index, signal_time, bar15["atr"] * 1.5, b1, "quant_regime")
             if row: outputs["quant_regime"].append(row)
+
+        # Reproduce the dashboard's chart-only confluence score causally.
+        # Historical macro/news bias is deliberately excluded (no timestamped
+        # actual-vs-consensus archive exists); therefore the maximum is 90, not 100.
+        pressure5_buy, pressure5_sell = candle_pressure(m5, i5)
+        pressure1_buy, pressure1_sell = candle_pressure(h1, i1)
+        m5_prior = m5[max(0, i5 - 20):i5]
+        h1_prior = h1[max(0, i1 - 20):i1]
+        m5_sweep_buy = len(m5_prior) == 20 and m5[i5]["low"] < min(x["low"] for x in m5_prior) and m5[i5]["close"] > min(x["low"] for x in m5_prior)
+        m5_sweep_sell = len(m5_prior) == 20 and m5[i5]["high"] > max(x["high"] for x in m5_prior) and m5[i5]["close"] < max(x["high"] for x in m5_prior)
+        h1_sweep_buy = len(h1_prior) == 20 and b1["low"] < min(x["low"] for x in h1_prior) and b1["close"] > min(x["low"] for x in h1_prior)
+        h1_sweep_sell = len(h1_prior) == 20 and b1["high"] > max(x["high"] for x in h1_prior) and b1["close"] < max(x["high"] for x in h1_prior)
+        trend_buy = direction(b1) == "BUY" and direction(bar15) == "BUY"
+        trend_sell = direction(b1) == "SELL" and direction(bar15) == "SELL"
+        buy_score = 25 if trend_buy else 0
+        sell_score = 25 if trend_sell else 0
+        if trend_buy:
+            buy_score += 10 if b1["adx"] >= 25 else 6 if b1["adx"] >= 20 else 0
+        if trend_sell:
+            sell_score += 10 if b1["adx"] >= 25 else 6 if b1["adx"] >= 20 else 0
+        buy_score += 15 if pressure5_buy >= 60 else 10 if pressure5_buy >= 55 else 0
+        sell_score += 15 if pressure5_sell >= 60 else 10 if pressure5_sell >= 55 else 0
+        buy_score += 15 if pressure_buy >= 60 else 10 if pressure_buy >= 55 else 0
+        sell_score += 15 if pressure_sell >= 60 else 10 if pressure_sell >= 55 else 0
+        if bar15["low"] < prior_low and bar15["close"] > prior_low: buy_score += 12
+        if bar15["high"] > prior_high and bar15["close"] < prior_high: sell_score += 12
+        if m5_sweep_buy: buy_score += 4
+        if m5_sweep_sell: sell_score += 4
+        if h1_sweep_buy: buy_score += 4
+        if h1_sweep_sell: sell_score += 4
+        if bar15["close"] > prior_high: buy_score += 5
+        if bar15["close"] < prior_low: sell_score += 5
+
+        for threshold, family_name in ((60, "confluence_score_60"), (75, "confluence_score_75")):
+            candidate_side = None
+            if buy_score > sell_score and buy_score >= threshold:
+                candidate_side = "BUY"
+            elif sell_score > buy_score and sell_score >= threshold:
+                candidate_side = "SELL"
+            if candidate_side:
+                row = build_entry_signal(candidate_side, bar15, entry_bar, entry_index, signal_time,
+                                         bar15["atr"] * 1.5, b1, family_name)
+                if row:
+                    row["confluence_score"] = buy_score if candidate_side == "BUY" else sell_score
+                    row["score_threshold"] = threshold
+                    outputs[family_name].append(row)
+            else:
+                skipped[family_name] += 1
 
     return outputs, skipped
 
@@ -693,7 +741,8 @@ def main():
             "Macro/news trading is intentionally not backtested: the repository lacks timestamped historical actual-vs-consensus releases, and replaying current RSS would introduce look-ahead bias.",
             "The final 30% chronological period is held out and reported separately. No parameters are tuned against that holdout.",
             "OHLC candle pressure is only a price-action proxy, not true order flow, volume delta, or order-book data.",
-            "quality_filtered_composite is an experimental stricter candidate (H1 ADX>=22, H1 EMA separation>=0.35 ATR, M5 trend alignment, M15 extension<=1 ATR, and stronger candle-pressure proxy); it must pass multi-fold OOS and execution-cost gates before any live use."
+            "quality_filtered_composite is an experimental stricter candidate (H1 ADX>=22, H1 EMA separation>=0.35 ATR, M5 trend alignment, M15 extension<=1 ATR, and stronger candle-pressure proxy); it must pass multi-fold OOS and execution-cost gates before any live use.",
+            "confluence_score_60 and confluence_score_75 reproduce the dashboard's chart-only weighted score on historical closed M5/M15/H1 bars. Macro/news points are excluded because no timestamped historical surprise archive is available; maximum chart-only score is 90. Both thresholds are research candidates, not live entry rules."
         ]
     }
     try:
