@@ -1158,7 +1158,10 @@ async function loadCapitalFlow(){
    paintFlowValue('cotNetChange',Number.isFinite(nc)?(nc>0?'+':'')+formatContracts(nc):'—',Number.isFinite(nc)?flowDirection(nc):'neutral');
    paintFlowValue('cotOiChange',Number.isFinite(oc)?(oc>0?'+':'')+formatContracts(oc):'—',Number.isFinite(oc)?flowDirection(oc):'neutral');
    paintFlowValue('cotBias',net>0?'خالص موقعیت خرید':net<0?'خالص موقعیت فروش':'تقریباً خنثی',flowDirection(net));
-   $('capitalFlowStatus').textContent='CFTC: گزارش '+(cot.report_date||'بدون تاریخ')+' · موقعیت‌ها مربوط به سه‌شنبه و انتشار معمولاً جمعه است. این شاخص جریان نقدی لحظه‌ای Spot نیست.';
+   const cotDate=cot.report_date?Date.parse(cot.report_date+'T00:00:00Z'):NaN;
+   const cotAgeDays=Number.isFinite(cotDate)?(Date.now()-cotDate)/86400000:Infinity;
+   const cotFresh=Number.isFinite(cotAgeDays)&&cotAgeDays>=0&&cotAgeDays<=14;
+   $('capitalFlowStatus').textContent='CFTC: گزارش '+(cot.report_date||'بدون تاریخ')+' · '+(cotFresh?'تازگی قابل قبول':'هشدار: گزارش بیش از ۱۴ روز قدیمی یا بدون تاریخ است')+' · موقعیت‌ها مربوط به سه‌شنبه و انتشار معمولاً جمعه است. این شاخص جریان نقدی لحظه‌ای Spot نیست.';
   }else{
    ['cotReportDate','cotNetPosition','cotNetChange','cotOpenInterest','cotOiChange'].forEach(id=>$(id).textContent='—');
    $('cotBias').textContent='داده در دسترس نیست';
@@ -1175,7 +1178,9 @@ async function loadCapitalFlow(){
    $('wgcEtfDate').textContent='—';
    $('wgcEtfStatus').textContent='عدد ETF فقط در صورت استخراج معتبر از گزارش رسمی WGC نمایش داده می‌شود؛ '+(etf.error||'گزارش جدید هنوز پردازش نشده است');
   }
-  $('capitalFlowUpdated').textContent=data.generated_at?'به‌روزرسانی داده: '+formatTime(data.generated_at):'زمان داده نامشخص';
+  const fileAge=Date.parse(data.generated_at||'');
+  const fileFresh=Number.isFinite(fileAge)&&Date.now()-fileAge<=8*24*60*60*1000&&Date.now()>=fileAge;
+  $('capitalFlowUpdated').textContent=data.generated_at?'به‌روزرسانی فایل: '+formatTime(data.generated_at)+(fileFresh?' · تازه':' · هشدار: فایل بیش از ۸ روز قدیمی است'):'زمان داده نامشخص';
  }catch(error){
   $('capitalFlowStatus').textContent='دریافت فایل جریان سرمایه ناموفق بود: '+error.message+' · لینک منابع رسمی پایین پنل در دسترس است.';
   $('capitalFlowUpdated').textContent='اتصال ناموفق';
