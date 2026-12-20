@@ -333,6 +333,7 @@ window.addEventListener('unhandledrejection',event=>{
  if(status)status.textContent='خطای پردازش ناهمگام: '+(event.reason&&event.reason.message?event.reason.message:String(event.reason||'خطای نامشخص'));
 });
 let manualPrice=false, lastLivePrice=null, timer=null, lastStrategySnapshot=null;
+let lastMacroSnapshot=null, macroMarketBias=0, macroMarketStatus='داده بنیادی هنوز دریافت نشده است';
 const API='https://api.gold-api.com/price/XAU';
 function setStatus(message,type='ok'){const el=$('status');el.textContent=message;el.className='status'+(type==='bad'?' bad':type==='warn'?' warn':'')}
 function formatTime(value){const d=new Date(value);return Number.isNaN(d.getTime())?'نامشخص':d.toLocaleString('fa-IR',{hour12:false})}
@@ -692,9 +693,8 @@ function updateStrategyEngines(){
  const d15=dir(m15),d1=dir(h1),adx=h1.adx,gap=Math.abs(h1.e20-h1.e50)/Math.max(h1.atr,1e-9);
  const trendConfirmed=d1!=='FLAT'&&d1===d15&&adx>=20;
  $('trendEngine').textContent=trendConfirmed?(d1==='BUY'?'روند صعودی هم‌جهت H1/M15 · قدرت ADX '+adx.toFixed(1):'روند نزولی هم‌جهت H1/M15 · قدرت ADX '+adx.toFixed(1)):'روند هنوز تأیید کامل ندارد؛ H1 '+d1+' / M15 '+d15+' / ADX '+adx.toFixed(1);
- const news=$('newsBias')?.textContent||'';let macro=0;
- if(news.includes('به نفع طلا'))macro=1;else if(news.includes('علیه طلا'))macro=-1;
- $('macroEngine').textContent=macro>0?'تمایل خبری مثبت برای طلا؛ نیازمند تأیید دلار و بازده اوراق':macro<0?'تمایل خبری منفی برای طلا؛ نیازمند تأیید دلار و بازده اوراق':'جهت بنیادی نامشخص یا خبر تازه کافی نیست';
+ const macro=macroMarketBias;
+ $('macroEngine').textContent=macroMarketStatus+'؛ امتیاز بنیادی محدود و بدون اتکا به تیترهای قدیمی.';
  const prior=m15.bars.slice(Math.max(0,m15.last-20),m15.last);
  const priorLow=prior.length?Math.min(...prior.map(b=>b.low)):NaN,priorHigh=prior.length?Math.max(...prior.map(b=>b.high)):NaN;
  const last=m15.bars[m15.last],sweepLow=Number.isFinite(priorLow)&&last.low<priorLow&&last.close>priorLow,sweepHigh=Number.isFinite(priorHigh)&&last.high>priorHigh&&last.close<priorHigh;
@@ -1020,19 +1020,37 @@ function calendarSurprise(item){
  return {delta,direction,goldHint};
 }
 function renderMacroIndicators(snapshot){
+ lastMacroSnapshot=snapshot&&snapshot.indicators?snapshot:null;
+ macroMarketBias=0;
+ macroMarketStatus='داده بنیادی هنوز دریافت نشده است';
  ['macroUs10y','macroRealYield','macroDollar','macroDataDate'].forEach(id=>{const el=$(id);if(el)el.textContent='—';});
  const note=$('macroMarketNote');
- if(!snapshot||!snapshot.indicators){if(note)note.textContent='داده شاخص‌های بنیادی FRED فعلاً در دسترس نیست.';return;}
- const values=snapshot.indicators,dates=[];
+ if(!lastMacroSnapshot){if(note)note.textContent='داده شاخص‌های بنیادی FRED فعلاً در دسترس نیست؛ هیچ امتیاز بنیادی به تحلیل اضافه نمی‌شود.';return;}
+ const values=lastMacroSnapshot.indicators,dates=[],votes=[];
+ const now=Date.now();
  const show=(key,id,digits)=>{
   const item=values[key],el=$(id);
   if(!item||!Number.isFinite(Number(item.value)))return;
   el.textContent=Number(item.value).toFixed(digits)+(item.unit==='%'?'٪':'');
-  if(item.date)dates.push(item.date);
+  const date=Date.parse(item.date+'T00:00:00Z');
+  if(Number.isFinite(date))dates.push(item.date);
+  const age=Number.isFinite(date)?(now-date)/86400000:Infinity;
+  const maxAge=Number(item.maxAgeDays)||0;
+  if(!Number.isFinite(age)||age<0||!maxAge||age>maxAge||!Number.isFinite(Number(item.change)))return;
+  const delta=Number(item.change),threshold=Number(item.directionThreshold)||0;
+  if(Math.abs(delta)<threshold)return;
+  votes.push(delta>0?-1:1);
  };
- show('yield','macroUs10y',3);show('real_yield','macroRealYield',3);show('dollar','macroDollar',2);
+ show('yield','macroUs10y',3);
+ show('real_yield','macroRealYield',3);
+ show('dollar','macroDollar',2);
  $('macroDataDate').textContent=dates.length?dates.sort().at(-1):'—';
- if(note)note.textContent=(snapshot.note||'')+' منبع: FRED؛ بازده بالاتر اوراق و دلار قوی‌تر معمولاً می‌توانند فشار ایجاد کنند، اما واکنش طلا به شرایط بازار و خبر هم وابسته است.';
+ const positive=votes.filter(x=>x>0).length,negative=votes.filter(x=>x<0).length;
+ if(votes.length>=2&&positive>=2){macroMarketBias=1;macroMarketStatus='جهت داده‌های تازه FRED به نفع طلا';}
+ else if(votes.length>=2&&negative>=2){macroMarketBias=-1;macroMarketStatus='جهت داده‌های تازه FRED علیه طلا';}
+ else if(votes.length>=2){macroMarketStatus='شاخص‌های بنیادی تازه هم‌جهت نیستند؛ بدون رأی بنیادی';}
+ else {macroMarketStatus='داده‌های بنیادی کافی یا تازه برای رأی‌دهی وجود ندارد';}
+ if(note)note.textContent=(lastMacroSnapshot.note||'')+' '+macroMarketStatus+'. فقط در صورت تازگی حداقل دو شاخص، اثر محدود در امتیاز اجماع لحاظ می‌شود؛ این شاخص‌ها قیمت لحظه‌ای نیستند.';
 }
 function renderCalendar(data){
  renderMacroIndicators(data.macroIndicators);
