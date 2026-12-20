@@ -162,8 +162,11 @@ def main() -> int:
     print("WGC:", result["wgc_etf"]["status"], result["wgc_etf"].get("flow_usd_bn", result["wgc_etf"].get("error")))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if result["cftc"]["status"] != "ok":
-        return 1
+    # Always publish the structured status file, even when one upstream source is
+    # temporarily unavailable. The dashboard can then explain the outage instead
+    # of receiving a 404 or keeping an indefinitely blank panel.
+    if result["cftc"]["status"] != "ok" or result["wgc_etf"]["status"] != "ok":
+        print("One or more official sources are unavailable; publishing status without inventing values.")
     return 0
 
 
