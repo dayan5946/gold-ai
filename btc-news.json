@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-20T21:59:46.078397+00:00",
+  "updatedAt": "2026-12-20T22:59:09.036268+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
+      "description": "The two new commissioners for each agency — including one Democrat each — will soon be weighing in on policies for crypto, prediction markets and other sectors.",
+      "link": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-20T22:21:27+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
       "description": "It was a year of high expectations and broken dreams, with the Bitcoin and crypto industry now fighting for its very existence. Hodler’s Digest 2026 year in review.",
@@ -514,14 +522,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-17T16:11:38+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "EU cuts off Kyrgyzstan’s entire crypto sector in latest Russia sanctions package",
-      "description": "Crypto exchange KuCoin rejected the allegations that it had undermined EU sanctions and reiterated its intention to challenge the decision.",
-      "link": "https://www.coindesk.com/policy/2026/12/17/eu-cuts-off-kyrgyzstan-s-entire-crypto-sector-in-latest-russia-sanctions-package",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-17T16:09:17+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
