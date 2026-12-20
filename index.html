@@ -370,9 +370,7 @@ $('apply').addEventListener('click',()=>{
 });
 $('reset').addEventListener('click',()=>{manualPrice=false;monitorPriceOverride=null;$('manualInput').value='';getLiveGoldPrice()});
 
-// --- XAUUSD M15 analysis from real OHLC candles (not sampled spot prices) ---
-const CANDLE_API='https://biquote.io/api/XAUUSD/ohlc?interval=15m&limit=200';
-const TICK_API='https://biquote.io/api/XAUUSD?allowStale=false';
+// --- XAUUSD multi-timeframe analysis from closed OHLC candles ---
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
 function emaSeries(values,period){
  const out=Array(values.length).fill(null), k=2/(period+1);let seed=[];
@@ -522,9 +520,24 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
  return {enabled:true,probability,threshold:Number(model.threshold)||0.60,passed:probability>=(Number(model.threshold)||0.60),trainedAt:model.trained_at_utc};
 }
 
+let analysisInFlight=false,lastAnalysisAt=0;
+function parseCandleTimestamp(value){
+ if(typeof value==='number'&&Number.isFinite(value))return value<1e12?value*1000:value;
+ if(typeof value==='string'&&/^\\d{10,13}$/.test(value.trim())){const n=Number(value);return n<1e12?n*1000:n;}
+ return Date.parse(value);
+}
+async function fetchCandles(url){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+ try{const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  return await response.json();
+ }finally{clearTimeout(timeout);}
+}
 async function runTechnicalAnalysis(){
  const button=$('analyzeNow'),status=$('analysisStatus');
  if(!status){console.error('GOLD AI: analysisStatus element missing');return;}
+ if(analysisInFlight)return;
+ analysisInFlight=true;lastAnalysisAt=Date.now();
  if(button)button.disabled=true;
  status.textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  const resetMtf=()=>['m5Trend','m15Trend','h1Trend','mtfStatus'].forEach(id=>{const el=$(id);if(el)el.textContent='—';});
@@ -532,22 +545,30 @@ async function runTechnicalAnalysis(){
   if(!button)throw new Error('دکمه تحلیل در صفحه پیدا نشد');
   if(typeof fetch!=='function')throw new Error('مرورگر امکان دریافت داده را ندارد');
   const specs=[{tf:'5m',limit:250,age:12*60*1000},{tf:'15m',limit:200,age:30*60*1000},{tf:'1h',limit:168,age:120*60*1000}];
-  const responses=await Promise.all(specs.map(s=>fetch('https://biquote.io/api/XAUUSD/ohlc?interval='+s.tf+'&limit='+s.limit,{cache:'no-store'})));
-  for(let i=0;i<responses.length;i++)if(!responses[i].ok)throw new Error('دریافت کندل '+specs[i].tf+' ناموفق بود (HTTP '+responses[i].status+')');
-  const datasets=await Promise.all(responses.map(r=>r.json()));
+  const datasets=await Promise.all(specs.map(s=>fetchCandles('https://biquote.io/api/XAUUSD/ohlc?interval='+s.tf+'&limit='+s.limit)));
   const series=datasets.map((payload,i)=>{
-   if(!Array.isArray(payload.bars))throw new Error('ساختار کندل '+specs[i].tf+' معتبر نیست');
-   const bars=payload.bars.filter(b=>!b.isOpen&&Number.isFinite(Number(b.open))&&Number.isFinite(Number(b.high))&&Number.isFinite(Number(b.low))&&Number.isFinite(Number(b.close))&&b.openTime)
-    .map(b=>({time:Date.parse(b.openTime),open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close)}))
-    .filter(b=>Number.isFinite(b.time)).sort((a,b)=>a.time-b.time);
-   if(bars.length<(i===2?60:55))throw new Error('کندل بسته‌شده کافی در '+specs[i].tf+'؛ تعداد: '+bars.length);
+   if(!payload||!Array.isArray(payload.bars))throw new Error('ساختار کندل '+specs[i].tf+' معتبر نیست');
+   const valid=payload.bars.filter(b=>b&&b.isOpen!==true&&[b.open,b.high,b.low,b.close].every(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>0))
+    .map(b=>({time:parseCandleTimestamp(b.openTime??b.time??b.timestamp),open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close)}))
+    .filter(b=>Number.isFinite(b.time)&&b.high>=Math.max(b.open,b.close,b.low)&&b.low<=Math.min(b.open,b.close,b.high))
+    .sort((a,b)=>a.time-b.time);
+   const byTime=new Map();valid.forEach(b=>byTime.set(b.time,b));
+   const bars=[...byTime.values()].sort((a,b)=>a.time-b.time);
+   if(bars.length<(i===2?60:55))throw new Error('کندل بسته‌شده معتبر کافی در '+specs[i].tf+'؛ تعداد: '+bars.length);
    const last=bars.length-1, age=Date.now()-(bars[last].time+(i===0?5:i===1?15:60)*60*1000);
    if(!Number.isFinite(age)||age>specs[i].age)throw new Error('داده '+specs[i].tf+' قدیمی است؛ برای جلوگیری از سیگنال اشتباه، تحلیل متوقف شد.');
    const closes=bars.map(b=>b.close),e20=emaSeries(closes,20),e50=emaSeries(closes,50),rsi=rsiSeries(closes),atr=atrSeries(bars),macd=macdSeries(closes),adx=adxSeries(bars);const supertrend=supertrendSeries(bars,10,3);
-   if([e20[last],e50[last],rsi[last],atr[last],macd.line[last],macd.signal[last]].some(v=>!Number.isFinite(v)))throw new Error('اندیکاتورهای '+specs[i].tf+' کامل نیستند');
+   if([e20[last],e50[last],rsi[last],atr[last],macd.line[last],macd.signal[last],adx[last],supertrend.direction[last],supertrend.line[last]].some(v=>!Number.isFinite(v)))throw new Error('اندیکاتورهای '+specs[i].tf+' کامل نیستند');
    return {bars,last,close:closes[last],e20:e20[last],e50:e50[last],rsi:rsi[last],atr:atr[last],macd:macd.line[last],macdSignal:macd.signal[last],adx:adx[last],e20Series:e20,e50Series:e50,rsiSeries:rsi,atrSeries:atr,macdSeries:macd.line,macdSignalSeries:macd.signal,adxSeries:adx,supertrendDirection:supertrend.direction[last],supertrendLine:supertrend.line[last],supertrendDirectionSeries:supertrend.direction,supertrendLineSeries:supertrend.line,intervalMinutes:[5,15,60][i]};
   });
-  const [m5,m15,h1]=series;
+  const [rawM5,rawM15,rawH1]=series;
+  const commonAsOf=rawM15.bars[rawM15.last].time+15*60000;
+  const alignSeries=(source)=>{
+   let idx=-1;for(let j=0;j<source.bars.length;j++){if(source.bars[j].time+source.intervalMinutes*60000<=commonAsOf)idx=j;else break;}
+   if(idx<0)throw new Error('کندل هم‌زمان برای تحلیل چندتایم‌فریمی وجود ندارد');
+   return {...source,last:idx,close:source.bars[idx].close,e20:source.e20Series[idx],e50:source.e50Series[idx],rsi:source.rsiSeries[idx],atr:source.atrSeries[idx],macd:source.macdSeries[idx],macdSignal:source.macdSignalSeries[idx],adx:source.adxSeries[idx],supertrendDirection:source.supertrendDirectionSeries[idx],supertrendLine:source.supertrendLineSeries[idx]};
+  };
+  const m5=alignSeries(rawM5),m15=alignSeries(rawM15),h1=alignSeries(rawH1);
   const stText=x=>x.supertrendDirection===1?'صعودی':x.supertrendDirection===-1?'نزولی':'نامشخص';
   const stAgree=m5.supertrendDirection===m15.supertrendDirection&&m15.supertrendDirection===h1.supertrendDirection&&m15.supertrendDirection!==null;
   $('supertrendStatus').textContent='M5 '+stText(m5)+' · M15 '+stText(m15)+' · H1 '+stText(h1)+' · '+(stAgree?'هم‌جهت':'ناهماهنگ')+'؛ خط M15: '+fmt(m15.supertrendLine);
@@ -641,16 +662,19 @@ async function runTechnicalAnalysis(){
    const reason=!trendStrong?'قدرت روند H1 کافی نیست (ADX کمتر از ۱۸)؛ احتمال بازار رنج وجود دارد.':!structureReady?'کندل کافی برای بررسی شکست ساختار نداریم.':d1==='BUY'&&!breakUp?'قیمت هنوز سقف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='SELL'&&!breakDown?'قیمت هنوز کف پنج کندل بسته‌شده قبلی M15 را نشکسته.':d1==='FLAT'?'روند H1 خنثی است.':d1!==d15?'روند H1 و M15 هم‌جهت نیستند.':d1==='BUY'&&buyScore!==4?'شرایط خرید M15 کامل نیست.':d1==='SELL'&&sellScore!==4?'شرایط فروش M15 کامل نیست.':d1==='BUY'&&!m5Buy?'M5 هنوز مومنتوم خرید را تأیید نکرده.':d1==='SELL'&&!m5Sell?'M5 هنوز مومنتوم فروش را تأیید نکرده.':'هم‌جهتی کافی وجود ندارد.';
    paintSignal('WAIT',reason+' '+(side==='WAIT'&&backtestCheck===null?'فیلتر بک‌تست نیز اجازه صدور سیگنال نداده یا سیگنال تکنیکال کامل نشده است.':'')+' فعلاً منتظر بمان.');
   }
-  $('analysisStatus').textContent='داده کندل: biquote · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. فشار تخمینی سه کندل اخیر: M5 خریدار '+pressure5.buyer+'% / فروشنده '+pressure5.seller+'%؛ M15 خریدار '+pressure15.buyer+'% / فروشنده '+pressure15.seller+'%؛ H1 خریدار '+pressure1.buyer+'% / فروشنده '+pressure1.seller+'%. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.';
+  $('analysisStatus').textContent='داده کندل: biquote · زمان‌بندی هم‌تراز بر مبنای بسته‌شدن M15 · M5: '+m5.bars.length+' / M15: '+m15.bars.length+' / H1: '+h1.bars.length+' کندل بسته‌شده. فشار تخمینی قیمت از سه کندل اخیر (نه حجم واقعی): M5 خریدار '+pressure5.buyer+'% / فروشنده '+pressure5.seller+'%؛ M15 خریدار '+pressure15.buyer+'% / فروشنده '+pressure15.seller+'%؛ H1 خریدار '+pressure1.buyer+'% / فروشنده '+pressure1.seller+'%. فید مستقل biquote است؛ نمودار جداگانه از ICMARKETS در TradingView نمایش داده می‌شود. این تحلیل را پیش از معامله با قیمت و کندل MT5 خودت تطبیق بده.';
  }catch(error){
   resetMtf();
   ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
   paintSignal('WAIT','تحلیل چندتایم‌فریمی کامل نشد؛ تا دریافت داده معتبر هیچ سیگنالی صادر نمی‌شود.');
   status.textContent='خطا در تحلیل: '+(error&&error.message?error.message:String(error));
- }finally{if(button)button.disabled=false}
+ }finally{analysisInFlight=false;if(button)button.disabled=false}
 }
 $('analyzeNow').addEventListener('click',runTechnicalAnalysis);
 runTechnicalAnalysis();
+// Refresh analysis while visible; mobile browsers can suspend background tabs.
+setInterval(()=>{if(!document.hidden)runTechnicalAnalysis()},5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastAnalysisAt>=5*60*1000)runTechnicalAnalysis()});
 
 
 
