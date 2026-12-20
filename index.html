@@ -206,6 +206,13 @@
    <div class="metric"><b id="calendarCount">—</b><span>رویدادهای مهم ثبت‌شده</span></div>
   </div>
   <p id="calendarNote" class="analysis-note" aria-live="polite">در حال دریافت رویدادها…</p>
+  <div class="analysis-grid" style="margin-top:10px">
+   <div class="metric"><b id="macroUs10y">—</b><span>بازده اوراق ۱۰ساله آمریکا</span></div>
+   <div class="metric"><b id="macroRealYield">—</b><span>بازده واقعی اوراق ۱۰ساله</span></div>
+   <div class="metric"><b id="macroDollar">—</b><span>شاخص گسترده دلار آمریکا</span></div>
+   <div class="metric"><b id="macroDataDate">—</b><span>تاریخ آخرین داده FRED</span></div>
+  </div>
+  <p id="macroMarketNote" class="analysis-note">شاخص‌های بنیادی در انتظار دریافت داده عمومی FRED هستند.</p>
   <div class="analysis-note" style="display:flex;gap:12px;flex-wrap:wrap">
    <a class="link" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">بازکردن تقویم زنده Forex Factory · Actual / Forecast</a>
    <span>برای مشاهده اعداد زنده و جزئیات رویداد، تقویم Forex Factory را باز کن؛ GOLD AI زمان‌بندی را از منابع رسمی نگه می‌دارد و داده‌های آن سایت را کپی نمی‌کند.</span>
@@ -1012,7 +1019,23 @@ function calendarSurprise(item){
  if(lowerIsGoldPositive!==null)goldHint=lowerIsGoldPositive?'غافلگیری بالقوه حمایتی برای طلا':'غافلگیری بالقوه فشارآور بر طلا';
  return {delta,direction,goldHint};
 }
+function renderMacroIndicators(snapshot){
+ ['macroUs10y','macroRealYield','macroDollar','macroDataDate'].forEach(id=>{const el=$(id);if(el)el.textContent='—';});
+ const note=$('macroMarketNote');
+ if(!snapshot||!snapshot.indicators){if(note)note.textContent='داده شاخص‌های بنیادی FRED فعلاً در دسترس نیست.';return;}
+ const values=snapshot.indicators,dates=[];
+ const show=(key,id,digits)=>{
+  const item=values[key],el=$(id);
+  if(!item||!Number.isFinite(Number(item.value)))return;
+  el.textContent=Number(item.value).toFixed(digits)+(item.unit==='%'?'٪':'');
+  if(item.date)dates.push(item.date);
+ };
+ show('yield','macroUs10y',3);show('real_yield','macroRealYield',3);show('dollar','macroDollar',2);
+ $('macroDataDate').textContent=dates.length?dates.sort().at(-1):'—';
+ if(note)note.textContent=(snapshot.note||'')+' منبع: FRED؛ بازده بالاتر اوراق و دلار قوی‌تر معمولاً می‌توانند فشار ایجاد کنند، اما واکنش طلا به شرایط بازار و خبر هم وابسته است.';
+}
 function renderCalendar(data){
+ renderMacroIndicators(data.macroIndicators);
  const list=$('calendarList');list.replaceChildren();
  const now=Date.now();
  const items=(Array.isArray(data.items)?data.items:[]).filter(x=>x&&x.date&&Number.isFinite(Date.parse(x.date)))
