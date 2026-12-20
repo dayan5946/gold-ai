@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T21:01:27.855228+00:00",
+  "generatedAt": "2026-12-20T22:16:55.879019+00:00",
   "symbol": "XAUUSD",
   "source": "Dukascopy bid/ask historical candles",
   "execution_validation": "research_only",
@@ -56252,6 +56252,74 @@
     "supertrend_10_3 tests a causal M15 Supertrend(10,3) direction flip only when closed M5 and H1 Supertrend directions agree and H1 ADX>=18; entry next M5 open, stop 1.5x M15 ATR. This is a separate candidate, not an assumed improvement."
   ],
   "data_quality": {
+    "m1": {
+      "bid_rows": 217119,
+      "ask_rows": 217123,
+      "paired_bars": 217119,
+      "bid_only_timestamps": 0,
+      "ask_only_timestamps": 4,
+      "bid": {
+        "duplicate_timestamps": 0,
+        "invalid_rows": 0
+      },
+      "ask": {
+        "duplicate_timestamps": 0,
+        "invalid_rows": 0
+      },
+      "discontinuities_over_1_5_intervals": 30,
+      "largest_gaps": [
+        {
+          "after": "2026-07-03T16:58:00+00:00",
+          "before": "2026-07-05T00:00:00+00:00",
+          "gap_minutes": 1862.0
+        },
+        {
+          "after": "2026-11-27T19:44:00+00:00",
+          "before": "2026-11-29T00:00:00+00:00",
+          "gap_minutes": 1696.0
+        },
+        {
+          "after": "2026-06-26T20:59:00+00:00",
+          "before": "2026-06-28T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        },
+        {
+          "after": "2026-07-10T20:59:00+00:00",
+          "before": "2026-07-12T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        },
+        {
+          "after": "2026-07-17T20:59:00+00:00",
+          "before": "2026-07-19T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        },
+        {
+          "after": "2026-07-24T20:59:00+00:00",
+          "before": "2026-07-26T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        },
+        {
+          "after": "2026-07-31T20:59:00+00:00",
+          "before": "2026-08-02T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        },
+        {
+          "after": "2026-08-07T20:59:00+00:00",
+          "before": "2026-08-09T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        },
+        {
+          "after": "2026-08-14T20:59:00+00:00",
+          "before": "2026-08-16T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        },
+        {
+          "after": "2026-08-21T20:59:00+00:00",
+          "before": "2026-08-23T00:00:00+00:00",
+          "gap_minutes": 1621.0
+        }
+      ]
+    },
     "m5": {
       "bid_rows": 43425,
       "ask_rows": 43425,
@@ -56418,6 +56486,11 @@
     }
   },
   "data": {
+    "m1": {
+      "bars": 217119,
+      "first": "2026-06-23T00:00:00+00:00",
+      "last": "2026-12-18T22:00:00+00:00"
+    },
     "m5": {
       "bars": 43425,
       "first": "2026-06-23T00:00:00+00:00",
@@ -56446,7 +56519,8 @@
     "quality_ema_separation": 0,
     "quality_m5_trend": 0,
     "quality_overextension": 0,
-    "quality_pressure": 0
+    "quality_pressure": 0,
+    "m1_confirmation": 0
   },
   "strategySignalCounts": {
     "baseline_composite": 216,
@@ -56478,7 +56552,8 @@
       "quality_ema_separation": 23,
       "quality_m5_trend": 7,
       "quality_overextension": 131,
-      "quality_pressure": 3
+      "quality_pressure": 3,
+      "m1_confirmation": 0
     }
   },
   "holdoutStart": "2026-10-26T23:15:00+00:00",
