@@ -113,7 +113,7 @@
    <div class="level"><span>هدف اول · 1R</span><b id="tp1Value">—</b></div>
    <div class="level"><span>هدف دوم / سوم · 2R / 3R</span><b id="tp23Value">—</b></div>
   </div>
-  <p id="analysisStatus" class="analysis-note" aria-live="polite">منبع کندل تحلیل: biquote (فید CFD مستقل). این داده با نمودار ICMARKETS در TradingView یکی نیست و ممکن است با قیمت اجرای MT5 تفاوت داشته باشد.</p>
+  <p id="analysisStatus" class="analysis-note" aria-live="polite">وضعیت تحلیل: صفحه بارگذاری شده؛ در انتظار اجرای تحلیل M5، M15 و H1… اگر این پیام تغییر نکرد، دکمه «تحلیل مجدد» را بزن. منبع کندل: biquote (فید CFD مستقل، نه قیمت اجرایی IC Markets).</p>
   <p class="analysis-note">قواعد سیگنال: H1 جهت روند و ADX حداقل ۱۸، شکست سقف/کف پنج کندل قبلی M15، چهار شرط تکنیکال M15 و تأیید مومنتوم M5؛ حد ضرر با 1.5 برابر ATR در M15. فقط تحلیل می‌کند و سفارش واقعی ثبت نمی‌کند.</p>
  </article>
 
@@ -241,6 +241,14 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);
+window.addEventListener('error',event=>{
+ const status=$('analysisStatus');
+ if(status)status.textContent='خطای جاوااسکریپت: '+(event.message||'خطای نامشخص')+(event.filename?' · '+event.filename.split('/').pop()+':'+event.lineno:'');
+});
+window.addEventListener('unhandledrejection',event=>{
+ const status=$('analysisStatus');
+ if(status)status.textContent='خطای پردازش ناهمگام: '+(event.reason&&event.reason.message?event.reason.message:String(event.reason||'خطای نامشخص'));
+});
 let manualPrice=false, lastLivePrice=null, timer=null, lastStrategySnapshot=null;
 const API='https://api.gold-api.com/price/XAU';
 function setStatus(message,type='ok'){const el=$('status');el.textContent=message;el.className='status'+(type==='bad'?' bad':type==='warn'?' warn':'')}
@@ -418,9 +426,14 @@ async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
 }
 
 async function runTechnicalAnalysis(){
- const button=$('analyzeNow');button.disabled=true;$('analysisStatus').textContent='در حال دریافت کندل‌های M5، M15 و H1…';
- const resetMtf=()=>['m5Trend','m15Trend','h1Trend','mtfStatus'].forEach(id=>$(id).textContent='—');
+ const button=$('analyzeNow'),status=$('analysisStatus');
+ if(!status){console.error('GOLD AI: analysisStatus element missing');return;}
+ if(button)button.disabled=true;
+ status.textContent='در حال دریافت کندل‌های M5، M15 و H1…';
+ const resetMtf=()=>['m5Trend','m15Trend','h1Trend','mtfStatus'].forEach(id=>{const el=$(id);if(el)el.textContent='—';});
  try{
+  if(!button)throw new Error('دکمه تحلیل در صفحه پیدا نشد');
+  if(typeof fetch!=='function')throw new Error('مرورگر امکان دریافت داده را ندارد');
   const specs=[{tf:'5m',limit:250,age:12*60*1000},{tf:'15m',limit:200,age:30*60*1000},{tf:'1h',limit:168,age:120*60*1000}];
   const responses=await Promise.all(specs.map(s=>fetch('https://biquote.io/api/XAUUSD/ohlc?interval='+s.tf+'&limit='+s.limit,{cache:'no-store'})));
   for(let i=0;i<responses.length;i++)if(!responses[i].ok)throw new Error('دریافت کندل '+specs[i].tf+' ناموفق بود (HTTP '+responses[i].status+')');
@@ -530,8 +543,8 @@ async function runTechnicalAnalysis(){
   resetMtf();
   ['entryValue','slValue','tp1Value','tp23Value'].forEach(id=>$(id).textContent='—');
   paintSignal('WAIT','تحلیل چندتایم‌فریمی کامل نشد؛ تا دریافت داده معتبر هیچ سیگنالی صادر نمی‌شود.');
-  $('analysisStatus').textContent='خطا: '+error.message;
- }finally{button.disabled=false}
+  status.textContent='خطا در تحلیل: '+(error&&error.message?error.message:String(error));
+ }finally{if(button)button.disabled=false}
 }
 $('analyzeNow').addEventListener('click',runTechnicalAnalysis);
 runTechnicalAnalysis();
