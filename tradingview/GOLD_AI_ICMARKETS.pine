@@ -122,10 +122,10 @@ if sellSignal
     bearBreakLevel := na
 
 // Overlay labels on candles. MACD is never plotted as a separate pane.
-plotshape(buySignal, title="GOLD AI BUY", style=shape.labelup, location=location.belowbar, color=color.lime, text="BUY", textcolor=color.black, size=size.normal)
-plotshape(sellSignal, title="GOLD AI SELL", style=shape.labeldown, location=location.abovebar, color=color.red, text="SELL", textcolor=color.white, size=size.normal)
-plot(ema20, "M15 EMA 20", color=color.aqua)
-plot(ema50, "M15 EMA 50", color=color.orange)
+plotshape(buySignal, title="GOLD AI BUY", style=shape.labelup, location=location.belowbar, color=color.lime, text="BUY", textcolor=color.black, size=size.normal, force_overlay=true)
+plotshape(sellSignal, title="GOLD AI SELL", style=shape.labeldown, location=location.abovebar, color=color.red, text="SELL", textcolor=color.white, size=size.normal, force_overlay=true)
+plot(ema20, "M15 EMA 20", color=color.aqua, force_overlay=true)
+plot(ema50, "M15 EMA 50", color=color.orange, force_overlay=true)
 
 var table panel = table.new(position.top_right, 2, 14, border_width=1)
 if barstate.islast
