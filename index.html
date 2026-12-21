@@ -25,6 +25,26 @@ button:disabled{opacity:.6;cursor:wait}
 .chart-section,.signal-section{margin-top:28px;text-align:right}
 .signal-frame{min-height:430px;width:100%;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1524}
 .signal-frame .tradingview-widget-container{width:100%;height:360px}\n.tf-grid{display:grid;grid-template-columns:1fr;gap:14px}\n.tf-card{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:#0b1524}\n.tf-card h3{font-size:13px;margin:0 0 9px;color:var(--gold)}\n.tf-card .signal-frame{min-height:360px}\n.score-note{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#132239;font-size:12px;color:var(--muted)}\n.score-note strong{color:var(--gold)}\n.score-note p{margin:6px 0 0}
+.live-engine{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0b1524}
+.engine-head{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right}
+.engine-head strong{display:block;color:var(--gold);font-size:14px}
+.engine-head small,.engine-updated{display:block;color:var(--muted);font-size:10px}
+.engine-head button{margin:0;padding:8px 12px;font-size:11px;white-space:nowrap}
+.engine-status{margin:12px 0;font-size:12px;color:var(--muted);text-align:right}
+.engine-status.good{color:var(--green)}.engine-status.bad{color:var(--red)}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.score-box,.levels-grid>div{padding:10px 6px;background:#132239;border:1px solid var(--line);border-radius:10px;text-align:center}
+.score-box small,.levels-grid small{display:block;color:var(--muted);font-size:10px}
+.score-box strong{display:block;font-size:23px;color:var(--gold);direction:ltr}
+.signal-result{margin-top:10px;padding:12px;border-radius:10px;background:#17263a;font-size:14px;font-weight:700;text-align:center}
+.signal-result.buy{color:var(--green);border:1px solid #287d60}
+.signal-result.sell{color:var(--red);border:1px solid #884444}
+.signal-result.wait{color:var(--gold)}
+.levels-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.levels-grid b{display:block;margin-top:3px;font-size:11px;direction:ltr;overflow-wrap:anywhere}
+.engine-reason{font-size:11px;color:var(--muted);text-align:right;margin:10px 0}
+.engine-updated{margin-top:8px;text-align:right}
+@media(max-width:390px){.levels-grid{grid-template-columns:repeat(3,1fr)}.score-box strong{font-size:20px}}
 .chart-title{font-size:15px;font-weight:700;margin:0 0 5px}
 .chart-desc{font-size:11px;color:var(--muted);margin:0 0 12px}
 .chart-frame{height:470px;width:100%;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1524}
@@ -60,8 +80,26 @@ button:disabled{opacity:.6;cursor:wait}
     <div class="signal-frame"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"interval":"1h","width":"100%","isTransparent":true,"height":"360","symbol":"OANDA:XAUUSD","showIntervalTabs":false,"displayMode":"single","locale":"en","colorTheme":"dark"}</script></div></div>
    </article>
   </div>
-  <div class="score-note"><strong>قانون کیفیت سیگنال GOLD AI</strong><p>امتیاز هدف: ۸۰ تا ۱۰۰ قوی؛ ۶۵ تا ۷۹ متوسط؛ کمتر از ۶۵ بدون پیشنهاد ورود. این امتیازدهی هنوز به دادهٔ کندلی معتبر و موتور محاسباتی مستقل متصل نشده است؛ بنابراین فعلاً هیچ امتیاز یا سیگنال ساختگی نمایش داده نمی‌شود.</p></div>
-  <p class="note">این سه پنل، جمع‌بندی اندیکاتورهای TradingView برای نماد OANDA:XAUUSD هستند و فید قیمت IC Markets را تضمین نمی‌کنند. آن‌ها موتور اختصاصی یا بک‌تست‌شده GOLD AI نیستند.</p>
+  <div class="live-engine">
+   <div class="engine-head"><div><strong>موتور سیگنال زنده GOLD AI</strong><small>تحلیل مستقل کندل‌های M5 / M15 / H1</small></div><button id="analyzeNow" type="button">تحلیل مجدد</button></div>
+   <div id="engineStatus" class="engine-status" aria-live="polite">در حال دریافت داده کندلی معتبر…</div>
+   <div class="score-grid">
+    <div class="score-box"><small>امتیاز خرید</small><strong id="buyScore">—</strong></div>
+    <div class="score-box"><small>امتیاز فروش</small><strong id="sellScore">—</strong></div>
+    <div class="score-box"><small>جهت H1</small><strong id="trendScore">—</strong></div>
+   </div>
+   <div id="signalResult" class="signal-result">تا دریافت داده معتبر، سیگنالی صادر نمی‌شود.</div>
+   <div class="levels-grid">
+    <div><small>ورود</small><b id="entryLevel">—</b></div>
+    <div><small>حد ضرر</small><b id="slLevel">—</b></div>
+    <div><small>هدف ۱</small><b id="tp1Level">—</b></div>
+    <div><small>هدف ۲</small><b id="tp2Level">—</b></div>
+    <div><small>هدف ۳</small><b id="tp3Level">—</b></div>
+   </div>
+   <p id="engineReason" class="engine-reason">امتیازها پس از دریافت کندل‌های بسته‌شده محاسبه می‌شوند.</p>
+   <small id="engineUpdated" class="engine-updated">آخرین تحلیل: —</small>
+  </div>
+  <p class="note">منبع کندل و قیمت: biquote XAUUSD؛ این فید CFD عمومی است و الزاماً با Bid/Ask حساب IC Markets یکسان نیست. موتور وب از همان چارچوب امتیازدهی چندتایم‌فریمی استفاده می‌کند، اما اکسپرت MT5 جداگانه روی داده بروکر اجرا می‌شود. سیگنال‌ها آزمایشی‌اند و سود یا وین‌ریت تضمین نمی‌شود.</p>
  </section>
  <section class="chart-section" aria-label="نمودار طلا با اندیکاتورها">
   <h2 class="chart-title">نمودار جهانی طلا</h2>
@@ -118,6 +156,148 @@ async function getLiveGoldPrice(){
   setStatus((lastLivePrice?'اتصال ناموفق؛ آخرین قیمت نمایش داده می‌شود و ممکن است قدیمی باشد. ':'دریافت قیمت ناموفق بود. ')+error.message,true);
  }finally{refreshBtn.disabled=false;}
 }
+
+const engineStatus=document.getElementById('engineStatus');
+const analyzeBtn=document.getElementById('analyzeNow');
+const fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function ema(values,period){
+ const out=Array(values.length).fill(null),k=2/(period+1);
+ if(values.length<period)return out;
+ let seed=values.slice(0,period).reduce((a,b)=>a+b,0)/period;out[period-1]=seed;
+ for(let i=period;i<values.length;i++)out[i]=values[i]*k+out[i-1]*(1-k);
+ return out;
+}
+function rsi(values,period=14){
+ const out=Array(values.length).fill(null);if(values.length<=period)return out;
+ let gain=0,loss=0;
+ for(let i=1;i<=period;i++){const d=values[i]-values[i-1];gain+=Math.max(d,0);loss+=Math.max(-d,0);}
+ let ag=gain/period,al=loss/period;
+ const val=()=>al===0?(ag===0?50:100):ag===0?0:100-100/(1+ag/al);
+ out[period]=val();
+ for(let i=period+1;i<values.length;i++){const d=values[i]-values[i-1];ag=(ag*(period-1)+Math.max(d,0))/period;al=(al*(period-1)+Math.max(-d,0))/period;out[i]=val();}
+ return out;
+}
+function atr(bars,period=14){
+ const tr=bars.map((b,i)=>{const p=i?bars[i-1].close:b.open;return Math.max(b.high-b.low,Math.abs(b.high-p),Math.abs(b.low-p));});
+ const out=Array(bars.length).fill(null);if(tr.length<=period)return out;
+ let a=tr.slice(1,period+1).reduce((x,y)=>x+y,0)/period;out[period]=a;
+ for(let i=period+1;i<tr.length;i++){a=(a*(period-1)+tr[i])/period;out[i]=a;}
+ return out;
+}
+function macd(values){
+ const f=ema(values,12),s=ema(values,26),line=values.map((_,i)=>f[i]===null||s[i]===null?null:f[i]-s[i]);
+ const valid=line.map(x=>x===null?0:x),sig=ema(valid,9);
+ return {line,signal:sig};
+}
+function adx(bars,period=14){
+ const n=bars.length,plus=Array(n).fill(null),minus=Array(n).fill(null),dx=Array(n).fill(null),out=Array(n).fill(null);
+ if(n<period*2+2)return {adx:out,plus,minus};
+ let tr=[],pd=[],md=[];
+ for(let i=1;i<n;i++){
+  const up=bars[i].high-bars[i-1].high,down=bars[i-1].low-bars[i].low;
+  pd.push(up>down&&up>0?up:0);md.push(down>up&&down>0?down:0);
+  tr.push(Math.max(bars[i].high-bars[i].low,Math.abs(bars[i].high-bars[i-1].close),Math.abs(bars[i].low-bars[i-1].close)));
+ }
+ let st=tr.slice(0,period).reduce((a,b)=>a+b,0),sp=pd.slice(0,period).reduce((a,b)=>a+b,0),sm=md.slice(0,period).reduce((a,b)=>a+b,0);
+ const put=i=>{const p=st?100*sp/st:0,m=st?100*sm/st:0;plus[i]=p;minus[i]=m;dx[i]=p+m?100*Math.abs(p-m)/(p+m):0;};
+ put(period);
+ for(let i=period+1;i<n;i++){st=st-st/period+tr[i-1];sp=sp-sp/period+pd[i-1];sm=sm-sm/period+md[i-1];put(i);}
+ let first=dx.slice(period,period*2).filter(x=>x!==null);if(first.length<period)return {adx:out,plus,minus};
+ let a=first.reduce((x,y)=>x+y,0)/period;out[period*2-1]=a;
+ for(let i=period*2;i<n;i++){a=(a*(period-1)+dx[i])/period;out[i]=a;}
+ return {adx:out,plus,minus};
+}
+function normalizeBars(payload,interval){
+ const raw=Array.isArray(payload)?payload:payload.bars;
+ if(!Array.isArray(raw))throw new Error('ساختار پاسخ کندل‌ها معتبر نیست');
+ const step=interval*60000,now=Date.now();
+ return raw.filter(b=>b&&b.isOpen!==true).map(b=>{
+  const t=new Date(b.openTime||b.time||b.timestamp).getTime();
+  return {time:t,open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close),volume:Number(b.tickVolume||b.volume||0)};
+ }).filter(b=>Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite)&&b.high>=b.low&&b.time+step<=now+1000)
+ .sort((a,b)=>a.time-b.time);
+}
+async function getBars(tf,limit){
+ const res=await fetch('https://biquote.io/api/XAUUSD/ohlc?interval='+tf+'&limit='+limit,{cache:'no-store'});
+ if(!res.ok)throw new Error('دریافت کندل '+tf+' ناموفق بود (HTTP '+res.status+')');
+ return normalizeBars(await res.json(),parseInt(tf,10)||60);
+}
+function latestAge(bars,minutes){return Date.now()-(bars[bars.length-1].time+minutes*60000);}
+function analyzeTf(bars){
+ const closes=bars.map(b=>b.close),e20=ema(closes,20),e50=ema(closes,50),e200=ema(closes,200),rr=rsi(closes),aa=atr(bars),mm=macd(closes),dd=adx(bars);
+ const i=bars.length-1,b=bars[i],range=b.high-b.low;
+ if(i<60||![e20[i],e50[i],rr[i],aa[i],mm.line[i],mm.signal[i],dd.adx[i],dd.plus[i],dd.minus[i]].every(Number.isFinite))throw new Error('تعداد کندل کافی برای محاسبه اندیکاتورها وجود ندارد');
+ return {bar:b,e20:e20[i],e50:e50[i],e200:e200[i],rsi:rr[i],atr:aa[i],macd:mm.line[i],macdSignal:mm.signal[i],adx:dd.adx[i],plus:dd.plus[i],minus:dd.minus[i],bull:e20[i]>e50[i]&&b.close>e20[i],bear:e20[i]<e50[i]&&b.close<e20[i],body:Math.abs(b.close-b.open),closePos:range?(b.close-b.low)/range:0};
+}
+function setEngineWait(message,bad=true){
+ engineStatus.textContent=message;engineStatus.className='engine-status'+(bad?' bad':'');
+ document.getElementById('signalResult').className='signal-result wait';
+ document.getElementById('signalResult').textContent='WAIT · فعلاً سیگنال ورود صادر نشد';
+ ['buyScore','sellScore','trendScore','entryLevel','slLevel','tp1Level','tp2Level','tp3Level'].forEach(id=>document.getElementById(id).textContent='—');
+ document.getElementById('engineReason').textContent='تا رفع مشکل داده، هیچ سیگنالی معتبر نیست.';
+}
+async function runGoldAnalysis(){
+ analyzeBtn.disabled=true;engineStatus.className='engine-status';engineStatus.textContent='در حال دریافت کندل‌های M5، M15 و H1…';
+ try{
+  const [b5,b15,b1,tickRes]=await Promise.all([
+   getBars('5m',220),getBars('15m',180),getBars('1h',180),
+   fetch('https://biquote.io/api/XAUUSD?allowStale=false',{cache:'no-store'})
+  ]);
+  if(!tickRes.ok)throw new Error('قیمت زنده XAUUSD در دسترس نیست؛ بازار ممکن است بسته باشد یا داده قدیمی باشد.');
+  const tick=await tickRes.json(),quoteTime=new Date(tick.timestamp||tick.time).getTime();
+  if(!Number.isFinite(Number(tick.bid))||!Number.isFinite(Number(tick.ask))||Number(tick.ask)<=Number(tick.bid))throw new Error('Bid/Ask معتبر از منبع قیمت دریافت نشد.');
+  if(!Number.isFinite(quoteTime)||Date.now()-quoteTime>300000||quoteTime>Date.now()+60000)throw new Error('قیمت لحظه‌ای بیش از ۵ دقیقه قدیمی است.');
+  if(b5.length<70||b15.length<70||b1.length<70)throw new Error('تاریخچه کندل کافی نیست.');
+  if(latestAge(b5,5)>20*60000||latestAge(b15,15)>45*60000||latestAge(b1,60)>180*60000)throw new Error('حداقل یکی از تایم‌فریم‌ها داده تازه ندارد؛ سیگنال متوقف شد.');
+  const m5=analyzeTf(b5),m15=analyzeTf(b15),h1=analyzeTf(b1);
+  const buyRsi=m15.rsi>=52&&m15.rsi<=70,sellRsi=m15.rsi>=30&&m15.rsi<=48;
+  const buyMacd=m15.macd>m15.macdSignal,sellMacd=m15.macd<m15.macdSignal;
+  const buyAdx=m15.adx>=16&&m15.plus>m15.minus,sellAdx=m15.adx>=16&&m15.minus>m15.plus;
+  const buyCandle=m15.bar.close>m15.bar.open&&m15.body>=m15.atr*.30&&m15.closePos>=.65;
+  const sellCandle=m15.bar.close<m15.bar.open&&m15.body>=m15.atr*.30&&m15.closePos<=.35;
+  const buyM5=m5.bull&&m5.macd>m5.macdSignal,sellM5=m5.bear&&m5.macd<m5.macdSignal;
+  let buy=0,sell=0;
+  if(h1.e50>h1.e200)buy+=20;if(h1.e50<h1.e200)sell+=20;
+  if(m15.bull)buy+=15;if(m15.bear)sell+=15;
+  if(m15.bar.close>m15.e20)buy+=10;if(m15.bar.close<m15.e20)sell+=10;
+  if(buyRsi)buy+=10;if(sellRsi)sell+=10;
+  if(buyMacd)buy+=10;if(sellMacd)sell+=10;
+  if(buyAdx)buy+=10;if(sellAdx)sell+=10;
+  if(buyCandle)buy+=10;if(sellCandle)sell+=10;
+  if(buyM5)buy+=15;if(sellM5)sell+=15;
+  document.getElementById('buyScore').textContent=buy+'/100';
+  document.getElementById('sellScore').textContent=sell+'/100';
+  document.getElementById('trendScore').textContent=h1.e50>h1.e200?'صعودی':h1.e50<h1.e200?'نزولی':'خنثی';
+  const isBuy=buy>=65&&buy>sell+5&&h1.e50>h1.e200;
+  const isSell=sell>=65&&sell>buy+5&&h1.e50<h1.e200;
+  const result=document.getElementById('signalResult');
+  const entry=isBuy?Number(tick.ask):Number(tick.bid),risk=m15.atr*1.5,sl=isBuy?entry-risk:entry+risk;
+  const tp=(r)=>isBuy?entry+risk*r:entry-risk*r;
+  if(isBuy||isSell){
+   const side=isBuy?'BUY':'SELL',score=isBuy?buy:sell;
+   result.className='signal-result '+(isBuy?'buy':'sell');
+   result.textContent=side+' · '+(score>=80?'قوی':'متوسط')+' · امتیاز '+score+'/100';
+   document.getElementById('entryLevel').textContent=fmt(entry);
+   document.getElementById('slLevel').textContent=fmt(sl);
+   document.getElementById('tp1Level').textContent=fmt(tp(1));
+   document.getElementById('tp2Level').textContent=fmt(tp(2));
+   document.getElementById('tp3Level').textContent=fmt(tp(3));
+   document.getElementById('engineReason').textContent='تأییدها: H1 '+(isBuy?'صعودی':'نزولی')+'؛ M15 '+(isBuy?'صعودی':'نزولی')+'؛ M5 '+(isBuy?'همسو':'همسو')+'؛ RSI '+m15.rsi.toFixed(1)+'؛ ADX '+m15.adx.toFixed(1)+'. ورود بر اساس Ask برای خرید و Bid برای فروش؛ حد ضرر بر پایه ۱٫۵ برابر ATR تایم M15.';
+  }else{
+   result.className='signal-result wait';result.textContent='WAIT · امتیاز کافی یا هم‌جهتی روند وجود ندارد';
+   ['entryLevel','slLevel','tp1Level','tp2Level','tp3Level'].forEach(id=>document.getElementById(id).textContent='—');
+   document.getElementById('engineReason').textContent='BUY '+buy+'/100 | SELL '+sell+'/100 | RSI '+m15.rsi.toFixed(1)+' | ADX '+m15.adx.toFixed(1)+'. شرط روند H1 و اختلاف حداقل ۵ امتیاز نیز لازم است.';
+  }
+  engineStatus.textContent='داده معتبر دریافت شد · منبع: biquote XAUUSD · قیمت '+fmt(tick.mid||((Number(tick.bid)+Number(tick.ask))/2));
+  engineStatus.className='engine-status good';
+  document.getElementById('engineUpdated').textContent='آخرین تحلیل: '+new Date().toLocaleString('fa-IR')+' · آخرین کندل M15: '+new Date(m15.bar.time).toLocaleTimeString('fa-IR');
+ }catch(err){setEngineWait(err.message||'خطای نامشخص در تحلیل');}
+ finally{analyzeBtn.disabled=false;}
+}
+analyzeBtn.addEventListener('click',runGoldAnalysis);
+runGoldAnalysis();
+setInterval(runGoldAnalysis,60000);
+
 refreshBtn.addEventListener('click',getLiveGoldPrice);
 getLiveGoldPrice();
 setInterval(getLiveGoldPrice,30000);
