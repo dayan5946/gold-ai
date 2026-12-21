@@ -24,7 +24,7 @@ button:disabled{opacity:.6;cursor:wait}
 .note{font-size:11px;color:var(--muted);margin:20px 0 0}
 .chart-section,.signal-section{margin-top:28px;text-align:right}
 .signal-frame{min-height:430px;width:100%;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1524}
-.signal-frame .tradingview-widget-container{width:100%;height:430px}
+.signal-frame .tradingview-widget-container{width:100%;height:360px}\n.tf-grid{display:grid;grid-template-columns:1fr;gap:14px}\n.tf-card{min-width:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:#0b1524}\n.tf-card h3{font-size:13px;margin:0 0 9px;color:var(--gold)}\n.tf-card .signal-frame{min-height:360px}\n.score-note{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#132239;font-size:12px;color:var(--muted)}\n.score-note strong{color:var(--gold)}\n.score-note p{margin:6px 0 0}
 .chart-title{font-size:15px;font-weight:700;margin:0 0 5px}
 .chart-desc{font-size:11px;color:var(--muted);margin:0 0 12px}
 .chart-frame{height:470px;width:100%;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1524}
@@ -43,28 +43,25 @@ button:disabled{opacity:.6;cursor:wait}
  <div class="updated">آخرین به‌روزرسانی: <span id="updated">منتظر دریافت…</span></div>
  <button id="refresh" type="button">به‌روزرسانی قیمت</button>
  <p class="note">قیمت مرجع جهانی (Spot) است و ممکن است با قیمت خریدوفروش و اسپرد بروکر متفاوت باشد.</p>
- <section class="signal-section" aria-label="سیگنال تکنیکال طلا">
-  <h2 class="chart-title">سیگنال تکنیکال XAUUSD</h2>
-  <p class="chart-desc">خلاصهٔ تکنیکال TradingView برای تایم‌فریم ۱۵ دقیقه؛ شامل میانگین‌های متحرک و اسیلاتورها.</p>
-  <div class="signal-frame">
-   <div class="tradingview-widget-container">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
-    {
-      "interval": "15m",
-      "width": "100%",
-      "isTransparent": true,
-      "height": "430",
-      "symbol": "OANDA:XAUUSD",
-      "showIntervalTabs": true,
-      "displayMode": "single",
-      "locale": "en",
-      "colorTheme": "dark"
-    }
-    </script>
-   </div>
+ <section class="signal-section" aria-label="تحلیل چندتایم‌فریمی طلا">
+  <h2 class="chart-title">تحلیل چندتایم‌فریمی XAUUSD</h2>
+  <p class="chart-desc">نمای مستقل جمع‌بندی تکنیکال در سه تایم‌فریم؛ برای پیدا کردن فرصت‌های بیشتر، M5 و M15 را در کنار جهت H1 بررسی کن.</p>
+  <div class="tf-grid">
+   <article class="tf-card">
+    <h3>M5 · فرصت‌های کوتاه‌مدت</h3>
+    <div class="signal-frame"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"interval":"5m","width":"100%","isTransparent":true,"height":"360","symbol":"OANDA:XAUUSD","showIntervalTabs":false,"displayMode":"single","locale":"en","colorTheme":"dark"}</script></div></div>
+   </article>
+   <article class="tf-card">
+    <h3>M15 · تأیید ورود</h3>
+    <div class="signal-frame"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"interval":"15m","width":"100%","isTransparent":true,"height":"360","symbol":"OANDA:XAUUSD","showIntervalTabs":false,"displayMode":"single","locale":"en","colorTheme":"dark"}</script></div></div>
+   </article>
+   <article class="tf-card">
+    <h3>H1 · جهت روند اصلی</h3>
+    <div class="signal-frame"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"interval":"1h","width":"100%","isTransparent":true,"height":"360","symbol":"OANDA:XAUUSD","showIntervalTabs":false,"displayMode":"single","locale":"en","colorTheme":"dark"}</script></div></div>
+   </article>
   </div>
-  <p class="note">این جمع‌بندی از اندیکاتورهای خود TradingView می‌آید؛ سیگنال اختصاصی GOLD AI یا تضمین ورود سودده نیست. پیش از معامله، قیمت و شرایط بروکر خودت را بررسی کن.</p>
+  <div class="score-note"><strong>قانون کیفیت سیگنال GOLD AI</strong><p>امتیاز هدف: ۸۰ تا ۱۰۰ قوی؛ ۶۵ تا ۷۹ متوسط؛ کمتر از ۶۵ بدون پیشنهاد ورود. این امتیازدهی هنوز به دادهٔ کندلی معتبر و موتور محاسباتی مستقل متصل نشده است؛ بنابراین فعلاً هیچ امتیاز یا سیگنال ساختگی نمایش داده نمی‌شود.</p></div>
+  <p class="note">این سه پنل، جمع‌بندی اندیکاتورهای TradingView برای نماد OANDA:XAUUSD هستند و فید قیمت IC Markets را تضمین نمی‌کنند. آن‌ها موتور اختصاصی یا بک‌تست‌شده GOLD AI نیستند.</p>
  </section>
  <section class="chart-section" aria-label="نمودار طلا با اندیکاتورها">
   <h2 class="chart-title">نمودار جهانی طلا</h2>
