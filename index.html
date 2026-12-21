@@ -21,7 +21,15 @@ h1{font-size:17px;font-weight:500;margin:14px 0 4px}
 .updated{font-size:12px;color:var(--muted);margin-top:6px}
 button{margin-top:22px;border:1px solid var(--gold);background:var(--gold);color:#182234;padding:11px 22px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer}
 button:disabled{opacity:.6;cursor:wait}
-.note{font-size:11px;color:var(--muted);margin:20px 0 0}\n.chart-section{margin-top:28px;text-align:right}\n.chart-title{font-size:15px;font-weight:700;margin:0 0 5px}\n.chart-desc{font-size:11px;color:var(--muted);margin:0 0 12px}\n.chart-frame{height:470px;width:100%;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1524}\n.chart-frame iframe{width:100%;height:100%;border:0}\n@media(max-width:480px){.chart-frame{height:420px}}
+.note{font-size:11px;color:var(--muted);margin:20px 0 0}
+.chart-section,.signal-section{margin-top:28px;text-align:right}
+.signal-frame{min-height:430px;width:100%;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1524}
+.signal-frame .tradingview-widget-container{width:100%;height:430px}
+.chart-title{font-size:15px;font-weight:700;margin:0 0 5px}
+.chart-desc{font-size:11px;color:var(--muted);margin:0 0 12px}
+.chart-frame{height:470px;width:100%;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1524}
+.chart-frame iframe{width:100%;height:100%;border:0}
+@media(max-width:480px){.chart-frame{height:420px}}
 </style>
 </head>
 <body>
@@ -34,7 +42,37 @@ button:disabled{opacity:.6;cursor:wait}
  <div class="status" id="status" aria-live="polite">در حال اتصال به منبع قیمت…</div>
  <div class="updated">آخرین به‌روزرسانی: <span id="updated">منتظر دریافت…</span></div>
  <button id="refresh" type="button">به‌روزرسانی قیمت</button>
- <p class="note">قیمت مرجع جهانی (Spot) است و ممکن است با قیمت خریدوفروش و اسپرد بروکر متفاوت باشد.</p>\n <section class="chart-section" aria-label="نمودار طلا با اندیکاتورها">\n  <h2 class="chart-title">نمودار جهانی طلا</h2>\n  <p class="chart-desc">RSI با دوره ۱۴ و میانگین متحرک ساده MA با دوره ۵۰</p>\n  <div class="chart-frame">\n   <iframe title="نمودار XAUUSD همراه RSI و Moving Average" src="https://www.tradingview.com/widgetembed/?frameElementId=goldai_tv_chart&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1524&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=RSI%40tv-basicstudies%2CMASimple%40tv-basicstudies&locale=en" loading="lazy" allowtransparency="true" scrolling="no"></iframe>\n  </div>\n </section>
+ <p class="note">قیمت مرجع جهانی (Spot) است و ممکن است با قیمت خریدوفروش و اسپرد بروکر متفاوت باشد.</p>
+ <section class="signal-section" aria-label="سیگنال تکنیکال طلا">
+  <h2 class="chart-title">سیگنال تکنیکال XAUUSD</h2>
+  <p class="chart-desc">خلاصهٔ تکنیکال TradingView برای تایم‌فریم ۱۵ دقیقه؛ شامل میانگین‌های متحرک و اسیلاتورها.</p>
+  <div class="signal-frame">
+   <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+    {
+      "interval": "15m",
+      "width": "100%",
+      "isTransparent": true,
+      "height": "430",
+      "symbol": "OANDA:XAUUSD",
+      "showIntervalTabs": true,
+      "displayMode": "single",
+      "locale": "en",
+      "colorTheme": "dark"
+    }
+    </script>
+   </div>
+  </div>
+  <p class="note">این جمع‌بندی از اندیکاتورهای خود TradingView می‌آید؛ سیگنال اختصاصی GOLD AI یا تضمین ورود سودده نیست. پیش از معامله، قیمت و شرایط بروکر خودت را بررسی کن.</p>
+ </section>
+ <section class="chart-section" aria-label="نمودار طلا با اندیکاتورها">
+  <h2 class="chart-title">نمودار جهانی طلا</h2>
+  <p class="chart-desc">RSI با دوره ۱۴ و میانگین متحرک ساده MA با دوره ۵۰</p>
+  <div class="chart-frame">
+   <iframe title="نمودار XAUUSD همراه RSI و Moving Average" src="https://www.tradingview.com/widgetembed/?frameElementId=goldai_tv_chart&symbol=OANDA%3AXAUUSD&interval=15&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230b1524&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&studies=RSI%40tv-basicstudies%2CMASimple%40tv-basicstudies&locale=en" loading="lazy" allowtransparency="true" scrolling="no"></iframe>
+  </div>
+ </section>
 </main>
 <script>
 const priceEl=document.getElementById('price');
