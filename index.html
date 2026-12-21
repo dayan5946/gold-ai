@@ -517,17 +517,18 @@ function mlFeatures(side,m5,m15,h1,p5,p15,p1,timestamp){
 }
 async function evaluateMlSignal(side,m5,m15,h1,p5,p15,p1){
  const model=await getMlArtifact();
- if(!model.live_filter_enabled||model.status!=='candidate')return {enabled:false,reason:'مدل هنوز معیارهای اعتبارسنجی خارج از نمونه را پاس نکرده است.'};
  const timestamp=m15.bars[m15.last].time+15*60*1000;
  const x=mlFeatures(side,m5,m15,h1,p5,p15,p1,timestamp);
- if(x.length!==model.means.length||x.length!==model.scales.length||x.length!==model.coefficients.length)throw new Error('تعداد ویژگی‌های مدل با تحلیل زنده برابر نیست');
+ if(x.length!==model.means.length||x.length!==model.scales.length||x.length!==model.coefficients.length||x.length!==model.features.length)throw new Error('تعداد ویژگی‌های مدل با تحلیل زنده برابر نیست');
+ if(!model.means.every(Number.isFinite)||!model.scales.every(v=>Number.isFinite(v)&&v!==0)||!model.coefficients.every(Number.isFinite)||!Number.isFinite(Number(model.intercept)))throw new Error('پارامترهای مدل معتبر نیستند');
  let z=Number(model.intercept);
  for(let i=0;i<x.length;i++){
-  const scale=Number(model.scales[i])||1;
-  z+=((x[i]-Number(model.means[i]))/scale)*Number(model.coefficients[i]);
+  z+=((x[i]-Number(model.means[i]))/Number(model.scales[i]))*Number(model.coefficients[i]);
  }
  const probability=1/(1+Math.exp(-Math.max(-35,Math.min(35,z))));
- return {enabled:true,probability,threshold:Number(model.threshold)||0.60,passed:probability>=(Number(model.threshold)||0.60),trainedAt:model.trained_at_utc};
+ const threshold=Number(model.threshold)||0.60;
+ const enabled=!!model.live_filter_enabled&&model.status==='candidate';
+ return {enabled,probability,threshold,passed:probability>=threshold,trainedAt:model.trained_at_utc,status:model.status,trainingSamples:model.training_samples};
 }
 
 let analysisInFlight=false,lastAnalysisAt=0;
@@ -656,15 +657,20 @@ async function runTechnicalAnalysis(){
   const mlPressure5=candlePressure(mlM5.bars,mlM5.last),mlPressure15=candlePressure(mlM15.bars,mlM15.last),mlPressure1=candlePressure(mlH1.bars,mlH1.last);
   let mlCheck=null;
   try{
-   if(side==='BUY'||side==='SELL')mlCheck=await evaluateMlSignal(side,mlM5,mlM15,mlH1,mlPressure5,mlPressure15,mlPressure1);
-   else mlCheck={enabled:false,reason:'ابتدا شرایط تکنیکال باید نامزد BUY یا SELL بسازد.'};
-   $('mlStatus').textContent=mlCheck.enabled?'مدل فعال · آستانه '+Math.round(mlCheck.threshold*100)+'٪':'فقط آزمایشی';
-   $('mlBuy').textContent=mlCheck.enabled&&side==='BUY'?(mlCheck.probability*100).toFixed(1)+'٪':'—';
-   $('mlSell').textContent=mlCheck.enabled&&side==='SELL'?(mlCheck.probability*100).toFixed(1)+'٪':'—';   $('mlNote').textContent=mlCheck.enabled?'امتیاز خام '+(mlCheck.probability*100).toFixed(1)+'٪ برای '+side+' · '+(mlCheck.passed?'از آستانه عبور کرد':'زیر آستانه است')+' · مدل آموزش‌دیده: '+new Date(mlCheck.trainedAt).toLocaleString('fa-IR'):'فیلتر ML فعال نیست: '+mlCheck.reason;
-   $('mlUpdated').textContent='آخرین بررسی: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
-   if((side==='BUY'||side==='SELL')&&mlCheck.enabled&&!mlCheck.passed)side='WAIT';
+   const [mlBuyCheck,mlSellCheck]=await Promise.all([
+    evaluateMlSignal('BUY',mlM5,mlM15,mlH1,mlPressure5,mlPressure15,mlPressure1),
+    evaluateMlSignal('SELL',mlM5,mlM15,mlH1,mlPressure5,mlPressure15,mlPressure1)
+   ]);
+   mlCheck=side==='BUY'?mlBuyCheck:side==='SELL'?mlSellCheck:null;
+   $('mlStatus').textContent=mlBuyCheck.enabled?'مدل تأییدشده · آستانه '+Math.round(mlBuyCheck.threshold*100)+'٪':'آزمایشی · غیرفعال برای فیلتر زنده';
+   $('mlBuy').textContent=(mlBuyCheck.probability*100).toFixed(1)+'٪';
+   $('mlSell').textContent=(mlSellCheck.probability*100).toFixed(1)+'٪';
+   const trained=mlBuyCheck.trainedAt?new Date(mlBuyCheck.trainedAt).toLocaleString('fa-IR'):'نامشخص';
+   $('mlNote').textContent='امتیازهای خام مدل: BUY '+(mlBuyCheck.probability*100).toFixed(1)+'٪ / SELL '+(mlSellCheck.probability*100).toFixed(1)+'٪ · '+(mlBuyCheck.enabled?'فیلتر زنده فعال است.':'این مدل هنوز اعتبارسنجی لازم را نگرفته و امتیازها فقط پژوهشی‌اند؛ در صدور یا رد سیگنال دخالت ندارند.')+' · نمونه آموزش: '+Number(mlBuyCheck.trainingSamples||0).toLocaleString('fa-IR')+' · آموزش: '+trained;
+   $('mlUpdated').textContent='آخرین محاسبه: '+new Date().toLocaleTimeString('fa-IR',{hour12:false});
+   if((side==='BUY'||side==='SELL')&&mlCheck&&mlCheck.enabled&&!mlCheck.passed)side='WAIT';
   }catch(mlError){
-   $('mlStatus').textContent='مدل در دسترس نیست';$('mlNote').textContent=mlError.message;
+   $('mlStatus').textContent='خطا در محاسبه مدل';$('mlNote').textContent=mlError.message;
    $('mlBuy').textContent='—';$('mlSell').textContent='—';
    if(side==='BUY'||side==='SELL')side='WAIT';
   }
