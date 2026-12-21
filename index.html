@@ -415,16 +415,8 @@ async function runGoldAnalysis(){
   document.getElementById('feedDiagnostics').textContent='وضعیت تازگی کندل‌ها: '+freshness.map(x=>x.message).join(' | ');
   if(stale.length)throw new Error('داده تازه در '+stale.map(x=>x.message).join('؛ ')+' دریافت نشد؛ تا تازه‌شدن فید سیگنال صادر نمی‌شود.');
   const m5=analyzeTf(b5),m15=analyzeTf(b15),h1=analyzeTf(b1);
-  if(ledger.active){
-   monitorLockedTrade(b5,tick);
-   if(ledger.active){
-    showLockedTrade();
-    engineStatus.textContent='سیگنال قبلی هنوز باز است؛ تا رسیدن به TP1 یا SL سیگنال جدید صادر نمی‌شود.';
-    engineStatus.className='engine-status good';
-    document.getElementById('engineUpdated').textContent='آخرین بررسی سیگنال: '+new Date().toLocaleString('fa-IR');
-    return;
-   }
-  }
+  // معامله قبلی ابتدا با داده‌های تازه بررسی می‌شود؛ اگر هنوز باز بود، تحلیل امتیازها ادامه پیدا می‌کند.
+  if(ledger.active)monitorLockedTrade(b5,tick);
   const buyRsi=m15.rsi>=52&&m15.rsi<=70,sellRsi=m15.rsi>=30&&m15.rsi<=48;
   const buyMacd=m15.macd>m15.macdSignal,sellMacd=m15.macd<m15.macdSignal;
   const buyAdx=m15.adx>=16&&m15.plus>m15.minus,sellAdx=m15.adx>=16&&m15.minus>m15.plus;
@@ -443,6 +435,15 @@ async function runGoldAnalysis(){
   document.getElementById('buyScore').textContent=buy+'/100';
   document.getElementById('sellScore').textContent=sell+'/100';
   document.getElementById('trendScore').textContent=h1.e20>h1.e50?'صعودی':h1.e20<h1.e50?'نزولی':'خنثی';
+  // امتیازها حتی هنگام باز بودن معامله قبلی به‌روز می‌شوند؛ اما معامله دوم صادر نمی‌شود.
+  if(ledger.active){
+   showLockedTrade();
+   engineStatus.textContent='تحلیل جدید انجام شد؛ سیگنال '+ledger.active.side+' قبلی همچنان باز است و سیگنال جدید تا TP1 یا SL صادر نمی‌شود.';
+   engineStatus.className='engine-status good';
+   document.getElementById('feedDiagnostics').textContent='کندل‌های بسته‌شده: M5='+b5.length+' | M15='+b15.length+' ('+m15Source+') | H1='+b1.length+' · سن آخرین کندل‌ها (دقیقه): '+[latestAge(b5,5)/60000,latestAge(b15,15)/60000,latestAge(b1,60)/60000].map(x=>x.toFixed(1)).join(' / ')+' · اسپرد منبع: '+(Number(tick.ask)-Number(tick.bid)).toFixed(2)+' · زمان قیمت: '+new Date(quoteTime).toLocaleString('fa-IR');
+   document.getElementById('engineUpdated').textContent='آخرین تحلیل: '+new Date().toLocaleString('fa-IR')+' · آخرین کندل M15: '+new Date(m15.bar.time).toLocaleTimeString('fa-IR');
+   return;
+  }
   const isBuy=buy>=65&&buy>sell+5&&h1.e20>h1.e50;
   const isSell=sell>=65&&sell>buy+5&&h1.e20<h1.e50;
   const result=document.getElementById('signalResult');
