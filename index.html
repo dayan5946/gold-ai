@@ -269,19 +269,19 @@ function checkTimeframeFreshness(bars,minutes,label,maxAgeMinutes){
  return {ok:true,age,message:label+': تازه ('+Math.max(0,age).toFixed(1)+' دقیقه)'};
 }
 function aggregateM15FromM5(bars){
- const groups=new Map();
- for(const b of bars){
-  const bucket=Math.floor(b.time/900000)*900000;
-  if(!groups.has(bucket))groups.set(bucket,[]);
-  groups.get(bucket).push(b);
- }
+ const sorted=bars.filter(Boolean).slice().sort((a,b)=>a.time-b.time);
  const out=[];
- for(const [time,items] of groups){
-  items.sort((a,b)=>a.time-b.time);
-  if(items.length!==3)continue;
-  if(items.some((b,i)=>Math.abs(b.time-(time+i*300000))>60000))continue;
-  if(time+900000>Date.now()+60000)continue;
-  out.push({time,open:items[0].open,high:Math.max(...items.map(x=>x.high)),low:Math.min(...items.map(x=>x.low)),close:items[2].close,volume:items.reduce((s,x)=>s+(x.volume||0),0)});
+ // Use rolling triples of consecutive closed M5 bars. Avoid relying on epoch bucket alignment,
+ // which can fail when a provider timestamps bars in a different timezone convention.
+ for(let i=0;i+2<sorted.length;i++){
+  const a=sorted[i],b=sorted[i+1],d=sorted[i+2];
+  const gap1=b.time-a.time,gap2=d.time-b.time;
+  if(Math.abs(gap1-300000)>60000||Math.abs(gap2-300000)>60000)continue;
+  if(Math.floor(a.time/900000)!==Math.floor(d.time/900000))continue;
+  const closeTime=d.time+300000;
+  if(closeTime>Date.now()+60000)continue;
+  out.push({time:a.time,open:a.open,high:Math.max(a.high,b.high,d.high),low:Math.min(a.low,b.low,d.low),close:d.close,volume:(a.volume||0)+(b.volume||0)+(d.volume||0)});
+  i+=2;
  }
  return out.sort((a,b)=>a.time-b.time);
 }
@@ -390,6 +390,9 @@ async function runGoldAnalysis(){
   const directM15Fresh=checkTimeframeFreshness(b15Direct,15,'M15',60);
   const derivedM15=aggregateM15FromM5(b5);
   const b15=directM15Fresh.ok?b15Direct:derivedM15;
+  if(!directM15Fresh.ok){
+   document.getElementById('feedDiagnostics').textContent='فید مستقیم M15 قدیمی است ('+directM15Fresh.message+')؛ تلاش برای بازسازی از M5: '+derivedM15.length+' کندل M15 ساخته شد.';
+  }
   const tick=tickRes,quoteTime=new Date(tick.timestamp||tick.time).getTime();
   if(!Number.isFinite(Number(tick.bid))||!Number.isFinite(Number(tick.ask))||Number(tick.ask)<=Number(tick.bid))throw new Error('Bid/Ask معتبر از منبع قیمت دریافت نشد.');
   if(!Number.isFinite(quoteTime)||Date.now()-quoteTime>300000||quoteTime>Date.now()+60000)throw new Error('قیمت لحظه‌ای بیش از ۵ دقیقه قدیمی است.');
