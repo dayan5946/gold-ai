@@ -1,48 +1,8 @@
 {
-  "updatedAt": "2026-12-21T07:27:24.220122+00:00",
-  "macroIndicators": {
-    "source": "FRED · Federal Reserve Bank of St. Louis",
-    "sourceUrl": "https://fred.stlouisfed.org/graph/",
-    "updatedAt": "2026-12-21T07:27:24.220122+00:00",
-    "indicators": {
-      "yield": {
-        "label": "بازده اوراق خزانه ۱۰ساله",
-        "value": 4.99,
-        "unit": "%",
-        "date": "2026-12-17",
-        "previousValue": 4.9,
-        "previousDate": "2026-12-16",
-        "change": 0.09,
-        "maxAgeDays": 7,
-        "directionThreshold": 0.03
-      },
-      "dollar": {
-        "label": "شاخص گسترده دلار آمریکا",
-        "value": 125.1602,
-        "unit": "index",
-        "date": "2026-12-11",
-        "previousValue": 125.2032,
-        "previousDate": "2026-12-10",
-        "change": -0.043,
-        "maxAgeDays": 14,
-        "directionThreshold": 0.1
-      },
-      "real_yield": {
-        "label": "بازده واقعی اوراق ۱۰ساله (TIPS)",
-        "value": 2.86,
-        "unit": "%",
-        "date": "2026-12-17",
-        "previousValue": 2.81,
-        "previousDate": "2026-12-16",
-        "change": 0.05,
-        "maxAgeDays": 7,
-        "directionThreshold": 0.02
-      }
-    },
-    "note": "آخرین دو مشاهده منتشرشده برای محاسبه تغییر؛ داده‌ها روزانه/با تأخیرند و قیمت لحظه‌ای نیستند."
-  },
-  "macroIndicatorsError": null,
-  "checkedAt": "2026-12-21T07:27:24.220122+00:00",
+  "updatedAt": "2026-12-21T08:42:10.305402+00:00",
+  "macroIndicators": null,
+  "macroIndicatorsError": "HTTPError: HTTP Error 403: Forbidden",
+  "checkedAt": "2026-12-21T08:42:10.305402+00:00",
   "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
   "sourceUrl": "https://www.bls.gov/schedule/",
   "status": "ok",
