@@ -224,14 +224,21 @@ function adx(bars,period=14){
  for(let i=period*2;i<n;i++){a=(a*(period-1)+dx[i])/period;out[i]=a;}
  return {adx:out,plus,minus};
 }
+function parseBarTimestamp(value){
+ if(value===undefined||value===null)return NaN;
+ if(typeof value==='number'||/^\\d+(\\.\\d+)?$/.test(String(value).trim())){
+  const n=Number(value);return new Date(n<1e12?n*1000:n).getTime();
+ }
+ return new Date(value).getTime();
+}
 function normalizeBars(payload,interval){
  const raw=Array.isArray(payload)?payload:payload.bars;
  if(!Array.isArray(raw))throw new Error('ساختار پاسخ کندل‌ها معتبر نیست');
  const step=interval*60000,now=Date.now();
  return raw.filter(b=>b&&b.isOpen!==true).map(b=>{
-  const t=new Date(b.openTime||b.time||b.timestamp).getTime();
+  const t=parseBarTimestamp(b.openTime||b.time||b.timestamp);
   return {time:t,open:Number(b.open),high:Number(b.high),low:Number(b.low),close:Number(b.close),volume:Number(b.tickVolume||b.volume||0)};
- }).filter(b=>Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite)&&b.high>=b.low&&b.time+step<=now+1000)
+ }).filter(b=>Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite)&&b.high>=b.low&&b.time+step<=now+60000)
  .sort((a,b)=>a.time-b.time);
 }
 async function fetchApiJson(url,label,timeoutMs=12000){
@@ -254,6 +261,13 @@ async function getBars(tf,limit){
  return normalizeBars(payload,tf==='5m'?5:tf==='15m'?15:60);
 }
 function latestAge(bars,minutes){return Date.now()-(bars[bars.length-1].time+minutes*60000);}
+function checkTimeframeFreshness(bars,minutes,label,maxAgeMinutes){
+ if(!bars.length)return {ok:false,age:Infinity,message:label+': هیچ کندل بسته‌شده‌ای دریافت نشد'};
+ const age=latestAge(bars,minutes)/60000;
+ if(!Number.isFinite(age)||age < -1)return {ok:false,age,message:label+': زمان کندل نامعتبر است'};
+ if(age>maxAgeMinutes)return {ok:false,age,message:label+': آخرین کندل '+age.toFixed(1)+' دقیقه قدیمی است (حد مجاز '+maxAgeMinutes+' دقیقه)'};
+ return {ok:true,age,message:label+': تازه ('+Math.max(0,age).toFixed(1)+' دقیقه)'};
+}
 function analyzeTf(bars){
  const closes=bars.map(b=>b.close),e20=ema(closes,20),e50=ema(closes,50),e200=ema(closes,200),rr=rsi(closes),aa=atr(bars),mm=macd(closes),dd=adx(bars);
  const i=bars.length-1,b=bars[i],range=b.high-b.low;
@@ -358,8 +372,16 @@ async function runGoldAnalysis(){
   const tick=tickRes,quoteTime=new Date(tick.timestamp||tick.time).getTime();
   if(!Number.isFinite(Number(tick.bid))||!Number.isFinite(Number(tick.ask))||Number(tick.ask)<=Number(tick.bid))throw new Error('Bid/Ask معتبر از منبع قیمت دریافت نشد.');
   if(!Number.isFinite(quoteTime)||Date.now()-quoteTime>300000||quoteTime>Date.now()+60000)throw new Error('قیمت لحظه‌ای بیش از ۵ دقیقه قدیمی است.');
-  if(b5.length<70||b15.length<70||b1.length<70)throw new Error('تاریخچه کندل کافی نیست.');
-  if(latestAge(b5,5)>20*60000||latestAge(b15,15)>45*60000||latestAge(b1,60)>180*60000)throw new Error('حداقل یکی از تایم‌فریم‌ها داده تازه ندارد؛ سیگنال متوقف شد.');
+  if(b5.length<70||b15.length<70||b1.length<70)throw new Error('تاریخچه کندل کافی نیست: M5='+b5.length+'، M15='+b15.length+'، H1='+b1.length+' (حداقل ۷۰ کندل بسته‌شده برای هر تایم‌فریم لازم است).');
+  // کندل‌های OHLC فقط هنگام رسیدن قیمت ساخته می‌شوند؛ برای جلوگیری از رد اشتباه به‌علت تأخیر جزئی فید، حاشیه تازگی متناسب با هر تایم‌فریم است.
+  const freshness=[
+   checkTimeframeFreshness(b5,5,'M5',20),
+   checkTimeframeFreshness(b15,15,'M15',60),
+   checkTimeframeFreshness(b1,60,'H1',240)
+  ];
+  const stale=freshness.filter(x=>!x.ok);
+  document.getElementById('feedDiagnostics').textContent='وضعیت تازگی کندل‌ها: '+freshness.map(x=>x.message).join(' | ');
+  if(stale.length)throw new Error('داده تازه در '+stale.map(x=>x.message).join('؛ ')+' دریافت نشد؛ تا تازه‌شدن فید سیگنال صادر نمی‌شود.');
   const m5=analyzeTf(b5),m15=analyzeTf(b15),h1=analyzeTf(b1);
   if(ledger.active){
    monitorLockedTrade(b5,tick);
