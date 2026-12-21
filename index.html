@@ -389,16 +389,23 @@ async function runGoldAnalysis(){
   // اگر endpoint پانزده‌دقیقه‌ای عقب مانده باشد، فقط از سه کندل بسته‌شده و پیوسته M5 یک کندل M15 می‌سازیم.
   const directM15Fresh=checkTimeframeFreshness(b15Direct,15,'M15',60);
   const derivedM15=aggregateM15FromM5(b5);
-  const b15=directM15Fresh.ok?b15Direct:derivedM15;
+  const derivedM15Fresh=checkTimeframeFreshness(derivedM15,15,'M15 بازسازی‌شده',60);
+  const b15=directM15Fresh.ok?b15Direct:(derivedM15Fresh.ok?derivedM15:derivedM15);
+  const m5Age=b5.length?latestAge(b5,5)/60000:Infinity;
+  const directM15Age=b15Direct.length?latestAge(b15Direct,15)/60000:Infinity;
+  const derivedM15Age=derivedM15.length?latestAge(derivedM15,15)/60000:Infinity;
+  if(!directM15Fresh.ok&&!derivedM15Fresh.ok){
+   throw new Error('فید M15 و بازسازی آن هر دو قدیمی‌اند. M5 آخرین کندل: '+(Number.isFinite(m5Age)?m5Age.toFixed(1):'ناموجود')+' دقیقه؛ M15 مستقیم: '+(Number.isFinite(directM15Age)?directM15Age.toFixed(1):'ناموجود')+' دقیقه؛ M15 ساخته‌شده از M5: '+(Number.isFinite(derivedM15Age)?derivedM15Age.toFixed(1):'ناموجود')+' دقیقه؛ تعداد کندل‌های M5='+b5.length+' و M15 بازسازی‌شده='+derivedM15.length+'. مشکل از فید/زمان‌بندی داده است، نه حد مجاز.');
+  }
   if(!directM15Fresh.ok){
-   document.getElementById('feedDiagnostics').textContent='فید مستقیم M15 قدیمی است ('+directM15Fresh.message+')؛ تلاش برای بازسازی از M5: '+derivedM15.length+' کندل M15 ساخته شد.';
+   document.getElementById('feedDiagnostics').textContent='M15 مستقیم قدیمی است؛ منبع جایگزین: '+derivedM15.length+' کندل بازسازی‌شده از M5، سن '+derivedM15Age.toFixed(1)+' دقیقه.';
   }
   const tick=tickRes,quoteTime=new Date(tick.timestamp||tick.time).getTime();
   if(!Number.isFinite(Number(tick.bid))||!Number.isFinite(Number(tick.ask))||Number(tick.ask)<=Number(tick.bid))throw new Error('Bid/Ask معتبر از منبع قیمت دریافت نشد.');
   if(!Number.isFinite(quoteTime)||Date.now()-quoteTime>300000||quoteTime>Date.now()+60000)throw new Error('قیمت لحظه‌ای بیش از ۵ دقیقه قدیمی است.');
   if(b5.length<70||b15.length<70||b1.length<70)throw new Error('تاریخچه کندل کافی نیست: M5='+b5.length+'، M15='+b15.length+'، H1='+b1.length+' (حداقل ۷۰ کندل بسته‌شده برای هر تایم‌فریم لازم است).');
   // کندل‌های OHLC فقط هنگام رسیدن قیمت ساخته می‌شوند؛ برای جلوگیری از رد اشتباه به‌علت تأخیر جزئی فید، حاشیه تازگی متناسب با هر تایم‌فریم است.
-  const m15Source=directM15Fresh.ok?'API مستقیم':'تجمیع سه کندل بسته‌شده M5';
+  const m15Source=directM15Fresh.ok?'API مستقیم':'تجمیع سه کندل بسته‌شده M5 (سن '+derivedM15Age.toFixed(1)+' دقیقه)';
   const freshness=[
    checkTimeframeFreshness(b5,5,'M5',20),
    checkTimeframeFreshness(b15,15,'M15',60),
