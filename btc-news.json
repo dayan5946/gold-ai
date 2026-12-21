@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-20T23:55:20.701153+00:00",
+  "updatedAt": "2026-12-21T01:47:23.104270+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
+      "description": "Satya Nadella warned that businesses could be forced to spend more on cybersecurity every time an AI lab releases a more powerful model.",
+      "link": "https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T01:32:03+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Adam Back sparks speculation with comment about Satoshi moving bitcoin",
+      "description": "\"The idea that he's dead, or burned his keys, because lots of old coins didn’t move - pure speculation,\" said legendary cypherpunk Adam Back.",
+      "link": "https://www.coindesk.com/markets/2026/12/20/adam-back-tweet-about-satoshi-moving-his-bitcoin-sparks-sunday-speculations",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T00:22:02+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
       "description": "The two new commissioners for each agency — including one Democrat each — will soon be weighing in on policies for crypto, prediction markets and other sectors.",
@@ -260,14 +276,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Citigroup Sets 2027 Targets of $72,597 for Bitcoin, $2,453 for Ether With Zero ETF Inflows Assumed - BigGo Finance",
-      "description": "Citigroup Sets 2027 Targets of $72,597 for Bitcoin, $2,453 for Ether With Zero ETF Inflows Assumed BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMZHg2Vi1lb1FQWEtaR09ERGN4YzdNY1hpcFFUWkwzTjN5SUVOUDhzTFJ3VkpGN01nUlFOYjk3eXJNcU4xQXU3SzZpVE1KZnl6SFJDTG9QY3Q1ZjVGajk5eTlFUjRZTWN4WGhKMUljTVV2SGtyaXc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T14:05:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates",
       "description": "Bitcoin Magazine Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates The bitcoin price fell to $43,773.67 at 8:36 a.m. ET Friday, its lowest level since Wednesday evening, as Micron shares dropped 6.7% in premarket trading after its results and Strategy and Strive shares slid more than 6%. This post Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-44000-as-micron",
@@ -516,14 +524,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Crypto for Advisors: Payments, trust and AI: the year in digital assets",
-      "description": "",
-      "link": "https://www.coindesk.com/coindesk-indices/2026/12/17/crypto-for-advisors-payments-trust-and-ai-the-year-in-digital-assets",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-17T16:11:38+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
       "description": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
@@ -546,14 +546,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-17T14:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
-      "description": "Bitcoin and Ether ETFs suffered heavy withdrawals in 2026 as demand for newer crypto funds persisted, though further product closures are expected in 2027.",
-      "link": "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T13:13:17+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
