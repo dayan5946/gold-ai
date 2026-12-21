@@ -1,133 +1,123 @@
 //@version=6
-indicator("GOLD AI REVERSAL PRO · IC Markets XAUUSD", overlay=true, max_labels_count=200)
+indicator("GOLD AI SWING CYCLE · IC Markets XAUUSD", overlay=true, max_labels_count=300)
 
-// Use on ICMARKETS:XAUUSD, 15-minute chart.
-// High-selectivity reversal signals: liquidity sweep + confirmed CHoCH + M5 confirmation.
-// Signals are evaluated only on closed M15 bars. Analysis only; no order execution.
+// Apply to ICMARKETS:XAUUSD on the 15-minute chart.
+// Alternating swing-cycle signals. A signal is confirmed only after a pivot
+// and a close through the structure level that existed at that pivot.
+// The signal is deliberately delayed until confirmation; it does not predict
+// an unconfirmed high/low and does not execute trades.
 
-f_m5Confirmed() =>
-    float e20 = ta.ema(close, 20)
-    float e50 = ta.ema(close, 50)
-    [ml, ms, mh] = ta.macd(close, 12, 26, 9)
-    [e20[1], e50[1], close[1], ml[1], ms[1], mh[1]]
-[m5e20, m5e50, m5close, m5macd, m5macds, m5hist] = request.security(syminfo.tickerid, "5", f_m5Confirmed(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
-
-f_h1Confirmed() =>
-    float e20 = ta.ema(close, 20)
-    float e50 = ta.ema(close, 50)
-    [e20[1], e50[1], close[1], ta.rsi(close, 14)[1]]
-[h1e20, h1e50, h1close, h1rsi] = request.security(syminfo.tickerid, "60", f_h1Confirmed(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+int leftBars = input.int(4, "Pivot left bars", minval=2, maxval=10)
+int rightBars = input.int(4, "Pivot confirmation bars", minval=2, maxval=10)
+float minBodyATR = input.float(0.45, "Minimum reversal candle body (ATR)", minval=0.1, step=0.05)
+float rewardRisk = input.float(2.0, "Target R multiple", minval=1.0, step=0.25)
+bool useM5Confirm = input.bool(true, "Require M5 momentum confirmation")
 
 bool is15m = timeframe.isminutes and timeframe.multiplier == 15
-float ema20 = ta.ema(close, 20)
-float ema50 = ta.ema(close, 50)
+float atr = ta.atr(14)
 float rsi = ta.rsi(close, 14)
 [macdLine, macdSignal, macdHist] = ta.macd(close, 12, 26, 9)
-float atr = ta.atr(14)
+float body = math.abs(close - open)
 float candleRange = math.max(high - low, syminfo.mintick)
-float candleBody = math.abs(close - open)
-float closePos = (close - low) / candleRange
+float closePosition = (close - low) / candleRange
 
-// Confirmed swing points; pivots are known only after rightBars candles.
-float pivotHigh = ta.pivothigh(high, 3, 3)
-float pivotLow = ta.pivotlow(low, 3, 3)
-var float lastSwingHigh = na
-var float lastSwingLow = na
-if not na(pivotHigh)
-    lastSwingHigh := pivotHigh
-if not na(pivotLow)
-    lastSwingLow := pivotLow
+// Last fully closed M5 candle; no lookahead into a live M5 candle.
+f_m5() =>
+    float e1 = ta.ema(close, 9)
+    float e2 = ta.ema(close, 21)
+    [m, s, h] = ta.macd(close, 12, 26, 9)
+    [e1[1], e2[1], close[1], m[1], s[1], h[1]]
+[m5e9, m5e21, m5close, m5macd, m5signal, m5hist] = request.security(syminfo.tickerid, "5", f_m5(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+bool m5Bull = m5e9 > m5e21 and m5close > m5e9 and m5macd > m5signal and m5hist > 0
+bool m5Bear = m5e9 < m5e21 and m5close < m5e9 and m5macd < m5signal and m5hist < 0
 
-// Liquidity sweep followed by a close back inside the prior swing level.
-bool sweepLow = not na(lastSwingLow) and low < lastSwingLow and close > lastSwingLow
-bool sweepHigh = not na(lastSwingHigh) and high > lastSwingHigh and close < lastSwingHigh
-var int bullSweepBar = na
-var int bearSweepBar = na
-if sweepLow
-    bullSweepBar := bar_index
-if sweepHigh
-    bearSweepBar := bar_index
-bool recentBullSweep = not na(bullSweepBar) and bar_index > bullSweepBar and bar_index - bullSweepBar <= 8
-bool recentBearSweep = not na(bearSweepBar) and bar_index > bearSweepBar and bar_index - bearSweepBar <= 8
+// Confirmed swing pivots. They become known only after rightBars candles.
+float ph = ta.pivothigh(high, leftBars, rightBars)
+float pl = ta.pivotlow(low, leftBars, rightBars)
+var float lastPivotHigh = na
+var float lastPivotLow = na
+var float bullBreakLevel = na
+var float bearBreakLevel = na
+var float candidateLow = na
+var float candidateHigh = na
+var int candidateLowBar = na
+var int candidateHighBar = na
 
-// CHoCH: close crosses the last confirmed opposing swing after a sweep.
-bool bullCHoCH = recentBullSweep and not na(lastSwingHigh) and close > lastSwingHigh and close[1] <= lastSwingHigh
-bool bearCHoCH = recentBearSweep and not na(lastSwingLow) and close < lastSwingLow and close[1] >= lastSwingLow
+// Capture the opposing structure level as it stood when the pivot formed.
+if not na(pl)
+    candidateLow := pl
+    candidateLowBar := bar_index - rightBars
+    bullBreakLevel := lastPivotHigh
+if not na(ph)
+    candidateHigh := ph
+    candidateHighBar := bar_index - rightBars
+    bearBreakLevel := lastPivotLow
 
-// Three-candle Fair Value Gap and displacement-based order-block proxy.
-bool bullFVG = low > high[2]
-bool bearFVG = high < low[2]
-bool bullOB = close[1] < open[1] and close > high[1] and candleBody >= atr * 0.5
-bool bearOB = close[1] > open[1] and close < low[1] and candleBody >= atr * 0.5
+if not na(ph)
+    lastPivotHigh := ph
+if not na(pl)
+    lastPivotLow := pl
 
-bool h1BullContext = h1e20 > h1e50 and h1close > h1e20
-bool h1BearContext = h1e20 < h1e50 and h1close < h1e20
-bool h1BullReversalContext = h1rsi < 45 or h1close < h1e20
-bool h1BearReversalContext = h1rsi > 55 or h1close > h1e20
-bool m5Bull = m5e20 > m5e50 and m5close > m5e20 and m5macd > m5macds and m5hist > 0
-bool m5Bear = m5e20 < m5e50 and m5close < m5e20 and m5macd < m5macds and m5hist < 0
-bool bullMomentum = rsi > 50 and macdLine > macdSignal and macdHist > macdHist[1]
-bool bearMomentum = rsi < 50 and macdLine < macdSignal and macdHist < macdHist[1]
-bool bullCandle = close > open and candleBody >= atr * 0.4 and closePos >= 0.7
-bool bearCandle = close < open and candleBody >= atr * 0.4 and closePos <= 0.3
+// State: 0 = no cycle yet, 1 = last signal BUY, -1 = last signal SELL.
+// This forces signals to alternate: BUY -> SELL -> BUY -> SELL.
+var int cycleState = 0
+bool bullBreak = not na(candidateLow) and not na(bullBreakLevel) and bar_index > candidateLowBar and close > bullBreakLevel and close[1] <= bullBreakLevel
+bool bearBreak = not na(candidateHigh) and not na(bearBreakLevel) and bar_index > candidateHighBar and close < bearBreakLevel and close[1] >= bearBreakLevel
+bool bullCandle = close > open and body >= atr * minBodyATR and closePosition >= 0.65 and rsi > 50 and macdHist > macdHist[1]
+bool bearCandle = close < open and body >= atr * minBodyATR and closePosition <= 0.35 and rsi < 50 and macdHist < macdHist[1]
+bool m5BuyOK = not useM5Confirm or m5Bull
+bool m5SellOK = not useM5Confirm or m5Bear
 
-// Scores are a quality filter, not a probability or win-rate estimate.
-int buyScore = (recentBullSweep ? 25 : 0) + (bullCHoCH ? 25 : 0) + (m5Bull ? 15 : 0) + (bullMomentum ? 10 : 0) + (bullFVG ? 8 : 0) + (bullOB ? 8 : 0) + (h1BullReversalContext ? 5 : 0) + (bullCandle ? 4 : 0)
-int sellScore = (recentBearSweep ? 25 : 0) + (bearCHoCH ? 25 : 0) + (m5Bear ? 15 : 0) + (bearMomentum ? 10 : 0) + (bearFVG ? 8 : 0) + (bearOB ? 8 : 0) + (h1BearReversalContext ? 5 : 0) + (bearCandle ? 4 : 0)
+bool buySignal = is15m and barstate.isconfirmed and cycleState != 1 and bullBreak and bullCandle and m5BuyOK
+bool sellSignal = is15m and barstate.isconfirmed and cycleState != -1 and bearBreak and bearCandle and m5SellOK
 
-// Strict gate: sweep, CHoCH, M5 agreement, minimum score and score separation.
-bool buySetup = is15m and barstate.isconfirmed and recentBullSweep and bullCHoCH and m5Bull and buyScore >= 70 and buyScore > sellScore + 12
-bool sellSetup = is15m and barstate.isconfirmed and recentBearSweep and bearCHoCH and m5Bear and sellScore >= 70 and sellScore > buyScore + 12
-bool buySignal = buySetup and not buySetup[1]
-bool sellSignal = sellSetup and not sellSetup[1]
+var float activeEntry = na
+var float activeSL = na
+var float activeTP = na
+var string activeSide = "WAIT"
 
-// Swing invalidation with an ATR minimum buffer; targets are 1R, 2R and 3R.
-float buySL = math.min(nz(lastSwingLow, close - atr) - syminfo.mintick * 2, close - atr * 0.8)
-float sellSL = math.max(nz(lastSwingHigh, close + atr) + syminfo.mintick * 2, close + atr * 0.8)
-float buyRisk = math.max(close - buySL, syminfo.mintick)
-float sellRisk = math.max(sellSL - close, syminfo.mintick)
-float buyTP1 = close + buyRisk
-float buyTP2 = close + buyRisk * 2
-float buyTP3 = close + buyRisk * 3
-float sellTP1 = close - sellRisk
-float sellTP2 = close - sellRisk * 2
-float sellTP3 = close - sellRisk * 3
+if buySignal
+    cycleState := 1
+    activeEntry := close
+    activeSL := math.min(candidateLow - atr * 0.15, close - atr * 0.8)
+    activeTP := close + (close - activeSL) * rewardRisk
+    activeSide := "BUY"
+    candidateLow := na
+    bullBreakLevel := na
 
-plot(ema20, "M15 EMA 20", color=color.aqua)
-plot(ema50, "M15 EMA 50", color=color.orange)
-plotshape(sweepLow, title="Sell-side liquidity sweep", style=shape.circle, location=location.belowbar, color=color.lime, text="SSL", textcolor=color.black, size=size.tiny)
-plotshape(sweepHigh, title="Buy-side liquidity sweep", style=shape.circle, location=location.abovebar, color=color.red, text="BSL", textcolor=color.white, size=size.tiny)
-plotshape(bullCHoCH, title="Bullish CHoCH", style=shape.labelup, location=location.belowbar, color=color.green, text="CHoCH", textcolor=color.white, size=size.tiny)
-plotshape(bearCHoCH, title="Bearish CHoCH", style=shape.labeldown, location=location.abovebar, color=color.maroon, text="CHoCH", textcolor=color.white, size=size.tiny)
-plotshape(buySignal, title="GOLD AI REVERSAL BUY", style=shape.labelup, location=location.belowbar, color=color.green, text="REV BUY", textcolor=color.white, size=size.normal)
-plotshape(sellSignal, title="GOLD AI REVERSAL SELL", style=shape.labeldown, location=location.abovebar, color=color.maroon, text="REV SELL", textcolor=color.white, size=size.normal)
+if sellSignal
+    cycleState := -1
+    activeEntry := close
+    activeSL := math.max(candidateHigh + atr * 0.15, close + atr * 0.8)
+    activeTP := close - (activeSL - close) * rewardRisk
+    activeSide := "SELL"
+    candidateHigh := na
+    bearBreakLevel := na
 
-var table panel = table.new(position.top_right, 2, 12, border_width=1)
+plotshape(buySignal, title="Confirmed swing BUY", style=shape.labelup, location=location.belowbar, color=color.lime, text="BUY\nSWING", textcolor=color.black, size=size.normal)
+plotshape(sellSignal, title="Confirmed swing SELL", style=shape.labeldown, location=location.abovebar, color=color.red, text="SELL\nSWING", textcolor=color.white, size=size.normal)
+plot(lastPivotHigh, "Last confirmed swing high", color=color.new(color.red, 65), style=plot.style_linebr)
+plot(lastPivotLow, "Last confirmed swing low", color=color.new(color.lime, 65), style=plot.style_linebr)
+
+// Values are shown only after a confirmed signal; no misleading live pseudo-entry.
+var table p = table.new(position.top_right, 2, 8, border_width=1)
 if barstate.islast
-    table.cell(panel, 0, 0, "GOLD AI REVERSAL", text_color=color.white, bgcolor=color.rgb(20, 35, 58))
-    table.cell(panel, 1, 0, syminfo.ticker, text_color=color.white, bgcolor=color.rgb(20, 35, 58))
-    table.cell(panel, 0, 1, "BUY quality")
-    table.cell(panel, 1, 1, str.tostring(buyScore) + "/100", text_color=color.lime)
-    table.cell(panel, 0, 2, "SELL quality")
-    table.cell(panel, 1, 2, str.tostring(sellScore) + "/100", text_color=color.red)
-    table.cell(panel, 0, 3, "Liquidity sweep")
-    table.cell(panel, 1, 3, sweepLow ? "LOW SWEPT" : sweepHigh ? "HIGH SWEPT" : recentBullSweep ? "LOW SWEEP RECENT" : recentBearSweep ? "HIGH SWEEP RECENT" : "WAIT")
-    table.cell(panel, 0, 4, "Structure")
-    table.cell(panel, 1, 4, bullCHoCH ? "BULL CHoCH" : bearCHoCH ? "BEAR CHoCH" : "WAIT")
-    table.cell(panel, 0, 5, "M5 confirm")
-    table.cell(panel, 1, 5, m5Bull ? "BUY OK" : m5Bear ? "SELL OK" : "WAIT")
-    table.cell(panel, 0, 6, "H1 context")
-    table.cell(panel, 1, 6, h1BullContext ? "UPTREND" : h1BearContext ? "DOWNTREND" : "NEUTRAL")
-    table.cell(panel, 0, 7, "FVG / OB")
-    table.cell(panel, 1, 7, (bullFVG ? "Bull FVG " : bearFVG ? "Bear FVG " : "No FVG ") + (bullOB ? "/ Bull OB" : bearOB ? "/ Bear OB" : ""))
-    table.cell(panel, 0, 8, "Signal")
-    table.cell(panel, 1, 8, buySetup ? "BUY REVERSAL" : sellSetup ? "SELL REVERSAL" : "WAIT FOR REVERSAL")
-    table.cell(panel, 0, 9, "BUY SL / TP1")
-    table.cell(panel, 1, 9, str.tostring(buySL, format.mintick) + " / " + str.tostring(buyTP1, format.mintick))
-    table.cell(panel, 0, 10, "SELL SL / TP1")
-    table.cell(panel, 1, 10, str.tostring(sellSL, format.mintick) + " / " + str.tostring(sellTP1, format.mintick))
-    table.cell(panel, 0, 11, "Chart")
-    table.cell(panel, 1, 11, is15m ? "15m READY" : "CHANGE TO 15m", text_color=is15m ? color.lime : color.orange)
+    table.cell(p, 0, 0, "GOLD AI SWING CYCLE", bgcolor=color.rgb(20,35,58), text_color=color.white)
+    table.cell(p, 1, 0, syminfo.ticker, bgcolor=color.rgb(20,35,58), text_color=color.white)
+    table.cell(p, 0, 1, "Cycle")
+    table.cell(p, 1, 1, cycleState == 1 ? "BUY phase" : cycleState == -1 ? "SELL phase" : "Waiting first turn")
+    table.cell(p, 0, 2, "Last signal")
+    table.cell(p, 1, 2, activeSide)
+    table.cell(p, 0, 3, "Entry")
+    table.cell(p, 1, 3, na(activeEntry) ? "--" : str.tostring(activeEntry, format.mintick))
+    table.cell(p, 0, 4, "Stop loss")
+    table.cell(p, 1, 4, na(activeSL) ? "--" : str.tostring(activeSL, format.mintick))
+    table.cell(p, 0, 5, "Target (" + str.tostring(rewardRisk) + "R)")
+    table.cell(p, 1, 5, na(activeTP) ? "--" : str.tostring(activeTP, format.mintick))
+    table.cell(p, 0, 6, "M5 confirm")
+    table.cell(p, 1, 6, m5Bull ? "Bullish" : m5Bear ? "Bearish" : "Neutral")
+    table.cell(p, 0, 7, "Chart")
+    table.cell(p, 1, 7, is15m ? "15m OK" : "Set chart to 15m")
 
-alertcondition(buySignal, title="GOLD AI REVERSAL BUY", message="GOLD AI REVERSAL BUY | {{ticker}} | close={{close}} | Confirm structure and risk.")
-alertcondition(sellSignal, title="GOLD AI REVERSAL SELL", message="GOLD AI REVERSAL SELL | {{ticker}} | close={{close}} | Confirm structure and risk.")
+alertcondition(buySignal, title="GOLD AI Swing BUY", message="Confirmed swing BUY | {{ticker}} | close={{close}}")
+alertcondition(sellSignal, title="GOLD AI Swing SELL", message="Confirmed swing SELL | {{ticker}} | close={{close}}")
