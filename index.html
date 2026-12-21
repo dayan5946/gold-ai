@@ -290,7 +290,7 @@ async function runGoldAnalysis(){
    document.getElementById('tp1Level').textContent=fmt(tp(1));
    document.getElementById('tp2Level').textContent=fmt(tp(2));
    document.getElementById('tp3Level').textContent=fmt(tp(3));
-   document.getElementById('engineReason').textContent='تأییدها: H1 '+(isBuy?'صعودی':'نزولی')+'؛ M15 '+(isBuy?'صعودی':'نزولی')+'؛ M5 '+(isBuy?'همسو':'همسو')+'؛ RSI '+m15.rsi.toFixed(1)+'؛ ADX '+m15.adx.toFixed(1)+'. ورود بر اساس Ask برای خرید و Bid برای فروش؛ حد ضرر بر پایه ۱٫۵ برابر ATR تایم M15.';
+   document.getElementById('engineReason').textContent='تأییدها: H1 '+(isBuy?'صعودی':'نزولی')+'؛ M15 '+(isBuy?'صعودی':'نزولی')+'؛ M5 '+(isBuy?(m5.bull?'صعودی':'تأیید ناقص'):(m5.bear?'نزولی':'تأیید ناقص'))+'؛ RSI '+m15.rsi.toFixed(1)+'؛ ADX '+m15.adx.toFixed(1)+'. ورود بر اساس Ask برای خرید و Bid برای فروش؛ حد ضرر بر پایه ۱٫۵ برابر ATR تایم M15.';
   }else{
    result.className='signal-result wait';result.textContent='WAIT · امتیاز کافی یا هم‌جهتی روند وجود ندارد';
    ['entryLevel','slLevel','tp1Level','tp2Level','tp3Level'].forEach(id=>document.getElementById(id).textContent='—');
