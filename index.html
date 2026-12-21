@@ -186,7 +186,8 @@ function atr(bars,period=14){
 }
 function macd(values){
  const f=ema(values,12),s=ema(values,26),line=values.map((_,i)=>f[i]===null||s[i]===null?null:f[i]-s[i]);
- const valid=line.map(x=>x===null?0:x),sig=ema(valid,9);
+ const first=line.findIndex(x=>x!==null),sig=Array(values.length).fill(null);
+ if(first>=0){const tail=ema(line.slice(first),9);tail.forEach((v,i)=>sig[first+i]=v);}
  return {line,signal:sig};
 }
 function adx(bars,period=14){
@@ -240,7 +241,7 @@ async function runGoldAnalysis(){
  analyzeBtn.disabled=true;engineStatus.className='engine-status';engineStatus.textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  try{
   const [b5,b15,b1,tickRes]=await Promise.all([
-   getBars('5m',220),getBars('15m',180),getBars('1h',180),
+   getBars('5m',288),getBars('15m',192),getBars('1h',168),
    fetch('https://biquote.io/api/XAUUSD?allowStale=false',{cache:'no-store'})
   ]);
   if(!tickRes.ok)throw new Error('قیمت زنده XAUUSD در دسترس نیست؛ بازار ممکن است بسته باشد یا داده قدیمی باشد.');
@@ -257,7 +258,7 @@ async function runGoldAnalysis(){
   const sellCandle=m15.bar.close<m15.bar.open&&m15.body>=m15.atr*.30&&m15.closePos<=.35;
   const buyM5=m5.bull&&m5.macd>m5.macdSignal,sellM5=m5.bear&&m5.macd<m5.macdSignal;
   let buy=0,sell=0;
-  if(h1.e50>h1.e200)buy+=20;if(h1.e50<h1.e200)sell+=20;
+  if(h1.e20>h1.e50)buy+=20;if(h1.e20<h1.e50)sell+=20;
   if(m15.bull)buy+=15;if(m15.bear)sell+=15;
   if(m15.bar.close>m15.e20)buy+=10;if(m15.bar.close<m15.e20)sell+=10;
   if(buyRsi)buy+=10;if(sellRsi)sell+=10;
@@ -267,9 +268,9 @@ async function runGoldAnalysis(){
   if(buyM5)buy+=15;if(sellM5)sell+=15;
   document.getElementById('buyScore').textContent=buy+'/100';
   document.getElementById('sellScore').textContent=sell+'/100';
-  document.getElementById('trendScore').textContent=h1.e50>h1.e200?'صعودی':h1.e50<h1.e200?'نزولی':'خنثی';
-  const isBuy=buy>=65&&buy>sell+5&&h1.e50>h1.e200;
-  const isSell=sell>=65&&sell>buy+5&&h1.e50<h1.e200;
+  document.getElementById('trendScore').textContent=h1.e20>h1.e50?'صعودی':h1.e20<h1.e50?'نزولی':'خنثی';
+  const isBuy=buy>=65&&buy>sell+5&&h1.e20>h1.e50;
+  const isSell=sell>=65&&sell>buy+5&&h1.e20<h1.e50;
   const result=document.getElementById('signalResult');
   const entry=isBuy?Number(tick.ask):Number(tick.bid),risk=m15.atr*1.5,sl=isBuy?entry-risk:entry+risk;
   const tp=(r)=>isBuy?entry+risk*r:entry-risk*r;
