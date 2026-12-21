@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-21T11:31:55.910552+00:00",
+  "updatedAt": "2026-12-21T12:32:25.649650+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
+      "description": "Coinbase and South Korean fintech company Kakao Pay are exploring a won-backed stablecoin and ways to expand its reach in global markets.",
+      "link": "https://cointelegraph.com/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T12:14:52+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Coinbase CEO says crypto’s speculative token era is over. Industry leaders largely agree.",
+      "description": "Crypto’s days of token launches and hype-driven trading may be winding down as biggest industry participants pivot toward real-world financial products.",
+      "link": "https://www.coindesk.com/markets/2026/12/21/coinbase-ceo-says-crypto-s-speculative-token-era-is-over-industry-leaders-largely-agree",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T12:02:08+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "US Senate confirms four new SEC, CFTC commissioners",
       "description": "The US Senate confirmed four new appointments to the SEC and CFTC, ending a period when CFTC Chairman Michael Selig was the agency’s sole sitting commissioner.",
@@ -10,6 +26,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T10:32:11+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin Stalls Near $46,000 as Stocks Rally and ETF Outflows Deepen - BigGo Finance",
+      "description": "Bitcoin Stalls Near $46,000 as Stocks Rally and ETF Outflows Deepen BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1SckJPc1ZXR2xBWl9MdFlFMVBKbk1BVDNmUTZUdTJEQVJFUktkbUt3YzNfaHJWNFRKUG9DS2dmdndSVXRPb0FOWG13ZVlSMlZZNEVQUjlIWmhKaW5zS2otcXpEVFZNc2tVRDE2d0FVRl83RTB5UWc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-21T10:25:00+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Late Ondo founder’s mother wins key ruling in battle for control: Report",
@@ -404,14 +428,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin’s year in summary: More pain, less gain",
-      "description": "Your day-ahead look for Dec. 18, 2026",
-      "link": "https://www.coindesk.com/daybook-us/2026/12/18/bitcoin-s-year-in-summary-more-pain-less-gain",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-18T12:22:40+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
       "description": "Liquidation revenue from December’s sell-off helped Aave close the funding gap on Ethereum, but a $40 million shortfall remains on Arbitrum.",
       "link": "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -498,14 +514,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-17T21:44:08+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Japan’s megabanks near stablecoin trading approval: Report",
-      "description": "The registrations would be a first for Japanese banks as the three lenders aim to begin commercial transactions with their joint stablecoin by March 2027.",
-      "link": "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T20:55:43+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
