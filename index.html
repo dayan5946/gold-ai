@@ -226,7 +226,7 @@ function adx(bars,period=14){
 }
 function parseBarTimestamp(value){
  if(value===undefined||value===null)return NaN;
- if(typeof value==='number'||/^\\d+(\\.\\d+)?$/.test(String(value).trim())){
+ if(typeof value==='number'||/^\d+(\.\d+)?$/.test(String(value).trim())){
   const n=Number(value);return new Date(n<1e12?n*1000:n).getTime();
  }
  return new Date(value).getTime();
