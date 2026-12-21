@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-21T22:25:03.506945+00:00",
+  "updatedAt": "2026-12-21T23:20:07.187477+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
+      "description": "An ECB official warned that advances in AI are making cyberattacks more sophisticated and called for a dedicated EU cybersecurity authority.",
+      "link": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T23:08:15+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Here’s what happened in crypto today",
       "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
@@ -10,6 +18,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T22:20:25+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Former Bitcoin Core Dev Responds to Google’s Cryptography Warning",
+      "description": "▶ Bitcoin Magazine Former Bitcoin Core Dev Responds to Google’s Cryptography Warning Former Bitcoin Core developer Carl Dong, founder and CEO of Obscura VPN, responds to Google's move to stop trusting 256-bit elliptic curves in Chrome. This post Former Bitcoin Core Dev Responds to Google’s Cryptography Warning first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-21T22:00:12+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "US Congress passes bill to ban prediction market bets on war, death",
@@ -428,14 +444,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Playing the Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum",
-      "description": "▶ Bitcoin Magazine Playing the Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum Real estate developer and Digital Real Estate author Leon Wankum explains why Bitcoin will outperform property once the Fed pivots to lower rates. This post Playing the Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/playing-the-fed-pivot-bitcoin-will-beat-real-estate-leon-wankum",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-19T16:00:11+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
       "description": "An attacker manipulated hyloSOL token backing via direct transfers and exploited stored price discrepancies using flash loans.",
       "link": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million",
@@ -490,14 +498,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T17:40:44+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitget secures Dubai license for spot and margin crypto trading",
-      "description": "Bitget plans to offer eligible UAE residents margin trading with up to 5x leverage once it receives the necessary operational approval.",
-      "link": "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T14:35:31+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
