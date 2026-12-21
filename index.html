@@ -37,7 +37,7 @@ button:disabled{opacity:.6;cursor:wait}
 .engine-head strong{display:block;color:var(--gold);font-size:14px}
 .engine-head small,.engine-updated{display:block;color:var(--muted);font-size:10px}
 .engine-head button{margin:0;padding:8px 12px;font-size:11px;white-space:nowrap}
-.engine-status{margin:12px 0;font-size:12px;color:var(--muted);text-align:right}
+.engine-status{margin:12px 0;font-size:12px;color:var(--muted);text-align:right}\n.feed-diagnostics{margin:8px 0;padding:9px 10px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:10px;line-height:1.8;text-align:right;direction:rtl;overflow-wrap:anywhere}
 .engine-status.good{color:var(--green)}.engine-status.bad{color:var(--red)}
 .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .score-box,.levels-grid>div{padding:10px 6px;background:#132239;border:1px solid var(--line);border-radius:10px;text-align:center}
@@ -90,6 +90,7 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="live-engine">
    <div class="engine-head"><div><strong>موتور سیگنال زنده GOLD AI</strong><small>تحلیل مستقل کندل‌های M5 / M15 / H1</small></div><button id="analyzeNow" type="button">تحلیل مجدد</button></div>
    <div id="engineStatus" class="engine-status" aria-live="polite">در حال دریافت داده کندلی معتبر…</div>
+   <div id="feedDiagnostics" class="feed-diagnostics">آزمون منبع داده: در انتظار پاسخ API</div>
    <div class="score-grid">
     <div class="score-box"><small>امتیاز خرید</small><strong id="buyScore">—</strong></div>
     <div class="score-box"><small>امتیاز فروش</small><strong id="sellScore">—</strong></div>
@@ -238,7 +239,8 @@ function analyzeTf(bars){
  return {bar:b,e20:e20[i],e50:e50[i],e200:e200[i],rsi:rr[i],atr:aa[i],macd:mm.line[i],macdSignal:mm.signal[i],adx:dd.adx[i],plus:dd.plus[i],minus:dd.minus[i],bull:e20[i]>e50[i]&&b.close>e20[i],bear:e20[i]<e50[i]&&b.close<e20[i],body:Math.abs(b.close-b.open),closePos:range?(b.close-b.low)/range:0};
 }
 function setEngineWait(message,bad=true){
- engineStatus.textContent=message;engineStatus.className='engine-status'+(bad?' bad':'');
+ engineStatus.textContent=message;
+ document.getElementById('feedDiagnostics').textContent='آزمون ناموفق: '+message;engineStatus.className='engine-status'+(bad?' bad':'');
  document.getElementById('signalResult').className='signal-result wait';
  document.getElementById('signalResult').textContent='WAIT · فعلاً سیگنال ورود صادر نشد';
  ['buyScore','sellScore','trendScore','entryLevel','slLevel','tp1Level','tp2Level','tp3Level'].forEach(id=>document.getElementById(id).textContent='—');
@@ -297,6 +299,7 @@ async function runGoldAnalysis(){
    document.getElementById('engineReason').textContent='BUY '+buy+'/100 | SELL '+sell+'/100 | RSI '+m15.rsi.toFixed(1)+' | ADX '+m15.adx.toFixed(1)+'. شرط روند H1 و اختلاف حداقل ۵ امتیاز نیز لازم است.';
   }
   engineStatus.textContent='داده معتبر دریافت شد · منبع: biquote XAUUSD · قیمت '+fmt(tick.mid||((Number(tick.bid)+Number(tick.ask))/2));
+  document.getElementById('feedDiagnostics').textContent='کندل‌های بسته‌شده: M5='+b5.length+' | M15='+b15.length+' | H1='+b1.length+' · سن آخرین کندل‌ها (دقیقه): '+[latestAge(b5,5)/60000,latestAge(b15,15)/60000,latestAge(b1,60)/60000].map(x=>x.toFixed(1)).join(' / ')+' · اسپرد منبع: '+(Number(tick.ask)-Number(tick.bid)).toFixed(2)+' · زمان قیمت: '+new Date(quoteTime).toLocaleString('fa-IR');
   engineStatus.className='engine-status good';
   document.getElementById('engineUpdated').textContent='آخرین تحلیل: '+new Date().toLocaleString('fa-IR')+' · آخرین کندل M15: '+new Date(m15.bar.time).toLocaleTimeString('fa-IR');
  }catch(err){setEngineWait(err.message||'خطای نامشخص در تحلیل');}
