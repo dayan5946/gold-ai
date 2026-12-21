@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-21T04:14:44.784138+00:00",
+  "updatedAt": "2026-12-21T05:20:15.054227+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin's quantum-exposed supply falls by 1.56 million BTC in a month",
+      "description": "The amount of bitcoin held behind publicly revealed keys has fallen about 22%, with large exchanges moving hundreds of thousands of coins into addresses that conceal their keys.",
+      "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T05:16:41+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Slips Under $46,000 as ETF Outflows and Quantum Fears Cloud 2026 Outlook - BigGo Finance",
+      "description": "Bitcoin Slips Under $46,000 as ETF Outflows and Quantum Fears Cloud 2026 Outlook BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5WOWpBUFQzaUVIdXVDRWJNclJsMVFIaTJkdWRWZVBkUnNxc1NvQWtBNWd5a09idVFjR3Zyc09xYWlRV25wb05oN3ZkRVlvMWp2TWJUaFREM3FXQTNQYkhYXzlNd0otNlJjU3phQTNSVFphZWpxNFE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-21T05:05:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
       "description": "Saylor said a quantum attack on Bitcoin is far enough away that Bitcoiners would have plenty of time to move funds voluntarily.",
@@ -50,14 +66,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-20T14:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-20T12:15:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Microsoft accelerates post-quantum encryption development: Reuters",
@@ -234,14 +242,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T17:40:44+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin Extends Its Decline as Institutional ETF Flows Reveal a Divided Market - Tekedia",
-      "description": "Bitcoin Extends Its Decline as Institutional ETF Flows Reveal a Divided Market Tekedia",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWG5QZjNQZmhDbzlLUjRUWmtxT29Zc0ZLUS03WWJEMFU3M1JkRVpaR0VPMG93NFdJclQ5cGU0Ty1UamFOX1RGTmdjeHo3eFkwbklqOC1QSXJ6ZVBheFFLR0Mydy1VY1F1OXJGOHV0LUZTLWpxYWhxMW5INzJQVTY5NGI4THNiQUZYX1NoR1ZzZGV0X1haZmhNRlp4NF9aYmZrRXZiamd3?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T17:40:10+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "UTXO Management Says Dropping the Tripwire Makes Waystone Bullish for Bitcoin",
@@ -508,14 +508,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats",
-      "description": "The Ethereum layer-2 network is targeting the first quarter of 2027 for accounts that can use quantum-resistant signatures.",
-      "link": "https://www.coindesk.com/tech/2026/12/17/coinbase-s-base-enlists-aave-uniswap-and-31-others-to-prepare-for-quantum-threats",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-17T18:00:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
       "description": "Bitcoin jumped nearly 5% on Thursday despite tighter monetary policy in Europe and over $1 billion in ETF outflows across five trading sessions.",
       "link": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -546,6 +538,14 @@
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T16:00:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
+      "description": "Suspected North Korean hackers stole nearly $8 billion in 2026, as the release of new AI models coincided with a rise in code-related crypto exploits.",
+      "link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-17T14:00:00+00:00",
+      "category": "قانون‌گذاری"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
