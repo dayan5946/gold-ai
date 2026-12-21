@@ -4,8 +4,8 @@
 //| It NEVER places or manages trades.                               |
 //+------------------------------------------------------------------+
 #property strict
-#property version   "2.00"
-#property description "M15 signals filtered by H1 trend, ADX/DI, candle strength, spread and cooldown."
+#property version   "2.10"
+#property description "Score-based M5/M15/H1 XAUUSD signal-only EA; no order execution."
 
 input ENUM_TIMEFRAMES InpSignalTimeframe = PERIOD_M15;
 input ENUM_TIMEFRAMES InpTrendTimeframe  = PERIOD_H1;
@@ -16,7 +16,9 @@ input int InpTrendEMA2 = 200;
 input int InpRSIPeriod = 14;
 input int InpATRPeriod = 14;
 input int InpADXPeriod = 14;
-input double InpMinADX = 18.0;
+input double InpMinADX = 16.0;
+input int InpStrongScore = 80;
+input int InpMinimumScore = 65;
 input double InpBuyRSIMin = 52.0;
 input double InpBuyRSIMax = 68.0;
 input double InpSellRSIMin = 32.0;
@@ -32,6 +34,9 @@ input double InpTP3_R = 3.0;
 input bool InpPushNotification = true;
 input bool InpPopupAlert = true;
 
+int hM5FastEMA = INVALID_HANDLE;
+int hM5SlowEMA = INVALID_HANDLE;
+int hM5MACD = INVALID_HANDLE;
 int hFastEMA = INVALID_HANDLE;
 int hSlowEMA = INVALID_HANDLE;
 int hTrendEMA = INVALID_HANDLE;
@@ -50,6 +55,9 @@ int OnInit()
    if(InpTrendTimeframe != PERIOD_H1)
       Print("Notice: H1 is the intended higher-timeframe trend filter.");
 
+   hM5FastEMA = iMA(_Symbol, PERIOD_M5, InpFastEMA, 0, MODE_EMA, PRICE_CLOSE);
+   hM5SlowEMA = iMA(_Symbol, PERIOD_M5, InpSlowEMA, 0, MODE_EMA, PRICE_CLOSE);
+   hM5MACD = iMACD(_Symbol, PERIOD_M5, 12, 26, 9, PRICE_CLOSE);
    hFastEMA  = iMA(_Symbol, InpSignalTimeframe, InpFastEMA, 0, MODE_EMA, PRICE_CLOSE);
    hSlowEMA  = iMA(_Symbol, InpSignalTimeframe, InpSlowEMA, 0, MODE_EMA, PRICE_CLOSE);
    hTrendEMA = iMA(_Symbol, InpTrendTimeframe, InpTrendEMA, 0, MODE_EMA, PRICE_CLOSE);
@@ -59,7 +67,8 @@ int OnInit()
    hATR      = iATR(_Symbol, InpSignalTimeframe, InpATRPeriod);
    hADX      = iADX(_Symbol, InpTrendTimeframe, InpADXPeriod);
 
-   if(hFastEMA == INVALID_HANDLE || hSlowEMA == INVALID_HANDLE ||
+   if(hM5FastEMA == INVALID_HANDLE || hM5SlowEMA == INVALID_HANDLE || hM5MACD == INVALID_HANDLE ||
+      hFastEMA == INVALID_HANDLE || hSlowEMA == INVALID_HANDLE ||
       hTrendEMA == INVALID_HANDLE || hTrendEMA2 == INVALID_HANDLE ||
       hRSI == INVALID_HANDLE || hMACD == INVALID_HANDLE ||
       hATR == INVALID_HANDLE || hADX == INVALID_HANDLE)
@@ -68,7 +77,7 @@ int OnInit()
       return INIT_FAILED;
    }
 
-   Print("XAUUSD AI Signal Bot v2.00 initialized. Broker: ",
+   Print("XAUUSD AI Signal Bot v2.10 initialized. Broker: ",
          AccountInfoString(ACCOUNT_COMPANY), " | Symbol: ", _Symbol,
          " | Signal TF: ", EnumToString(InpSignalTimeframe),
          " | Trend TF: ", EnumToString(InpTrendTimeframe),
@@ -78,6 +87,9 @@ int OnInit()
 
 void OnDeinit(const int reason)
 {
+   if(hM5FastEMA != INVALID_HANDLE) IndicatorRelease(hM5FastEMA);
+   if(hM5SlowEMA != INVALID_HANDLE) IndicatorRelease(hM5SlowEMA);
+   if(hM5MACD != INVALID_HANDLE) IndicatorRelease(hM5MACD);
    if(hFastEMA != INVALID_HANDLE) IndicatorRelease(hFastEMA);
    if(hSlowEMA != INVALID_HANDLE) IndicatorRelease(hSlowEMA);
    if(hTrendEMA != INVALID_HANDLE) IndicatorRelease(hTrendEMA);
@@ -134,9 +146,14 @@ void OnTick()
       return;
    }
 
+   double m5Fast, m5Slow, m5Macd, m5MacdSignal;
    double fast, slow, trendFast, trendSlow, rsi, macdMain, macdSignal;
    double macdMainPrev, macdSignalPrev, atr, adx, plusDI, minusDI;
-   if(!ReadValue(hFastEMA, 0, 1, fast) ||
+   if(!ReadValue(hM5FastEMA, 0, 1, m5Fast) ||
+      !ReadValue(hM5SlowEMA, 0, 1, m5Slow) ||
+      !ReadValue(hM5MACD, 0, 1, m5Macd) ||
+      !ReadValue(hM5MACD, 1, 1, m5MacdSignal) ||
+      !ReadValue(hFastEMA, 0, 1, fast) ||
       !ReadValue(hSlowEMA, 0, 1, slow) ||
       !ReadValue(hTrendEMA, 0, 1, trendFast) ||
       !ReadValue(hTrendEMA2, 0, 1, trendSlow) ||
@@ -196,18 +213,34 @@ void OnTick()
    bool rsiBull = rsi >= InpBuyRSIMin && rsi <= InpBuyRSIMax;
    bool rsiBear = rsi >= InpSellRSIMin && rsi <= InpSellRSIMax;
 
-   bool buySignal = h1Bull && m15Bull && rsiBull && macdBull &&
-                    adxBull && strongBullCandle;
-   bool sellSignal = h1Bear && m15Bear && rsiBear && macdBear &&
-                     adxBear && strongBearCandle;
+   // Weighted score: more valid setups with a minimum quality gate.
+   int buyScore = 0, sellScore = 0;
+   if(h1Bull) buyScore += 20;
+   if(h1Bear) sellScore += 20;
+   if(m15Bull) buyScore += 15;
+   if(m15Bear) sellScore += 15;
+   if(close1 > fast) buyScore += 10;
+   if(close1 < fast) sellScore += 10;
+   if(rsiBull) buyScore += 10;
+   if(rsiBear) sellScore += 10;
+   if(macdBull) buyScore += 10;
+   if(macdBear) sellScore += 10;
+   if(adx >= InpMinADX && plusDI > minusDI) buyScore += 10;
+   if(adx >= InpMinADX && minusDI > plusDI) sellScore += 10;
+   if(strongBullCandle) buyScore += 10;
+   if(strongBearCandle) sellScore += 10;
+   if(m5Fast > m5Slow && m5Macd > m5MacdSignal) buyScore += 15;
+   if(m5Fast < m5Slow && m5Macd < m5MacdSignal) sellScore += 15;
 
+   bool buySignal = buyScore >= InpMinimumScore && buyScore > sellScore + 5 && h1Bull;
+   bool sellSignal = sellScore >= InpMinimumScore && sellScore > buyScore + 5 && h1Bear;
    if(!buySignal && !sellSignal)
    {
       string state = StringFormat(
-         "H1 trend: %s | ADX: %.1f | RSI: %.1f | Spread: %d points\n"
-         "Filters require H1/M15 agreement, momentum, ADX/DI and a strong candle.",
+         "H1 trend: %s | BUY score: %d/100 | SELL score: %d/100 | ADX: %.1f | RSI: %.1f | Spread: %d points\\n"
+         "Minimum score: %d. Waiting for M5/M15 confirmation with H1 direction.",
          h1Bull ? "Bullish" : (h1Bear ? "Bearish" : "Neutral"),
-         adx, rsi, (int)spreadPoints);
+         buyScore, sellScore, adx, rsi, (int)spreadPoints, InpMinimumScore);
       SetWaitComment(state);
       return;
    }
@@ -217,6 +250,8 @@ void OnTick()
    double risk = atr * InpATRMultiplier;
    double sl, tp1, tp2, tp3;
    string side;
+   int selectedScore = buySignal ? buyScore : sellScore;
+   string quality = selectedScore >= InpStrongScore ? "STRONG" : "MODERATE";
 
    if(buySignal)
    {
@@ -236,8 +271,8 @@ void OnTick()
    }
 
    string message = StringFormat(
-      "%s %s M15 | H1 trend confirmed | ADX: %.1f | RSI: %.1f | Spread: %d points | Entry: %.*f | SL: %.*f | TP1: %.*f | TP2: %.*f | TP3: %.*f",
-      _Symbol, side, adx, rsi, (int)spreadPoints,
+      "%s %s M15 | %s score %d/100 | H1 trend confirmed | ADX: %.1f | RSI: %.1f | Spread: %d points | Entry: %.*f | SL: %.*f | TP1: %.*f | TP2: %.*f | TP3: %.*f",
+      _Symbol, side, quality, selectedScore, adx, rsi, (int)spreadPoints,
       digits, entry, digits, sl, digits, tp1, digits, tp2, digits, tp3);
 
    lastSignalBarTime = barTime;
