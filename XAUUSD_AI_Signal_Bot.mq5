@@ -276,7 +276,7 @@ void OnTick()
       digits, entry, digits, sl, digits, tp1, digits, tp2, digits, tp3);
 
    lastSignalBarTime = barTime;
-   Comment("XAUUSD AI Signal Bot v2.00\n", message,
+   Comment("XAUUSD AI Signal Bot v2.10\n", message,
            "\nHigh-selectivity setup; not a 90% accuracy guarantee.",
            "\nLevels use closed-candle ATR. Verify live bid/ask and execution.");
    Print(message);
