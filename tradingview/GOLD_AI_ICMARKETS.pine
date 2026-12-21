@@ -2,9 +2,8 @@
 indicator("GOLD AI · IC Markets XAUUSD MTF", overlay=true, max_labels_count=100)
 
 // Apply this indicator to ICMARKETS:XAUUSD in TradingView.
-string webhookSecret = input.string("", "Webhook secret (same as Cloudflare GOLD_WEBHOOK_SECRET)", confirm=true)
-// Pine runs on the chart's own broker feed. It does not send raw candles to the GOLD AI website.
-// Use a 15-minute chart. Signals are research alerts, not execution instructions.
+// Pine runs on the chart's own broker feed. No webhook, Cloudflare, or external server is required.
+// Use ICMARKETS:XAUUSD on a 15-minute chart. Signals are research alerts, not execution instructions.
 
 f_metrics() =>
     float e20 = ta.ema(close, 20)
@@ -73,10 +72,3 @@ if barstate.islast
 alertcondition(buySignal, title="GOLD AI BUY · IC Markets", message="GOLD AI BUY | {{ticker}} | price={{close}} | MTF score confirms BUY. Check SL/TP on chart.")
 alertcondition(sellSignal, title="GOLD AI SELL · IC Markets", message="GOLD AI SELL | {{ticker}} | price={{close}} | MTF score confirms SELL. Check SL/TP on chart.")
 
-if buySignal and webhookSecret != ""
-    string payload = '{"secret":"' + webhookSecret + '","source":"GOLD_AI_TRADINGVIEW","symbol":"ICMARKETS:XAUUSD","signal":"BUY","price":' + str.tostring(close, format.mintick) + ',"buyScore":' + str.tostring(buyScore) + ',"sellScore":' + str.tostring(sellScore) + ',"time":' + str.tostring(time_close) + '}'
-    alert(payload, alert.freq_once_per_bar_close)
-
-if sellSignal and webhookSecret != ""
-    string payload = '{"secret":"' + webhookSecret + '","source":"GOLD_AI_TRADINGVIEW","symbol":"ICMARKETS:XAUUSD","signal":"SELL","price":' + str.tostring(close, format.mintick) + ',"buyScore":' + str.tostring(buyScore) + ',"sellScore":' + str.tostring(sellScore) + ',"time":' + str.tostring(time_close) + '}'
-    alert(payload, alert.freq_once_per_bar_close)
