@@ -1,8 +1,56 @@
 {
-  "updatedAt": "2026-12-21T13:46:27.781085+00:00",
+  "updatedAt": "2026-12-21T14:35:54.663434+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin Price Falls Below $45,000 as Weekend Rally Fades",
+      "description": "Bitcoin Magazine Bitcoin Price Falls Below $45,000 as Weekend Rally Fades The bitcoin price fell to $44,823.88 at 9:12 a.m. ET on Monday, down 5.5% from a weekend high of $47,437.54 reached at 3:17 a.m. ET Saturday, as a rally that began Friday gave way to selling through Sunday night and Monday morning. Bitcoin price traded near $45,100 at 9:23 a.m. ET, down about 2.7% from […] This post Bitcoin Price Falls Below $45,000 as Weekend Rally Fades first appeared on Bitcoin Magazine and is written b",
+      "link": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-45000-weekend",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-21T14:33:30+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase",
+      "description": "Bitcoin Magazine Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase Strategy (MSTR) bought 1,500 bitcoin for $68.3 million between Dec. 14 and Dec. 20 at an average of $45,551 per coin, the company said in a Form 8-K filed Monday, tripling the 500 BTC it bought in each of the prior two weeks while spending $328.3 million to buy back shares of its STRC preferred stock. The […] This post Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase first ap",
+      "link": "https://bitcoinmagazine.com/news/strategy-mstr-buys-1500-bitcoin-at-45551",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-21T14:29:54+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Buy or Sell Now? Prices Slide Toward 2026 Lows as ETF Outflows Deepen and Investor Fear Grips Market - International Business Times Australia",
+      "description": "Bitcoin Buy or Sell Now? Prices Slide Toward 2026 Lows as ETF Outflows Deepen and Investor Fear Grips Market International Business Times Australia",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ScnFzOUpoejFaUGtxQTBzX1VhZ3dmQ0tmMzJzWUI1S2hwTVNFMEZMajRJZFFNanB5QUg4aXFxYzNodGRaV3BaRU5QcExBSzBEVUF1MmlGTFJYNk14b0RmZmZJVkxxZ2R5dnozcktQdDBpUnI0MnQ2dENR?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-21T14:13:24+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T14:08:40+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
+      "description": "A new proposal would allow bitcoin holders to keep using today's cheaper digital signatures while keeping quantum-resistant methods in reserve, an approach some developers say could leave funds vulnerable.",
+      "link": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T13:59:30+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Aptos community approves post-quantum signatures with 100% support",
+      "description": "AIP-137 proposes a hash-based signature scheme allowing users to opt into quantum-safe account authentication while retaining their existing wallet addresses.",
+      "link": "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T13:51:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
       "description": "Strategy bought 500 Bitcoin in each of the previous two weeks before increasing purchases to 1,500 BTC and spending $328.3 million on preferred share buybacks.",
@@ -114,14 +162,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-21T08:45:08+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T06:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Binance says Ukraine is a key market while hedging on 2027 local exchange plans",
@@ -284,14 +324,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Citi crypto forecast 2027: Bitcoin, Ethereum and ETF inflow outlook - TradingView",
-      "description": "Citi crypto forecast 2027: Bitcoin, Ethereum and ETF inflow outlook TradingView",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORkhYQUZaemdSenFHNWZLSUU2LVRNaE53X3luUzhreUJkdl9HSWJab3liTFdhdmVzdk92QzJRWGV2TGRfMTlyVWZnUlBwZkpLV2hJMXdTaDN2N0dia2hrSWI3aW5hWUtacGRzbk56YklST0RFUkljczRGZkFhS0lhVUNFeVF2amY1LXFyTGtDdjJZMmRSdGJ4OGR5bzRQbTRqTEtTOEMtc09yb1RwTWFBUzRubWlUUlNGeEJxanhfWQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-19T10:25:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
       "description": "Master Sergeant Gannon Ken Van Dyke was tried on five charges, including theft of \"nonpublic government information\" and commodities fraud.",
       "link": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud",
@@ -364,14 +396,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "Bullish, Equiniti plan to make traditional stocks convertible into digital shares around the clock",
-      "description": "The Digital Share Bridge, slated for early 2027, aims to allow investors to convert traditional shares into blockchain-based digital ones within seconds without changing ownership rights.",
-      "link": "https://www.coindesk.com/tokenization/2026/12/18/bullish-equiniti-get-sec-no-action-relief-to-bridge-traditional-and-digital-shares",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-18T19:09:13+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
       "description": "Bitcoin recovered above $45,000 as Japan raised interest rates to their highest level since 1995.",
       "link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -404,28 +428,12 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation",
-      "description": "Bitcoin Magazine VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation VanEck’s ChainCheck read 1.01 million BTC of aged coins moving in 30 days as a shift to newer address types, and Matthew Sigel said a chart of whale accumulation was “Not accumulation.” This post VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/vaneck-says-bitcoin-whale-buying",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-18T14:49:21+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitget secures Dubai license for spot and margin crypto trading",
       "description": "Bitget plans to offer eligible UAE residents margin trading with up to 5x leverage once it receives the necessary operational approval.",
       "link": "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T14:35:31+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates",
-      "description": "Bitcoin Magazine Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates The bitcoin price fell to $43,773.67 at 8:36 a.m. ET Friday, its lowest level since Wednesday evening, as Micron shares dropped 6.7% in premarket trading after its results and Strategy and Strive shares slid more than 6%. This post Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-44000-as-micron",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-18T14:03:57+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "World Liberty Financial agrees to pay $36.5K in Justin Sun legal costs",
@@ -506,14 +514,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-18T00:41:11+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Block agrees to $964M penalty over Cash App anti-money laundering failures",
-      "description": "Prosecutors said Block failed to adequately address the money laundering risks associated with Bitcoin transactions despite knowing criminals were exploiting the platform.",
-      "link": "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T00:18:02+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
