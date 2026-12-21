@@ -268,6 +268,23 @@ function checkTimeframeFreshness(bars,minutes,label,maxAgeMinutes){
  if(age>maxAgeMinutes)return {ok:false,age,message:label+': آخرین کندل '+age.toFixed(1)+' دقیقه قدیمی است (حد مجاز '+maxAgeMinutes+' دقیقه)'};
  return {ok:true,age,message:label+': تازه ('+Math.max(0,age).toFixed(1)+' دقیقه)'};
 }
+function aggregateM15FromM5(bars){
+ const groups=new Map();
+ for(const b of bars){
+  const bucket=Math.floor(b.time/900000)*900000;
+  if(!groups.has(bucket))groups.set(bucket,[]);
+  groups.get(bucket).push(b);
+ }
+ const out=[];
+ for(const [time,items] of groups){
+  items.sort((a,b)=>a.time-b.time);
+  if(items.length!==3)continue;
+  if(items.some((b,i)=>Math.abs(b.time-(time+i*300000))>60000))continue;
+  if(time+900000>Date.now()+60000)continue;
+  out.push({time,open:items[0].open,high:Math.max(...items.map(x=>x.high)),low:Math.min(...items.map(x=>x.low)),close:items[2].close,volume:items.reduce((s,x)=>s+(x.volume||0),0)});
+ }
+ return out.sort((a,b)=>a.time-b.time);
+}
 function analyzeTf(bars){
  const closes=bars.map(b=>b.close),e20=ema(closes,20),e50=ema(closes,50),e200=ema(closes,200),rr=rsi(closes),aa=atr(bars),mm=macd(closes),dd=adx(bars);
  const i=bars.length-1,b=bars[i],range=b.high-b.low;
@@ -365,15 +382,20 @@ renderLedger();
 async function runGoldAnalysis(){
  analyzeBtn.disabled=true;engineStatus.className='engine-status';engineStatus.textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  try{
-  const [b5,b15,b1,tickRes]=await Promise.all([
+  const [b5,b15Direct,b1,tickRes]=await Promise.all([
    getBars('5m',288),getBars('15m',192),getBars('1h',168),
    fetchApiJson('https://biquote.io/api/XAUUSD?allowStale=false','قیمت زنده XAUUSD')
   ]);
+  // اگر endpoint پانزده‌دقیقه‌ای عقب مانده باشد، فقط از سه کندل بسته‌شده و پیوسته M5 یک کندل M15 می‌سازیم.
+  const directM15Fresh=checkTimeframeFreshness(b15Direct,15,'M15',60);
+  const derivedM15=aggregateM15FromM5(b5);
+  const b15=directM15Fresh.ok?b15Direct:derivedM15;
   const tick=tickRes,quoteTime=new Date(tick.timestamp||tick.time).getTime();
   if(!Number.isFinite(Number(tick.bid))||!Number.isFinite(Number(tick.ask))||Number(tick.ask)<=Number(tick.bid))throw new Error('Bid/Ask معتبر از منبع قیمت دریافت نشد.');
   if(!Number.isFinite(quoteTime)||Date.now()-quoteTime>300000||quoteTime>Date.now()+60000)throw new Error('قیمت لحظه‌ای بیش از ۵ دقیقه قدیمی است.');
   if(b5.length<70||b15.length<70||b1.length<70)throw new Error('تاریخچه کندل کافی نیست: M5='+b5.length+'، M15='+b15.length+'، H1='+b1.length+' (حداقل ۷۰ کندل بسته‌شده برای هر تایم‌فریم لازم است).');
   // کندل‌های OHLC فقط هنگام رسیدن قیمت ساخته می‌شوند؛ برای جلوگیری از رد اشتباه به‌علت تأخیر جزئی فید، حاشیه تازگی متناسب با هر تایم‌فریم است.
+  const m15Source=directM15Fresh.ok?'API مستقیم':'تجمیع سه کندل بسته‌شده M5';
   const freshness=[
    checkTimeframeFreshness(b5,5,'M5',20),
    checkTimeframeFreshness(b15,15,'M15',60),
@@ -428,7 +450,7 @@ async function runGoldAnalysis(){
    document.getElementById('engineReason').textContent='BUY '+buy+'/100 | SELL '+sell+'/100 | RSI '+m15.rsi.toFixed(1)+' | ADX '+m15.adx.toFixed(1)+'. شرط روند H1 و اختلاف حداقل ۵ امتیاز نیز لازم است.';
   }
   engineStatus.textContent='داده معتبر دریافت شد · منبع: biquote XAUUSD · قیمت '+fmt(tick.mid||((Number(tick.bid)+Number(tick.ask))/2));
-  document.getElementById('feedDiagnostics').textContent='کندل‌های بسته‌شده: M5='+b5.length+' | M15='+b15.length+' | H1='+b1.length+' · سن آخرین کندل‌ها (دقیقه): '+[latestAge(b5,5)/60000,latestAge(b15,15)/60000,latestAge(b1,60)/60000].map(x=>x.toFixed(1)).join(' / ')+' · اسپرد منبع: '+(Number(tick.ask)-Number(tick.bid)).toFixed(2)+' · زمان قیمت: '+new Date(quoteTime).toLocaleString('fa-IR');
+  document.getElementById('feedDiagnostics').textContent='کندل‌های بسته‌شده: M5='+b5.length+' | M15='+b15.length+' ('+m15Source+') | H1='+b1.length+' · سن آخرین کندل‌ها (دقیقه): '+[latestAge(b5,5)/60000,latestAge(b15,15)/60000,latestAge(b1,60)/60000].map(x=>x.toFixed(1)).join(' / ')+' · اسپرد منبع: '+(Number(tick.ask)-Number(tick.bid)).toFixed(2)+' · زمان قیمت: '+new Date(quoteTime).toLocaleString('fa-IR');
   engineStatus.className='engine-status good';
   document.getElementById('engineUpdated').textContent='آخرین تحلیل: '+new Date().toLocaleString('fa-IR')+' · آخرین کندل M15: '+new Date(m15.bar.time).toLocaleTimeString('fa-IR');
  }catch(err){setEngineWait(err.message||'خطای نامشخص در تحلیل');}
