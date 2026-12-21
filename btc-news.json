@@ -1,8 +1,56 @@
 {
-  "updatedAt": "2026-12-21T20:22:52.461748+00:00",
+  "updatedAt": "2026-12-21T21:24:08.132163+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "AI models cast doubt on agentic payments gaining traction in 2027",
+      "description": "Research from HashKey and Hong Kong academics points to uncertainty over business demand, recurring usage and cost savings from autonomous payments.",
+      "link": "https://cointelegraph.com/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T21:00:29+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "description": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-21T21:00:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Prediction markets get first U.S. policy bill from Congress, and it's a death bet ban",
+      "description": "The legislation is on its way to President Trump's desk, but it doesn't address popular sports betting, focusing only on death, war, terrorism and assassination.",
+      "link": "https://www.coindesk.com/policy/2026/12/21/prediction-markets-get-first-u-s-policy-bill-from-congress-and-it-s-a-death-bet-ban",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T20:52:58+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "JPMorgan extends blockchain deposit services to Japanese lenders",
+      "description": "The move broadens access to Kinexys in Japan, where JPMorgan has previously offered blockchain-based payments to corporate clients.",
+      "link": "https://cointelegraph.com/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T20:38:35+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "SEC scraps 20-year old Wall Street stock trading rule, opening door to blockchain markets",
+      "description": "The SEC's overhaul could make it easier for onchain markets to compete with traditional platforms.",
+      "link": "https://www.coindesk.com/business/2026/12/21/sec-scraps-20-year-old-wall-street-stock-trading-rule-opening-door-to-blockchain-markets",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T20:34:32+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "David Zell: Anthropic’s Dangerous Power Games Risk the World",
+      "description": "▶ Bitcoin Magazine David Zell: Anthropic’s Dangerous Power Games Risk the World David Zell, president of the Finney Foundation, warns Anthropic's new policy shows how much power a few AI companies hold over the tools people rely on. This post David Zell: Anthropic’s Dangerous Power Games Risk the World first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/david-zell-anthropics-dangerous-power-games-risk-the-world",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-21T20:18:06+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In - Bitcoin News",
       "description": "Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In Bitcoin News",
@@ -97,14 +145,6 @@
       "link": "https://bitcoinmagazine.com/news/strategy-mstr-buys-1500-bitcoin-at-45551",
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-21T14:29:54+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin Buy or Sell Now? Prices Slide Toward 2026 Lows as ETF Outflows Deepen and Investor Fear Grips Market - International Business Times Australia",
-      "description": "Bitcoin Buy or Sell Now? Prices Slide Toward 2026 Lows as ETF Outflows Deepen and Investor Fear Grips Market International Business Times Australia",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ScnFzOUpoejFaUGtxQTBzX1VhZ3dmQ0tmMzJzWUI1S2hwTVNFMEZMajRJZFFNanB5QUg4aXFxYzNodGRaV3BaRU5QcExBSzBEVUF1MmlGTFJYNk14b0RmZmZJVkxxZ2R5dnozcktQdDBpUnI0MnQ2dENR?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-21T14:13:24+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -276,14 +316,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Slips Under $46,000 as ETF Outflows and Quantum Fears Cloud 2026 Outlook - BigGo Finance",
-      "description": "Bitcoin Slips Under $46,000 as ETF Outflows and Quantum Fears Cloud 2026 Outlook BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5WOWpBUFQzaUVIdXVDRWJNclJsMVFIaTJkdWRWZVBkUnNxc1NvQWtBNWd5a09idVFjR3Zyc09xYWlRV25wb05oN3ZkRVlvMWp2TWJUaFREM3FXQTNQYkhYXzlNd0otNlJjU3phQTNSVFphZWpxNFE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-21T05:05:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
       "description": "Saylor said a quantum attack on Bitcoin is far enough away that Bitcoiners would have plenty of time to move funds voluntarily.",
       "link": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -396,22 +428,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
-      "description": "Experts call for a bigger capital cushion as falling asset prices renew concerns about USDT’s backing. Tether pointed to its separate $20 billion portfolio as a potential source.",
-      "link": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-19T13:00:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
-      "description": "Short covering drove BTC gains while open interest fell 1.74% and in contrast ETH open interest grew 0.71%.",
-      "link": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-19T12:39:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Binance restricts KuCoin transactions following EU sanctions",
       "description": "The crypto exchange warned that attempted transactions involving sanctioned entities could trigger compliance reviews and wallet restrictions.",
       "link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -460,14 +476,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades",
-      "description": "▶ Bitcoin Magazine Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades UTXO Management co-founder and CIO Tyler Evans says a lot of institutional capital is sitting on the sidelines waiting on Bitcoin's post-quantum upgrade. This post Tyler Evans: Institutional Capital Will Come Only After Bitcoin Upgrades first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/tyler-evans-institutional-capital-will-come-only-after-bitcoin-upgrades",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-18T19:16:12+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
       "description": "Bitcoin recovered above $45,000 as Japan raised interest rates to their highest level since 1995.",
       "link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -489,22 +497,6 @@
       "link": "https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T13:51:47+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
-      "description": "Liquidation revenue from December’s sell-off helped Aave close the funding gap on Ethereum, but a $40 million shortfall remains on Arbitrum.",
-      "link": "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T12:00:07+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "OKX credits regulated derivatives for its European volume surge",
-      "description": "Coinbase and Kraken have also expanded regulated crypto derivatives offerings in Europe as exchanges compete for traders in the region.",
-      "link": "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T11:03:17+00:00",
       "category": "بازار رمزارز"
     },
     {
