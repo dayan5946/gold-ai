@@ -234,10 +234,24 @@ function normalizeBars(payload,interval){
  }).filter(b=>Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite)&&b.high>=b.low&&b.time+step<=now+1000)
  .sort((a,b)=>a.time-b.time);
 }
+async function fetchApiJson(url,label,timeoutMs=12000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  const res=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'},signal:controller.signal});
+  if(!res.ok)throw new Error(label+' پاسخ HTTP '+res.status+' برگرداند');
+  try{return await res.json();}
+  catch(e){throw new Error(label+' پاسخ JSON معتبر نداشت');}
+ }catch(e){
+  if(e&&e.name==='AbortError')throw new Error(label+': مهلت پاسخ API ('+(timeoutMs/1000)+' ثانیه) تمام شد');
+  if(e instanceof TypeError)throw new Error(label+': خطای شبکه یا CORS؛ اتصال به API برقرار نشد');
+  throw e;
+ }finally{clearTimeout(timer);}
+}
 async function getBars(tf,limit){
- const res=await fetch('https://biquote.io/api/XAUUSD/ohlc?interval='+tf+'&limit='+limit,{cache:'no-store'});
- if(!res.ok)throw new Error('دریافت کندل '+tf+' ناموفق بود (HTTP '+res.status+')');
- return normalizeBars(await res.json(),tf==='5m'?5:tf==='15m'?15:60);
+ const label='کندل '+tf;
+ const payload=await fetchApiJson('https://biquote.io/api/XAUUSD/ohlc?interval='+tf+'&limit='+limit,label);
+ return normalizeBars(payload,tf==='5m'?5:tf==='15m'?15:60);
 }
 function latestAge(bars,minutes){return Date.now()-(bars[bars.length-1].time+minutes*60000);}
 function analyzeTf(bars){
@@ -339,10 +353,9 @@ async function runGoldAnalysis(){
  try{
   const [b5,b15,b1,tickRes]=await Promise.all([
    getBars('5m',288),getBars('15m',192),getBars('1h',168),
-   fetch('https://biquote.io/api/XAUUSD?allowStale=false',{cache:'no-store'})
+   fetchApiJson('https://biquote.io/api/XAUUSD?allowStale=false','قیمت زنده XAUUSD')
   ]);
-  if(!tickRes.ok)throw new Error('قیمت زنده XAUUSD در دسترس نیست؛ بازار ممکن است بسته باشد یا داده قدیمی باشد.');
-  const tick=await tickRes.json(),quoteTime=new Date(tick.timestamp||tick.time).getTime();
+  const tick=tickRes,quoteTime=new Date(tick.timestamp||tick.time).getTime();
   if(!Number.isFinite(Number(tick.bid))||!Number.isFinite(Number(tick.ask))||Number(tick.ask)<=Number(tick.bid))throw new Error('Bid/Ask معتبر از منبع قیمت دریافت نشد.');
   if(!Number.isFinite(quoteTime)||Date.now()-quoteTime>300000||quoteTime>Date.now()+60000)throw new Error('قیمت لحظه‌ای بیش از ۵ دقیقه قدیمی است.');
   if(b5.length<70||b15.length<70||b1.length<70)throw new Error('تاریخچه کندل کافی نیست.');
