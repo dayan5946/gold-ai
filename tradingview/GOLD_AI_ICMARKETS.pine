@@ -47,8 +47,8 @@ m15Bear = m15e20 < m15e50 and m15c < m15e20
 int buyScore = (h1e20 > h1e50 ? 20 : 0) + (m15Bull ? 15 : 0) + (m15c > m15e20 ? 10 : 0) + (buyRsi ? 10 : 0) + (buyMacd ? 10 : 0) + (buyAdx ? 10 : 0) + (buyCandle ? 10 : 0) + (buyM5 ? 15 : 0)
 int sellScore = (h1e20 < h1e50 ? 20 : 0) + (m15Bear ? 15 : 0) + (m15c < m15e20 ? 10 : 0) + (sellRsi ? 10 : 0) + (sellMacd ? 10 : 0) + (sellAdx ? 10 : 0) + (sellCandle ? 10 : 0) + (sellM5 ? 15 : 0)
 
-bool buySignal = isChart15m and barstate.isconfirmed and buyScore >= 70 and buyScore > sellScore + 5 and h1e20 > h1e50
-bool sellSignal = isChart15m and barstate.isconfirmed and sellScore >= 70 and sellScore > buyScore + 5 and h1e20 < h1e50
+bool buySignal = isChart15m and barstate.isconfirmed and buyScore >= 80 and buyScore > sellScore + 5 and h1e20 > h1e50
+bool sellSignal = isChart15m and barstate.isconfirmed and sellScore >= 80 and sellScore > buyScore + 5 and h1e20 < h1e50
 
 float entry = m15c
 float risk = m15atr * 1.5
