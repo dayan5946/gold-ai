@@ -19,7 +19,17 @@ f_metrics() =>
 
 [m5e20, m5e50, m5rsi, m5macd, m5macds, m5adx, m5pdi, m5mdi, m5atr, m5o, m5h, m5l, m5c, m5body, m5cp] = request.security(syminfo.tickerid, "5", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
 [m15e20, m15e50, m15rsi, m15macd, m15macds, m15adx, m15pdi, m15mdi, m15atr, m15o, m15h, m15l, m15c, m15body, m15cp] = request.security(syminfo.tickerid, "15", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
-[h1e20, h1e50, h1rsi, h1macd, h1macds, h1adx, h1pdi, h1mdi, h1atr, h1o, h1h, h1l, h1c, h1body, h1cp] = request.security(syminfo.tickerid, "60", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+
+// Use the last CLOSED H1 candle so the higher-timeframe trend cannot repaint.
+f_confirmedH1Trend() =>
+    float ema20 = ta.ema(close, 20)
+    float ema50 = ta.ema(close, 50)
+    [ema20[1], ema50[1]]
+
+[h1e20, h1e50] = request.security(syminfo.tickerid, "60", f_confirmedH1Trend(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+
+// The scoring model is designed for a 15-minute chart. Suppress signals on other chart timeframes.
+bool isChart15m = timeframe.isminutes and timeframe.multiplier == 15
 
 buyRsi = m15rsi >= 52 and m15rsi <= 70
 sellRsi = m15rsi >= 30 and m15rsi <= 48
@@ -37,8 +47,8 @@ m15Bear = m15e20 < m15e50 and m15c < m15e20
 int buyScore = (h1e20 > h1e50 ? 20 : 0) + (m15Bull ? 15 : 0) + (m15c > m15e20 ? 10 : 0) + (buyRsi ? 10 : 0) + (buyMacd ? 10 : 0) + (buyAdx ? 10 : 0) + (buyCandle ? 10 : 0) + (buyM5 ? 15 : 0)
 int sellScore = (h1e20 < h1e50 ? 20 : 0) + (m15Bear ? 15 : 0) + (m15c < m15e20 ? 10 : 0) + (sellRsi ? 10 : 0) + (sellMacd ? 10 : 0) + (sellAdx ? 10 : 0) + (sellCandle ? 10 : 0) + (sellM5 ? 15 : 0)
 
-bool buySignal = barstate.isconfirmed and buyScore >= 65 and buyScore > sellScore + 5 and h1e20 > h1e50
-bool sellSignal = barstate.isconfirmed and sellScore >= 65 and sellScore > buyScore + 5 and h1e20 < h1e50
+bool buySignal = isChart15m and barstate.isconfirmed and buyScore >= 65 and buyScore > sellScore + 5 and h1e20 > h1e50
+bool sellSignal = isChart15m and barstate.isconfirmed and sellScore >= 65 and sellScore > buyScore + 5 and h1e20 < h1e50
 
 float entry = m15c
 float risk = m15atr * 1.5
@@ -54,7 +64,7 @@ float sellTP3 = entry - risk * 3
 plotshape(buySignal, title="GOLD AI BUY", style=shape.labelup, location=location.belowbar, color=color.new(color.lime, 0), text="GOLD AI BUY", textcolor=color.black, size=size.small)
 plotshape(sellSignal, title="GOLD AI SELL", style=shape.labeldown, location=location.abovebar, color=color.new(color.red, 0), text="GOLD AI SELL", textcolor=color.white, size=size.small)
 
-var table panel = table.new(position.top_right, 2, 6, border_width=1)
+var table panel = table.new(position.top_right, 2, 7, border_width=1)
 if barstate.islast
     table.cell(panel, 0, 0, "GOLD AI · IC Markets", text_color=color.white, bgcolor=color.rgb(20, 35, 58))
     table.cell(panel, 1, 0, syminfo.ticker, text_color=color.white, bgcolor=color.rgb(20, 35, 58))
@@ -68,6 +78,8 @@ if barstate.islast
     table.cell(panel, 1, 4, buySignal ? "BUY" : sellSignal ? "SELL" : "WAIT")
     table.cell(panel, 0, 5, "Entry / SL")
     table.cell(panel, 1, 5, buySignal ? str.tostring(entry, format.mintick) + " / " + str.tostring(buySL, format.mintick) : sellSignal ? str.tostring(entry, format.mintick) + " / " + str.tostring(sellSL, format.mintick) : "—")
+    table.cell(panel, 0, 6, "Chart")
+    table.cell(panel, 1, 6, isChart15m ? "15m OK" : "SET 15m", text_color=isChart15m ? color.lime : color.orange)
 
 alertcondition(buySignal, title="GOLD AI BUY · IC Markets", message="GOLD AI BUY | {{ticker}} | price={{close}} | MTF score confirms BUY. Check SL/TP on chart.")
 alertcondition(sellSignal, title="GOLD AI SELL · IC Markets", message="GOLD AI SELL | {{ticker}} | price={{close}} | MTF score confirms SELL. Check SL/TP on chart.")
