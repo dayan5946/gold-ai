@@ -104,13 +104,13 @@ button:disabled{opacity:.6;cursor:wait}
     <div><small>هدف ۱</small><b id="tp1Level">—</b></div>
     <div><small>هدف ۲</small><b id="tp2Level">—</b></div>
     <div><small>هدف ۳</small><b id="tp3Level">—</b></div>
-   <div class="score-grid" style="margin-top:10px">
-    <div class="score-box"><small>برد</small><strong id="winsCount">0</strong></div>
-    <div class="score-box"><small>باخت</small><strong id="lossesCount">0</strong></div>
+   </div>
+   <div class="score-grid" style="margin-top:10px" aria-live="polite">
+    <div class="score-box"><small>برد</small><strong id="winsCount">0</strong><small id="winsPercent">درصد برد: ۰٪</small></div>
+    <div class="score-box"><small>باخت</small><strong id="lossesCount">0</strong><small id="lossesPercent">درصد باخت: ۰٪</small></div>
     <div class="score-box"><small>وین‌ریت</small><strong id="winRate">0%</strong></div>
    </div>
    <div id="tradeState" class="engine-status">هنوز سیگنال فعالی ثبت نشده است.</div>
-   </div>
    <p id="engineReason" class="engine-reason">امتیازها پس از دریافت کندل‌های بسته‌شده محاسبه می‌شوند.</p>
    <small id="engineUpdated" class="engine-updated">آخرین تحلیل: —</small>
   </div>
@@ -263,12 +263,22 @@ function loadLedger(){
 let ledger=loadLedger();
 function saveLedger(){try{localStorage.setItem(TRADE_STORE_KEY,JSON.stringify(ledger));}catch(e){console.error('ذخیره سیگنال ناموفق بود',e);}}
 function renderLedger(){
- const wins=ledger.history.filter(x=>x.result==='WIN').length;
- const losses=ledger.history.filter(x=>x.result==='LOSS').length;
+ const history=Array.isArray(ledger.history)?ledger.history:[];
+ const wins=history.filter(x=>x&&x.result==='WIN').length;
+ const losses=history.filter(x=>x&&x.result==='LOSS').length;
  const total=wins+losses;
- document.getElementById('winsCount').textContent=wins;
- document.getElementById('lossesCount').textContent=losses;
- document.getElementById('winRate').textContent=(total?(wins/total*100):0).toFixed(1)+'%';
+ const winPct=total?(wins/total*100):0;
+ const lossPct=total?(losses/total*100):0;
+ const winsEl=document.getElementById('winsCount');
+ const lossesEl=document.getElementById('lossesCount');
+ const rateEl=document.getElementById('winRate');
+ if(winsEl)winsEl.textContent=String(wins);
+ if(lossesEl)lossesEl.textContent=String(losses);
+ if(rateEl)rateEl.textContent=winPct.toFixed(1)+'%';
+ const winsPctEl=document.getElementById('winsPercent');
+ const lossesPctEl=document.getElementById('lossesPercent');
+ if(winsPctEl)winsPctEl.textContent='درصد برد: '+winPct.toFixed(1)+'٪';
+ if(lossesPctEl)lossesPctEl.textContent='درصد باخت: '+lossPct.toFixed(1)+'٪';
  const state=document.getElementById('tradeState');
  if(ledger.active){
   const t=ledger.active;
