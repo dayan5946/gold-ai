@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-21T09:21:45.243750+00:00",
+  "updatedAt": "2026-12-21T10:38:09.202100+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Late Ondo founder’s mother wins key ruling in battle for control: Report",
+      "description": "A Delaware court upheld Kathleen Allman’s appointment of herself as Ondo Finance CEO, but Ian De Bode remains acting CEO under an earlier court order.",
+      "link": "https://cointelegraph.com/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T10:22:30+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+      "description": "Ether ETFs ended an 11-week outflow streak, while investors await US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
+      "link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T10:08:20+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Bitcoin is heading for its first-ever back-to-back annual loss",
+      "description": "",
+      "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T10:02:30+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Braces for Another Crash? Short Interest in BlackRock’s ETF Hits Record High - CCN.com",
+      "description": "Bitcoin Braces for Another Crash? Short Interest in BlackRock’s ETF Hits Record High CCN.com",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOLUNtYTc4bmJ5SkFwQU5DQ0JzY2g4YWJlanhUY3kxVWlLdkNLQm9IdU5WcGd3Q0s4MWc1S1lSa1pFU1ZTcEtNVk9rOXRkQk8tYXQzREFEZmg5ZDg0SkxfX1k4UEVXQW0zNFhrUW5YWHowYXVhUWNtMHRTWHpncjAtc1dlVmU2RElaVGc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-21T10:00:34+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why",
       "description": "The Nasdaq 100 and S&P 500 indexes surged last week, yet bitcoin slipped 2%. Institutional withdrawals and options market mechanics explain the divergence.",
@@ -98,6 +130,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-20T22:21:27+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin Stalls in the ¥7.5 Million Range as ¥150 Billion Weekly ETF Outflow Weighs - BigGo Finance",
+      "description": "Bitcoin Stalls in the ¥7.5 Million Range as ¥150 Billion Weekly ETF Outflow Weighs BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9uOFhuOEdEdUVHTzUtV3AwVzZWQ2lOVml5VGwwbHNzb0V5aG9CQ3BQSy1FZGhDV1d1ajFlSTNqMkZRZ1g3SlJnVG5meDltQ1BJNFF3ZjdnQm9WQVhpZ3FVVjVEUnBEUWs1WmF4cEZVdzZhWGxvdEE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-20T22:05:00+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
@@ -380,14 +420,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Live updates: Bitcoin pulls off worst levels as stocks move higher",
-      "description": "After a shaky start to the week, the Nasdaq was on track for a second straight day of big gains.",
-      "link": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-18T10:37:46+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
       "description": "The revised proposal would give Bitcoin users more control over how they protect their funds against future quantum computing attacks.",
       "link": "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -498,22 +530,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-17T19:31:25+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Russia, Brazil move to close gaps in crypto regulation",
-      "description": "Russian lawmakers approved a stablecoin tax exemption, while Brazil’s Senate passed a bill to shield customers’ crypto assets from corporate creditors.",
-      "link": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T18:45:33+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
-      "description": "Bitcoin jumped nearly 5% on Thursday despite tighter monetary policy in Europe and over $1 billion in ETF outflows across five trading sessions.",
-      "link": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T17:35:38+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
