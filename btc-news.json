@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-21T12:32:25.649650+00:00",
+  "updatedAt": "2026-12-21T13:46:27.781085+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
+      "description": "Strategy bought 500 Bitcoin in each of the previous two weeks before increasing purchases to 1,500 BTC and spending $328.3 million on preferred share buybacks.",
+      "link": "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T13:28:07+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Hong Kong tells crypto brokers to halt withdrawals unless they meet safeguards",
+      "description": "The move follows multiple cyberattacks that caused client asset losses at licensed crypto brokers over the past year.",
+      "link": "https://cointelegraph.com/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T12:53:55+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Ethereum plans to suspend security penalty over quantum attack concerns",
+      "description": "Developers agreed to temporarily stop punishing validators for casting conflicting votes after identifying how an attacker could get more than 130,000 innocent validators penalized at once.",
+      "link": "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T12:49:28+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
       "description": "Coinbase and South Korean fintech company Kakao Pay are exploring a won-backed stablecoin and ways to expand its reach in global markets.",
@@ -52,7 +76,7 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Bitcoin is heading for its first-ever back-to-back annual loss",
+      "title": "Live updates: Bitcoin is heading for its first-ever back-to-back annual loss",
       "description": "",
       "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss",
       "source": "CoinDesk",
@@ -348,14 +372,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization",
-      "description": "Strijers will report directly to CEO Brian Armstrong as Coinbase moves the exchange out of its institutional division. Two senior executives have also left the company.",
-      "link": "https://www.coindesk.com/business/2026/12/18/coinbase-taps-former-deribit-ceo-luuk-strijers-to-lead-exchange-business-in-reorganization",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-18T19:02:37+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
       "description": "Bitcoin recovered above $45,000 as Japan raised interest rates to their highest level since 1995.",
       "link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -497,22 +513,6 @@
       "link": "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T00:18:02+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express",
-      "description": "North Korean hackers have stolen almost $8 billion in crypto this year. Bybit CEO says DeepSeek and Open AI’s IPOs could suck investment from crypto over the next six months.",
-      "link": "https://cointelegraph.com/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T22:02:28+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
-      "title": "Base forms quantum security group with Coinbase, Ledger and Uniswap",
-      "description": "The Ethereum layer-2 network is targeting a first-quarter 2027 rollout of quantum-resistant accounts, with 33 founding members coordinating technical upgrades.",
-      "link": "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T21:44:08+00:00",
       "category": "قانون‌گذاری"
     },
     {
