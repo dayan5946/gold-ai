@@ -1,14 +1,38 @@
 {
-  "updatedAt": "2026-12-21T21:24:08.132163+00:00",
+  "updatedAt": "2026-12-21T22:25:03.506945+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T22:20:25+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "US Congress passes bill to ban prediction market bets on war, death",
+      "description": "The bipartisan DEATH BETS Act heads to President Donald Trump’s desk as gaming groups warn it could undermine state and tribal authority over sports betting.",
+      "link": "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T21:40:33+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "AI models cast doubt on agentic payments gaining traction in 2027",
       "description": "Research from HashKey and Hong Kong academics points to uncertainty over business demand, recurring usage and cost savings from autonomous payments.",
       "link": "https://cointelegraph.com/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T21:00:29+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff",
+      "description": "▶ Bitcoin Magazine Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff Coinbase CTO Rob Witoff responds to the quantum and AI threats facing Bitcoin, saying the industry is not broken and people are panicking more than they should. This post Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/coinbase-cto-responds-to-bitcoin-ai-quantum-threats-rob-witoff",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-21T21:00:24+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -28,7 +52,7 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "JPMorgan extends blockchain deposit services to Japanese lenders",
+      "title": "JPMorgan extends blockchain deposit services to Japanese lenders: Report",
       "description": "The move broadens access to Kinexys in Japan, where JPMorgan has previously offered blockchain-based payments to corporate clients.",
       "link": "https://cointelegraph.com/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
@@ -86,7 +110,7 @@
     {
       "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
       "description": "Bitcoin fell toward $45,000 as tensions with Iran pushed oil prices higher, while investors price in another US interest rate hike in January.",
-      "link": "https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "link": "https://cointelegraph.com/markets/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T17:42:56+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
@@ -146,14 +170,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-21T14:29:54+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T14:08:40+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
@@ -452,14 +468,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Marty Bent: The Real Endgame Behind the AI and Quantum Panic",
-      "description": "▶ Bitcoin Magazine Marty Bent: The Real Endgame Behind the AI and Quantum Panic TFTC founder Marty Bent argues frontier AI labs and the government have a strong incentive to fearmonger about AI and quantum threats. This post Marty Bent: The Real Endgame Behind the AI and Quantum Panic first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/marty-bent-the-real-endgame-behind-the-ai-and-quantum-panic",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-18T21:00:02+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "French Parliament passes 2027 budget without stablecoin swap tax",
       "description": "A separate bill would tax gains on swaps into certain stablecoins and require wallet reporting if self-custodied holdings exceed 50,000 euros.",
       "link": "https://cointelegraph.com/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -490,14 +498,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T14:35:31+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "World Liberty Financial agrees to pay $36.5K in Justin Sun legal costs",
-      "description": "The Tron founder sought nearly $264,000 in sanctions after World Liberty Financial failed to disclose its ownership ties to the UAE.",
-      "link": "https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T13:51:47+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
