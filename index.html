@@ -104,6 +104,12 @@ button:disabled{opacity:.6;cursor:wait}
     <div><small>هدف ۱</small><b id="tp1Level">—</b></div>
     <div><small>هدف ۲</small><b id="tp2Level">—</b></div>
     <div><small>هدف ۳</small><b id="tp3Level">—</b></div>
+   <div class="score-grid" style="margin-top:10px">
+    <div class="score-box"><small>برد</small><strong id="winsCount">0</strong></div>
+    <div class="score-box"><small>باخت</small><strong id="lossesCount">0</strong></div>
+    <div class="score-box"><small>وین‌ریت</small><strong id="winRate">0%</strong></div>
+   </div>
+   <div id="tradeState" class="engine-status">هنوز سیگنال فعالی ثبت نشده است.</div>
    </div>
    <p id="engineReason" class="engine-reason">امتیازها پس از دریافت کندل‌های بسته‌شده محاسبه می‌شوند.</p>
    <small id="engineUpdated" class="engine-updated">آخرین تحلیل: —</small>
@@ -248,6 +254,76 @@ function setEngineWait(message,bad=true){
  ['buyScore','sellScore','trendScore','entryLevel','slLevel','tp1Level','tp2Level','tp3Level'].forEach(id=>document.getElementById(id).textContent='—');
  document.getElementById('engineReason').textContent='تا رفع مشکل داده، هیچ سیگنالی معتبر نیست.';
 }
+
+const TRADE_STORE_KEY='goldAiSignalLedger_v1';
+function loadLedger(){
+ try{const x=JSON.parse(localStorage.getItem(TRADE_STORE_KEY)||'{}');return {active:x.active||null,history:Array.isArray(x.history)?x.history:[]};}
+ catch(e){return {active:null,history:[]};}
+}
+let ledger=loadLedger();
+function saveLedger(){try{localStorage.setItem(TRADE_STORE_KEY,JSON.stringify(ledger));}catch(e){console.error('ذخیره سیگنال ناموفق بود',e);}}
+function renderLedger(){
+ const wins=ledger.history.filter(x=>x.result==='WIN').length;
+ const losses=ledger.history.filter(x=>x.result==='LOSS').length;
+ const total=wins+losses;
+ document.getElementById('winsCount').textContent=wins;
+ document.getElementById('lossesCount').textContent=losses;
+ document.getElementById('winRate').textContent=(total?(wins/total*100):0).toFixed(1)+'%';
+ const state=document.getElementById('tradeState');
+ if(ledger.active){
+  const t=ledger.active;
+  state.textContent='سیگنال '+t.side+' فعال است · ورود '+fmt(t.entry)+' · تا برخورد به TP1 یا SL ثابت می‌ماند.';
+  state.className='engine-status good';
+ }else{
+  state.textContent=total?'آخرین سیگنال بسته شده · مجموع نتایج: '+total:'هنوز سیگنال بسته‌شده‌ای برای محاسبه نرخ برد وجود ندارد.';
+  state.className='engine-status';
+ }
+}
+function showLockedTrade(){
+ const t=ledger.active;if(!t)return;
+ const result=document.getElementById('signalResult');
+ result.className='signal-result '+(t.side==='BUY'?'buy':'sell');
+ result.textContent=t.side+' · سیگنال فعال و قفل‌شده · '+t.status;
+ document.getElementById('entryLevel').textContent=fmt(t.entry);
+ document.getElementById('slLevel').textContent=fmt(t.sl);
+ document.getElementById('tp1Level').textContent=fmt(t.tp);
+ document.getElementById('tp2Level').textContent=fmt(t.tp2);
+ document.getElementById('tp3Level').textContent=fmt(t.tp3);
+ document.getElementById('engineReason').textContent='این سیگنال در '+new Date(t.createdAt).toLocaleString('fa-IR')+' ثبت شده است. قیمت‌های ورود، حد ضرر و اهداف تغییر نمی‌کنند. مبنای برد در این نسخه رسیدن به هدف اول (TP1) است.';
+}
+function closeLockedTrade(result,price,when){
+ const t=ledger.active;if(!t)return;
+ ledger.history.unshift({...t,result,exitPrice:price,closedAt:when||Date.now()});
+ ledger.history=ledger.history.slice(0,1000);
+ ledger.active=null;saveLedger();renderLedger();
+ const status=document.getElementById('tradeState');
+ status.textContent=(result==='WIN'?'برد ثبت شد':'باخت ثبت شد')+' · '+t.side+' · خروج '+fmt(price);
+ status.className='engine-status '+(result==='WIN'?'good':'bad');
+}
+function monitorLockedTrade(bars,tick){
+ const t=ledger.active;if(!t)return;
+ let outcome=null,exitPrice=null,exitTime=null;
+ for(const b of bars){
+  if(b.time<t.createdAt||b.time<=Number(t.lastCheckedBar||0))continue;
+  const hitSL=t.side==='BUY'?b.low<=t.sl:b.high>=t.sl;
+  const hitTP=t.side==='BUY'?b.high>=t.tp:b.low<=t.tp;
+  // اگر هر دو سطح در یک کندل لمس شده باشند، محافظه‌کارانه حد ضرر را اول حساب می‌کنیم.
+  if(hitSL){outcome='LOSS';exitPrice=t.sl;exitTime=b.time+300000;break;}
+  if(hitTP){outcome='WIN';exitPrice=t.tp;exitTime=b.time+300000;break;}
+  t.lastCheckedBar=b.time;
+ }
+ if(!outcome){
+  const mid=(Number(tick.bid)+Number(tick.ask))/2;
+  const hitSL=t.side==='BUY'?mid<=t.sl:mid>=t.sl;
+  const hitTP=t.side==='BUY'?mid>=t.tp:mid<=t.tp;
+  if(hitSL){outcome='LOSS';exitPrice=t.sl;exitTime=Date.now();}
+  else if(hitTP){outcome='WIN';exitPrice=t.tp;exitTime=Date.now();}
+ }
+ if(outcome)closeLockedTrade(outcome,exitPrice,exitTime);
+ else saveLedger();
+}
+renderLedger();
+
 async function runGoldAnalysis(){
  analyzeBtn.disabled=true;engineStatus.className='engine-status';engineStatus.textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  try{
@@ -262,6 +338,16 @@ async function runGoldAnalysis(){
   if(b5.length<70||b15.length<70||b1.length<70)throw new Error('تاریخچه کندل کافی نیست.');
   if(latestAge(b5,5)>20*60000||latestAge(b15,15)>45*60000||latestAge(b1,60)>180*60000)throw new Error('حداقل یکی از تایم‌فریم‌ها داده تازه ندارد؛ سیگنال متوقف شد.');
   const m5=analyzeTf(b5),m15=analyzeTf(b15),h1=analyzeTf(b1);
+  if(ledger.active){
+   monitorLockedTrade(b5,tick);
+   if(ledger.active){
+    showLockedTrade();
+    engineStatus.textContent='سیگنال قبلی هنوز باز است؛ تا رسیدن به TP1 یا SL سیگنال جدید صادر نمی‌شود.';
+    engineStatus.className='engine-status good';
+    document.getElementById('engineUpdated').textContent='آخرین بررسی سیگنال: '+new Date().toLocaleString('fa-IR');
+    return;
+   }
+  }
   const buyRsi=m15.rsi>=52&&m15.rsi<=70,sellRsi=m15.rsi>=30&&m15.rsi<=48;
   const buyMacd=m15.macd>m15.macdSignal,sellMacd=m15.macd<m15.macdSignal;
   const buyAdx=m15.adx>=16&&m15.plus>m15.minus,sellAdx=m15.adx>=16&&m15.minus>m15.plus;
@@ -287,14 +373,10 @@ async function runGoldAnalysis(){
   const tp=(r)=>isBuy?entry+risk*r:entry-risk*r;
   if(isBuy||isSell){
    const side=isBuy?'BUY':'SELL',score=isBuy?buy:sell;
-   result.className='signal-result '+(isBuy?'buy':'sell');
-   result.textContent=side+' · '+(score>=80?'قوی':'متوسط')+' · امتیاز '+score+'/100';
-   document.getElementById('entryLevel').textContent=fmt(entry);
-   document.getElementById('slLevel').textContent=fmt(sl);
-   document.getElementById('tp1Level').textContent=fmt(tp(1));
-   document.getElementById('tp2Level').textContent=fmt(tp(2));
-   document.getElementById('tp3Level').textContent=fmt(tp(3));
-   document.getElementById('engineReason').textContent='تأییدها: H1 '+(isBuy?'صعودی':'نزولی')+'؛ M15 '+(isBuy?'صعودی':'نزولی')+'؛ M5 '+(isBuy?(m5.bull?'صعودی':'تأیید ناقص'):(m5.bear?'نزولی':'تأیید ناقص'))+'؛ RSI '+m15.rsi.toFixed(1)+'؛ ADX '+m15.adx.toFixed(1)+'. ورود بر اساس Ask برای خرید و Bid برای فروش؛ حد ضرر بر پایه ۱٫۵ برابر ATR تایم M15.';
+   ledger.active={id:'SIG-'+Date.now(),side,entry,sl,tp:tp(1),tp2:tp(2),tp3:tp(3),score,createdAt:Date.now(),lastCheckedBar:0,status:'OPEN'};
+   saveLedger();showLockedTrade();renderLedger();
+   result.textContent=side+' · سیگنال جدید ثبت شد · امتیاز '+score+'/100';
+   document.getElementById('engineReason').textContent='سیگنال قفل شد. ورود، حد ضرر و تارگت اول تا بسته‌شدن معامله تغییر نمی‌کنند. مبنای محاسبه برد، TP1 است.';
   }else{
    result.className='signal-result wait';result.textContent='WAIT · امتیاز کافی یا هم‌جهتی روند وجود ندارد';
    ['entryLevel','slLevel','tp1Level','tp2Level','tp3Level'].forEach(id=>document.getElementById(id).textContent='—');
