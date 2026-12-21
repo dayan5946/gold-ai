@@ -6,8 +6,8 @@ indicator("GOLD AI REVERSAL PRO · IC Markets XAUUSD", overlay=true, max_labels_
 // MACD is an internal confirmation filter only; no separate MACD pane.
 // BUY/SELL labels are drawn directly on the price chart.
 
-int leftBars = input.int(4, "Swing pivot left", minval=2, maxval=10)
-int rightBars = input.int(4, "Swing pivot confirmation", minval=2, maxval=10)
+int leftBars = input.int(2, "Swing pivot left", minval=2, maxval=10)
+int rightBars = input.int(2, "Swing pivot confirmation", minval=2, maxval=10)
 float minBodyATR = input.float(0.40, "Reversal candle body (ATR)", minval=0.1, step=0.05)
 bool useM5Confirm = input.bool(true, "Require M5 confirmation")
 
@@ -75,8 +75,9 @@ bool bearFVG = high < low[2]
 bool bullOB = close[1] < open[1] and close > high[1] and candleBody >= atr * 0.5
 bool bearOB = close[1] > open[1] and close < low[1] and candleBody >= atr * 0.5
 
-bool bullMomentum = rsi > 50 and macdLine > macdSignal and macdHist > macdHist[1]
-bool bearMomentum = rsi < 50 and macdLine < macdSignal and macdHist < macdHist[1]
+// Early momentum shift detects turns before RSI crosses the 50 line.
+bool bullMomentum = (rsi > 50 and macdLine > macdSignal and macdHist > macdHist[1]) or (rsi > rsi[1] and macdHist > macdHist[1] and macdHist[1] <= macdHist[2])
+bool bearMomentum = (rsi < 50 and macdLine < macdSignal and macdHist < macdHist[1]) or (rsi < rsi[1] and macdHist < macdHist[1] and macdHist[1] >= macdHist[2])
 bool bullCandle = close > open and candleBody >= atr * minBodyATR and closePos >= 0.65
 bool bearCandle = close < open and candleBody >= atr * minBodyATR and closePos <= 0.35
 
@@ -87,8 +88,14 @@ int sellScore = (bearCHoCH ? 25 : 0) + (m5Bear ? 15 : 0) + (bearMomentum ? 10 : 
 var int cycleState = 0
 bool m5BuyOK = not useM5Confirm or m5Bull
 bool m5SellOK = not useM5Confirm or m5Bear
-bool buySignal = is15m and barstate.isconfirmed and cycleState != 1 and bullCHoCH and bullCandle and bullMomentum and m5BuyOK and buyScore >= 65 and buyScore > sellScore + 10
-bool sellSignal = is15m and barstate.isconfirmed and cycleState != -1 and bearCHoCH and bearCandle and bearMomentum and m5SellOK and sellScore >= 65 and sellScore > buyScore + 10
+// More responsive reversal entry: confirmed 2-bar pivot + strong reversal candle
+// and momentum turn. CHoCH/M5 add quality but are not mandatory gates.
+bool bullPivotReady = not na(candidateLow) and not na(candidateLowBar) and bar_index >= candidateLowBar + rightBars
+bool bearPivotReady = not na(candidateHigh) and not na(candidateHighBar) and bar_index >= candidateHighBar + rightBars
+bool buySetup = (bullCHoCH or bullPivotReady) and bullCandle and bullMomentum
+bool sellSetup = (bearCHoCH or bearPivotReady) and bearCandle and bearMomentum
+bool buySignal = is15m and barstate.isconfirmed and cycleState != 1 and buySetup and buyScore >= 35 and buyScore > sellScore + 5
+bool sellSignal = is15m and barstate.isconfirmed and cycleState != -1 and sellSetup and sellScore >= 35 and sellScore > buyScore + 5
 
 var float activeEntry = na
 var float activeSL = na
