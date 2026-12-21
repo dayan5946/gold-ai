@@ -220,7 +220,7 @@ function normalizeBars(payload,interval){
 async function getBars(tf,limit){
  const res=await fetch('https://biquote.io/api/XAUUSD/ohlc?interval='+tf+'&limit='+limit,{cache:'no-store'});
  if(!res.ok)throw new Error('دریافت کندل '+tf+' ناموفق بود (HTTP '+res.status+')');
- return normalizeBars(await res.json(),parseInt(tf,10)||60);
+ return normalizeBars(await res.json(),tf==='5m'?5:tf==='15m'?15:60);
 }
 function latestAge(bars,minutes){return Date.now()-(bars[bars.length-1].time+minutes*60000);}
 function analyzeTf(bars){
