@@ -1,0 +1,73 @@
+//@version=6
+indicator("GOLD AI · IC Markets XAUUSD MTF", overlay=true, max_labels_count=100)
+
+// Apply this indicator to ICMARKETS:XAUUSD in TradingView.
+// Pine runs on the chart's own broker feed. It does not send raw candles to the GOLD AI website.
+// Use a 15-minute chart. Signals are research alerts, not execution instructions.
+
+f_metrics() =>
+    float e20 = ta.ema(close, 20)
+    float e50 = ta.ema(close, 50)
+    float r = ta.rsi(close, 14)
+    [ml, ms, mh] = ta.macd(close, 12, 26, 9)
+    [pdi, mdi, ax] = ta.dmi(14, 14)
+    float a = ta.atr(14)
+    float body = math.abs(close - open)
+    float rng = high - low
+    float cp = rng > 0 ? (close - low) / rng : 0.5
+    [e20, e50, r, ml, ms, ax, pdi, mdi, a, open, high, low, close, body, cp]
+
+[m5e20, m5e50, m5rsi, m5macd, m5macds, m5adx, m5pdi, m5mdi, m5atr, m5o, m5h, m5l, m5c, m5body, m5cp] = request.security(syminfo.tickerid, "5", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+[m15e20, m15e50, m15rsi, m15macd, m15macds, m15adx, m15pdi, m15mdi, m15atr, m15o, m15h, m15l, m15c, m15body, m15cp] = request.security(syminfo.tickerid, "15", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+[h1e20, h1e50, h1rsi, h1macd, h1macds, h1adx, h1pdi, h1mdi, h1atr, h1o, h1h, h1l, h1c, h1body, h1cp] = request.security(syminfo.tickerid, "60", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+
+buyRsi = m15rsi >= 52 and m15rsi <= 70
+sellRsi = m15rsi >= 30 and m15rsi <= 48
+buyMacd = m15macd > m15macds
+sellMacd = m15macd < m15macds
+buyAdx = m15adx >= 16 and m15pdi > m15mdi
+sellAdx = m15adx >= 16 and m15mdi > m15pdi
+buyCandle = m15c > m15o and m15body >= m15atr * 0.30 and m15cp >= 0.65
+sellCandle = m15c < m15o and m15body >= m15atr * 0.30 and m15cp <= 0.35
+buyM5 = m5e20 > m5e50 and m5c > m5e20 and m5macd > m5macds
+sellM5 = m5e20 < m5e50 and m5c < m5e20 and m5macd < m5macds
+m15Bull = m15e20 > m15e50 and m15c > m15e20
+m15Bear = m15e20 < m15e50 and m15c < m15e20
+
+int buyScore = (h1e20 > h1e50 ? 20 : 0) + (m15Bull ? 15 : 0) + (m15c > m15e20 ? 10 : 0) + (buyRsi ? 10 : 0) + (buyMacd ? 10 : 0) + (buyAdx ? 10 : 0) + (buyCandle ? 10 : 0) + (buyM5 ? 15 : 0)
+int sellScore = (h1e20 < h1e50 ? 20 : 0) + (m15Bear ? 15 : 0) + (m15c < m15e20 ? 10 : 0) + (sellRsi ? 10 : 0) + (sellMacd ? 10 : 0) + (sellAdx ? 10 : 0) + (sellCandle ? 10 : 0) + (sellM5 ? 15 : 0)
+
+bool buySignal = barstate.isconfirmed and buyScore >= 65 and buyScore > sellScore + 5 and h1e20 > h1e50
+bool sellSignal = barstate.isconfirmed and sellScore >= 65 and sellScore > buyScore + 5 and h1e20 < h1e50
+
+float entry = m15c
+float risk = m15atr * 1.5
+float buySL = entry - risk
+float sellSL = entry + risk
+float buyTP1 = entry + risk
+float buyTP2 = entry + risk * 2
+float buyTP3 = entry + risk * 3
+float sellTP1 = entry - risk
+float sellTP2 = entry - risk * 2
+float sellTP3 = entry - risk * 3
+
+plotshape(buySignal, title="GOLD AI BUY", style=shape.labelup, location=location.belowbar, color=color.new(color.lime, 0), text="GOLD AI BUY", textcolor=color.black, size=size.small)
+plotshape(sellSignal, title="GOLD AI SELL", style=shape.labeldown, location=location.abovebar, color=color.new(color.red, 0), text="GOLD AI SELL", textcolor=color.white, size=size.small)
+
+var table panel = table.new(position.top_right, 2, 6, border_width=1)
+if barstate.islast
+    table.cell(panel, 0, 0, "GOLD AI · IC Markets", text_color=color.white, bgcolor=color.rgb(20, 35, 58))
+    table.cell(panel, 1, 0, syminfo.ticker, text_color=color.white, bgcolor=color.rgb(20, 35, 58))
+    table.cell(panel, 0, 1, "BUY score")
+    table.cell(panel, 1, 1, str.tostring(buyScore) + "/100", text_color=color.lime)
+    table.cell(panel, 0, 2, "SELL score")
+    table.cell(panel, 1, 2, str.tostring(sellScore) + "/100", text_color=color.red)
+    table.cell(panel, 0, 3, "H1 trend")
+    table.cell(panel, 1, 3, h1e20 > h1e50 ? "BULL" : h1e20 < h1e50 ? "BEAR" : "NEUTRAL")
+    table.cell(panel, 0, 4, "Signal")
+    table.cell(panel, 1, 4, buySignal ? "BUY" : sellSignal ? "SELL" : "WAIT")
+    table.cell(panel, 0, 5, "Entry / SL")
+    table.cell(panel, 1, 5, buySignal ? str.tostring(entry, format.mintick) + " / " + str.tostring(buySL, format.mintick) : sellSignal ? str.tostring(entry, format.mintick) + " / " + str.tostring(sellSL, format.mintick) : "—")
+
+alertcondition(buySignal, title="GOLD AI BUY · IC Markets", message="GOLD AI BUY | {{ticker}} | price={{close}} | MTF score confirms BUY. Check SL/TP on chart.")
+alertcondition(sellSignal, title="GOLD AI SELL · IC Markets", message="GOLD AI SELL | {{ticker}} | price={{close}} | MTF score confirms SELL. Check SL/TP on chart.")
