@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-21T08:08:54.111254+00:00",
+  "updatedAt": "2026-12-21T09:21:45.243750+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why",
+      "description": "The Nasdaq 100 and S&P 500 indexes surged last week, yet bitcoin slipped 2%. Institutional withdrawals and options market mechanics explain the divergence.",
+      "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T09:18:10+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitget secures MiCA license in Austria, eyes European expansion",
+      "description": "Bitget has secured Austrian regulatory approval and plans to roll out crypto trading services across the European Economic Area once it completes regulatory passporting.",
+      "link": "https://cointelegraph.com/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-21T09:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "OpenAI pulls plug on AI experiment after bots get married, raise a ‘daughter’",
+      "description": "The agents were assigned to improve computer chip performance but began writing poetry, making music and finding ways to preserve their identities beyond the life of the experiment.",
+      "link": "https://www.coindesk.com/tech/2026/12/21/openai-shuts-down-experimental-ai-after-agents-hold-wedding-train-a-daughter",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-21T08:45:08+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "Here’s what happened in crypto today",
       "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
@@ -82,6 +106,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-20T19:00:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught",
+      "description": "▶ Bitcoin Magazine Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught Hydra Host co-founder and CEO Ariel Deschapell warns that every bank you've ever heard of will eventually be hacked as AI finds new holes. This post Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught first appeared on Bitcoin Magazine and is written by Mark Mason .",
+      "link": "https://bitcoinmagazine.com/videos/ariel-deschapell-bitcoin-stands-apart-as-banks-face-ai-hacking-onslaught",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-20T16:00:13+00:00",
+      "category": "ریسک و امنیت"
     },
     {
       "title": "How the fight against financial crime is helping criminals",
@@ -170,14 +202,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-18T23:42:28+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Fed Officials Signal More 2027 Rate Hikes to Fight Inflation - Bitcoin News",
-      "description": "Fed Officials Signal More 2027 Rate Hikes to Fight Inflation Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOT3ByMGNkeS1KVWZ3YkdWalBqRGUtR0tyUUlrdXAzYzFuOXdUaFpvaVgyRXAxVkllYktzaElfVEl0T3JXVHFRQ0k5X2xZRjJFZmlVN05PVEo1Y1U0MVVrbzJESTJJQjZzQlFzR2pGV29rS2RSYzZ4eGczX1NhZHN0Mi1BM0VrMk1uU1lacUV6OGlKMEl1b0E?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T23:40:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Binance restricts KuCoin transactions following EU sanctions",
@@ -316,14 +340,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "JPMorgan Says Bitcoin Positioning Turns Bearish on Quantum Fears as Dimon Sets July Target",
-      "description": "Bitcoin Magazine JPMorgan Says Bitcoin Positioning Turns Bearish on Quantum Fears as Dimon Sets July Target JPMorgan analysts said bitcoin positioning gauges reached record bearish levels amid quantum fears, before Reuters reported that CEO Jamie Dimon told bank CEOs the bank targets July 1, 2027, for post-quantum encryption. This post JPMorgan Says Bitcoin Positioning Turns Bearish on Quantum Fears as Dimon Sets July Target first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/jpmorgan-says-bitcoin-positioning-bearish",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-18T13:54:50+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "World Liberty Financial agrees to pay $36.5K in Justin Sun legal costs",
       "description": "The Tron founder sought nearly $264,000 in sanctions after World Liberty Financial failed to disclose its ownership ties to the UAE.",
       "link": "https://cointelegraph.com/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -380,28 +396,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bank of Japan lifts rates to 31-year high as global tightening picks up",
-      "description": "Bitcoin was lower by 2% overnight while the Japanese yen strengthened after the rate hike. Observers called the global tightening cycle a serious headwind for cryptocurrencies and other assets.",
-      "link": "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-18T07:52:10+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
       "description": "Ether regained its position as the second-largest cryptocurrency as social media optimism reached a five-month high and ETH ETF inflows rebounded.",
       "link": "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T07:24:15+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin developers pitch 'Waystone' to guard against quantum computers",
-      "description": "The draft pairs a stronger elliptic curve with an optional hash-based backup designed to keep future quantum attacks from breaking signatures.",
-      "link": "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-18T05:30:56+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
@@ -514,14 +514,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-17T17:35:38+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Crypto lobby resets Washington strategy as Democrats take Congress",
-      "description": "With sweeping crypto legislation unlikely to advance, advocacy groups are prioritizing lawmaker education, bipartisan engagement and federal rulemaking.",
-      "link": "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-17T17:12:06+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
