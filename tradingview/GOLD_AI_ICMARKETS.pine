@@ -1,86 +1,100 @@
 //@version=6
-indicator("GOLD AI · IC Markets XAUUSD MTF", overlay=true, max_labels_count=100)
+indicator("GOLD AI PRO V2 · IC Markets XAUUSD", overlay=true, max_labels_count=100)
 
-// Apply this indicator to ICMARKETS:XAUUSD in TradingView.
-// Pine runs on the chart's own broker feed. No webhook, Cloudflare, or external server is required.
-// Use ICMARKETS:XAUUSD on a 15-minute chart. Signals are research alerts, not execution instructions.
+// Use on ICMARKETS:XAUUSD, 15-minute chart.
+// Signals use closed M15 candles, the last closed H1 candle and confirmed M5 data.
+// This is an analysis tool, not an automated trading system.
 
-f_metrics() =>
+f_m5Confirmed() =>
     float e20 = ta.ema(close, 20)
     float e50 = ta.ema(close, 50)
-    float r = ta.rsi(close, 14)
     [ml, ms, mh] = ta.macd(close, 12, 26, 9)
-    [pdi, mdi, ax] = ta.dmi(14, 14)
-    float a = ta.atr(14)
-    float body = math.abs(close - open)
-    float rng = high - low
-    float cp = rng > 0 ? (close - low) / rng : 0.5
-    [e20, e50, r, ml, ms, ax, pdi, mdi, a, open, high, low, close, body, cp]
+    [e20[1], e50[1], close[1], ml[1], ms[1]]
 
-[m5e20, m5e50, m5rsi, m5macd, m5macds, m5adx, m5pdi, m5mdi, m5atr, m5o, m5h, m5l, m5c, m5body, m5cp] = request.security(syminfo.tickerid, "5", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
-[m15e20, m15e50, m15rsi, m15macd, m15macds, m15adx, m15pdi, m15mdi, m15atr, m15o, m15h, m15l, m15c, m15body, m15cp] = request.security(syminfo.tickerid, "15", f_metrics(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off)
+[m5e20, m5e50, m5close, m5macd, m5macds] = request.security(syminfo.tickerid, "5", f_m5Confirmed(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
 
-// Use the last CLOSED H1 candle so the higher-timeframe trend cannot repaint.
-f_confirmedH1Trend() =>
-    float ema20 = ta.ema(close, 20)
-    float ema50 = ta.ema(close, 50)
-    [ema20[1], ema50[1]]
+f_h1Confirmed() =>
+    float e20 = ta.ema(close, 20)
+    float e50 = ta.ema(close, 50)
+    [e20[1], e50[1], close[1]]
 
-[h1e20, h1e50] = request.security(syminfo.tickerid, "60", f_confirmedH1Trend(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+[h1e20, h1e50, h1close] = request.security(syminfo.tickerid, "60", f_h1Confirmed(), gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
 
-// The scoring model is designed for a 15-minute chart. Suppress signals on other chart timeframes.
-bool isChart15m = timeframe.isminutes and timeframe.multiplier == 15
+// M15 calculations are performed on the chart timeframe.
+bool is15m = timeframe.isminutes and timeframe.multiplier == 15
+float ema20 = ta.ema(close, 20)
+float ema50 = ta.ema(close, 50)
+float rsiValue = ta.rsi(close, 14)
+[macdLine, macdSignal, macdHist] = ta.macd(close, 12, 26, 9)
+[plusDI, minusDI, adxValue] = ta.dmi(14, 14)
+float atrValue = ta.atr(14)
+float candleRange = math.max(high - low, syminfo.mintick)
+float candleBody = math.abs(close - open)
+float closePosition = (close - low) / candleRange
 
-buyRsi = m15rsi >= 52 and m15rsi <= 70
-sellRsi = m15rsi >= 30 and m15rsi <= 48
-buyMacd = m15macd > m15macds
-sellMacd = m15macd < m15macds
-buyAdx = m15adx >= 16 and m15pdi > m15mdi
-sellAdx = m15adx >= 16 and m15mdi > m15pdi
-buyCandle = m15c > m15o and m15body >= m15atr * 0.30 and m15cp >= 0.65
-sellCandle = m15c < m15o and m15body >= m15atr * 0.30 and m15cp <= 0.35
-buyM5 = m5e20 > m5e50 and m5c > m5e20 and m5macd > m5macds
-sellM5 = m5e20 < m5e50 and m5c < m5e20 and m5macd < m5macds
-m15Bull = m15e20 > m15e50 and m15c > m15e20
-m15Bear = m15e20 < m15e50 and m15c < m15e20
+bool h1Bull = h1e20 > h1e50 and h1close > h1e20
+bool h1Bear = h1e20 < h1e50 and h1close < h1e20
+bool m15Bull = ema20 > ema50 and close > ema20
+bool m15Bear = ema20 < ema50 and close < ema20
+bool m5Bull = m5e20 > m5e50 and m5close > m5e20 and m5macd > m5macds
+bool m5Bear = m5e20 < m5e50 and m5close < m5e20 and m5macd < m5macds
 
-int buyScore = (h1e20 > h1e50 ? 20 : 0) + (m15Bull ? 15 : 0) + (m15c > m15e20 ? 10 : 0) + (buyRsi ? 10 : 0) + (buyMacd ? 10 : 0) + (buyAdx ? 10 : 0) + (buyCandle ? 10 : 0) + (buyM5 ? 15 : 0)
-int sellScore = (h1e20 < h1e50 ? 20 : 0) + (m15Bear ? 15 : 0) + (m15c < m15e20 ? 10 : 0) + (sellRsi ? 10 : 0) + (sellMacd ? 10 : 0) + (sellAdx ? 10 : 0) + (sellCandle ? 10 : 0) + (sellM5 ? 15 : 0)
+bool buyMomentum = rsiValue >= 52 and rsiValue <= 68 and macdLine > macdSignal and macdHist > macdHist[1]
+bool sellMomentum = rsiValue <= 48 and rsiValue >= 32 and macdLine < macdSignal and macdHist < macdHist[1]
+bool buyStrength = adxValue >= 18 and plusDI > minusDI
+bool sellStrength = adxValue >= 18 and minusDI > plusDI
+bool bullishCandle = close > open and candleBody >= atrValue * 0.35 and closePosition >= 0.70
+bool bearishCandle = close < open and candleBody >= atrValue * 0.35 and closePosition <= 0.30
+bool buyPullback = low <= ema20 and close > ema20 and close > open
+bool sellPullback = high >= ema20 and close < ema20 and close < open
 
-bool buySignal = isChart15m and barstate.isconfirmed and buyScore >= 80 and buyScore > sellScore + 5 and h1e20 > h1e50
-bool sellSignal = isChart15m and barstate.isconfirmed and sellScore >= 80 and sellScore > buyScore + 5 and h1e20 < h1e50
+int buyScore = (h1Bull ? 20 : 0) + (m15Bull ? 15 : 0) + (close > ema20 ? 10 : 0) + (buyMomentum ? 15 : 0) + (buyStrength ? 10 : 0) + (m5Bull ? 15 : 0) + (bullishCandle ? 5 : 0) + (buyPullback ? 10 : 0)
+int sellScore = (h1Bear ? 20 : 0) + (m15Bear ? 15 : 0) + (close < ema20 ? 10 : 0) + (sellMomentum ? 15 : 0) + (sellStrength ? 10 : 0) + (m5Bear ? 15 : 0) + (bearishCandle ? 5 : 0) + (sellPullback ? 10 : 0)
 
-float entry = m15c
-float risk = m15atr * 1.5
-float buySL = entry - risk
-float sellSL = entry + risk
-float buyTP1 = entry + risk
-float buyTP2 = entry + risk * 2
-float buyTP3 = entry + risk * 3
-float sellTP1 = entry - risk
-float sellTP2 = entry - risk * 2
-float sellTP3 = entry - risk * 3
+// Require strong score, agreement across timeframes and a fresh signal transition.
+bool buyRaw = is15m and barstate.isconfirmed and buyScore >= 80 and buyScore > sellScore + 10 and h1Bull and m5Bull
+bool sellRaw = is15m and barstate.isconfirmed and sellScore >= 80 and sellScore > buyScore + 10 and h1Bear and m5Bear
+bool buySignal = buyRaw and not buyRaw[1]
+bool sellSignal = sellRaw and not sellRaw[1]
 
-plotshape(buySignal, title="GOLD AI BUY", style=shape.labelup, location=location.belowbar, color=color.new(color.lime, 0), text="GOLD AI BUY", textcolor=color.black, size=size.small)
-plotshape(sellSignal, title="GOLD AI SELL", style=shape.labeldown, location=location.abovebar, color=color.new(color.red, 0), text="GOLD AI SELL", textcolor=color.white, size=size.small)
+// ATR-based reference levels. Recalculate on each closed M15 bar.
+float stopDistance = atrValue * 1.5
+float buySL = close - stopDistance
+float buyTP1 = close + stopDistance
+float buyTP2 = close + stopDistance * 2
+float buyTP3 = close + stopDistance * 3
+float sellSL = close + stopDistance
+float sellTP1 = close - stopDistance
+float sellTP2 = close - stopDistance * 2
+float sellTP3 = close - stopDistance * 3
 
-var table panel = table.new(position.top_right, 2, 7, border_width=1)
+plot(ema20, "M15 EMA 20", color=color.new(color.aqua, 0))
+plot(ema50, "M15 EMA 50", color=color.new(color.orange, 0))
+plotshape(buySignal, title="GOLD AI PRO BUY", style=shape.labelup, location=location.belowbar, color=color.lime, text="BUY 80+", textcolor=color.black, size=size.small)
+plotshape(sellSignal, title="GOLD AI PRO SELL", style=shape.labeldown, location=location.abovebar, color=color.red, text="SELL 80+", textcolor=color.white, size=size.small)
+
+var table panel = table.new(position.top_right, 2, 10, border_width=1)
 if barstate.islast
-    table.cell(panel, 0, 0, "GOLD AI · IC Markets", text_color=color.white, bgcolor=color.rgb(20, 35, 58))
+    table.cell(panel, 0, 0, "GOLD AI PRO V2", text_color=color.white, bgcolor=color.rgb(20, 35, 58))
     table.cell(panel, 1, 0, syminfo.ticker, text_color=color.white, bgcolor=color.rgb(20, 35, 58))
     table.cell(panel, 0, 1, "BUY score")
     table.cell(panel, 1, 1, str.tostring(buyScore) + "/100", text_color=color.lime)
     table.cell(panel, 0, 2, "SELL score")
     table.cell(panel, 1, 2, str.tostring(sellScore) + "/100", text_color=color.red)
     table.cell(panel, 0, 3, "H1 trend")
-    table.cell(panel, 1, 3, h1e20 > h1e50 ? "BULL" : h1e20 < h1e50 ? "BEAR" : "NEUTRAL")
-    table.cell(panel, 0, 4, "Signal")
-    table.cell(panel, 1, 4, buySignal ? "BUY" : sellSignal ? "SELL" : "WAIT")
-    table.cell(panel, 0, 5, "Entry / SL")
-    table.cell(panel, 1, 5, buySignal ? str.tostring(entry, format.mintick) + " / " + str.tostring(buySL, format.mintick) : sellSignal ? str.tostring(entry, format.mintick) + " / " + str.tostring(sellSL, format.mintick) : "—")
-    table.cell(panel, 0, 6, "Chart")
-    table.cell(panel, 1, 6, isChart15m ? "15m OK" : "SET 15m", text_color=isChart15m ? color.lime : color.orange)
+    table.cell(panel, 1, 3, h1Bull ? "BULL" : h1Bear ? "BEAR" : "NEUTRAL")
+    table.cell(panel, 0, 4, "M15 trend")
+    table.cell(panel, 1, 4, m15Bull ? "BULL" : m15Bear ? "BEAR" : "NEUTRAL")
+    table.cell(panel, 0, 5, "M5 confirm")
+    table.cell(panel, 1, 5, m5Bull ? "BUY OK" : m5Bear ? "SELL OK" : "WAIT")
+    table.cell(panel, 0, 6, "Signal")
+    table.cell(panel, 1, 6, buyRaw ? "BUY" : sellRaw ? "SELL" : "WAIT")
+    table.cell(panel, 0, 7, "BUY SL / TP1")
+    table.cell(panel, 1, 7, str.tostring(buySL, format.mintick) + " / " + str.tostring(buyTP1, format.mintick))
+    table.cell(panel, 0, 8, "SELL SL / TP1")
+    table.cell(panel, 1, 8, str.tostring(sellSL, format.mintick) + " / " + str.tostring(sellTP1, format.mintick))
+    table.cell(panel, 0, 9, "Chart")
+    table.cell(panel, 1, 9, is15m ? "15m READY" : "CHANGE TO 15m", text_color=is15m ? color.lime : color.orange)
 
-alertcondition(buySignal, title="GOLD AI BUY · IC Markets", message="GOLD AI BUY | {{ticker}} | price={{close}} | MTF score confirms BUY. Check SL/TP on chart.")
-alertcondition(sellSignal, title="GOLD AI SELL · IC Markets", message="GOLD AI SELL | {{ticker}} | price={{close}} | MTF score confirms SELL. Check SL/TP on chart.")
-
+alertcondition(buySignal, title="GOLD AI PRO BUY", message="GOLD AI PRO BUY | {{ticker}} | price={{close}} | Confirm risk and levels before trading.")
+alertcondition(sellSignal, title="GOLD AI PRO SELL", message="GOLD AI PRO SELL | {{ticker}} | price={{close}} | Confirm risk and levels before trading.")
