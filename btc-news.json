@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-22T09:34:36.193096+00:00",
+  "updatedAt": "2026-12-22T10:31:09.266135+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
+      "description": "Bitcoin declined after the US passed a bill limiting China’s access to advanced AI chips and to renting US computing power, despite snapping a 45-day loss-selling streak.",
+      "link": "https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T10:14:15+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Binance responds to Coinbase's Armstrong: What looked like noise was actually progress in technology",
+      "description": "In an exclusive interview, Binance's Catherine Chen said frothy early cycles built real technological foundations and argues tokens tied to genuine usage will endure alongside bitcoin and stablecoins.",
+      "link": "https://www.coindesk.com/markets/2026/12/22/binance-responds-to-coinbase-s-armstrong-what-looked-like-noise-was-actually-progress-in-technology",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-22T09:32:09+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
       "description": "Ether ETFs attracted $119 million over three trading days, after ending an 11-week outflow streak that saw investors withdraw $3.4 billion.",
@@ -396,14 +412,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Braces for Another Crash? Short Interest in BlackRock’s ETF Hits Record High - CCN.com",
-      "description": "Bitcoin Braces for Another Crash? Short Interest in BlackRock’s ETF Hits Record High CCN.com",
-      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOLUNtYTc4bmJ5SkFwQU5DQ0JzY2g4YWJlanhUY3kxVWlLdkNLQm9IdU5WcGd3Q0s4MWc1S1lSa1pFU1ZTcEtNVk9rOXRkQk8tYXQzREFEZmg5ZDg0SkxfX1k4UEVXQW0zNFhrUW5YWHowYXVhUWNtMHRTWHpncjAtc1dlVmU2RElaVGc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-21T10:00:34+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why",
       "description": "The Nasdaq 100 and S&P 500 indexes surged last week, yet bitcoin slipped 2%. Institutional withdrawals and options market mechanics explain the divergence.",
       "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why",
@@ -434,14 +442,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-21T08:45:08+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Binance says Ukraine is a key market while hedging on 2027 local exchange plans",
-      "description": "Binance called Ukraine a key market but did not confirm the timeline, saying it was too early to discuss how it might operate under the new rules.",
-      "link": "https://www.coindesk.com/markets/2026/12/21/binance-says-ukraine-is-a-key-market-while-hedging-on-2027-local-exchange-plans",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-21T05:56:45+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
@@ -508,14 +508,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Binance restricts KuCoin transactions following EU sanctions",
-      "description": "The crypto exchange warned that attempted transactions involving sanctioned entities could trigger compliance reviews and wallet restrictions.",
-      "link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T22:05:48+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
       "description": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts Legal 500",
       "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOdXA2S1JkanRuWURVY3ZCQnVLREQ3WlVwXzVjUC10MmppUlRpVnMwOTJaZEVHN0N3VHk5Qkh3bWZzWDN6OG1HeUpZbUh3Ul9JdUhvVVplRDkwWnM1ZkhCckZCdFRhbFRvaGVWS2RDYzVoMXFOczlXdlZYbVFhc0JpVTVpSS03Rl9LNUZaLTJpV2tENVNFWVNBX0p0Z3RFRUg5QjdWbDg4blh0TzluN2FibTNBODM0YkNNdHdNY2UtX1N2VzNUelZRRzJtMlFFbkZzYUlBQTBtck1jai1DNlNWM2s5ck5jQW1KdzNVcUV4dTRRNVlDQTlGVkZ0dnAwVTUwb2VOUUROaWQ3UDdmZGhZNjNWYXg3QnR5UGhxbWlnWQ?oc=5",
@@ -577,14 +569,6 @@
       "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQk9ZRkF3aDNUbXI1OHFPQ3BSei1NNlRfT3BDQzNVeHFDV0ZpZXdBYi1lZExLY0RCVGM5S053NGZtb2lKcmxZMXdrNFEtcmgwb3RFTUsxVXBPVEI0U0pxWGpicWh1c3V2UXVabXVpTlI1VHR1U0JGdW5feGNhbWpfaUxTeWwzWkhCeUhMaHR5OWxsamp0Q3JvZW5RaDNkLUtZd3dVcVpUc0dOWmo4WUkwdk13bUJiY2ZYUGVMa1NWZU1rY2w0eDhid2tJQTA0YXdmYXNVMm5VX0dEb2o1Rk52cQ?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-16T17:00:02+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. - The Motley Fool",
-      "description": "Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZFhRcGMyVnpVdlI4NTRmTEZJdjUwSGxHX05lVlpBUDE4RzJraDlVcU9EZUlDR2V5YVJmTDhyamQ3ZXlPU3VpUGVMRk95LXVHTWFlXy1DMVNLQjMtMEJPM2ZMeHFEU0ExamFqMzVDZ2I0a25fRmV1eHJoa2NmVE1ZSmhuMmJhaldfN094WW1fOUFtbkpjMnlwT3U5SFd5bjJzSm9tOUxxUkdvSFZyRlE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-15T10:30:02+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
