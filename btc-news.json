@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-22T21:20:16.008512+00:00",
+  "updatedAt": "2026-12-22T22:24:33.872783+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses",
+      "description": "Bitcoin Magazine Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses The bitcoin price climbed from $45,502.09 at 3:24 p.m. ET to over $48,000 at 5:00 p.m. ET, as traders tied the rally to Anthropic’s Claude-written cryptography notes. This post Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T22:11:15+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
+      "description": "The notes examine a proposed Bitcoin upgrade and the future of private payments on Zcash, weeks after Anthropic and OpenAI warned that AI had uncovered weaknesses in some of the cryptography protecting the internet.",
+      "link": "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-22T22:04:29+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy",
+      "description": "Bitcoin Magazine Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy Alloc Init released EPOQUE, a witness encryption scheme that cuts estimated ciphertext size from 338 terabytes to 0.80 terabytes and targets post-quantum private transfers on Bitcoin. This post Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/alloc-init-releases-epoque-witness",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T21:45:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
+      "description": "▶ Bitcoin Magazine Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap Lyn Alden, founder of Lyn Alden Investment Strategy, and Nic Carter, founding partner of Castle Island Ventures, discuss what Bitcoin should do with Satoshi's coins in a post-quantum world. This post Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/lyn-alden-nic-carter-debate-the-future-of-satoshis-coins-bitcoins-post-quantum-roadmap",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T21:11:02+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade",
       "description": "Bitcoin Magazine Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade Anthropic published 222 cryptography notes marked “By Claude,” including a review that said disabling Bitcoin’s everyday signature option could let one party freeze funds in a payment channel. This post Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
@@ -52,6 +84,14 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "Bitcoin Clings to $45K as Chip Stocks Slide, ETF Outflows and PCE Data Loom - BigGo Finance",
+      "description": "Bitcoin Clings to $45K as Chip Stocks Slide, ETF Outflows and PCE Data Loom BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE51STV5VFhNWEUwN3BVNVJKOEt0Q2hqb3FQeVVybEtUc0hnTFFSWUoyM0ZYUVFvM2xXSURaRlU0RzFhMTdYLU9vd2E1ME5hamNyR01meHRtVUxMNEZJWVBvdmd5TEZuSG91bEd0UUhfdmp3dzhVekE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T17:55:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
       "description": "Bitcoin Magazine KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 KBW cut Coinbase to market perform from outperform and lowered its price target to $104 from $221, while upgrading Bullish and trimming its BitGo target to $4 from $7. This post KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on",
@@ -82,6 +122,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T16:28:39+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Faces a Volatile Christmas Week as US Inflation Report Raises Interest Rate Concerns - Tekedia",
+      "description": "Bitcoin Faces a Volatile Christmas Week as US Inflation Report Raises Interest Rate Concerns Tekedia",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZkZaT2JhWVFJdnU5bkhndE9MMEgydm9FbXZrc3diODE3dFMwY21TNkdHNlRtRm1OVlBWWXVHdGN5MHhTWDBrMGF2ZkZmeGJXdzFqcVZla2FqaXgyd2lEWHRSeDNJb0p1SUNWeThJeFZRc2dNbnZIOXM2RWs2Q1lhU1BfMFFLTzYzWXpXV2hYWXc1Q1h4OENycU9KcTdERV80Qmlrb3E0ZDAzdzZaellSVWZDUlpTbU1L?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T16:18:37+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit",
@@ -124,6 +172,14 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "Daiwa Securities to launch institutional crypto trading in 2027, eyes spot ETF wave - Cryptonews.net",
+      "description": "Daiwa Securities to launch institutional crypto trading in 2027, eyes spot ETF wave Cryptonews.net",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBQalNpZU1DYkdVTUxoY190ZUVoWDZMMFVqV1VCTHEyVmFvRGtOeXhmRFpmaXlHd24zcnU0cVpidXRJZnpZNU1MSER4Q2JBN21ZbGYyU3ZERQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T13:57:25+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
       "description": "Payward said earlier it is targeting more than $1 billion in combined fundraising across three token offerings planned for January.",
       "link": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform",
@@ -138,6 +194,22 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T13:37:09+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin Struggles Near $45K as Institutional Demand Weakens: Is Another Drop Coming? - Cryptonews.net",
+      "description": "Bitcoin Struggles Near $45K as Institutional Demand Weakens: Is Another Drop Coming? Cryptonews.net",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBndUF1N091cUtwYjN6bjI2MEFSV0lCYUZWQmFONThhdTlvRUl4UGRWOXJlS1BhV3MyOElfdklWUjhiU1VVN2F3MlZRbFBrSlRnNFVsMWozRk8?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T13:36:35+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall - TradingKey",
+      "description": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall TradingKey",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeTh0dDRGTzJlSFp3eDBONW80M203aWJLWnBVQmM5M19SUk9HeFl0LWVMOExqV1I4RV92WGpXaVQzOXNIQm9leHAtVnNZdFVZdGk3UmFxM2xoZmI1WHAtdFIxMjg3REF1TEM5eUtLb0lHVVBzN3BLVklIV2wzbENfS3J0czdIYktybXlqbmR3WW40Mkpudkh5VGk1QWxGMVdVWE84X0kyNWt2a0RDTkVFT3dVQ205cGdrZE9OWjdoanBuNEdIcmc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T13:35:20+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
@@ -156,12 +228,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Live updates: Bitcoin steady near $45,000 as tech sector stumbles",
+      "title": "Live updates: Bitcoin jolted higher after Anthropic research note on cryptography",
       "description": "After a dramatic four-day run higher, the Nasdaq is down nearly 2%, led by declines of 4%- 5% in Anthropic, Nvidia, Broadcom, and Micron.",
       "link": "https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles",
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T12:58:36+00:00",
-      "category": "قانون‌گذاری"
+      "category": "بازار رمزارز"
     },
     {
       "title": "VanEck targets fintechs, stablecoin firms with new tokenized money market fund",
@@ -204,6 +276,14 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
+      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
+      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T11:33:53+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Eclipse announces wind-down 2 years after mainnet launch",
       "description": "Eclipse users have until Feb. 15 to initiate ETH withdrawals through its bridge, ahead of the network’s March 31 shutdown.",
       "link": "https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -234,6 +314,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T09:27:56+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes - Hedgeweek",
+      "description": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes Hedgeweek",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONl95QUhRczlYY2lzamg3ZmtndXJEVC1rMUhoRG9MUDh6LXoyWHZpT1pFR3ZKemt2cmFheUhTUWdJUHpLUC1sR3cwTWNKT1VqRWJCRkhlclduWHI2ZWtrR0tmeHdLMnpFR2tDVjlQWDliYzYxblVVUlJQR013RDlDREJSZ0Jyald6WFdOcWM1YmVXcHZKR2c?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T09:10:55+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
@@ -284,20 +372,20 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Anthony Scaramucci expects a Federal Reserve pa... - Pluang",
+      "description": "Anthony Scaramucci expects a Federal Reserve pa... Pluang",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWVg0aU9LOVBOaTk2T0NiWXRhWkNRb3BZLXhyc0UtdUlFZzhCQmx6djhvcGVhQURyZFFRMUdmUjRsanlGYkhlWW1kNXVwd1ZGekdxaTV6aDR0b1M2al9HbWZ3OEwtMExDR3VjSElhY2lFemtRM1BYSXg4NF84WFRYekZMelhwMzhfc1BZUEl0eGpTT2g1NTJjVnQzZUNtbEdVQVJNWTQxbzA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T05:18:54+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
       "description": "A Delaware judge rejected Galaxy’s argument that BitGo’s financial statements failed to comply with SEC accounting guidance.",
       "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T03:36:21+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’",
-      "description": "Bitcoin Magazine Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’ Coinbase CEO Brian Armstrong wrote on X on Sunday that most crypto tokens were noise and speculation, naming Bitcoin first among what he said works, and drew praise and criticism. This post Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’ first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/coinbase-ceo-brian-armstrong-says-bitcoin",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-22T00:45:45+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
@@ -316,28 +404,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Former Bitcoin Core Dev Responds to Google’s Cryptography Warning",
-      "description": "▶ Bitcoin Magazine Former Bitcoin Core Dev Responds to Google’s Cryptography Warning Former Bitcoin Core developer Carl Dong, founder and CEO of Obscura VPN, responds to Google's move to stop trusting 256-bit elliptic curves in Chrome. This post Former Bitcoin Core Dev Responds to Google’s Cryptography Warning first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning-2",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-21T23:46:24+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
       "description": "An ECB official warned that advances in AI are making cyberattacks more sophisticated and called for a dedicated EU cybersecurity authority.",
       "link": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T23:08:15+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Former Bitcoin Core Dev Responds to Google’s Cryptography Warning",
-      "description": "▶ Bitcoin Magazine Former Bitcoin Core Dev Responds to Google’s Cryptography Warning Former Bitcoin Core developer Carl Dong, founder and CEO of Obscura VPN, responds to Google's move to stop trusting 256-bit elliptic curves in Chrome. This post Former Bitcoin Core Dev Responds to Google’s Cryptography Warning first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-21T22:00:12+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "US Congress passes bill to ban prediction market bets on war, death",
@@ -420,14 +492,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply",
-      "description": "The Ethereum treasury's 76-week ether buying spree is over, Lee confirmed to CoinDesk.",
-      "link": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-21T16:45:59+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Aptos community approves post-quantum signatures with 100% support",
       "description": "AIP-137 proposes a hash-based signature scheme allowing users to opt into quantum-safe account authentication while retaining their existing wallet addresses.",
       "link": "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -452,11 +516,35 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
+      "description": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOdXA2S1JkanRuWURVY3ZCQnVLREQ3WlVwXzVjUC10MmppUlRpVnMwOTJaZEVHN0N3VHk5Qkh3bWZzWDN6OG1HeUpZbUh3Ul9JdUhvVVplRDkwWnM1ZkhCckZCdFRhbFRvaGVWS2RDYzVoMXFOczlXdlZYbVFhc0JpVTVpSS03Rl9LNUZaLTJpV2tENVNFWVNBX0p0Z3RFRUg5QjdWbDg4blh0TzluN2FibTNBODM0YkNNdHdNY2UtX1N2VzNUelZRRzJtMlFFbkZzYUlBQTBtck1jai1DNlNWM2s5ck5jQW1KdzNVcUV4dTRRNVlDQTlGVkZ0dnAwVTUwb2VOUUROaWQ3UDdmZGhZNjNWYXg3QnR5UGhxbWlnWQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-18T05:19:21+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
+      "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-18T00:41:11+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "description": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T20:30:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Federal Reserve Board Issues Letter Regarding Crypto-Asset-Related Activities - Legal 500",
+      "description": "Federal Reserve Board Issues Letter Regarding Crypto-Asset-Related Activities Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQeUFJZWRoVTRBSS1hNXh1T2pKVWpocFRmcTB2WkJBSjRyMXpaMHAtTTBwZTFMNUhzb2FXYUx6ZzNjMzAzdzV0Nm42cDRfSUdaaTlJRXVYNTVUZDFHMWVSb2pac25ta1Z3SXZ6VURZWWxKdHhMQ3ZzRzNIanZCcDNMS0JqT211cDhqM1hxZEozaFJFSEZVRnZQODczZkJ2UHhMOThfV0JJVm8tbFdQWDFxTmUyOG1vSENuQ2UyWjhrdEcxekRHeDlXNkluX3VUX2Z1UTRzcGRWMA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-17T19:31:25+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
@@ -473,6 +561,14 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T16:00:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? - The Motley Fool",
+      "description": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQk9ZRkF3aDNUbXI1OHFPQ3BSei1NNlRfT3BDQzNVeHFDV0ZpZXdBYi1lZExLY0RCVGM5S053NGZtb2lKcmxZMXdrNFEtcmgwb3RFTUsxVXBPVEI0U0pxWGpicWh1c3V2UXVabXVpTlI1VHR1U0JGdW5feGNhbWpfaUxTeWwzWkhCeUhMaHR5OWxsamp0Q3JvZW5RaDNkLUtZd3dVcVpUc0dOWmo4WUkwdk13bUJiY2ZYUGVMa1NWZU1rY2w0eDhid2tJQTA0YXdmYXNVMm5VX0dEb2o1Rk52cQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-16T17:00:02+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
