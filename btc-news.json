@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-22T16:32:10.314051+00:00",
+  "updatedAt": "2026-12-22T17:28:32.907602+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
+      "description": "Bitcoin Magazine KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 KBW cut Coinbase to market perform from outperform and lowered its price target to $104 from $221, while upgrading Bullish and trimming its BitGo target to $4 from $7. This post KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T17:23:27+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+      "description": "Bitcoin struggled to regain momentum as semiconductor stocks slid and December ETF outflows neared $2 billion.",
+      "link": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T17:15:35+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
+      "description": "The CFTC has sued numerous states for trying to force local gambling regulations onto prediction markets.",
+      "link": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-22T16:39:20+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
       "description": "The stablecoin issuer is betting on growing demand for around-the-clock trading of derivatives linked to stocks, commodities and currencies as it diversifies beyond USDC.",
@@ -153,6 +177,14 @@
       "link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T11:40:44+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
+      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T11:33:53+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
@@ -396,14 +428,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "BitGo (BTGO) Publishes Post-Quantum Roadmap, Targets 100% Coverage of Custodied Bitcoin",
-      "description": "Bitcoin Magazine BitGo (BTGO) Publishes Post-Quantum Roadmap, Targets 100% Coverage of Custodied Bitcoin BitGo said it plans automated migration in the first quarter of 2027 to help clients move bitcoin away from addresses with exposed public keys, and aims for 100% coverage. This post BitGo (BTGO) Publishes Post-Quantum Roadmap, Targets 100% Coverage of Custodied Bitcoin first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-21T17:51:41+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
       "description": "Bitcoin fell toward $45,000 as tensions with Iran pushed oil prices higher, while investors price in another US interest rate hike in January.",
       "link": "https://cointelegraph.com/markets/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -426,14 +450,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-21T16:45:59+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
-      "description": "A new proposal would allow bitcoin holders to keep using today's cheaper digital signatures while keeping quantum-resistant methods in reserve, an approach some developers say could leave funds vulnerable.",
-      "link": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-21T13:59:30+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Aptos community approves post-quantum signatures with 100% support",
@@ -476,6 +492,14 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "Bitcoin Stalls Near $46,000 as Stocks Rally and ETF Outflows Deepen - BigGo Finance",
+      "description": "Bitcoin Stalls Near $46,000 as Stocks Rally and ETF Outflows Deepen BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1SckJPc1ZXR2xBWl9MdFlFMVBKbk1BVDNmUTZUdTJEQVJFUktkbUt3YzNfaHJWNFRKUG9DS2dmdndSVXRPb0FOWG13ZVlSMlZZNEVQUjlIWmhKaW5zS2otcXpEVFZNc2tVRDE2d0FVRl83RTB5UWc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-21T10:25:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Late Ondo founder’s mother wins key ruling in battle for control",
       "description": "A Delaware court upheld Kathleen Allman’s appointment of herself as Ondo Finance CEO, but Ian De Bode remains acting CEO under an earlier court order.",
       "link": "https://cointelegraph.com/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -492,14 +516,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Bitget secures MiCA license in Austria, eyes European expansion",
-      "description": "Bitget has secured Austrian regulatory approval and plans to roll out crypto trading services across the European Economic Area once it completes regulatory passporting.",
-      "link": "https://cointelegraph.com/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T09:00:00+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
       "description": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts Legal 500",
       "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOdXA2S1JkanRuWURVY3ZCQnVLREQ3WlVwXzVjUC10MmppUlRpVnMwOTJaZEVHN0N3VHk5Qkh3bWZzWDN6OG1HeUpZbUh3Ul9JdUhvVVplRDkwWnM1ZkhCckZCdFRhbFRvaGVWS2RDYzVoMXFOczlXdlZYbVFhc0JpVTVpSS03Rl9LNUZaLTJpV2tENVNFWVNBX0p0Z3RFRUg5QjdWbDg4blh0TzluN2FibTNBODM0YkNNdHdNY2UtX1N2VzNUelZRRzJtMlFFbkZzYUlBQTBtck1jai1DNlNWM2s5ck5jQW1KdzNVcUV4dTRRNVlDQTlGVkZ0dnAwVTUwb2VOUUROaWQ3UDdmZGhZNjNWYXg3QnR5UGhxbWlnWQ?oc=5",
@@ -513,14 +529,6 @@
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-18T00:41:11+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
-      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-17T20:37:25+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
