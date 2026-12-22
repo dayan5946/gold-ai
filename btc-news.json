@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-22T15:30:55.461013+00:00",
+  "updatedAt": "2026-12-22T16:32:10.314051+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
+      "description": "The stablecoin issuer is betting on growing demand for around-the-clock trading of derivatives linked to stocks, commodities and currencies as it diversifies beyond USDC.",
+      "link": "https://www.coindesk.com/business/2026/12/22/circle-bets-on-booming-crypto-style-trading-of-stocks-oil-with-usd300-million-variational-deal",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-22T16:28:39+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit",
+      "description": "Bitcoin Magazine South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit Bitmax said it plans to sell its 551.5 bitcoin for 25.77 million USDT by Dec. 31, and its shares rose 29.98% to the daily limit on Tuesday. This post South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T16:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "DOJ Seizes 48 Web Domains Used in Crypto Ponzi Scheme Targeting Americans",
+      "description": "Bitcoin Magazine DOJ Seizes 48 Web Domains Used in Crypto Ponzi Scheme Targeting Americans The Justice Department’s Scam Center Strike Force seized 48 domains tied to the PO Wealth Sharing and Vantapeak crypto Ponzi scheme, which pushed recruits to deposit funds and recruit members. This post DOJ Seizes 48 Web Domains Used in Crypto Ponzi Scheme Targeting Americans first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/doj-seizes-48-web-domains-used-in-crypto",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T15:45:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "BitGo (BTGO) Wins $100 Million Judgment Against Galaxy Digital (GLXY) Over Scrapped Merger",
       "description": "Bitcoin Magazine BitGo (BTGO) Wins $100 Million Judgment Against Galaxy Digital (GLXY) Over Scrapped Merger A Delaware court ruled that Galaxy breached its agreement when it ended its $1.2 billion deal to buy bitcoin custodian BitGo in 2022, awarding the termination fee plus interest. This post BitGo (BTGO) Wins $100 Million Judgment Against Galaxy Digital (GLXY) Over Scrapped Merger first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
@@ -404,22 +428,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Bitwise Says Quantum Progress Lifts Odds of Bitcoin Upgrade in 2027 to Record 60%",
-      "description": "Bitcoin Magazine Bitwise Says Quantum Progress Lifts Odds of Bitcoin Upgrade in 2027 to Record 60% Bitwise said Polymarket odds of a quantum-resistant Bitcoin upgrade by the end of 2027 reached a record 60% as of Sunday, up from about one in three the week before. This post Bitwise Says Quantum Progress Lifts Odds of Bitcoin Upgrade in 2027 to Record 60% first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/bitwise-says-quantum-progress-lifts-odds",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-21T15:45:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Strive (ASST) Buys 40 Bitcoin for $1.8 Million, Lifting Holdings to 44,350 BTC",
-      "description": "Bitcoin Magazine Strive (ASST) Buys 40 Bitcoin for $1.8 Million, Lifting Holdings to 44,350 BTC Strive bought 40 bitcoin for $1.8 million at an average of $45,541 per coin between Dec. 12 and Dec. 18, lifting its holdings to 44,350 BTC, which it valued at $2.04 billion. This post Strive (ASST) Buys 40 Bitcoin for $1.8 Million, Lifting Holdings to 44,350 BTC first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/strive-asst-buys-40-bitcoin-for-million",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-21T14:55:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
       "description": "A new proposal would allow bitcoin holders to keep using today's cheaper digital signatures while keeping quantum-resistant methods in reserve, an approach some developers say could leave funds vulnerable.",
       "link": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
@@ -452,14 +460,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Ethereum plans to suspend security penalty over quantum attack concerns",
-      "description": "Developers agreed to temporarily stop punishing validators for casting conflicting votes after identifying how an attacker could get more than 130,000 innocent validators penalized at once.",
-      "link": "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-21T12:49:28+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
       "description": "Coinbase and South Korean fintech company Kakao Pay are exploring a won-backed stablecoin and ways to expand its reach in global markets.",
       "link": "https://cointelegraph.com/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -490,14 +490,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T10:08:20+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why - CoinDesk",
-      "description": "Bitcoin is again struggling to join the Wall Street recovery. Here's why CoinDesk",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOLWJPT1BlSm9rNTFTd2hwOWdWQUtVcFY5QkpTaFVXb1N5Ry1CVHg3QWZ4eWVjME55SlNTdGtHbUhyQndtai1fWVN2SnVTcWlyVVlKeXhxdndyMERFS3E5NWlXZGZpTmtzYXFRX1JvZHNhTzVtRG1tMzlGall3cU9BRjVSVERabHNNZXBiSkJLTmxzdXIyaXdYQUk1N3dFdGlmSEd6Z3M1WXFQcXh1TTQxaWNGVkxYdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-21T09:18:10+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitget secures MiCA license in Austria, eyes European expansion",
