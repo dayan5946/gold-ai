@@ -40,6 +40,18 @@ button:disabled{opacity:.6;cursor:wait}
 .engine-status{margin:12px 0;font-size:12px;color:var(--muted);text-align:right}
 .feed-diagnostics{margin:8px 0;padding:9px 10px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:10px;line-height:1.8;text-align:right;direction:rtl;overflow-wrap:anywhere}
 .engine-status.good{color:var(--green)}.engine-status.bad{color:var(--red)}
+.market-guard{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#132239;text-align:right}
+.market-guard-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px}
+.market-guard-head strong{color:var(--gold)}
+.market-guard-head span{font-weight:700;color:var(--green)}
+.market-guard.warn .market-guard-head span{color:var(--gold)}
+.market-guard.bad .market-guard-head span{color:var(--red)}
+.market-guard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.market-guard-grid>div{padding:8px 5px;border:1px solid var(--line);border-radius:8px;background:#0b1524;text-align:center}
+.market-guard-grid small{display:block;color:var(--muted);font-size:10px}
+.market-guard-grid b{display:block;margin-top:3px;font-size:12px;direction:ltr}
+.market-guard p{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+
 .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .score-box,.levels-grid>div{padding:10px 6px;background:#132239;border:1px solid var(--line);border-radius:10px;text-align:center}
 .score-box small,.levels-grid small{display:block;color:var(--muted);font-size:10px}
@@ -92,6 +104,15 @@ button:disabled{opacity:.6;cursor:wait}
    <div class="engine-head"><div><strong>موتور سیگنال زنده GOLD AI</strong><small>تحلیل مستقل کندل‌های M5 / M15 / H1</small></div><button id="analyzeNow" type="button">تحلیل مجدد</button></div>
    <div id="engineStatus" class="engine-status" aria-live="polite">در حال دریافت داده کندلی معتبر…</div>
    <div id="feedDiagnostics" class="feed-diagnostics">آزمون منبع داده: در انتظار پاسخ API</div>
+   <div class="market-guard" id="marketGuard">
+    <div class="market-guard-head"><strong>فیلتر نقدینگی و نوسان بازار</strong><span id="marketState">در انتظار داده</span></div>
+    <div class="market-guard-grid">
+     <div><small>فعالیت کندل</small><b id="activityState">—</b></div>
+     <div><small>اسپرد به ATR</small><b id="spreadAtrState">—</b></div>
+     <div><small>شدت نوسان</small><b id="volatilityState">—</b></div>
+    </div>
+    <p id="marketReason">این فیلتر پس از دریافت کندل و قیمت معتبر فعال می‌شود.</p>
+   </div>
    <div class="score-grid">
     <div class="score-box"><small>امتیاز خرید</small><strong id="buyScore">—</strong></div>
     <div class="score-box"><small>امتیاز فروش</small><strong id="sellScore">—</strong></div>
@@ -379,6 +400,49 @@ function monitorLockedTrade(bars,tick){
 }
 renderLedger();
 
+
+function median(values){
+ const a=values.filter(Number.isFinite).slice().sort((x,y)=>x-y);
+ if(!a.length)return null;
+ const m=Math.floor(a.length/2);
+ return a.length%2?a[m]:(a[m-1]+a[m])/2;
+}
+function assessMarketConditions(bars,tick){
+ const ranges=bars.slice(-22).map(b=>b.high-b.low).filter(x=>Number.isFinite(x)&&x>0);
+ const current=bars[bars.length-1],atrValues=atr(bars).filter(Number.isFinite);
+ const currentAtr=atrValues[atrValues.length-1];
+ const baselineAtr=median(atrValues.slice(-21,-1));
+ const baselineVolume=median(bars.slice(-21,-1).map(b=>b.volume).filter(v=>Number.isFinite(v)&&v>0));
+ const volumeRatio=baselineVolume&&current.volume>0?current.volume/baselineVolume:null;
+ const spread=Math.max(0,Number(tick.ask)-Number(tick.bid));
+ const spreadAtrRatio=currentAtr>0?spread/currentAtr:null;
+ const atrRatio=baselineAtr>0?currentAtr/baselineAtr:null;
+ const rangeAtrRatio=currentAtr>0?(current.high-current.low)/currentAtr:null;
+ const lowVolume=volumeRatio!==null&&volumeRatio<0.45;
+ const wideSpread=spreadAtrRatio!==null&&spreadAtrRatio>0.18;
+ const severeSpread=spreadAtrRatio!==null&&spreadAtrRatio>0.30;
+ const lowLiquidity=severeSpread||(lowVolume&&wideSpread);
+ const highVolatility=(atrRatio!==null&&atrRatio>1.8)||(rangeAtrRatio!==null&&rangeAtrRatio>2.3);
+ const activity=volumeRatio===null?'حجم نامشخص':volumeRatio<0.45?'کم':volumeRatio>1.5?'زیاد':'عادی';
+ const reasons=[];
+ if(lowVolume)reasons.push('حجم تیک کندل اخیر کمتر از ۴۵٪ میانه ۲۰ کندل قبلی است');
+ if(wideSpread)reasons.push('اسپرد نسبت به ATR بالاست');
+ if(severeSpread)reasons.push('اسپرد نسبت به ATR بسیار بالاست');
+ if(atrRatio!==null&&atrRatio>1.8)reasons.push('ATR فعلی بیش از ۱٫۸ برابر میانگین اخیر است');
+ if(rangeAtrRatio!==null&&rangeAtrRatio>2.3)reasons.push('دامنه کندل اخیر بیش از ۲٫۳ برابر ATR است');
+ if(!reasons.length)reasons.push('نشانه شدید کم‌عمقی یا شوک نوسان در داده‌های موجود دیده نشد');
+ return {lowLiquidity,highVolatility,volumeRatio,spreadAtrRatio,atrRatio,rangeAtrRatio,activity,reasons,spread,baselineVolume};
+}
+function renderMarketGuard(m){
+ const box=document.getElementById('marketGuard');
+ const state=document.getElementById('marketState');
+ box.className='market-guard'+(m.lowLiquidity||m.highVolatility?' bad':m.activity==='کم'?' warn':'');
+ state.textContent=m.lowLiquidity?'نقدینگی ضعیف احتمالی':m.highVolatility?'نوسان غیرعادی':m.activity==='کم'?'فعالیت پایین':'شرایط عادی/قابل‌قبول';
+ document.getElementById('activityState').textContent=m.activity+(m.volumeRatio===null?'':' · '+m.volumeRatio.toFixed(2)+'×');
+ document.getElementById('spreadAtrState').textContent=m.spreadAtrRatio===null?'نامشخص':(m.spreadAtrRatio*100).toFixed(1)+'٪';
+ document.getElementById('volatilityState').textContent=m.atrRatio===null?'نامشخص':m.atrRatio.toFixed(2)+'× ATR';
+ document.getElementById('marketReason').textContent=m.reasons.join(' · ')+'. این‌ها شاخص‌های جانشین از OHLC، تیک‌ولوم و اسپرد فید هستند؛ عمق واقعی دفتر سفارش یا حجم کل بازار جهانی را نشان نمی‌دهند.';
+}
 async function runGoldAnalysis(){
  analyzeBtn.disabled=true;engineStatus.className='engine-status';engineStatus.textContent='در حال دریافت کندل‌های M5، M15 و H1…';
  try{
@@ -415,6 +479,8 @@ async function runGoldAnalysis(){
   document.getElementById('feedDiagnostics').textContent='وضعیت تازگی کندل‌ها: '+freshness.map(x=>x.message).join(' | ');
   if(stale.length)throw new Error('داده تازه در '+stale.map(x=>x.message).join('؛ ')+' دریافت نشد؛ تا تازه‌شدن فید سیگنال صادر نمی‌شود.');
   const m5=analyzeTf(b5),m15=analyzeTf(b15),h1=analyzeTf(b1);
+  const marketConditions=assessMarketConditions(b5,tick);
+  renderMarketGuard(marketConditions);
   // معامله قبلی ابتدا با داده‌های تازه بررسی می‌شود؛ اگر هنوز باز بود، تحلیل امتیازها ادامه پیدا می‌کند.
   if(ledger.active)monitorLockedTrade(b5,tick);
   const buyRsi=m15.rsi>=52&&m15.rsi<=70,sellRsi=m15.rsi>=30&&m15.rsi<=48;
@@ -442,6 +508,17 @@ async function runGoldAnalysis(){
    engineStatus.className='engine-status good';
    document.getElementById('feedDiagnostics').textContent='کندل‌های بسته‌شده: M5='+b5.length+' | M15='+b15.length+' ('+m15Source+') | H1='+b1.length+' · سن آخرین کندل‌ها (دقیقه): '+[latestAge(b5,5)/60000,latestAge(b15,15)/60000,latestAge(b1,60)/60000].map(x=>x.toFixed(1)).join(' / ')+' · اسپرد منبع: '+(Number(tick.ask)-Number(tick.bid)).toFixed(2)+' · زمان قیمت: '+new Date(quoteTime).toLocaleString('fa-IR');
    document.getElementById('engineUpdated').textContent='آخرین تحلیل: '+new Date().toLocaleString('fa-IR')+' · آخرین کندل M15: '+new Date(m15.bar.time).toLocaleTimeString('fa-IR');
+   return;
+  }
+  if(marketConditions.lowLiquidity||marketConditions.highVolatility){
+   const why=[marketConditions.lowLiquidity?'احتمال کم‌عمقی نقدینگی':'',marketConditions.highVolatility?'شوک نوسان':''].filter(Boolean).join(' و ');
+   document.getElementById('signalResult').className='signal-result wait';
+   document.getElementById('signalResult').textContent='WAIT · فیلتر محافظتی بازار فعال است';
+   ['entryLevel','slLevel','tp1Level','tp2Level','tp3Level'].forEach(id=>document.getElementById(id).textContent='—');
+   document.getElementById('engineReason').textContent='سیگنال به‌دلیل '+why+' مسدود شد؛ تا عادی‌شدن شرایط، ورود جدید صادر نمی‌شود.';
+   engineStatus.textContent='داده معتبر دریافت شد، اما فیلتر نقدینگی/نوسان اجازه صدور سیگنال نداد.';
+   engineStatus.className='engine-status bad';
+   document.getElementById('engineUpdated').textContent='آخرین تحلیل: '+new Date().toLocaleString('fa-IR');
    return;
   }
   const isBuy=buy>=65&&buy>sell+5&&h1.e20>h1.e50;
