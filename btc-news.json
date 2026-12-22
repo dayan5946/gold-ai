@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-22T13:45:40.235718+00:00",
+  "updatedAt": "2026-12-22T14:35:05.025050+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin Price Holds Near $45,000 and Heads for Worst Quarter Since 2022",
+      "description": "Bitcoin Magazine Bitcoin Price Holds Near $45,000 and Heads for Worst Quarter Since 2022 The bitcoin price traded near $45,100 Tuesday morning after a drop to $44,586.90 at 1:42 a.m. ET, leaving bitcoin 46% below its Oct. 1 level. This post Bitcoin Price Holds Near $45,000 and Heads for Worst Quarter Since 2022 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/markets/bitcoin-price-holds-near-45000-heads",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T14:32:59+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "USDC issuer Circle commits $300M to Arc derivatives deal with Variational",
+      "description": "Circle’s derivatives partnership with Variational includes a $100 million Series B investment and plans to develop an institutional trading platform.",
+      "link": "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T14:04:58+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Daiwa Securities to launch institutional crypto trading in 2027, eyes spot ETF wave - Cryptonews.net",
+      "description": "Daiwa Securities to launch institutional crypto trading in 2027, eyes spot ETF wave Cryptonews.net",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBQalNpZU1DYkdVTUxoY190ZUVoWDZMMFVqV1VCTHEyVmFvRGtOeXhmRFpmaXlHd24zcnU0cVpidXRJZnpZNU1MSER4Q2JBN21ZbGYyU3ZERQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T13:57:25+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
       "description": "Payward said earlier it is targeting more than $1 billion in combined fundraising across three token offerings planned for January.",
@@ -404,14 +428,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase",
-      "description": "Bitcoin Magazine Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase Strategy (MSTR) bought 1,500 bitcoin for $68.3 million between Dec. 14 and Dec. 20 at an average of $45,551 per coin, the company said in a Form 8-K filed Monday, tripling the 500 BTC it bought in each of the prior two weeks while spending $328.3 million to buy back shares of its STRC preferred stock. The […] This post Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase first ap",
-      "link": "https://bitcoinmagazine.com/news/strategy-mstr-buys-1500-bitcoin-at-45551",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-21T14:29:54+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
       "description": "A new proposal would allow bitcoin holders to keep using today's cheaper digital signatures while keeping quantum-resistant methods in reserve, an approach some developers say could leave funds vulnerable.",
       "link": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
@@ -498,14 +514,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T09:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
-      "description": "Saylor said a quantum attack on Bitcoin is far enough away that Bitcoiners would have plenty of time to move funds voluntarily.",
-      "link": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T03:52:03+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
