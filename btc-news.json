@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-22T05:08:10.147547+00:00",
+  "updatedAt": "2026-12-22T06:03:12.777532+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T06:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Early Ethereum buyer turns $31,600 into $155 million, moves ETH after six years",
+      "description": "The investor bought 102,000 ETH in Ethereum's 2014 crowdsale and has now distributed nearly the entire holding across twenty fresh addresses, with no indication of a sale yet.",
+      "link": "https://www.coindesk.com/markets/2026/12/22/early-ethereum-buyer-turns-usd31-600-into-usd155-million-moves-eth-after-six-years",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-22T05:28:05+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin stalls near $45,500 as Asian chip stocks slide on new China curbs",
+      "description": "Bitcoin barely moved over 24 hours while a gauge of Asian semiconductor shares fell 3% after U.S. lawmakers passed tougher limits on China's access to AI chips. ZEC was the outlier among major tokens with a 7% drop.",
+      "link": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-22T05:21:53+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Anthony Scaramucci expects a Federal Reserve pa... - Pluang",
+      "description": "Anthony Scaramucci expects a Federal Reserve pa... Pluang",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWVg0aU9LOVBOaTk2T0NiWXRhWkNRb3BZLXhyc0UtdUlFZzhCQmx6djhvcGVhQURyZFFRMUdmUjRsanlGYkhlWW1kNXVwd1ZGekdxaTV6aDR0b1M2al9HbWZ3OEwtMExDR3VjSElhY2lFemtRM1BYSXg4NF84WFRYekZMelhwMzhfc1BZUEl0eGpTT2g1NTJjVnQzZUNtbEdVQVJNWTQxbzA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T05:18:54+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
       "description": "A Delaware judge rejected Galaxy’s argument that BitGo’s financial statements failed to comply with SEC accounting guidance.",
@@ -57,14 +89,6 @@
       "link": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T23:08:15+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T22:20:25+00:00",
       "category": "قانون‌گذاری"
     },
     {
@@ -404,14 +428,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
-      "description": "The two new commissioners for each agency — including one Democrat each — will soon be weighing in on policies for crypto, prediction markets and other sectors.",
-      "link": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-20T22:21:27+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Bitcoin Stalls in the ¥7.5 Million Range as ¥150 Billion Weekly ETF Outflow Weighs - BigGo Finance",
       "description": "Bitcoin Stalls in the ¥7.5 Million Range as ¥150 Billion Weekly ETF Outflow Weighs BigGo Finance",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9uOFhuOEdEdUVHTzUtV3AwVzZWQ2lOVml5VGwwbHNzb0V5aG9CQ3BQSy1FZGhDV1d1ajFlSTNqMkZRZ1g3SlJnVG5meDltQ1BJNFF3ZjdnQm9WQVhpZ3FVVjVEUnBEUWs1WmF4cEZVdzZhWGxvdEE?oc=5",
@@ -458,14 +474,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-20T07:43:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Auditor downgraded pricing flaw 5 months before it cost Hylo depositors $9.9 million",
-      "description": "An attacker manipulated hyloSOL token backing via direct transfers and exploited stored price discrepancies using flash loans.",
-      "link": "https://www.coindesk.com/business/2026/12/19/auditor-downgraded-pricing-flaw-5-months-before-it-cost-hylo-depositors-usd9-9-million",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-19T15:00:00+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "Binance restricts KuCoin transactions following EU sanctions",
