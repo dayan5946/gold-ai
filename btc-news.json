@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-22T20:27:43.840400+00:00",
+  "updatedAt": "2026-12-22T21:20:16.008512+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade",
+      "description": "Bitcoin Magazine Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade Anthropic published 222 cryptography notes marked “By Claude,” including a review that said disabling Bitcoin’s everyday signature option could let one party freeze funds in a payment channel. This post Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T21:02:05+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Gemini expands prediction market business as crypto trading slows",
+      "description": "Gemini’s derivatives clearinghouse will serve its first external exchange in January, replacing a Polymarket-owned clearing provider.",
+      "link": "https://cointelegraph.com/news/gemini-expands-prediction-market-business-crypto-trading-slows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T20:29:20+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins",
       "description": "Bitcoin Magazine Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins Bridge National Trust Bank won final approval from the OCC to issue dollar-backed stablecoins and offer custodial wallets, with Bridge planning to move its issuance to the bank. This post Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
@@ -34,14 +50,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T19:09:44+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin Clings to $45K as Chip Stocks Slide, ETF Outflows and PCE Data Loom - BigGo Finance",
-      "description": "Bitcoin Clings to $45K as Chip Stocks Slide, ETF Outflows and PCE Data Loom BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE51STV5VFhNWEUwN3BVNVJKOEt0Q2hqb3FQeVVybEtUc0hnTFFSWUoyM0ZYUVFvM2xXSURaRlU0RzFhMTdYLU9vd2E1ME5hamNyR01meHRtVUxMNEZJWVBvdmd5TEZuSG91bEd0UUhfdmp3dzhVekE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T17:55:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
@@ -116,14 +124,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "Daiwa Securities to launch institutional crypto trading in 2027, eyes spot ETF wave - Cryptonews.net",
-      "description": "Daiwa Securities to launch institutional crypto trading in 2027, eyes spot ETF wave Cryptonews.net",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBQalNpZU1DYkdVTUxoY190ZUVoWDZMMFVqV1VCTHEyVmFvRGtOeXhmRFpmaXlHd24zcnU0cVpidXRJZnpZNU1MSER4Q2JBN21ZbGYyU3ZERQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T13:57:25+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
       "description": "Payward said earlier it is targeting more than $1 billion in combined fundraising across three token offerings planned for January.",
       "link": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform",
@@ -138,22 +138,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T13:37:09+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin Struggles Near $45K as Institutional Demand Weakens: Is Another Drop Coming? - Cryptonews.net",
-      "description": "Bitcoin Struggles Near $45K as Institutional Demand Weakens: Is Another Drop Coming? Cryptonews.net",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBndUF1N091cUtwYjN6bjI2MEFSV0lCYUZWQmFONThhdTlvRUl4UGRWOXJlS1BhV3MyOElfdklWUjhiU1VVN2F3MlZRbFBrSlRnNFVsMWozRk8?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T13:36:35+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall - TradingKey",
-      "description": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall TradingKey",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeTh0dDRGTzJlSFp3eDBONW80M203aWJLWnBVQmM5M19SUk9HeFl0LWVMOExqV1I4RV92WGpXaVQzOXNIQm9leHAtVnNZdFVZdGk3UmFxM2xoZmI1WHAtdFIxMjg3REF1TEM5eUtLb0lHVVBzN3BLVklIV2wzbENfS3J0czdIYktybXlqbmR3WW40Mkpudkh5VGk1QWxGMVdVWE84X0kyNWt2a0RDTkVFT3dVQ205cGdrZE9OWjdoanBuNEdIcmc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T13:35:20+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
@@ -252,14 +236,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes - Hedgeweek",
-      "description": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes Hedgeweek",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONl95QUhRczlYY2lzamg3ZmtndXJEVC1rMUhoRG9MUDh6LXoyWHZpT1pFR3ZKemt2cmFheUhTUWdJUHpLUC1sR3cwTWNKT1VqRWJCRkhlclduWHI2ZWtrR0tmeHdLMnpFR2tDVjlQWDliYzYxblVVUlJQR013RDlDREJSZ0Jyald6WFdOcWM1YmVXcHZKR2c?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T09:10:55+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
       "description": "The U.S. Department of Justice's Scam Center Strike Force has seized 48 web domains linked to a multi-year cryptocurrency Ponzi scheme operating as PO Wealth Sharing and Vantapeak.",
       "link": "https://www.coindesk.com/policy/2026/12/22/u-s-seizes-48-domains-tied-to-crypto-linked-ponzi-scheme-po-wealth-sharing-vantapeak",
@@ -308,27 +284,11 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Anthony Scaramucci expects a Federal Reserve pa... - Pluang",
-      "description": "Anthony Scaramucci expects a Federal Reserve pa... Pluang",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWVg0aU9LOVBOaTk2T0NiWXRhWkNRb3BZLXhyc0UtdUlFZzhCQmx6djhvcGVhQURyZFFRMUdmUjRsanlGYkhlWW1kNXVwd1ZGekdxaTV6aDR0b1M2al9HbWZ3OEwtMExDR3VjSElhY2lFemtRM1BYSXg4NF84WFRYekZMelhwMzhfc1BZUEl0eGpTT2g1NTJjVnQzZUNtbEdVQVJNWTQxbzA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T05:18:54+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
       "description": "A Delaware judge rejected Galaxy’s argument that BitGo’s financial statements failed to comply with SEC accounting guidance.",
       "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T03:36:21+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Elizabeth Warren Backs AI Guardrails, Says ‘We Need To Rein In AI’ — Could It Spell More Regulatory Heat For Crypto? - Stocktwits",
-      "description": "Elizabeth Warren Backs AI Guardrails, Says ‘We Need To Rein In AI’ — Could It Spell More Regulatory Heat For Crypto? Stocktwits",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORGo0OUUwVmhhMUp4SjNDM1JmOG5kbkVwRUpyQS1vZmxJYkJVd0twUEFtd1FEZjNZMmlHb3JxMFpjb21mNUV3a19fLWhWVUVuWGp4bFFqZ0NiN29UemhJSUxaYkd0Y0pvdTNDU1pPVXBuaF90SmNkM0dhRkJGUllOcnhsdjZwTkZkOFFkQnlzelZna1lZWktjTGlRUUlaOTkxbThmUlZrZU9LTm5OTFhadzVOalN4SzVlZzZWV0ExcFpoTU1JZkxwM3h0TQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T03:04:00+00:00",
       "category": "قانون‌گذاری"
     },
     {
@@ -396,12 +356,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff",
-      "description": "▶ Bitcoin Magazine Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff Coinbase CTO Rob Witoff responds to the quantum and AI threats facing Bitcoin, saying the industry is not broken and people are panicking more than they should. This post Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/coinbase-cto-responds-to-bitcoin-ai-quantum-threats-rob-witoff",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-21T21:00:24+00:00",
-      "category": "بازار رمزارز"
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "description": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-21T21:00:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Prediction markets get first U.S. policy bill from Congress, and it's a death bet ban",
@@ -492,51 +452,27 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
-      "description": "Coinbase and South Korean fintech company Kakao Pay are exploring a won-backed stablecoin and ways to expand its reach in global markets.",
-      "link": "https://cointelegraph.com/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T12:14:52+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
-      "description": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOdXA2S1JkanRuWURVY3ZCQnVLREQ3WlVwXzVjUC10MmppUlRpVnMwOTJaZEVHN0N3VHk5Qkh3bWZzWDN6OG1HeUpZbUh3Ul9JdUhvVVplRDkwWnM1ZkhCckZCdFRhbFRvaGVWS2RDYzVoMXFOczlXdlZYbVFhc0JpVTVpSS03Rl9LNUZaLTJpV2tENVNFWVNBX0p0Z3RFRUg5QjdWbDg4blh0TzluN2FibTNBODM0YkNNdHdNY2UtX1N2VzNUelZRRzJtMlFFbkZzYUlBQTBtck1jai1DNlNWM2s5ck5jQW1KdzNVcUV4dTRRNVlDQTlGVkZ0dnAwVTUwb2VOUUROaWQ3UDdmZGhZNjNWYXg3QnR5UGhxbWlnWQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T05:19:21+00:00",
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "description": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-17T20:30:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
-      "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T00:41:11+00:00",
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "description": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-17T16:00:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
-      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-17T20:37:25+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Reserve Board Issues Letter Regarding Crypto-Asset-Related Activities - Legal 500",
-      "description": "Federal Reserve Board Issues Letter Regarding Crypto-Asset-Related Activities Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQeUFJZWRoVTRBSS1hNXh1T2pKVWpocFRmcTB2WkJBSjRyMXpaMHAtTTBwZTFMNUhzb2FXYUx6ZzNjMzAzdzV0Nm42cDRfSUdaaTlJRXVYNTVUZDFHMWVSb2pac25ta1Z3SXZ6VURZWWxKdHhMQ3ZzRzNIanZCcDNMS0JqT211cDhqM1hxZEozaFJFSEZVRnZQODczZkJ2UHhMOThfV0JJVm8tbFdQWDFxTmUyOG1vSENuQ2UyWjhrdEcxekRHeDlXNkluX3VUX2Z1UTRzcGRWMA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-17T19:31:25+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? - The Motley Fool",
-      "description": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQk9ZRkF3aDNUbXI1OHFPQ3BSei1NNlRfT3BDQzNVeHFDV0ZpZXdBYi1lZExLY0RCVGM5S053NGZtb2lKcmxZMXdrNFEtcmgwb3RFTUsxVXBPVEI0U0pxWGpicWh1c3V2UXVabXVpTlI1VHR1U0JGdW5feGNhbWpfaUxTeWwzWkhCeUhMaHR5OWxsamp0Q3JvZW5RaDNkLUtZd3dVcVpUc0dOWmo4WUkwdk13bUJiY2ZYUGVMa1NWZU1rY2w0eDhid2tJQTA0YXdmYXNVMm5VX0dEb2o1Rk52cQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-16T17:00:02+00:00",
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "description": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-17T16:00:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
