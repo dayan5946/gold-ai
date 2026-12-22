@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-22T00:19:47.177951+00:00",
+  "updatedAt": "2026-12-22T01:49:31.510843+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’",
+      "description": "Bitcoin Magazine Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’ Coinbase CEO Brian Armstrong wrote on X on Sunday that most crypto tokens were noise and speculation, naming Bitcoin first among what he said works, and drew praise and criticism. This post Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’ first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/coinbase-ceo-brian-armstrong-says-bitcoin",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T00:45:45+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+      "description": "Exposed information included email addresses and subscription details, but did not include sensitive personal information such as phone numbers and addresses.",
+      "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T00:25:54+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In - Bitcoin News",
+      "description": "Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOazBoU3ZUR1RkVk1zRl9xV0FGcmNrS2xYaDRITjE1Z2w2OXZiM2J2NU9JQzBRQjJMZzBaYjNhMy1PYmEwZ2wtMnRkNlRpRXl2bmRBcWxWY3JjQThTZVpUVk5sLWZDb2QybmVnY3FMUlhuR0tiQ1htcDR1NlJRaGNrbXFrTlM2ek1uMnEwNS1wQUFqN2FtdkZBVlUyaHlFZmJRaDlMejNB?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T00:12:07+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bangladesh banks begin restoring online services after cyberattack fears",
       "description": "Dozens of lenders suspended or restricted digital banking services as a precaution, though the central bank says no major cyberattacks or financial losses have been reported.",
@@ -108,14 +132,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In - Bitcoin News",
-      "description": "Blackrock’s Bitcoin ETF Short Interest Hits Record High as Bears Pile In Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOazBoU3ZUR1RkVk1zRl9xV0FGcmNrS2xYaDRITjE1Z2w2OXZiM2J2NU9JQzBRQjJMZzBaYjNhMy1PYmEwZ2wtMnRkNlRpRXl2bmRBcWxWY3JjQThTZVpUVk5sLWZDb2QybmVnY3FMUlhuR0tiQ1htcDR1NlJRaGNrbXFrTlM2ek1uMnEwNS1wQUFqN2FtdkZBVlUyaHlFZmJRaDlMejNB?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-21T20:09:25+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "BlackRock, VanEck funds rank highest in Solana token risk assessment",
       "description": "All 12 tokenized funds received ratings of BBB+ or higher under a framework assessing the financial, technological and operational risks of tokenization.",
       "link": "https://cointelegraph.com/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -169,14 +185,6 @@
       "link": "https://bitcoinmagazine.com/news/bitwise-says-quantum-progress-lifts-odds",
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-21T15:45:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin slips below $45,100 as ETF outflows, weak sentiment weigh on crypto market; ETH holds above $1,500 - The Economic Times",
-      "description": "Bitcoin slips below $45,100 as ETF outflows, weak sentiment weigh on crypto market; ETH holds above $1,500 The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQR3RJWFZmdU5pQ0JITGIxYzNuRkxEYlVoV3U4eDdNN01Zd1ZJRzRvWFJwYllwRTBoNldVLXkzMmx0SjFlaUR0cU1YRmJUMXpoT2Z3d0Z3LVFOZGszVVNFX3h5QUJrdU1OR2h5dkdMbGNhNS01WS1rMUYtMURJazc2NF81TUlhRjFjU0JFUXp3d3JZdW9YQVp2N2tWTHdhOTVDMUREUUtoWC1uYTg0UzRCSldPYUd0SHZzdE5VU0dQa3AwRVZlSGVGaG9sV2RqOERfakE1TlpoUkg3XzRDd3hINlhuanpMSUdXRU9rM24yX1BsZVdXYmpmVnkwdW5zaUJIOF9MTl9WMXp0MmJxR1B2bDJXQ25oNHkzQ2fSAZ8CQVVfeXFMTkVDeFdpbFlJUWJrcmY2SDFOaGtrN3BzclczSDRWMmgtYWxkUXdoUl9qRWxzOEhGU0lJM1BsOE9HaFN5VXhOdnhKQ2pmb1oxMlctUFpnUGwtUzVZWkhFTkk1Q1hkWlptZlAzYWtUTG1yXy1XLVNwclBEY2pRcEgzaV84Nlg5eENhaTk0dnBoSTk5Z2JsWjUzUHhralVnNHhlVG1ieWtPWnhoZXVPdzBBZHN4TkJSOVo3MGhSV3VQM2huUTd6ZjVHcFhVbUZJZ2YwRTBVb2MyZDA4dXI1N3JUc19Jb19pN0tPckFaLWZGcThaQl9vNndLQTRZUmhUVDQzM202Z2JGejI5TVVZMU5od1Z4TkVma0JEZTNwVHk0ZG8?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-21T15:11:19+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -412,14 +420,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught",
-      "description": "▶ Bitcoin Magazine Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught Hydra Host co-founder and CEO Ariel Deschapell warns that every bank you've ever heard of will eventually be hacked as AI finds new holes. This post Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught first appeared on Bitcoin Magazine and is written by Mark Mason .",
-      "link": "https://bitcoinmagazine.com/videos/ariel-deschapell-bitcoin-stands-apart-as-banks-face-ai-hacking-onslaught",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-20T16:00:13+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
       "title": "How the fight against financial crime is helping criminals",
       "description": "A leaked address and a Bitcoin balance can make someone a target for violent crime, and UK tax officials should explain how they’re addressing that risk.",
       "link": "https://cointelegraph.com/opinion/how-the-fight-against-financial-crime-is-helping-criminals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -490,14 +490,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T20:49:01+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "SEC staff grants relief for Bullish, Equiniti stock tokenization",
-      "description": "The decision marks the second instance of regulatory relief involving tokenized securities this week, following a similar move involving asset manager WisdomTree.",
-      "link": "https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T20:42:03+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
@@ -577,14 +569,6 @@
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZFhRcGMyVnpVdlI4NTRmTEZJdjUwSGxHX05lVlpBUDE4RzJraDlVcU9EZUlDR2V5YVJmTDhyamQ3ZXlPU3VpUGVMRk95LXVHTWFlXy1DMVNLQjMtMEJPM2ZMeHFEU0ExamFqMzVDZ2I0a25fRmV1eHJoa2NmVE1ZSmhuMmJhaldfN094WW1fOUFtbkpjMnlwT3U5SFd5bjJzSm9tOUxxUkdvSFZyRlE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-15T10:30:02+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Reserve Addresses Crypto; Senator Inquires About Bank-Crypto Relations - Legal 500",
-      "description": "Federal Reserve Addresses Crypto; Senator Inquires About Bank-Crypto Relations Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYUh5MjVhWGRiTWxZZmNubGx5cjFXWGtTaUFKa3pIV2dBWUNVYmtHWWs0NUxWT0JRdmFtNFVLdzEyN1RPTll6ZVV5VFVvclRiMTlOaGRsOWYtVkR3MXFLTmVvdHBDR001MUVqZE02bzJIQWNFdmV1THVoaVJhVzFwUVN5YUVEbzdWY1RnSE5aX1ZNVlE0bkpTWVlwSlQ3cUZEamw2NW8tODFFb08wdWdBOWF3THAtQ0plOHAyV1pYbnVJV2xoRU1SUjl1UG4tVXhaeHJPVjZ3ZXg?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-15T00:26:33+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
