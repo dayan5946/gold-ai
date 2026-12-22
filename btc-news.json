@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-22T18:24:24.286119+00:00",
+  "updatedAt": "2026-12-22T19:34:51.432153+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "CoinDesk sale talk surfaces 3 years after Bullish takeover",
+      "description": "The crypto news outlet has cut jobs and is eyeing paid subscriptions as Bullish moves ahead with its $4.2 billion Equinity acquisition, saddling it with more than $1.8 billion in additional debt.",
+      "link": "https://cointelegraph.com/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T19:22:24+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout",
+      "description": "The money market fund targets stablecoin issuers and limits its holdings to assets eligible under new US reserve requirements.",
+      "link": "https://cointelegraph.com/news/vaneck-tokenized-money-market-fund-stablecoin-genius-act?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T19:09:44+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitcoin Clings to $45K as Chip Stocks Slide, ETF Outflows and PCE Data Loom - BigGo Finance",
+      "description": "Bitcoin Clings to $45K as Chip Stocks Slide, ETF Outflows and PCE Data Loom BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE51STV5VFhNWEUwN3BVNVJKOEt0Q2hqb3FQeVVybEtUc0hnTFFSWUoyM0ZYUVFvM2xXSURaRlU0RzFhMTdYLU9vd2E1ME5hamNyR01meHRtVUxMNEZJWVBvdmd5TEZuSG91bEd0UUhfdmp3dzhVekE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T17:55:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
       "description": "Bitcoin Magazine KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 KBW cut Coinbase to market perform from outperform and lowered its price target to $104 from $221, while upgrading Bullish and trimming its BitGo target to $4 from $7. This post KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
@@ -177,14 +201,6 @@
       "link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T11:40:44+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
-      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T11:33:53+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
@@ -484,22 +500,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Late Ondo founder’s mother wins key ruling in battle for control",
-      "description": "A Delaware court upheld Kathleen Allman’s appointment of herself as Ondo Finance CEO, but Ian De Bode remains acting CEO under an earlier court order.",
-      "link": "https://cointelegraph.com/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T10:22:30+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
-      "description": "Ether ETFs ended an 11-week outflow streak, while investors await US inflation data and a $9.5 billion Bitcoin options expiry on Christmas Day.",
-      "link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T10:08:20+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
       "description": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts Legal 500",
       "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOdXA2S1JkanRuWURVY3ZCQnVLREQ3WlVwXzVjUC10MmppUlRpVnMwOTJaZEVHN0N3VHk5Qkh3bWZzWDN6OG1HeUpZbUh3Ul9JdUhvVVplRDkwWnM1ZkhCckZCdFRhbFRvaGVWS2RDYzVoMXFOczlXdlZYbVFhc0JpVTVpSS03Rl9LNUZaLTJpV2tENVNFWVNBX0p0Z3RFRUg5QjdWbDg4blh0TzluN2FibTNBODM0YkNNdHdNY2UtX1N2VzNUelZRRzJtMlFFbkZzYUlBQTBtck1jai1DNlNWM2s5ck5jQW1KdzNVcUV4dTRRNVlDQTlGVkZ0dnAwVTUwb2VOUUROaWQ3UDdmZGhZNjNWYXg3QnR5UGhxbWlnWQ?oc=5",
@@ -513,6 +513,14 @@
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-18T00:41:11+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
+      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-17T20:37:25+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
