@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-22T08:37:24.457879+00:00",
+  "updatedAt": "2026-12-22T09:34:36.193096+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+      "description": "Ether ETFs attracted $119 million over three trading days, after ending an 11-week outflow streak that saw investors withdraw $3.4 billion.",
+      "link": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T09:27:56+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes - Hedgeweek",
+      "description": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes Hedgeweek",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONl95QUhRczlYY2lzamg3ZmtndXJEVC1rMUhoRG9MUDh6LXoyWHZpT1pFR3ZKemt2cmFheUhTUWdJUHpLUC1sR3cwTWNKT1VqRWJCRkhlclduWHI2ZWtrR0tmeHdLMnpFR2tDVjlQWDliYzYxblVVUlJQR013RDlDREJSZ0Jyald6WFdOcWM1YmVXcHZKR2c?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T09:10:55+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
       "description": "The U.S. Department of Justice's Scam Center Strike Force has seized 48 web domains linked to a multi-year cryptocurrency Ponzi scheme operating as PO Wealth Sharing and Vantapeak.",
@@ -26,6 +42,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T07:55:26+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Struggles Near $45K as Institutional Demand Weakens: Is Another Drop Coming? - TradingView",
+      "description": "Bitcoin Struggles Near $45K as Institutional Demand Weakens: Is Another Drop Coming? TradingView",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQenVpWHVZMkIwOE9wcVZMMkY2aEo5bGdkOXZrZXZObHEtdDRoR2NOTmxWRUtqMU16SjBjOU5jVUJldWJZMlJQcmxUVE42UEN4ZHVmRjNuQ2ltZ01PVzhsRTZXTHN2UHBYS1hIcjdRQXBkcnhZdWhCbnNQSzhOX25HSHpQQWlIZXRVNFJBeXBWVEVsMHlNSUhFOWhWdUFfdklDVlhnVml5dE9INUxNLWRHa3VVQWR2WmJBZkx3Mm5KQTlNV0ZwV2ZGcE9ZbDVMTHNWSHpISklpYmk?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T06:54:00+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Speculation is part of markets and is maturing, not dying, crypto execs tell Coinbase's Brian Armstrong",
@@ -490,14 +514,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-18T22:05:48+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
-      "description": "The decentralized AI network says it has secured its core infrastructure against quantum threats without requiring TAO holders to migrate their wallets.",
-      "link": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-18T21:31:21+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
