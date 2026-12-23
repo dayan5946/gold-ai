@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-23T00:18:54.465048+00:00",
+  "updatedAt": "2026-12-23T01:47:55.637106+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin Falls Below $50,000: The Real Threat May Not Be Quantum Computing, But Rather Federal Reserve Interest Rate Hik… - 深潮TechFlow",
+      "description": "Bitcoin Falls Below $50,000: The Real Threat May Not Be Quantum Computing, But Rather Federal Reserve Interest Rate Hik… 深潮TechFlow",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYUhMS21YVFVpbnptNnByeEM0OFA3SUpBR01iVUFXTl9pUlpCVHZZbXlyWkZ0SlY0OVIwd2NFcnpDclktcjBDYl82NmY0LTV4WFJDcVVyaElUVHI3YnNqQjJrSXNkSThTcFBCdjBDMkJ3RU52Rm85ZzE4RE9URWs5VTdnRG9uSW5a?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-23T01:40:38+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
+      "description": "The bipartisan letter was sent to 48 financial industry organizations, including four crypto groups, amid growing concerns over advances in AI-powered cryptanalysis.",
+      "link": "https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T00:55:18+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Crypto exchange Paribu halts withdrawals after hot wallet incident",
       "description": "Paribu founder Yasin Oral said customer funds are safe and the majority of its assets are stored in cold wallets.",
@@ -66,6 +82,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-22T21:45:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
+      "description": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbEdWVmxSbXNWU0pZMVdrWl9URVNrRHFiX3lTQzJGbjFQU2s5MjNLOXlFRDRnMGlzcFlndENFV0x3WF9icVFXS2V5X2pDNGdUeTZmNkdWUnI5Qm1oOHA0SkJEQVowTGRsWHZUbTlDM1Q3RDVFcHlKRUc1ZkZ1cUZvLXdTWHF4X3NaU0NKb3pzai1lLWJGa2VTcFFqQTJ4aDA3aDNrZlVDVUczNXRRLUZ3VTNlNkI3WENaQXdhc0plSmxVRTJQeGdLaGJKX2ZtbGxsM3UxYXJiOW5QR2tOVHJ1V1RmNU4wMXZvb0JRNjJ1WmJhU0p1Zkhv?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T21:36:16+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
@@ -164,14 +188,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Faces a Volatile Christmas Week as US Inflation Report Raises Interest Rate Concerns - Tekedia",
-      "description": "Bitcoin Faces a Volatile Christmas Week as US Inflation Report Raises Interest Rate Concerns Tekedia",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZkZaT2JhWVFJdnU5bkhndE9MMEgydm9FbXZrc3diODE3dFMwY21TNkdHNlRtRm1OVlBWWXVHdGN5MHhTWDBrMGF2ZkZmeGJXdzFqcVZla2FqaXgyd2lEWHRSeDNJb0p1SUNWeThJeFZRc2dNbnZIOXM2RWs2Q1lhU1BfMFFLTzYzWXpXV2hYWXc1Q1h4OENycU9KcTdERV80Qmlrb3E0ZDAzdzZaellSVWZDUlpTbU1L?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T16:18:37+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit",
       "description": "Bitcoin Magazine South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit Bitmax said it plans to sell its 551.5 bitcoin for 25.77 million USDT by Dec. 31, and its shares rose 29.98% to the daily limit on Tuesday. This post South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all",
@@ -210,14 +226,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-22T13:36:35+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall - TradingKey",
-      "description": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall TradingKey",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeTh0dDRGTzJlSFp3eDBONW80M203aWJLWnBVQmM5M19SUk9HeFl0LWVMOExqV1I4RV92WGpXaVQzOXNIQm9leHAtVnNZdFVZdGk3UmFxM2xoZmI1WHAtdFIxMjg3REF1TEM5eUtLb0lHVVBzN3BLVklIV2wzbENfS3J0czdIYktybXlqbmR3WW40Mkpudkh5VGk1QWxGMVdVWE84X0kyNWt2a0RDTkVFT3dVQ205cGdrZE9OWjdoanBuNEdIcmc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T13:35:20+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
@@ -372,14 +380,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Anthony Scaramucci expects a Federal Reserve pa... - Pluang",
-      "description": "Anthony Scaramucci expects a Federal Reserve pa... Pluang",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWVg0aU9LOVBOaTk2T0NiWXRhWkNRb3BZLXhyc0UtdUlFZzhCQmx6djhvcGVhQURyZFFRMUdmUjRsanlGYkhlWW1kNXVwd1ZGekdxaTV6aDR0b1M2al9HbWZ3OEwtMExDR3VjSElhY2lFemtRM1BYSXg4NF84WFRYekZMelhwMzhfc1BZUEl0eGpTT2g1NTJjVnQzZUNtbEdVQVJNWTQxbzA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T05:18:54+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
       "description": "A Delaware judge rejected Galaxy’s argument that BitGo’s financial statements failed to comply with SEC accounting guidance.",
       "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -500,11 +500,11 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
-      "description": "Strategy bought 500 Bitcoin in each of the previous two weeks before increasing purchases to 1,500 BTC and spending $328.3 million on preferred share buybacks.",
-      "link": "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T13:28:07+00:00",
+      "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
+      "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-20T18:26:00+00:00",
       "category": "بازار رمزارز"
     },
     {
