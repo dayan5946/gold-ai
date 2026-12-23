@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-23T06:02:05.137481+00:00",
+  "updatedAt": "2026-12-23T07:30:18.654275+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Inside Claude's review of bitcoin's quantum defenses and the gaps it found",
+      "description": "The review says wallets could sidestep the proposed protection and warns that one poorly designed rule change could make blocks take ten times longer to check.",
+      "link": "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-23T06:43:02+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Ethereum's plan to survive quantum computers favors its biggest ETH stakers",
+      "description": "Developers agreed to adopt a proposal that would concentrate the power to finalize transactions among up to 6,144 large validators as Ethereum prepares for quantum-resistant cryptography.",
+      "link": "https://www.coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-23T06:02:31+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T05:57:22+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.",
       "description": "Most major tokens are seeing traders shy away from fresh leverage on this bounce, while Zcash is pulling in new bets that could make its swings much rougher.",
@@ -36,20 +60,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Crypto exchange Paribu halts withdrawals after hot wallet incident",
-      "description": "Paribu founder Yasin Oral said customer funds are safe and the majority of its assets are stored in cold wallets.",
+      "title": "Crypto exchange Paribu to cover losses after hot wallet theft",
+      "description": "Paribu confirmed the incident involved unauthorized withdrawals and has pledged to cover all losses.",
       "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T23:02:28+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T22:41:22+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon",
@@ -388,14 +404,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin stalls near $45,500 as Asian chip stocks slide on new China curbs",
-      "description": "Bitcoin barely moved over 24 hours while a gauge of Asian semiconductor shares fell 3% after U.S. lawmakers passed tougher limits on China's access to AI chips. ZEC was the outlier among major tokens with a 7% drop.",
-      "link": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T05:21:53+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
       "description": "A Delaware judge rejected Galaxy’s argument that BitGo’s financial statements failed to comply with SEC accounting guidance.",
       "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -452,14 +460,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Prediction markets get first U.S. policy bill from Congress, and it's a death bet ban",
-      "description": "The legislation is on its way to President Trump's desk, but it doesn't address popular sports betting, focusing only on death, war, terrorism and assassination.",
-      "link": "https://www.coindesk.com/policy/2026/12/21/prediction-markets-get-first-u-s-policy-bill-from-congress-and-it-s-a-death-bet-ban",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-21T20:52:58+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "JPMorgan extends blockchain deposit services to Japanese lenders: Report",
       "description": "The move broadens access to Kinexys in Japan, where JPMorgan has previously offered blockchain-based payments to corporate clients.",
       "link": "https://cointelegraph.com/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -498,6 +498,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T16:48:15+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why - CoinDesk",
+      "description": "Bitcoin is again struggling to join the Wall Street recovery. Here's why CoinDesk",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOLWJPT1BlSm9rNTFTd2hwOWdWQUtVcFY5QkpTaFVXb1N5Ry1CVHg3QWZ4eWVjME55SlNTdGtHbUhyQndtai1fWVN2SnVTcWlyVVlKeXhxdndyMERFS3E5NWlXZGZpTmtzYXFRX1JvZHNhTzVtRG1tMzlGall3cU9BRjVSVERabHNNZXBiSkJLTmxzdXIyaXdYQUk1N3dFdGlmSEd6Z3M1WXFQcXh1TTQxaWNGVkxYdw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-21T09:18:10+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
