@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-23T04:09:25.269485+00:00",
+  "updatedAt": "2026-12-23T05:08:56.364255+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Governments take services offline as AI hackers threaten Christmas",
+      "description": "Authorities in Australia, Switzerland and Japan are restricting access to online services amid concerns that hackers could exploit reduced staffing over the holidays.",
+      "link": "https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T04:07:23+00:00",
+      "category": "ریسک و امنیت"
+    },
     {
       "title": "Bitcoin Falls Below $50,000: The Real Threat May Not Be Quantum Computing, But Rather Federal Reserve Interest Rate Hik… - 深潮TechFlow",
       "description": "Bitcoin Falls Below $50,000: The Real Threat May Not Be Quantum Computing, But Rather Federal Reserve Interest Rate Hik… 深潮TechFlow",
@@ -82,6 +90,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-22T21:45:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
+      "description": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbEdWVmxSbXNWU0pZMVdrWl9URVNrRHFiX3lTQzJGbjFQU2s5MjNLOXlFRDRnMGlzcFlndENFV0x3WF9icVFXS2V5X2pDNGdUeTZmNkdWUnI5Qm1oOHA0SkJEQVowTGRsWHZUbTlDM1Q3RDVFcHlKRUc1ZkZ1cUZvLXdTWHF4X3NaU0NKb3pzai1lLWJGa2VTcFFqQTJ4aDA3aDNrZlVDVUczNXRRLUZ3VTNlNkI3WENaQXdhc0plSmxVRTJQeGdLaGJKX2ZtbGxsM3UxYXJiOW5QR2tOVHJ1V1RmNU4wMXZvb0JRNjJ1WmJhU0p1Zkhv?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T21:36:16+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
@@ -281,14 +297,6 @@
       "link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T11:40:44+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
-      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T11:33:53+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
@@ -492,14 +500,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Aptos community approves post-quantum signatures with 100% support",
-      "description": "AIP-137 proposes a hash-based signature scheme allowing users to opt into quantum-safe account authentication while retaining their existing wallet addresses.",
-      "link": "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T13:51:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
       "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
@@ -521,6 +521,14 @@
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-18T00:41:11+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
+      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-17T20:37:25+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
