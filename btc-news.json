@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T23:20:25.896752+00:00",
+  "updatedAt": "2026-12-23T00:18:54.465048+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -18,6 +18,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T22:41:22+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon",
+      "description": "▶ Bitcoin Magazine Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon Look Into Bitcoin research director Matt Crosby shares his 2027 macro outlook for Bitcoin, saying six figures and a new all-time high could be on the horizon. This post Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/matt-crosbys-bitcoin-2027-macro-outlook-new-all-time-high-on-the-horizon",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-22T22:30:34+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Nomad Exploiter Pleads Guilty to Laundering $2.89 Million, Including Wrapped Bitcoin",
@@ -172,14 +180,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "DOJ Seizes 48 Web Domains Used in Crypto Ponzi Scheme Targeting Americans",
-      "description": "Bitcoin Magazine DOJ Seizes 48 Web Domains Used in Crypto Ponzi Scheme Targeting Americans The Justice Department’s Scam Center Strike Force seized 48 domains tied to the PO Wealth Sharing and Vantapeak crypto Ponzi scheme, which pushed recruits to deposit funds and recruit members. This post DOJ Seizes 48 Web Domains Used in Crypto Ponzi Scheme Targeting Americans first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/doj-seizes-48-web-domains-used-in-crypto",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-22T15:45:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "USDC issuer Circle commits $300M to Arc derivatives deal with Variational",
       "description": "Circle’s derivatives partnership with Variational includes a $100 million Series B investment and plans to develop an institutional trading platform.",
       "link": "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -210,6 +210,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-22T13:36:35+00:00",
       "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall - TradingKey",
+      "description": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall TradingKey",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeTh0dDRGTzJlSFp3eDBONW80M203aWJLWnBVQmM5M19SUk9HeFl0LWVMOExqV1I4RV92WGpXaVQzOXNIQm9leHAtVnNZdFVZdGk3UmFxM2xoZmI1WHAtdFIxMjg3REF1TEM5eUtLb0lHVVBzN3BLVklIV2wzbENfS3J0czdIYktybXlqbmR3WW40Mkpudkh5VGk1QWxGMVdVWE84X0kyNWt2a0RDTkVFT3dVQ205cGdrZE9OWjdoanBuNEdIcmc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T13:35:20+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
