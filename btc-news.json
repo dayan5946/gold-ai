@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-23T12:27:06.272977+00:00",
+  "updatedAt": "2026-12-23T13:45:00.841652+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Live updates: Bitcoin trading near $47,000 as fresh inflation data will keep Fed on hawkish path",
+      "description": "Crypto was holding only part of its late Tuesday surge higher on hopes the AI/quantum threat to cryptography was on its way to being dealt with.",
+      "link": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-23T12:56:21+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "UAE investor exits 49% WLFI stake ahead of US probes: Report",
+      "description": "A UAE royal-backed investor donated its 49% stake in World Liberty Financial to a US charitable trust after agreeing to pay $500 million for it in 2025.",
+      "link": "https://cointelegraph.com/news/uae-investor-exit-world-liberty-stake-us-probes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T12:54:54+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
+      "description": "PQ Orbit would introduce quantum-resistant validator signatures on Ethereum, but smaller validators could face greater fluctuations in staking rewards.",
+      "link": "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T12:30:44+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "XRP falls 19% in a month as sellers keep the upper hand on Binance",
+      "description": "Sellers outpaced buyers on Binance on 25 of 30 days as XRP slid from 93 cents to about 75 cents. Trading volume fell by about 41% from the first half of the period to the second.",
+      "link": "https://www.coindesk.com/markets/2026/12/23/xrp-falls-19-in-a-month-as-sellers-keep-the-upper-hand-on-binance",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-23T12:09:01+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
       "description": "Paribu CEO Yasin Oral said hackers stole $13.6 million from the exchange’s hot wallets in 12 minutes before its security system blocked further unauthorized requests.",
@@ -18,14 +50,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-23T11:05:30+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Near $47,000: Bitcoin Price Forecast as BTC holds steady amid ETF outflows and pre-PCE US Dollar strength - www.tmgm.com",
-      "description": "Near $47,000: Bitcoin Price Forecast as BTC holds steady amid ETF outflows and pre-PCE US Dollar strength www.tmgm.com",
-      "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPSGdHeUJXX2swMUNFbDRpTUs0TFVSNHQ0SlNWaVJkRUptc1FBVC02ZFJHZnR6VE9NMFU5S3I5bTlOR2hnV2JCb25IclVVemFZU1BPOUhpLU1qMEF2WjVMRzYtLVpGX1ZLWTNPSW9LLS1KTk5xNXQ5bUZYbGd0cVZyamthNHdOb00za2hveVhMMk5XRm5vZ2xTVzRzUjRlZzlIZjlQM1NCdDhXZ3pNUFI3YVdYdG1sYTdhREF5RjhPOWg3MlY3Qmo0QUpJN3FUNlAxVng3a1lsSDlGY05uVTcxTUxnVE80UVFSSGtWODl6WXRQeElF?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T11:00:51+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Price Forecast: BTC steadies near $47,000 as ETF outflows meet pre-PCE US Dollar strength - www.tmgm.com",
@@ -186,6 +210,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-22T21:45:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
+      "description": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbEdWVmxSbXNWU0pZMVdrWl9URVNrRHFiX3lTQzJGbjFQU2s5MjNLOXlFRDRnMGlzcFlndENFV0x3WF9icVFXS2V5X2pDNGdUeTZmNkdWUnI5Qm1oOHA0SkJEQVowTGRsWHZUbTlDM1Q3RDVFcHlKRUc1ZkZ1cUZvLXdTWHF4X3NaU0NKb3pzai1lLWJGa2VTcFFqQTJ4aDA3aDNrZlVDVUczNXRRLUZ3VTNlNkI3WENaQXdhc0plSmxVRTJQeGdLaGJKX2ZtbGxsM3UxYXJiOW5QR2tOVHJ1V1RmNU4wMXZvb0JRNjJ1WmJhU0p1Zkhv?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T21:36:16+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
@@ -436,22 +468,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Korea's Bitmax rode the bitcoin buying boom. Now its stock jumps 30% as it plans to sell all BTC",
-      "description": "Bitmax, whose shares surged 420% in the first half of 2025, plans to convert its entire bitcoin holding into USDT to limit further losses alongside a deal that would change control of the company.",
-      "link": "https://www.coindesk.com/markets/2026/12/22/korea-s-bitmax-rode-the-bitcoin-buying-boom-now-its-stock-jumps-30-as-it-plans-to-sell-all-btc",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T07:55:26+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Speculation isn't dying, it's relocating, crypto execs tell Coinbase CEO Armstrong",
-      "description": "Industry leaders argue speculation is a market fixture simply moving into more mature and sophisticated corners of the crypto market.",
-      "link": "https://www.coindesk.com/markets/2026/12/22/speculation-is-part-of-markets-and-is-maturing-not-dying-crypto-execs-tell-coinbase-s-brian-armstrong",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T06:27:57+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
       "description": "A Delaware judge rejected Galaxy’s argument that BitGo’s financial statements failed to comply with SEC accounting guidance.",
       "link": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -484,36 +500,12 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "US Congress passes bill to ban prediction market bets on war, death",
-      "description": "The bipartisan DEATH BETS Act heads to President Donald Trump’s desk as gaming groups warn it could undermine state and tribal authority over sports betting.",
-      "link": "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T21:40:33+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "AI models cast doubt on agentic payments gaining traction in 2027",
-      "description": "Research from HashKey and Hong Kong academics points to uncertainty over business demand, recurring usage and cost savings from autonomous payments.",
-      "link": "https://cointelegraph.com/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T21:00:29+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "description": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-21T21:00:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why - CoinDesk",
-      "description": "Bitcoin is again struggling to join the Wall Street recovery. Here's why CoinDesk",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOLWJPT1BlSm9rNTFTd2hwOWdWQUtVcFY5QkpTaFVXb1N5Ry1CVHg3QWZ4eWVjME55SlNTdGtHbUhyQndtai1fWVN2SnVTcWlyVVlKeXhxdndyMERFS3E5NWlXZGZpTmtzYXFRX1JvZHNhTzVtRG1tMzlGall3cU9BRjVSVERabHNNZXBiSkJLTmxzdXIyaXdYQUk1N3dFdGlmSEd6Z3M1WXFQcXh1TTQxaWNGVkxYdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-21T09:18:10+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
@@ -572,11 +564,11 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? - The Motley Fool",
-      "description": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNQk9ZRkF3aDNUbXI1OHFPQ3BSei1NNlRfT3BDQzNVeHFDV0ZpZXdBYi1lZExLY0RCVGM5S053NGZtb2lKcmxZMXdrNFEtcmgwb3RFTUsxVXBPVEI0U0pxWGpicWh1c3V2UXVabXVpTlI1VHR1U0JGdW5feGNhbWpfaUxTeWwzWkhCeUhMaHR5OWxsamp0Q3JvZW5RaDNkLUtZd3dVcVpUc0dOWmo4WUkwdk13bUJiY2ZYUGVMa1NWZU1rY2w0eDhid2tJQTA0YXdmYXNVMm5VX0dEb2o1Rk52cQ?oc=5",
+      "title": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? - Nasdaq",
+      "description": "The Federal Reserve Plans to Hike Interest Rates Again. What Does That Mean for the Crypto Market in 2027? Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORXRSb2RqR1lKZEo1Wk1ralduRHFHNFN6YUZoemhQN1BVRkw1NnQ0R1RsUHV5ZGNzZGVrZ3lrVUhTWkpoSEdMRENwQmIyVTBtWFUtMEJsaGJTUWNDQWZmR3hXT2owa05ZMHREd1J4VmxObFF6TXEwZWxsZXBuaDdubzE2VHFGOEtRUFNmNEN3bXpTaWFCUU1VRnJUc2pCZnRYT0dmUnhPREJMN05XVUxqRmZLMA?oc=5",
       "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-16T17:00:02+00:00",
+      "publishedAt": "2026-12-16T17:20:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
