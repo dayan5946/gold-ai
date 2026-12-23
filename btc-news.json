@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-23T11:27:26.337520+00:00",
+  "updatedAt": "2026-12-23T12:27:06.272977+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
+      "description": "Paribu CEO Yasin Oral said hackers stole $13.6 million from the exchange’s hot wallets in 12 minutes before its security system blocked further unauthorized requests.",
+      "link": "https://cointelegraph.com/news/paribu-13-6-million-hot-wallet-theft-withdrawals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T11:46:08+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Bitcoin traders cling to hedges down to $35,000 as $10.6 billion expiry nears",
       "description": "Options positioning on Deribit shows caution prevailing after a bruising fourth-quarter slide.",
@@ -29,7 +37,7 @@
     },
     {
       "title": "How to survive a merry little crypto interrogation this Christmas",
-      "description": "Four crypto insiders help navigate awkward Christmas dinner questions about Bitcoin losses, quantum threats, to Wall Street and gambling.",
+      "description": "Four crypto insiders help navigate awkward Christmas dinner questions about Bitcoin losses, quantum threats, Wall Street and gambling.",
       "link": "https://cointelegraph.com/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T11:00:00+00:00",
@@ -498,14 +506,6 @@
       "source": "Federal Reserve",
       "publishedAt": "2026-12-21T21:00:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "JPMorgan extends blockchain deposit services to Japanese lenders: Report",
-      "description": "The move broadens access to Kinexys in Japan, where JPMorgan has previously offered blockchain-based payments to corporate clients.",
-      "link": "https://cointelegraph.com/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T20:38:35+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why - CoinDesk",
