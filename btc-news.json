@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-23T08:38:40.471810+00:00",
+  "updatedAt": "2026-12-23T09:34:42.885355+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "New Illinois Bitcoin Tax: 324 Merchants Now Accepting Bitcoin",
+      "description": "Bitcoin Magazine New Illinois Bitcoin Tax: 324 Merchants Now Accepting Bitcoin State aims to collect millions through taxing 0.2% of all Illinois bitcoin transactions in the state, starting in July 2027 This post New Illinois Bitcoin Tax: 324 Merchants Now Accepting Bitcoin first appeared on Bitcoin Magazine and is written by Vagabond .",
+      "link": "https://bitcoinmagazine.com/culture/illinois-bitcoin-tax-vagabond",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-23T09:32:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "China takes another swing at Bitcoin mining, this time targets rig production",
+      "description": "China’s proposed definition of crypto mining would also cover the storage and repair of mining rigs, as well as mining pool operations.",
+      "link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T09:00:17+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Inside Claude's review of bitcoin's quantum defenses and the gaps it found",
       "description": "The review says wallets could sidestep the proposed protection and warns that one poorly designed rule change could make blocks take ten times longer to check.",
@@ -209,14 +225,6 @@
       "link": "https://www.coindesk.com/business/2026/12/22/circle-bets-on-booming-crypto-style-trading-of-stocks-oil-with-usd300-million-variational-deal",
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T16:28:39+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit",
-      "description": "Bitcoin Magazine South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit Bitmax said it plans to sell its 551.5 bitcoin for 25.77 million USDT by Dec. 31, and its shares rose 29.98% to the daily limit on Tuesday. This post South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-22T16:00:00+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -490,14 +498,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-21T17:42:56+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
-      "description": "An estimated $4.97 million in digital assets was drained from TAC’s bridge, months after the project pledged to strengthen its security measures.",
-      "link": "https://cointelegraph.com/news/tac-bridge-suffers-3rd-security-breach-2026-token-plunges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-21T16:48:15+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why - CoinDesk",
