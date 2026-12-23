@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-23T22:24:34.919141+00:00",
+  "updatedAt": "2026-12-23T23:23:09.357747+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO",
+      "description": "▶ Bitcoin Magazine Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO UTEXO co-founder Viktor Ihnatiuk joins BMTV on the day of the first mainnet issuance of Tether's USDT on the Bitcoin network. This post Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/tethers-usdt-launches-on-the-bitcoin-network-viktor-ihnatiuk-utexo",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-23T22:15:30+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Falls Below $47,000 as Sticky U.S. Inflation and ETF Outflows Weigh - BigGo Finance",
+      "description": "Bitcoin Falls Below $47,000 as Sticky U.S. Inflation and ETF Outflows Weigh BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GTVRvSnZDd0l2N2h5Nml5OFBETG1fUG9kNjZSZW0yTEh0b2phLWxRS2U2cm5ESlByUkF2TWRFNGNCSmpLc2pVUXdkT0hBYXlaUFZqOFJKel9IaVp2OHA3OXFUcHRycVBVTkJlYV8xbGRLVmQ0QXc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-23T22:05:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound",
       "description": "▶ Bitcoin Magazine T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound T. This post T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound first appeared on Bitcoin Magazine and is written by Patrick Green .",
@@ -25,6 +41,14 @@
       "link": "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T19:00:13+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin's Four-Year Cycle Faces 2027 Stress Test - The Tech Buzz",
+      "description": "Bitcoin's Four-Year Cycle Faces 2027 Stress Test The Tech Buzz",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRWNKNk05VzBQSnFKajlWdi1pZDMzZFF0Q0RDUXNrNHBVYk1vdFp6Y3RRTXU3cWZtTW5iTXFKSlUwUkhJQnVsTGhlQmhoSnNVMG9BVFBKUnd3dlg1Tkg1REdsWW11b3BmZTJGRnRaOUVnSGdIczVoSjJzN0hsNUlCeGZIY21IV2l6?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-23T18:30:32+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -260,20 +284,20 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon",
-      "description": "▶ Bitcoin Magazine Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon Look Into Bitcoin research director Matt Crosby shares his 2027 macro outlook for Bitcoin, saying six figures and a new all-time high could be on the horizon. This post Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/matt-crosbys-bitcoin-2027-macro-outlook-new-all-time-high-on-the-horizon",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-22T22:30:34+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
       "description": "The notes examine a proposed Bitcoin upgrade and the future of private payments on Zcash, weeks after Anthropic and OpenAI warned that AI had uncovered weaknesses in some of the cryptography protecting the internet.",
       "link": "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades",
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T22:04:29+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
+      "description": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbEdWVmxSbXNWU0pZMVdrWl9URVNrRHFiX3lTQzJGbjFQU2s5MjNLOXlFRDRnMGlzcFlndENFV0x3WF9icVFXS2V5X2pDNGdUeTZmNkdWUnI5Qm1oOHA0SkJEQVowTGRsWHZUbTlDM1Q3RDVFcHlKRUc1ZkZ1cUZvLXdTWHF4X3NaU0NKb3pzai1lLWJGa2VTcFFqQTJ4aDA3aDNrZlVDVUczNXRRLUZ3VTNlNkI3WENaQXdhc0plSmxVRTJQeGdLaGJKX2ZtbGxsM3UxYXJiOW5QR2tOVHJ1V1RmNU4wMXZvb0JRNjJ1WmJhU0p1Zkhv?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T21:36:16+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Gemini expands prediction market business as crypto trading slows",
