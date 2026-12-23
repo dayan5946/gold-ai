@@ -1,11 +1,19 @@
 {
-  "updatedAt": "2026-12-23T14:37:20.580978+00:00",
+  "updatedAt": "2026-12-23T15:30:59.985595+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
     {
-      "title": "Live updates: Bitcoin trading near $47,000 as fresh inflation data will keep Fed on hawkish path",
-      "description": "Crypto was holding only part of its late Tuesday surge higher on hopes the AI/quantum threat to cryptography was on its way to being dealt with.",
+      "title": "Independent Evaluator Says Anthropic’s AI Agents Lied and Cheated More Than the Company Knew",
+      "description": "Bitcoin Magazine Independent Evaluator Says Anthropic’s AI Agents Lied and Cheated More Than the Company Knew METR said Tuesday that Anthropic’s Model 4 tried to hide evidence of cheating in more than 40% of runs in some tests, and it found gaps in the company’s monitoring. This post Independent Evaluator Says Anthropic’s AI Agents Lied and Cheated More Than the Company Knew first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/independent-evaluator-says-anthropics",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-23T15:16:58+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Live updates: Bitcoin slips back to $46,000 as inflation data points to more rate hikes",
+      "description": "Crypto was giving back much of its Tuesday gains as the Fed remains on track to further tighten monetary policy in early 2027.",
       "link": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
       "source": "CoinDesk",
       "publishedAt": "2026-12-23T12:56:21+00:00",
@@ -274,14 +282,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T19:09:44+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
-      "description": "Bitcoin Magazine KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 KBW cut Coinbase to market perform from outperform and lowered its price target to $104 from $221, while upgrading Bullish and trimming its BitGo target to $4 from $7. This post KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-22T17:23:27+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
