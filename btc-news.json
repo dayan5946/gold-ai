@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:47:55.637106+00:00",
+  "updatedAt": "2026-12-23T03:04:50.178261+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -82,14 +82,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-22T21:45:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
-      "description": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbEdWVmxSbXNWU0pZMVdrWl9URVNrRHFiX3lTQzJGbjFQU2s5MjNLOXlFRDRnMGlzcFlndENFV0x3WF9icVFXS2V5X2pDNGdUeTZmNkdWUnI5Qm1oOHA0SkJEQVowTGRsWHZUbTlDM1Q3RDVFcHlKRUc1ZkZ1cUZvLXdTWHF4X3NaU0NKb3pzai1lLWJGa2VTcFFqQTJ4aDA3aDNrZlVDVUczNXRRLUZ3VTNlNkI3WENaQXdhc0plSmxVRTJQeGdLaGJKX2ZtbGxsM3UxYXJiOW5QR2tOVHJ1V1RmNU4wMXZvb0JRNjJ1WmJhU0p1Zkhv?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T21:36:16+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
@@ -228,6 +220,14 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall - TradingKey",
+      "description": "How PCE Data Impacts Crypto Market: Will Bitcoin Price Rise or Fall TradingKey",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNeTh0dDRGTzJlSFp3eDBONW80M203aWJLWnBVQmM5M19SUk9HeFl0LWVMOExqV1I4RV92WGpXaVQzOXNIQm9leHAtVnNZdFVZdGk3UmFxM2xoZmI1WHAtdFIxMjg3REF1TEM5eUtLb0lHVVBzN3BLVklIV2wzbENfS3J0czdIYktybXlqbmR3WW40Mkpudkh5VGk1QWxGMVdVWE84X0kyNWt2a0RDTkVFT3dVQ205cGdrZE9OWjdoanBuNEdIcmc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T13:35:20+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
       "description": "Stacks Labs is targeting a February mainnet launch for a vault that requires a second, quantum-resistant signature for withdrawals.",
       "link": "https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -289,6 +289,14 @@
       "link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T11:40:44+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
+      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-22T11:33:53+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
@@ -521,14 +529,6 @@
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-18T00:41:11+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
-      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-17T20:37:25+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
