@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-24T08:39:59.016970+00:00",
+  "updatedAt": "2026-12-24T09:34:59.392554+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+      "description": "Bitcoin and Asian equities edged higher after the US and China extended their trade truce by six months, easing fears of another round of tariff hikes.",
+      "link": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T09:08:08+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
       "description": "Buyers and sellers are locked in a standoff, and a break either way could set bitcoin's next big move, with bears holding a slight edge.",
@@ -60,36 +68,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "$75 Billion Crypto ETF Fizzle: Wall Street Faces Wave of \"Zombie Fund\" Cleanups - 深潮TechFlow",
-      "description": "$75 Billion Crypto ETF Fizzle: Wall Street Faces Wave of \"Zombie Fund\" Cleanups 深潮TechFlow",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNXNDYVBwaUVUYS1wd21kSkpXOE0zYy01M1R6ZlVFZnJueXdwdXByWTUzM2JRUzMxektaZG1uelZ0U0NSMzFxbmpZZE1rZC1Wel94NUxxU1h1a0VxbnJCX3RhU05IMk15NGxVRzQwWThSMlJTalBYTk9ITW5wbkxobkhPU2NHVUtGTXg4My13OTR1X3NhVVdQcTBEY0V5SFlOTVc0MkpvQ3AtcmVTb3c?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T01:58:08+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Evernode to shut down and relaunch after hack, warns against buying EVR",
       "description": "Evernode said its smart contracts lack an emergency pause function, forcing them to have to shut the network down.",
       "link": "https://cointelegraph.com/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T01:28:26+00:00",
       "category": "ریسک و امنیت"
-    },
-    {
-      "title": "BlackRock and Fidelity Account for Nearly 90% of Bitcoin ETF Gross Outflows - Coinpaper",
-      "description": "BlackRock and Fidelity Account for Nearly 90% of Bitcoin ETF Gross Outflows Coinpaper",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbVQ4MjFaNFprVXpUcVJ3emZOYWliaE44d3dhQ0ttaE52bHl4QTlGajJaeFc3QTJmTWxqbnZxV2s3Znk2Qmw3TEh3d0dpbFRXemlfLXZZN3paSTk5R0JVOU55bjF4MGZkU2N2V2JJRC1CVkRvbXpIR29BQmZHWEtnX3UtUzFaMVgzTnV4WEtXcEhGWWpGZTJwQTZmeEk1S3U4Y19kX0J3?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T01:17:42+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin and Ethereum ETF Outflows Hit Record Levels as Funds Move from Crypto Market to Cash - 深潮TechFlow",
-      "description": "Bitcoin and Ethereum ETF Outflows Hit Record Levels as Funds Move from Crypto Market to Cash 深潮TechFlow",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4yWWJmanF3WjFqRkxFTnkwUTluRWZ6WkU0YlY4X19ETW9FZl9kMmJSSFFsS3BZXzVSbVlRUWxWdE5TaGZSUGM5dGFTVW1UdFhmOWtsTC1rblNZLWZKQkJqZTFWdHVsYmJXWHptV2lXRQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T01:09:14+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "5 unsettling ways AI could change privacy forever",
@@ -116,14 +100,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Falls Below $47,000 as Sticky U.S. Inflation and ETF Outflows Weigh - BigGo Finance",
-      "description": "Bitcoin Falls Below $47,000 as Sticky U.S. Inflation and ETF Outflows Weigh BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9GTVRvSnZDd0l2N2h5Nml5OFBETG1fUG9kNjZSZW0yTEh0b2phLWxRS2U2cm5ESlByUkF2TWRFNGNCSmpLc2pVUXdkT0hBYXlaUFZqOFJKel9IaVp2OHA3OXFUcHRycVBVTkJlYV8xbGRLVmQ0QXc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T22:05:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound",
       "description": "▶ Bitcoin Magazine T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound T. This post T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound first appeared on Bitcoin Magazine and is written by Patrick Green .",
       "link": "https://bitcoinmagazine.com/videos/t-rowe-prices-blue-macellari-fed-pivot-quantum-upgrade-prime-bitcoin-for-a-2027-rebound",
@@ -137,14 +113,6 @@
       "link": "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T19:00:13+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin's Four-Year Cycle Faces 2027 Stress Test - The Tech Buzz",
-      "description": "Bitcoin's Four-Year Cycle Faces 2027 Stress Test The Tech Buzz",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRWNKNk05VzBQSnFKajlWdi1pZDMzZFF0Q0RDUXNrNHBVYk1vdFp6Y3RRTXU3cWZtTW5iTXFKSlUwUkhJQnVsTGhlQmhoSnNVMG9BVFBKUnd3dlg1Tkg1REdsWW11b3BmZTJGRnRaOUVnSGdIczVoSjJzN0hsNUlCeGZIY21IV2l6?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T18:30:32+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -340,14 +308,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "Bitcoin Falls Below $50,000: The Real Threat May Not Be Quantum Computing, But Rather Federal Reserve Interest Rate Hik… - 深潮TechFlow",
-      "description": "Bitcoin Falls Below $50,000: The Real Threat May Not Be Quantum Computing, But Rather Federal Reserve Interest Rate Hik… 深潮TechFlow",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYUhMS21YVFVpbnptNnByeEM0OFA3SUpBR01iVUFXTl9pUlpCVHZZbXlyWkZ0SlY0OVIwd2NFcnpDclktcjBDYl82NmY0LTV4WFJDcVVyaElUVHI3YnNqQjJrSXNkSThTcFBCdjBDMkJ3RU52Rm85ZzE4RE9URWs5VTdnRG9uSW5a?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T01:40:38+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
       "description": "The bipartisan letter was sent to 48 financial industry organizations, including four crypto groups, amid growing concerns over advances in AI-powered cryptanalysis.",
       "link": "https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -370,14 +330,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T22:04:29+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
-      "description": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbEdWVmxSbXNWU0pZMVdrWl9URVNrRHFiX3lTQzJGbjFQU2s5MjNLOXlFRDRnMGlzcFlndENFV0x3WF9icVFXS2V5X2pDNGdUeTZmNkdWUnI5Qm1oOHA0SkJEQVowTGRsWHZUbTlDM1Q3RDVFcHlKRUc1ZkZ1cUZvLXdTWHF4X3NaU0NKb3pzai1lLWJGa2VTcFFqQTJ4aDA3aDNrZlVDVUczNXRRLUZ3VTNlNkI3WENaQXdhc0plSmxVRTJQeGdLaGJKX2ZtbGxsM3UxYXJiOW5QR2tOVHJ1V1RmNU4wMXZvb0JRNjJ1WmJhU0p1Zkhv?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T21:36:16+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Gemini expands prediction market business as crypto trading slows",
@@ -492,30 +444,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
-      "description": "South Korea’s Bitmax plans to convert all its Bitcoin into USDt, citing uncertainty over Bitcoin’s short-term recovery.",
-      "link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T11:40:44+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
-      "description": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxOZmVTeDI2Ri1fdW5GanhwSjJYS0J0UHVoZ3pCU185am9mY1FBMHoxTk8wQnkyVklTOHNCVHNGb1ltMVprbnFWNWxwb2RlY0NmaHhmSEhWVUJpVklEenBSWkJFemNqQmRtQjBrZEd2bWUxQkhIOEV3V0M2V2NVXzdVUElpdTBhZE5SSTN4cE5QWjFfb01OSVB3NU1FQ05HMERxVVdyWC1JdWpweVE2TFBkc0tDaGtkbFdHMm1VcTdFU1VhTHVVdm11bkt1YzR3cVBSOVQzSkpHcUNhU3NINU4wYjZHZl8wM2JuZ2tWS3JrV21idDhheXlBWFB3MjdnQTZISHNwY2tRR3lZa3NLZ3J6ZXZObjR0X1pKcE5PajlJTlhKUDVkQU0wanpsRWl2MlRRaURjbzNDbXJfcGNMZDNDUmFJQWRHdXE1cklPbFFWd2tIRFVkYm1pTUV4YWgtdG9GV0lCMWYtSDJ5NnhyR2dtbnRUaUhPMkNRMTFhMjNITVhQak5tVUZBTA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T11:33:53+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes - Hedgeweek",
-      "description": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes Hedgeweek",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONl95QUhRczlYY2lzamg3ZmtndXJEVC1rMUhoRG9MUDh6LXoyWHZpT1pFR3ZKemt2cmFheUhTUWdJUHpLUC1sR3cwTWNKT1VqRWJCRkhlclduWHI2ZWtrR0tmeHdLMnpFR2tDVjlQWDliYzYxblVVUlJQR013RDlDREJSZ0Jyald6WFdOcWM1YmVXcHZKR2c?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T09:10:55+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "description": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
@@ -524,35 +452,11 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
-      "description": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOdXA2S1JkanRuWURVY3ZCQnVLREQ3WlVwXzVjUC10MmppUlRpVnMwOTJaZEVHN0N3VHk5Qkh3bWZzWDN6OG1HeUpZbUh3Ul9JdUhvVVplRDkwWnM1ZkhCckZCdFRhbFRvaGVWS2RDYzVoMXFOczlXdlZYbVFhc0JpVTVpSS03Rl9LNUZaLTJpV2tENVNFWVNBX0p0Z3RFRUg5QjdWbDg4blh0TzluN2FibTNBODM0YkNNdHdNY2UtX1N2VzNUelZRRzJtMlFFbkZzYUlBQTBtck1jai1DNlNWM2s5ck5jQW1KdzNVcUV4dTRRNVlDQTlGVkZ0dnAwVTUwb2VOUUROaWQ3UDdmZGhZNjNWYXg3QnR5UGhxbWlnWQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T05:19:21+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
-      "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T00:41:11+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "description": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-17T20:30:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Reserve Board Issues Letter Regarding Crypto-Asset-Related Activities - Legal 500",
-      "description": "Federal Reserve Board Issues Letter Regarding Crypto-Asset-Related Activities Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQeUFJZWRoVTRBSS1hNXh1T2pKVWpocFRmcTB2WkJBSjRyMXpaMHAtTTBwZTFMNUhzb2FXYUx6ZzNjMzAzdzV0Nm42cDRfSUdaaTlJRXVYNTVUZDFHMWVSb2pac25ta1Z3SXZ6VURZWWxKdHhMQ3ZzRzNIanZCcDNMS0JqT211cDhqM1hxZEozaFJFSEZVRnZQODczZkJ2UHhMOThfV0JJVm8tbFdQWDFxTmUyOG1vSENuQ2UyWjhrdEcxekRHeDlXNkluX3VUX2Z1UTRzcGRWMA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-17T19:31:25+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
