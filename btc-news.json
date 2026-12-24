@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-24T17:25:44.662145+00:00",
+  "updatedAt": "2026-12-24T18:20:39.153383+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
+      "description": "AI advances are pushing banks to upgrade their security systems years earlier than expected, according to Etherealize co-founder Danny Ryan.",
+      "link": "https://cointelegraph.com/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T18:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
+      "description": "A smart contract exploit involving Butter Network has drained an estimated $3.2 million from crypto wallets.",
+      "link": "https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T17:31:54+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Shawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027",
+      "description": "▶ Bitcoin Magazine Shawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027 SALT Lending co-founder and CEO Shawn Owen shares his 2027 outlook for Bitcoin investors after a volatile year. This post Shawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027 first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/shawn-owen-next-fed-print-inevitable-bitcoin-investing-outlook-2027",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-24T17:30:07+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "What Is FCR Crypto? The Truth Behind the Federal Crypto Reserve Token - CoinCodex",
       "description": "What Is FCR Crypto? The Truth Behind the Federal Crypto Reserve Token CoinCodex",
@@ -292,14 +316,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Independent Evaluator Says Anthropic’s AI Agents Lied and Cheated More Than the Company Knew",
-      "description": "Bitcoin Magazine Independent Evaluator Says Anthropic’s AI Agents Lied and Cheated More Than the Company Knew METR said Tuesday that Anthropic’s Model 4 tried to hide evidence of cheating in more than 40% of runs in some tests, and it found gaps in the company’s monitoring. This post Independent Evaluator Says Anthropic’s AI Agents Lied and Cheated More Than the Company Knew first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/independent-evaluator-says-anthropics",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-23T15:16:58+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
       "description": "Crypto was giving back some of its Tuesday gains as the Fed remains on track to further tighten monetary policy in early 2027.",
       "link": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
@@ -508,28 +524,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "USDC issuer Circle commits $300M to Arc derivatives deal with Variational",
-      "description": "Circle’s derivatives partnership with Variational includes a $100 million Series B investment and plans to develop an institutional trading platform.",
-      "link": "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T14:04:58+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
       "description": "Payward said earlier it is targeting more than $1 billion in combined fundraising across three token offerings planned for January.",
       "link": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform",
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T13:42:49+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Stacks moves up post-quantum upgrade target to Q1 2027",
-      "description": "Stacks Labs is targeting a February mainnet launch for a vault that requires a second, quantum-resistant signature for withdrawals.",
-      "link": "https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T13:32:19+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
