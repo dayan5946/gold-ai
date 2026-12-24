@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-24T10:37:39.213678+00:00",
+  "updatedAt": "2026-12-24T11:29:47.494844+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "US Treasury finalizes rules for state oversight of stablecoins",
+      "description": "Eligible state-licensed stablecoin issuers can continue operating for up to 12 months while federal regulators review state regulatory frameworks.",
+      "link": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T10:56:22+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "1 FCR to BNB - Federal Crypto Reserve to Binance Coin Live Exchange Rate - Bleap",
       "description": "1 FCR to BNB - Federal Crypto Reserve to Binance Coin Live Exchange Rate Bleap",
@@ -146,6 +154,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-23T21:25:11+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Coinbase: Fed, Quantum Fears to Steer Bitcoin in Early 2027 - CoinMarketCap",
+      "description": "Coinbase: Fed, Quantum Fears to Steer Bitcoin in Early 2027 CoinMarketCap",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdlZXRnppRm1pS0JWNmNDbEw4aFJPRlVQN3gtcDJBR2k2ckNTZ2xEd0toZTZGUTNNcDRHSXVxc3Fld2dYdU5vSnJfUFNOMjVBWEFvY2RYUXdGVzhuVmxWQ2xWcjlod0tXYXhLMmtsM1dUNm56UUE0ZGJEaUp0WXlwZWszeXNWbWVtQmpxSE9NaHkyZG8?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-23T19:30:00+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
@@ -498,14 +514,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T12:21:50+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Banks vs crypto: Who is more resilient to AI and quantum threats?",
-      "description": "Banks can restore account access and potentially reimburse losses, while self-custody offers fewer recovery options after a cryptographic attack.",
-      "link": "https://cointelegraph.com/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T12:01:57+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
