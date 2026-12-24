@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-24T12:28:24.674376+00:00",
+  "updatedAt": "2026-12-24T13:44:02.788277+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T13:25:01+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Live updates: Bitcoin makes Christmas push for $50,000",
+      "description": "Bitmine Chairman Tom Lee got grilled over his $188 million pay package after his company has, to date, lost about $11 billion on its ether bet.",
+      "link": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-24T13:17:43+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "OpenAI CEO Urges US to Create Federal Agency to Regulate AI - Bitcoin News",
+      "description": "OpenAI CEO Urges US to Create Federal Agency to Regulate AI Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSWhmeXhlQUo3TmJQQm5QbEZTZXhDM3c1Vm9ONEtSSGc1VUdjWGg0SlNYWlNSd1RvUnRhVWxYOS1nbXMtQlM0LWVxOElJRW9VcDNsazhGeXczRmVvdnFlNmtrQlRnaXZwSUFyeDVNTG5EX2J0RllvOTlPMGFHY2JHWndfV0NLT1BadUtaUWFZaDZFcGhBLVpOTkZfXzc2cXJwekxManRGa2Jfdw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-24T13:16:56+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Russia’s largest bank Sberbank rolls out crypto trading",
       "description": "Sberbank has launched Bitcoin and Ether trading in its banking app, after receiving more than 40,000 crypto wallet applications since early December.",
@@ -50,14 +74,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-24T06:12:18+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-24T06:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
@@ -505,14 +521,6 @@
       "link": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T13:00:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Live updates: Bitcoin jolted higher after Anthropic research note on cryptography",
-      "description": "After a dramatic four-day run higher, the Nasdaq is down nearly 2%, led by declines of 4%- 5% in Anthropic, Nvidia, Broadcom, and Micron.",
-      "link": "https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T12:58:36+00:00",
       "category": "بازار رمزارز"
     },
     {
