@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-24T05:10:54.324801+00:00",
+  "updatedAt": "2026-12-24T06:04:53.206546+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T06:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
+      "description": "One proposed signing method would cost about $1.40 to spend each separate chunk of bitcoin under the analysis’s assumptions, disproportionately affecting smaller amounts.",
+      "link": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-24T05:59:43+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
+      "description": "The Nasdaq-listed Solana treasury firm posted a C$102 million annual loss and said its working capital is not enough on its own. It now holds about 302,000 SOL, down from 464,635 at the end of September, and still owes a DeFi lender about $7.4 million against its tokens.",
+      "link": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-24T05:28:15+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
       "description": "A Bank of Korea survey also found that around 40% of respondents planned to increase their equity investments in crypto exchanges.",
@@ -34,6 +58,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T01:28:26+00:00",
       "category": "ریسک و امنیت"
+    },
+    {
+      "title": "BlackRock and Fidelity Account for Nearly 90% of Bitcoin ETF Gross Outflows - Coinpaper",
+      "description": "BlackRock and Fidelity Account for Nearly 90% of Bitcoin ETF Gross Outflows Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbVQ4MjFaNFprVXpUcVJ3emZOYWliaE44d3dhQ0ttaE52bHl4QTlGajJaeFc3QTJmTWxqbnZxV2s3Znk2Qmw3TEh3d0dpbFRXemlfLXZZN3paSTk5R0JVOU55bjF4MGZkU2N2V2JJRC1CVkRvbXpIR29BQmZHWEtnX3UtUzFaMVgzTnV4WEtXcEhGWWpGZTJwQTZmeEk1S3U4Y19kX0J3?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-24T01:17:42+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin and Ethereum ETF Outflows Hit Record Levels as Funds Move from Crypto Market to Cash - 深潮TechFlow",
@@ -476,36 +508,12 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Eclipse announces wind-down 2 years after mainnet launch",
-      "description": "Eclipse users have until Feb. 15 to initiate ETH withdrawals through its bridge, ahead of the network’s March 31 shutdown.",
-      "link": "https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T10:53:12+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Binance responds to Coinbase's Armstrong: What looked like noise was actually progress in technology",
-      "description": "In an exclusive interview, Binance's Catherine Chen said frothy early cycles built real technological foundations and argues tokens tied to genuine usage will endure alongside bitcoin and stablecoins.",
-      "link": "https://www.coindesk.com/markets/2026/12/22/binance-responds-to-coinbase-s-armstrong-what-looked-like-noise-was-actually-progress-in-technology",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T09:32:09+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes - Hedgeweek",
       "description": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes Hedgeweek",
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONl95QUhRczlYY2lzamg3ZmtndXJEVC1rMUhoRG9MUDh6LXoyWHZpT1pFR3ZKemt2cmFheUhTUWdJUHpLUC1sR3cwTWNKT1VqRWJCRkhlclduWHI2ZWtrR0tmeHdLMnpFR2tDVjlQWDliYzYxblVVUlJQR013RDlDREJSZ0Jyald6WFdOcWM1YmVXcHZKR2c?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-22T09:10:55+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "U.S. seizes 48 domains tied to crypto-linked Ponzi scheme PO Wealth Sharing, Vantapeak",
-      "description": "The U.S. Department of Justice's Scam Center Strike Force has seized 48 web domains linked to a multi-year cryptocurrency Ponzi scheme operating as PO Wealth Sharing and Vantapeak.",
-      "link": "https://www.coindesk.com/policy/2026/12/22/u-s-seizes-48-domains-tied-to-crypto-linked-ponzi-scheme-po-wealth-sharing-vantapeak",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T08:10:47+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
