@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-24T04:09:58.832012+00:00",
+  "updatedAt": "2026-12-24T05:10:54.324801+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
+      "description": "A Bank of Korea survey also found that around 40% of respondents planned to increase their equity investments in crypto exchanges.",
+      "link": "https://cointelegraph.com/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T04:27:05+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
       "description": "Tether froze more than $3.7 billion in illicit assets this year.",
@@ -74,14 +82,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-23T21:25:11+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T21:19:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
