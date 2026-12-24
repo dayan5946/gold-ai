@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-24T01:48:23.972766+00:00",
+  "updatedAt": "2026-12-24T03:06:30.712344+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
+      "description": "Tether froze more than $3.7 billion in illicit assets this year.",
+      "link": "https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T02:53:07+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "$75 Billion Crypto ETF Fizzle: Wall Street Faces Wave of \"Zombie Fund\" Cleanups - 深潮TechFlow",
+      "description": "$75 Billion Crypto ETF Fizzle: Wall Street Faces Wave of \"Zombie Fund\" Cleanups 深潮TechFlow",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNXNDYVBwaUVUYS1wd21kSkpXOE0zYy01M1R6ZlVFZnJueXdwdXByWTUzM2JRUzMxektaZG1uelZ0U0NSMzFxbmpZZE1rZC1Wel94NUxxU1h1a0VxbnJCX3RhU05IMk15NGxVRzQwWThSMlJTalBYTk9ITW5wbkxobkhPU2NHVUtGTXg4My13OTR1X3NhVVdQcTBEY0V5SFlOTVc0MkpvQ3AtcmVTb3c?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-24T01:58:08+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Evernode to shut down and relaunch after hack, warns against buying EVR",
       "description": "Evernode said its smart contracts lack an emergency pause function, forcing them to have to shut the network down.",
@@ -473,14 +489,6 @@
       "link": "https://cointelegraph.com/news/eclipse-wind-down-two-years-mainnet-launch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T10:53:12+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
-      "description": "Bitcoin declined after the US passed a bill limiting China’s access to advanced AI chips and to renting US computing power, despite snapping a 45-day loss-selling streak.",
-      "link": "https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T10:14:15+00:00",
       "category": "بازار رمزارز"
     },
     {
