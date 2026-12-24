@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-24T06:04:53.206546+00:00",
+  "updatedAt": "2026-12-24T07:30:04.028039+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Experimental crypto projects are ditching decimals to let miners train AI",
+      "description": "Experimental projects on Bitcointalk, Shbeeb Coin and NeuralBlock, are using pure whole-number math to turn AI training into proof-of-work mining.",
+      "link": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-24T06:12:18+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Here’s what happened in crypto today",
       "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
@@ -484,14 +492,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "BitGo wins $100 million in lawsuit against Galaxy Digital",
-      "description": "The payout follows Galaxy's decision to pull out of a $1.2 billion acquisition in 2022 as crypto markets crumbled.",
-      "link": "https://www.coindesk.com/policy/2026/12/22/bitgo-wins-usd100-million-in-lawsuit-against-galaxy-digital",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T11:55:12+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
       "description": "South Korea’s Bitmax plans to convert all its Bitcoin into USDt, citing uncertainty over Bitcoin’s short-term recovery.",
       "link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -522,14 +522,6 @@
       "source": "Federal Reserve",
       "publishedAt": "2026-12-21T21:00:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
-      "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-20T18:26:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
