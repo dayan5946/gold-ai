@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-24T07:30:04.028039+00:00",
+  "updatedAt": "2026-12-24T08:39:59.016970+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+      "description": "Buyers and sellers are locked in a standoff, and a break either way could set bitcoin's next big move, with bears holding a slight edge.",
+      "link": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-24T07:41:12+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Experimental crypto projects are ditching decimals to let miners train AI",
       "description": "Experimental projects on Bitcointalk, Shbeeb Coin and NeuralBlock, are using pure whole-number math to turn AI training into proof-of-work mining.",
@@ -466,14 +474,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T12:58:36+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "VanEck targets fintechs, stablecoin firms with new tokenized money market fund",
-      "description": "The U.S. asset manager's fund would issue shares on Ethereum through Superstate, joining a growing number of traditional financial firms looking to manage the assets backing digital dollars.",
-      "link": "https://www.coindesk.com/tokenization/2026/12/22/vaneck-targets-fintechs-stablecoin-firms-with-new-tokenized-money-market-fund",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T12:23:21+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
