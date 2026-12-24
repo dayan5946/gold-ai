@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-24T16:29:39.192550+00:00",
+  "updatedAt": "2026-12-24T17:25:44.662145+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "What Is FCR Crypto? The Truth Behind the Federal Crypto Reserve Token - CoinCodex",
+      "description": "What Is FCR Crypto? The Truth Behind the Federal Crypto Reserve Token CoinCodex",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KeWNtTHFCNC1jMXlWVGdUcmVKRjRSTk12dVBGandLTzJ1bHFIYTZLaVZGRG4yRmp4NnBFME8xZXAyN2xJLTJJc3lvci1pSDVzWk1jd0Z1YTVCS05xSjJPZlNB?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-24T17:06:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
+      "description": "Bitcoin climbed as geopolitical tensions eased, but lower trading activity over Christmas and weak ETF demand could put its recovery at risk.",
+      "link": "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T16:26:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Federal Crypto Reserve (FCR) - $0.09149 - Bleap",
       "description": "Federal Crypto Reserve (FCR) - $0.09149 Bleap",
@@ -49,6 +65,14 @@
       "link": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T10:56:22+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Treasury Limits GENIUS Act Safe Harbor to State Stablecoin Issuers Active Before Dec. 1 - unchainedcrypto.com",
+      "description": "Treasury Limits GENIUS Act Safe Harbor to State Stablecoin Issuers Active Before Dec. 1 unchainedcrypto.com",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVlRPTzcwT3pteTZ1TWhWeEJDNVprZTRqSGFFY2dvaTZ0ZFg3SUpzQXhSby05VkZObXN4Y0hGQmRrSWVkdk5BZnVldHBST0JkY2lsSTRsc1ZPZThUVm1KdEphTlQ2RjYyaVNsNWM1b0o1WVRaS1dtY1pwa1dfRDNtT183eUpUU3RhUmVWU3NPX0lzenlidXZWem9qZGlWTnNWR3VvcDdHQ0tNOUFvU0h2bUpjRWVDQQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-24T10:45:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
@@ -506,14 +530,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T13:32:19+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
-      "description": "Fireblocks CEO Michael Shaulov says Bitcoin investors have a financial incentive to support a chain that opts to freeze vulnerable coins.",
-      "link": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T13:00:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
