@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-24T11:29:47.494844+00:00",
+  "updatedAt": "2026-12-24T12:28:24.674376+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Russia’s largest bank Sberbank rolls out crypto trading",
+      "description": "Sberbank has launched Bitcoin and Ether trading in its banking app, after receiving more than 40,000 crypto wallet applications since early December.",
+      "link": "https://cointelegraph.com/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-24T12:24:16+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "US Treasury finalizes rules for state oversight of stablecoins",
       "description": "Eligible state-licensed stablecoin issuers can continue operating for up to 12 months while federal regulators review state regulatory frameworks.",
@@ -505,14 +513,6 @@
       "link": "https://www.coindesk.com/tech/2026/12/22/live-updates-bitcoin-steady-near-usd45-000-as-tech-sector-stumbles",
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T12:58:36+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
-      "description": "Russian lawmakers have approved criminal penalties for illegal crypto mining, including fines of up to $18,000 for unregistered operators under the basic offense.",
-      "link": "https://cointelegraph.com/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T12:21:50+00:00",
       "category": "بازار رمزارز"
     },
     {
