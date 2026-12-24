@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:20:39.153383+00:00",
+  "updatedAt": "2026-12-24T19:29:16.579324+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -10,6 +10,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T18:00:00+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "OpenAI CEO Urges US to Create Federal Agency to Regulate AI - Bitcoin News",
+      "description": "OpenAI CEO Urges US to Create Federal Agency to Regulate AI Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSWhmeXhlQUo3TmJQQm5QbEZTZXhDM3c1Vm9ONEtSSGc1VUdjWGg0SlNYWlNSd1RvUnRhVWxYOS1nbXMtQlM0LWVxOElJRW9VcDNsazhGeXczRmVvdnFlNmtrQlRnaXZwSUFyeDVNTG5EX2J0RllvOTlPMGFHY2JHWndfV0NLT1BadUtaUWFZaDZFcGhBLVpOTkZfXzc2cXJwekxManRGa2Jfdw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-24T18:00:00+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
@@ -50,14 +58,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-24T16:11:00+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "OpenAI CEO Urges US to Create Federal Agency to Regulate AI - Bitcoin News",
-      "description": "OpenAI CEO Urges US to Create Federal Agency to Regulate AI Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSWhmeXhlQUo3TmJQQm5QbEZTZXhDM3c1Vm9ONEtSSGc1VUdjWGg0SlNYWlNSd1RvUnRhVWxYOS1nbXMtQlM0LWVxOElJRW9VcDNsazhGeXczRmVvdnFlNmtrQlRnaXZwSUFyeDVNTG5EX2J0RllvOTlPMGFHY2JHWndfV0NLT1BadUtaUWFZaDZFcGhBLVpOTkZfXzc2cXJwekxManRGa2Jfdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T15:00:24+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Here’s what happened in crypto today",
