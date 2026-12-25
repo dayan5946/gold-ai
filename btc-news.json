@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-25T11:24:35.707544+00:00",
+  "updatedAt": "2026-12-25T12:22:51.369830+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
+      "description": "Ripple expects quantum-resistant signatures to be ready for a validator vote by March 2027, with a full transition targeted for later that year.",
+      "link": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T11:30:00+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
       "description": "Bitcoin climbed to its highest level since Dec. 10 on Christmas Day, but a potential “death cross” in January could signal further weakness.",
@@ -268,14 +276,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin and Ethereum ETF Outflows Hit Record Levels as Funds Move from Crypto Market to Cash - 深潮TechFlow",
-      "description": "Bitcoin and Ethereum ETF Outflows Hit Record Levels as Funds Move from Crypto Market to Cash 深潮TechFlow",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4yWWJmanF3WjFqRkxFTnkwUTluRWZ6WkU0YlY4X19ETW9FZl9kMmJSSFFsS3BZXzVSbVlRUWxWdE5TaGZSUGM5dGFTVW1UdFhmOWtsTC1rblNZLWZKQkJqZTFWdHVsYmJXWHptV2lXRQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T01:09:14+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "5 unsettling ways AI could change privacy forever",
       "description": "Remember when privacy on the internet was using an alias and slapping a sticker on your laptop camera? Those days might be over.",
       "link": "https://cointelegraph.com/magazine/5-unsettling-ai-privacy-never-be-the-same?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -521,14 +521,6 @@
       "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T23:02:28+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades",
-      "description": "The notes examine a proposed Bitcoin upgrade and the future of private payments on Zcash, weeks after Anthropic and OpenAI warned that AI had uncovered weaknesses in some of the cryptography protecting the internet.",
-      "link": "https://www.coindesk.com/markets/2026/12/22/bitcoin-jumps-to-usd48-000-as-anthropic-s-claude-has-good-things-to-say-on-cryptography-upgrades",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T22:04:29+00:00",
       "category": "بازار رمزارز"
     },
     {
