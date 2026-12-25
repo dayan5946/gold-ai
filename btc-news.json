@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-25T06:09:56.876956+00:00",
+  "updatedAt": "2026-12-25T07:30:27.856442+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "China moves to ban building, selling and even storing bitcoin mining machines",
+      "description": "Draft rules would classify manufacturing, storing and repairing mining machines as mining itself, raising questions for Chinese suppliers whose customers span the globe.",
+      "link": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T06:45:19+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin climbs toward $50,000 as oil slides and tech stocks bounce",
+      "description": "Bitcoin rose nearly 5% to just under $49,700, its highest level in two weeks, as falling crude prices and a rebound in tech shares lifted risk appetite. ZEC jumped 15% to lead major tokens, extending a run that began when Anthropic praised Zcash's cryptography on Tuesday.",
+      "link": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T06:12:21+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Here’s what happened in crypto today",
       "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
@@ -538,22 +554,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-22T16:39:20+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational deal",
-      "description": "The stablecoin issuer is betting on growing demand for around-the-clock trading of derivatives linked to stocks, commodities and currencies as it diversifies beyond USDC.",
-      "link": "https://www.coindesk.com/business/2026/12/22/circle-bets-on-booming-crypto-style-trading-of-stocks-oil-with-usd300-million-variational-deal",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T16:28:39+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Kraken parent names Abra, Virgo as first firms to raise capital through tokenization platform",
-      "description": "Payward said earlier it is targeting more than $1 billion in combined fundraising across three token offerings planned for January.",
-      "link": "https://www.coindesk.com/tokenization/2026/12/22/kraken-parent-names-abra-virgo-as-first-firms-to-raise-capital-through-tokenization-platform",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T13:42:49+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
