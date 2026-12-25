@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-25T14:32:04.682650+00:00",
+  "updatedAt": "2026-12-25T15:27:34.346473+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "It’s time to update the store-of-value definition in the age of AI and hacking",
+      "description": "Value no longer means just protecting private and public wealth and well-being from inflation, but also preserving privacy and ensuring security from cyber risks.",
+      "link": "https://www.coindesk.com/opinion/2026/12/25/it-s-time-to-update-the-store-of-value-definition-in-the-age-of-ai-and-hacking",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T15:00:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
       "description": "An attacker found a bug at the crypto exchange, and helped themselves to USDC and cbBTC. Customer funds were unaffected, the company said.",
@@ -324,14 +332,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "BlackRock and Fidelity Account for Nearly 90% of Bitcoin ETF Gross Outflows - Coinpaper",
-      "description": "BlackRock and Fidelity Account for Nearly 90% of Bitcoin ETF Gross Outflows Coinpaper",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbVQ4MjFaNFprVXpUcVJ3emZOYWliaE44d3dhQ0ttaE52bHl4QTlGajJaeFc3QTJmTWxqbnZxV2s3Znk2Qmw3TEh3d0dpbFRXemlfLXZZN3paSTk5R0JVOU55bjF4MGZkU2N2V2JJRC1CVkRvbXpIR29BQmZHWEtnX3UtUzFaMVgzTnV4WEtXcEhGWWpGZTJwQTZmeEk1S3U4Y19kX0J3?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T01:17:42+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "5 unsettling ways AI could change privacy forever",
       "description": "Remember when privacy on the internet was using an alias and slapping a sticker on your laptop camera? Those days might be over.",
       "link": "https://cointelegraph.com/magazine/5-unsettling-ai-privacy-never-be-the-same?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -474,14 +474,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T11:46:08+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin traders cling to hedges down to $35,000 as $10.6 billion expiry nears",
-      "description": "Options positioning on Deribit shows caution prevailing after a bruising fourth-quarter slide.",
-      "link": "https://www.coindesk.com/markets/2026/12/23/bitcoin-traders-cling-to-hedges-down-to-usd35-000-as-usd10-6-billion-expiry-nears",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-23T11:05:30+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "How to survive a merry little crypto interrogation this Christmas",
