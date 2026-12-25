@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-25T09:31:11.403146+00:00",
+  "updatedAt": "2026-12-25T10:29:06.181526+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
+      "description": "Bitcoin climbed to its highest level since Dec. 10 on Christmas Day, but a potential “death cross” in January could signal further weakness.",
+      "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-25T09:42:25+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Cardano asks ADA voters to update its constitution ahead of a major upgrade",
+      "description": "A proposed amendment would bring 15 new network settings under Cardano’s governance rules as developers prepare an upgrade aimed at increasing transaction capacity.",
+      "link": "https://www.coindesk.com/policy/2026/12/24/cardano-asks-ada-voters-to-update-its-constitution-ahead-of-a-major-upgrade",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T09:37:58+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
       "description": "US spot Bitcoin ETFs ended the holiday-shortened trading week with $7.6 million in net inflows after investors withdrew nearly $294 million on Monday and Tuesday.",
@@ -538,22 +554,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T19:45:13+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "CoinDesk sale talk surfaces 3 years after Bullish takeover",
-      "description": "The crypto news outlet has cut jobs and is eyeing paid subscriptions as Bullish moves ahead with its $4.2 billion Equiniti acquisition, saddling it with more than $1.8 billion in additional debt.",
-      "link": "https://cointelegraph.com/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T19:22:24+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
-      "description": "The CFTC has sued numerous states for trying to force local gambling regulations onto prediction markets.",
-      "link": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-22T16:39:20+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
