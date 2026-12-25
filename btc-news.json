@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-25T16:25:58.951847+00:00",
+  "updatedAt": "2026-12-25T17:24:51.817176+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
+      "description": "Venice says it has passed 6 million registered users and is buying its own chips to run more AI models itself. Today, who can see a user’s request depends on which model they choose.",
+      "link": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T17:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
       "description": "Historical market patterns suggest Bitcoin remains vulnerable to fresh lows in the three months following a major sell-off.",
@@ -138,14 +146,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-25T06:12:21+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "US Inflation Report Deals Fresh Blow to Bitcoin and Stock Markets - Tekedia",
-      "description": "US Inflation Report Deals Fresh Blow to Bitcoin and Stock Markets Tekedia",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNLUhOYTVBVExrS25tTjR4aEVQRU1rSTVraWRHaXBBNkd4SVlVRnExMlFSMThtT0ZMNnZsRUNlY2hZS2tjakxySXVlSTVDTzVpLWY4em1qVTBzQ1RpQWRaekZQZzVmZFlrUE9IdlFtM3NDNmt6ZjNzLXFLQ0R2dUpIeDY1LXNyLTY1RzhSdU1KYnBGMDJ6?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T02:05:53+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "6 of the biggest crypto security questions this year",
@@ -466,14 +466,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T12:30:44+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "XRP falls 19% in a month as sellers keep the upper hand on Binance",
-      "description": "Sellers outpaced buyers on Binance on 25 of 30 days as XRP slid from 93 cents to about 75 cents. Trading volume fell by about 41% from the first half of the period to the second.",
-      "link": "https://www.coindesk.com/markets/2026/12/23/xrp-falls-19-in-a-month-as-sellers-keep-the-upper-hand-on-binance",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-23T12:09:01+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
