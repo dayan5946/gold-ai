@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-25T17:24:51.817176+00:00",
+  "updatedAt": "2026-12-25T18:22:38.393058+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+      "description": "As Wall Street embraces Bitcoin, its growing institutional adoption raises questions about its original promise of financial freedom, individual sovereignty and decentralization.",
+      "link": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-25T18:00:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
       "description": "Venice says it has passed 6 million registered users and is buying its own chips to run more AI models itself. Today, who can see a user’s request depends on which model they choose.",
@@ -34,6 +42,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-25T14:24:30+00:00",
       "category": "ریسک و امنیت"
+    },
+    {
+      "title": "1 FCR to MORPHO - Federal Crypto Reserve to Morpho Live Exchange Rate - Bleap",
+      "description": "1 FCR to MORPHO - Federal Crypto Reserve to Morpho Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8xRVdSemZjcFhwc2ozdlh6TjJqbE5HSUJlS3lwU2FobUo0SS03S2tyZ2tGcEZWaHo5MjNwQ21hRzh3alRZM05SMlFJem4wMzJ3SW51aUZRcGI3Z0ZzMXJkOEtDRWpxRm5pQUs3UmNLWVA4YTNrazRkWnZ3MEs?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T14:09:04+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin: The Fed Stole Christmas",
@@ -529,14 +545,6 @@
       "link": "https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T00:55:18+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Crypto exchange Paribu to cover losses after hot wallet theft",
-      "description": "Paribu confirmed the incident involved unauthorized withdrawals and has pledged to cover all losses.",
-      "link": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T23:02:28+00:00",
       "category": "بازار رمزارز"
     },
     {
