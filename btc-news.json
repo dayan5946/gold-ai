@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-25T13:39:38.010758+00:00",
+  "updatedAt": "2026-12-25T14:32:04.682650+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
+      "description": "An attacker found a bug at the crypto exchange, and helped themselves to USDC and cbBTC. Customer funds were unaffected, the company said.",
+      "link": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T14:24:30+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Bitcoin: The Fed Stole Christmas",
+      "description": "▶ Bitcoin Magazine Bitcoin: The Fed Stole Christmas BMTV's Sean Hagan marks the Federal Reserve's 113th birthday by making the case that the Fed stole Christmas. This post Bitcoin: The Fed Stole Christmas first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "link": "https://bitcoinmagazine.com/videos/bitcoin-the-fed-stole-christmas",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-25T14:00:05+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-25T13:33:38+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Coinbase confirms exploit on Christmas, says user funds safe",
       "description": "Coinbase said a deposit processing bug led to the theft of corporate cash but said the attackers did not gain access to its systems or customer accounts.",
@@ -52,6 +76,14 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "1 ENA to FCR - Ethena to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 ENA to FCR - Ethena to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdzR4M2xhZWRYekcwYVZnWlY2R19Ea1QzaXRHZktHSXBmMmdaejJmZnNMOEE2dEptNmptSWQyWEV6cEQycElId09tWURWdWFRNXJPZXQzQzNDdzRzNm15YVB3LWFhblRfTzdFMzZiQl9OcW5tVWh0MThyektwRGljZVlB?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T10:50:39+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
       "description": "Bitcoin climbed to its highest level since Dec. 10 on Christmas Day, but a potential “death cross” in January could signal further weakness.",
       "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -90,14 +122,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-25T06:12:21+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T06:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "US Inflation Report Deals Fresh Blow to Bitcoin and Stock Markets - Tekedia",
@@ -220,14 +244,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Treasury Limits GENIUS Act Safe Harbor to State Stablecoin Issuers Active Before Dec. 1 - unchainedcrypto.com",
-      "description": "Treasury Limits GENIUS Act Safe Harbor to State Stablecoin Issuers Active Before Dec. 1 unchainedcrypto.com",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVlRPTzcwT3pteTZ1TWhWeEJDNVprZTRqSGFFY2dvaTZ0ZFg3SUpzQXhSby05VkZObXN4Y0hGQmRrSWVkdk5BZnVldHBST0JkY2lsSTRsc1ZPZThUVm1KdEphTlQ2RjYyaVNsNWM1b0o1WVRaS1dtY1pwa1dfRDNtT183eUpUU3RhUmVWU3NPX0lzenlidXZWem9qZGlWTnNWR3VvcDdHQ0tNOUFvU0h2bUpjRWVDQQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T10:45:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "1 FCR to BNB - Federal Crypto Reserve to Binance Coin Live Exchange Rate - Bleap",
       "description": "1 FCR to BNB - Federal Crypto Reserve to Binance Coin Live Exchange Rate Bleap",
       "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1WdlJvX2VHSzY1eVNDbkJtWmkwclQycUd4SlpvbDZveWd2WTZfYV91ckJSaVVVQXpmNUxaRFJSQTBMVWUwbWtjaTdETnk0dU9aTXNsdWJzVXF5R2ZvRHFYZmFTT2xmNms3S2hneTdncU5FdGs?oc=5",
@@ -297,14 +313,6 @@
       "link": "https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T02:53:07+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "$75 Billion Crypto ETF Fizzle: Wall Street Faces Wave of \"Zombie Fund\" Cleanups - 深潮TechFlow",
-      "description": "$75 Billion Crypto ETF Fizzle: Wall Street Faces Wave of \"Zombie Fund\" Cleanups 深潮TechFlow",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNXNDYVBwaUVUYS1wd21kSkpXOE0zYy01M1R6ZlVFZnJueXdwdXByWTUzM2JRUzMxektaZG1uelZ0U0NSMzFxbmpZZE1rZC1Wel94NUxxU1h1a0VxbnJCX3RhU05IMk15NGxVRzQwWThSMlJTalBYTk9ITW5wbkxobkhPU2NHVUtGTXg4My13OTR1X3NhVVdQcTBEY0V5SFlOTVc0MkpvQ3AtcmVTb3c?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T01:58:08+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -428,14 +436,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat",
-      "description": "Bitcoin Magazine Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat Nic Carter said Tuesday he moderated his freeze-fork view after broad community opposition, and he and Lyn Alden expect a well-vetted post-quantum proposal in the first half of 2027. This post Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/lyn-alden-and-nic-carter-discuss-bitcoin",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-23T15:59:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
       "description": "Crypto was giving back some of its Tuesday gains as the Fed remains on track to further tighten monetary policy in early 2027.",
       "link": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
@@ -513,14 +513,6 @@
       "link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T09:00:17+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Inside Claude's review of bitcoin's quantum defenses and the gaps it found",
-      "description": "The review says wallets could sidestep the proposed protection and warns that one poorly designed rule change could make blocks take ten times longer to check.",
-      "link": "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-23T06:43:02+00:00",
       "category": "بازار رمزارز"
     },
     {
