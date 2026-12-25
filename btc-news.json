@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T03:06:32.437237+00:00",
+  "updatedAt": "2026-12-25T04:11:42.757524+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -10,6 +10,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T01:49:00+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Federal Crypto Reserve (FCR) - $0.09149 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.09149 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T00:16:00+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
@@ -82,22 +90,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T16:26:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.09149 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.09149 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T16:11:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-24T13:25:01+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
@@ -530,6 +522,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T19:09:44+00:00",
       "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+      "description": "Bitcoin struggled to regain momentum as semiconductor stocks slid and December ETF outflows neared $2 billion.",
+      "link": "https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-22T17:15:35+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
