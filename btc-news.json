@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-25T08:37:07.406943+00:00",
+  "updatedAt": "2026-12-25T09:31:11.403146+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+      "description": "US spot Bitcoin ETFs ended the holiday-shortened trading week with $7.6 million in net inflows after investors withdrew nearly $294 million on Monday and Tuesday.",
+      "link": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-25T08:44:07+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "China moves to ban building, selling and even storing bitcoin mining machines",
       "description": "Draft rules would classify manufacturing, storing and repairing mining machines as mining itself, raising questions for Chinese suppliers whose customers span the globe.",
@@ -538,14 +546,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T19:22:24+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout",
-      "description": "The money market fund targets stablecoin issuers and limits its holdings to assets eligible under new US reserve requirements.",
-      "link": "https://cointelegraph.com/news/vaneck-tokenized-money-market-fund-stablecoin-genius-act?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T19:09:44+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
