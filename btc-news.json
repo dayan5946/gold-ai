@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-25T05:13:39.523475+00:00",
+  "updatedAt": "2026-12-25T06:09:56.876956+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-25T06:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "6 of the biggest crypto security questions this year",
       "description": "With over $9 billion in crypto stolen this year, we ask security experts the burning questions on holders’ minds heading into 2027.",
@@ -524,14 +532,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
-      "description": "Bitcoin struggled to regain momentum as semiconductor stocks slid and December ETF outflows neared $2 billion.",
-      "link": "https://cointelegraph.com/markets/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T17:15:35+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "CFTC sues California over Kalshi legal action, adding to slate of states it's fighting",
       "description": "The CFTC has sued numerous states for trying to force local gambling regulations onto prediction markets.",
       "link": "https://www.coindesk.com/policy/2026/12/22/cftc-sues-california-over-kalshi-legal-action-adding-to-slate-of-states-it-s-fighting",
@@ -577,14 +577,6 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
       "source": "Federal Reserve",
       "publishedAt": "2026-12-21T21:00:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts - Legal 500",
-      "description": "Federal Reserve Announces Crypto-Asset-Related Supervisory Requirements And Final Guidelines For Access To Federal Reserve Accounts Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOdXA2S1JkanRuWURVY3ZCQnVLREQ3WlVwXzVjUC10MmppUlRpVnMwOTJaZEVHN0N3VHk5Qkh3bWZzWDN6OG1HeUpZbUh3Ul9JdUhvVVplRDkwWnM1ZkhCckZCdFRhbFRvaGVWS2RDYzVoMXFOczlXdlZYbVFhc0JpVTVpSS03Rl9LNUZaLTJpV2tENVNFWVNBX0p0Z3RFRUg5QjdWbDg4blh0TzluN2FibTNBODM0YkNNdHdNY2UtX1N2VzNUelZRRzJtMlFFbkZzYUlBQTBtck1jai1DNlNWM2s5ck5jQW1KdzNVcUV4dTRRNVlDQTlGVkZ0dnAwVTUwb2VOUUROaWQ3UDdmZGhZNjNWYXg3QnR5UGhxbWlnWQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-18T05:19:21+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
