@@ -1,8 +1,48 @@
 {
-  "updatedAt": "2026-12-25T12:22:51.369830+00:00",
+  "updatedAt": "2026-12-25T13:39:38.010758+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Coinbase confirms exploit on Christmas, says user funds safe",
+      "description": "Coinbase said a deposit processing bug led to the theft of corporate cash but said the attackers did not gain access to its systems or customer accounts.",
+      "link": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-25T13:31:41+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "1 SOL to FCR - Solana to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 SOL to FCR - Solana to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1udnVEaldkZjJ0WDlIbjV2clZ5V0JwcDViLXpTSVJLX1pKS2lpckRLWW51b0l6SUN2bEMwTTNLdTlBNkFwY3cxNHo3eElBNGl1VWtwSmR6SmVXT0lqVFJSNmp3cnJ3d08xU0xHaVlmLS0zU0dEZWQ5cQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T13:12:58+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "The SEC is breaking down the barriers between Wall Street and crypto",
+      "description": "Three regulatory developments this month could make it easier for investors to trade, hold and move assets between traditional and blockchain-based markets.",
+      "link": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T13:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9Fa2xuZUxsZEo1SkRkQ1U3QTZXcHR3aUlRNE9jVXFTRHBadU5xWU1JSTZCTFNRcFJIamV5WUZObm56TEljWm9YMk9uc1liSnNtZkZyZjJJS24yRkFjVWdCN2QtMUxDZHZrVDFydk8zNXhWWHp4VDEwcWRn?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T12:30:37+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
+      "description": "Customers can buy bitcoin and ether with rubles through Sberbank’s Android app and website, with transfers to outside wallets planned for early 2027.",
+      "link": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-25T12:30:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
       "description": "Ripple expects quantum-resistant signatures to be ready for a validator vote by March 2027, with a full transition targeted for later that year.",
@@ -58,6 +98,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T06:00:00+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "US Inflation Report Deals Fresh Blow to Bitcoin and Stock Markets - Tekedia",
+      "description": "US Inflation Report Deals Fresh Blow to Bitcoin and Stock Markets Tekedia",
+      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNLUhOYTVBVExrS25tTjR4aEVQRU1rSTVraWRHaXBBNkd4SVlVRnExMlFSMThtT0ZMNnZsRUNlY2hZS2tjakxySXVlSTVDTzVpLWY4em1qVTBzQ1RpQWRaekZQZzVmZFlrUE9IdlFtM3NDNmt6ZjNzLXFLQ0R2dUpIeDY1LXNyLTY1RzhSdU1KYnBGMDJ6?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T02:05:53+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "6 of the biggest crypto security questions this year",
@@ -476,22 +524,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Ethereum's plan to survive quantum computers favors its biggest ETH stakers",
-      "description": "Developers agreed to adopt a proposal that would concentrate the power to finalize transactions among up to 6,144 large validators as Ethereum prepares for quantum-resistant cryptography.",
-      "link": "https://www.coindesk.com/tech/2026/12/23/ethereum-s-plan-to-survive-quantum-computers-favors-its-biggest-eth-stakers",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-23T06:02:31+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.",
-      "description": "Most major tokens are seeing traders shy away from fresh leverage on this bounce, while Zcash is pulling in new bets that could make its swings much rougher.",
-      "link": "https://www.coindesk.com/markets/2026/12/23/zcash-outperformed-bitcoin-in-crypto-s-latest-bounce-that-s-only-half-the-story",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-23T05:21:39+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Governments take services offline as AI hackers threaten Christmas",
       "description": "Authorities in Australia, Switzerland and Japan are restricting access to online services amid concerns that hackers could exploit reduced staffing over the holidays.",
       "link": "https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -538,14 +570,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-22T20:29:20+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Nomura’s crypto trading freeze sends staff to padel courts: Report",
-      "description": "Nomura has scaled back crypto trading at Laser Digital following multimillion-dollar losses in late 2025 and is reportedly weighing a sale of the unit.",
-      "link": "https://cointelegraph.com/news/nomuras-crypto-trading-freeze-sends-staff-padel-courts-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-22T19:45:13+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Blockchain Bites: The Senator for blockchain?;US Federal Reserve chairman hints at CBDC action; China crypto crackdown; HSBC report: CBDC could be better than stablecoins; NZ Reserve Bank seeks public opinion on CBDCs - Legal 500",
