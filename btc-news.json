@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-26T01:28:20.595370+00:00",
+  "updatedAt": "2026-12-26T02:29:13.601184+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
+      "description": "Tokyo Electric Power's grid arm quietly handed Agile Energy X to a company owned by the subsidiary's president. Its next mine is meant to run on natural gas that bubbles up at Toyotomi Onsen, a hot-spring resort in northern Hokkaido.",
+      "link": "https://www.coindesk.com/tech/2026/12/26/japan-s-biggest-power-company-sold-its-bitcoin-miner-business-an-onsen-may-give-it-a-second-life",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-26T02:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
       "description": "An onchain analysis estimates that validators holding $289 million in Ether stopped performing their duties two days before Lido disclosed the breach.",
@@ -18,14 +26,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T20:42:45+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin 2027 Outlook: Five Forces That Could Decide BTC’s Next Move - Cryptonews.net",
-      "description": "Bitcoin 2027 Outlook: Five Forces That Could Decide BTC’s Next Move Cryptonews.net",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yMnpidkpBcGNJcDV1TWNEMFo2dzlKaElnYXlid0s0cUQ1QmR5ZDhTcDRZVDk5dkxpWDljVWtJejNzRUR0VE5rR29BaDQwZmpOS0RlVklxWjE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T20:05:23+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin's Wall Street Takeover Tests Its 'Decentralization' Identity… Institutional Holdings Hit Record High - BigGo Finance",
@@ -490,14 +490,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-23T16:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
-      "description": "Crypto was giving back some of its Tuesday gains as the Fed remains on track to further tighten monetary policy in early 2027.",
-      "link": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-23T12:56:21+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "UAE investor exits 49% WLFI stake ahead of US probes: Report",
