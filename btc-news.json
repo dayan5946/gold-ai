@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-26T11:52:38.839374+00:00",
+  "updatedAt": "2026-12-26T13:08:12.294026+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
+      "description": "A University of Amsterdam study found that a widely used training dataset lets models peek at the future. The top model's score fell from 0.846 to 0.291 once the leak was closed, low enough that a far simpler model beats it.",
+      "link": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-26T12:30:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+      "description": "ESMA’s MiCA register faces scrutiny over broken white paper links, duplicate provider records and missing firms as the regulator prepares a new system for 2027.",
+      "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-26T12:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash - Yahoo Finance",
       "description": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash Yahoo Finance",
@@ -92,6 +108,14 @@
       "category": "ریسک و امنیت"
     },
     {
+      "title": "1 FCR to AWETH - Federal Crypto Reserve to Aave v3 WETH Live Exchange Rate - Bleap",
+      "description": "1 FCR to AWETH - Federal Crypto Reserve to Aave v3 WETH Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE94MFVhTWllVjRnQWFrVWZmTTlNdlNpQXFTTHhkVFRFUTRIcFo5dVVoYkhPZUo2RXh1SG1OTV9TMGJsaHhGX2g4bmhlVE5LTVJwUEQwT1F4RDV5M2xhejJvQzI5V1VPVkhybHQ3aGZvc0xzYlhWN280TndwTQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T14:09:28+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "1 FCR to MORPHO - Federal Crypto Reserve to Morpho Live Exchange Rate - Bleap",
       "description": "1 FCR to MORPHO - Federal Crypto Reserve to Morpho Live Exchange Rate Bleap",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE8xRVdSemZjcFhwc2ozdlh6TjJqbE5HSUJlS3lwU2FobUo0SS03S2tyZ2tGcEZWaHo5MjNwQ21hRzh3alRZM05SMlFJem4wMzJ3SW51aUZRcGI3Z0ZzMXJkOEtDRWpxRm5pQUs3UmNLWVA4YTNrazRkWnZ3MEs?oc=5",
@@ -146,14 +170,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-25T13:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9Fa2xuZUxsZEo1SkRkQ1U3QTZXcHR3aUlRNE9jVXFTRHBadU5xWU1JSTZCTFNRcFJIamV5WUZObm56TEljWm9YMk9uc1liSnNtZkZyZjJJS24yRkFjVWdCN2QtMUxDZHZrVDFydk8zNXhWWHp4VDEwcWRn?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T12:30:37+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
@@ -364,14 +380,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
-      "description": "The Nasdaq-listed Solana treasury firm posted a C$102 million annual loss and said its working capital is not enough on its own. It now holds about 302,000 SOL, down from 464,635 at the end of September, and still owes a DeFi lender about $7.4 million against its tokens.",
-      "link": "https://www.coindesk.com/markets/2026/12/24/sol-strategies-has-sold-35-of-its-solana-tokens-since-september-to-keep-its-lenders-paid",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-24T05:28:15+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
       "description": "A Bank of Korea survey also found that around 40% of respondents planned to increase their equity investments in crypto exchanges.",
       "link": "https://cointelegraph.com/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -570,14 +578,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T09:00:17+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Governments take services offline as AI hackers threaten Christmas",
-      "description": "Authorities in Australia, Switzerland and Japan are restricting access to online services amid concerns that hackers could exploit reduced staffing over the holidays.",
-      "link": "https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T04:07:23+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
