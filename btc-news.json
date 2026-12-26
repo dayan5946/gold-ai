@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-26T17:47:42.483893+00:00",
+  "updatedAt": "2026-12-26T19:00:17.663964+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "US crypto regulation: The year in review and what’s at stake in 2027",
+      "description": "US regulators advanced rules for stablecoins, crypto custody and trading in 2026, but a shift in congressional power leaves the future of broader reforms uncertain.",
+      "link": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-26T18:00:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
       "description": "Bitcoin crossed $50,000 on Christmas Day, but its median holiday return since 2015 was just 0.2%. Kaiko data show this week’s rebound came with heavier trading and fewer orders near the market price.",
@@ -188,6 +196,14 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
+      "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUk9KVVFVU2RxdEN6bmRoRExVbG0tWklTNGN6MlhUNGg4REVvOHkxMVU0eC01LTlCUzBaSTI1ODFxYk8yMzF3MkFYb285amUtc3QxUmRPUWVreV80eG5ENGFZYVJzTC16dmpfVDJPMkdCNjY4d2piZHhn?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T12:31:51+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
       "description": "Customers can buy bitcoin and ether with rubles through Sberbank’s Android app and website, with transfers to outside wallets planned for early 2027.",
       "link": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
@@ -265,14 +281,6 @@
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T00:16:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
-      "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5FdmtOR21ZcHZYOS1iVnJFMXMwMmlkcEt2OVRTUDB4eFhITUdvQUNLVE8xXzlwWXRIWU5FWnJWMk9SOU83VmM4bm1RdHNLNmlGVjZQZ0hpUUdTZXVDMFlBZURpOE9HREF0TGt5MWF2eURUdHV0cHp5eDRB?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T21:09:34+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
@@ -569,14 +577,6 @@
       "link": "https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T09:38:14+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "China takes another swing at Bitcoin mining, this time targets rig production",
-      "description": "China’s proposed definition of crypto mining would also cover the storage and repair of mining rigs, as well as mining pool operations.",
-      "link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T09:00:17+00:00",
       "category": "بازار رمزارز"
     },
     {
