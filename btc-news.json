@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-26T16:53:14.540811+00:00",
+  "updatedAt": "2026-12-26T17:47:42.483893+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+      "description": "Bitcoin crossed $50,000 on Christmas Day, but its median holiday return since 2015 was just 0.2%. Kaiko data show this week’s rebound came with heavier trading and fewer orders near the market price.",
+      "link": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-26T17:30:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 - BitKE",
       "description": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 BitKE",
@@ -356,14 +364,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Plunges Nearly 50% in 2026, With Three of Its Five Worst Single-Day Drops Falling in December - BigGo Finance",
-      "description": "Bitcoin Plunges Nearly 50% in 2026, With Three of Its Five Worst Single-Day Drops Falling in December BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aU1VNSWpYV3JrX3IwYnpVNDFoWlJNcFliNVY2RzNJcXVtazkwXzlFeWw2Z2ZsVFBRbk96OFNqZjRjTHhVWDFnaVZXNTZVNjFWZXpHZEJCX3VnNHhTSThLclI4SGExVXEwQ1Vkd1JtbFJRWmxpdGc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T07:55:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
       "description": "Buyers and sellers are locked in a standoff, and a break either way could set bitcoin's next big move, with bears holding a slight edge.",
       "link": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
@@ -377,14 +377,6 @@
       "link": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai",
       "source": "CoinDesk",
       "publishedAt": "2026-12-24T06:12:18+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
-      "description": "One proposed signing method would cost about $1.40 to spend each separate chunk of bitcoin under the analysis’s assumptions, disproportionately affecting smaller amounts.",
-      "link": "https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-24T05:59:43+00:00",
       "category": "بازار رمزارز"
     },
     {
