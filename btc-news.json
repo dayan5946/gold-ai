@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:50:20.947143+00:00",
+  "updatedAt": "2026-12-26T23:48:06.883424+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -18,6 +18,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-26T17:30:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "What Would Another Fed Rate Hike Mean for Crypto & Stocks? - Coinpaper",
+      "description": "What Would Another Fed Rate Hike Mean for Crypto & Stocks? Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaVZLZW5uUFE3Qk90V3AyalJXbU4yRGZHVzlTYzBuZnBvbHVaMWN1YXhVT0phVkloT0NRdThwcEI1T2V3VXZPVWVlNnJta2QxU05ZTlA2R1IxTC1IVUFCTHNYWFd0RVdVeHZiQXg3SnJaYmczaVZYYU5NNlY3cUJSR0E1UHFjdmRaSm5qYlpwTEc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-26T17:19:05+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 - BitKE",
@@ -188,20 +196,20 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "1 SOL to FCR - Solana to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 SOL to FCR - Solana to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1udnVEaldkZjJ0WDlIbjV2clZ5V0JwcDViLXpTSVJLX1pKS2lpckRLWW51b0l6SUN2bEMwTTNLdTlBNkFwY3cxNHo3eElBNGl1VWtwSmR6SmVXT0lqVFJSNmp3cnJ3d08xU0xHaVlmLS0zU0dEZWQ5cQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T13:12:58+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "The SEC is breaking down the barriers between Wall Street and crypto",
       "description": "Three regulatory developments this month could make it easier for investors to trade, hold and move assets between traditional and blockchain-based markets.",
       "link": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
       "source": "CoinDesk",
       "publishedAt": "2026-12-25T13:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
-      "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUk9KVVFVU2RxdEN6bmRoRExVbG0tWklTNGN6MlhUNGg4REVvOHkxMVU0eC01LTlCUzBaSTI1ODFxYk8yMzF3MkFYb285amUtc3QxUmRPUWVreV80eG5ENGFZYVJzTC16dmpfVDJPMkdCNjY4d2piZHhn?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T12:31:51+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
