@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:52:59.471510+00:00",
+  "updatedAt": "2026-12-27T17:48:12.451576+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -137,6 +137,14 @@
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONVZ4cF9Xci04UnFoLXZsRE9yRVBSSkdIY2ZqNGFMeDYzU1VaTnphWWNhVHNZeHl0QzdiZDhKLVRaTVNidlRZRk9PaHNKdjc5b0dPZDR4eVRYQ19BQ0dNS3Y4QmRiZE1mSkhWSUNMWUhvNFdmaHlkWjhCOVdUMnFtbkhKYTJTOENTbWhTRE16WkpPS0c4eXdPejhaZ2Mxejc3dHZheGVONmp0TEU?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-26T21:08:15+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash - BeInCrypto",
+      "description": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash BeInCrypto",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LLTRHc3pIZWN6QzJNb19udzAwVjl3SC1LWUlSNVJMc2V0QktzN3lSMzc3aDRrRDdzZE8xdUgwZ1VmOEdxMDcxQ3hRRUVMaFVXYVB0dXVDWlZTa1NTUFBxeWJSZWx3V0FWRkotMlhXRk54S0tNcmxOb3dfWQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-26T19:02:09+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -634,14 +642,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T11:46:08+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "How to survive a merry little crypto interrogation this Christmas",
-      "description": "Four crypto insiders help navigate awkward Christmas dinner questions about Bitcoin losses, quantum threats, Wall Street and gambling.",
-      "link": "https://cointelegraph.com/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T11:00:00+00:00",
-      "category": "بازار رمزارز"
     }
   ]
 }
