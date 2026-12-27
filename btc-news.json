@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-27T17:48:12.451576+00:00",
+  "updatedAt": "2026-12-27T19:01:08.943548+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "The $10B question: Where is crypto safe after 2026?",
+      "description": "A record year of crypto thefts exposed vulnerabilities in exchanges and hardware wallets, while advances in AI are changing both attacks and defenses.",
+      "link": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-27T18:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
+      "description": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zLTE5OVNiQ1h0UEgyLXhWSTByMVNDemRhZFNDZ3M5U2pCLS04eG8zSHY4VG8ycF9sWUhkUjIxUnc5NVo5elVjNjZ4d0ZvRFVWazd5VmhrSG5RWUtzUWl5cDc5RnVzUFI3eUlPSDNnbmdlS2hkRWc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T16:32:18+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "The West is building walls. Build your plan B first",
       "description": "I sold my apartment and moved my savings into Bitcoin, but taking my money with me turned out to be easier than finding a place to call home.",
@@ -44,11 +60,27 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ETUNmRFhhcjRqSHd2M0tNZlhwelZOM200aWYxMFduc1dxT0RhX2o1RXVOYVYtN1dXZ20ta080TG5vTTdacDItTDROa01QY21NamVWN3FsMG9oR2lFTGZUaXl1N1dhWnVnczZfNlVHRk4?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:10:08+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "1 AWETH to FCR - Aave v3 WETH to Federal Crypto Reserve Live Exchange Rate - Bleap",
       "description": "1 AWETH to FCR - Aave v3 WETH to Federal Crypto Reserve Live Exchange Rate Bleap",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1qSDJqcFNuQlJ1VXdxYW55T2xyZ3dCcmpURlFFZ2xPX2ltWmJTZkRva29NbkQxVFRjUU1meXlCclFMNnBBOXl1bTFxREVESjBjekdRM0Y0czJMVnQ1aWZFTVFHSEs5MlJoOVpWNnRzRnktdw?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T11:10:08+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 FCR to ADA - Federal Crypto Reserve to Cardano Live Exchange Rate - Bleap",
+      "description": "1 FCR to ADA - Federal Crypto Reserve to Cardano Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5rd1FpRnpEaWRwVzlqai1UZzMtNjNGdmc2cnpVQkV4QS1aZEFldnVpdFFRNDNRci0xVk1TMnc5aUNuQVMyVGxZdExLRVd6X3BRR29rSFFNeFlpT1drZmR6TE9XdUtFUHZ6UVViSmlLbw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:10:07+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
@@ -73,6 +105,22 @@
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tSTY4N0dVWEpCOU96YlhsbG5kcko3dENWOWFMYzRNQ285djNZVklmdFhLdDVOM2UyN0JqZXJ4NDdYaGdIYlNMem9GUno3ei11MUtzRWxCMklBdHNsNV9zMV9vUFgySDFmZzBuNUpINWg?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T11:10:04+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 TON to FCR - Toncoin to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 TON to FCR - Toncoin to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1QaExPcl9wVTU0U0ExYWNRSnB0VnlJRTRhbmI5dUZHZTRoWHNyX1ptQ1RIcW4tMWpQY3pmUjZBRTV0SC0zQ0hEcFExNEI4ZnNjMXI0VGJEckc0NHgzWlR4QjEwQ082OWxsTmVSUW9lNA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:09:18+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 ENA to FCR - Ethena to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 ENA to FCR - Ethena to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5pTFZXMTA4UmJER3NaTFZDNUFXWHVJNHpNVDg0bzZyZXZQTGp0NmRWMm9kQTY1eXR4OS10c2EyUmJZZDVJYW1lbEhyUDBWNmNEenRGVVhSVDFyWk15YjVzNWJkY1dvVkZoYmJFUHE1OA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:09:17+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
@@ -106,14 +154,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T09:14:36+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
-      "description": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zLTE5OVNiQ1h0UEgyLXhWSTByMVNDemRhZFNDZ3M5U2pCLS04eG8zSHY4VG8ycF9sWUhkUjIxUnc5NVo5elVjNjZ4d0ZvRFVWazd5VmhrSG5RWUtzUWl5cDc5RnVzUFI3eUlPSDNnbmdlS2hkRWc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T04:55:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
@@ -548,14 +588,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
-      "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T18:52:38+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
       "description": "The new rules are set to take effect in July 2027, introducing authorization requirements for crypto businesses and a tax framework for investors’ profits.",
       "link": "https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -610,38 +642,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-23T16:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "UAE investor exits 49% WLFI stake ahead of US probes: Report",
-      "description": "A UAE royal-backed investor donated its 49% stake in World Liberty Financial to a US charitable trust after agreeing to pay $500 million for it in 2025.",
-      "link": "https://cointelegraph.com/news/uae-investor-exit-world-liberty-stake-us-probes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T12:54:54+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
-      "description": "PQ Orbit would introduce quantum-resistant validator signatures on Ethereum, but smaller validators could face greater fluctuations in staking rewards.",
-      "link": "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T12:30:44+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Payments, fintech, and crypto 2026 roundup and what to watch for in 2027 - White & Case LLP",
-      "description": "Payments, fintech, and crypto 2026 roundup and what to watch for in 2027 White & Case LLP",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2ZCY1ROQ2J1Z1k2NVdYV1phNUM2WEU0VEpUOWx6M2hVLWpObnpPdlZocUh3Zkl1U3NJX2NxLXNjVEZlNXJJMmZXajYxdkRpa2g0b0luNm5XZGQ1RUtQRDVCcDZyRk44VXNVVHpHbXdrSmwxcmY0R3FEYTB2b1NtbmZGc2VmaWV5czVTSlRDWWhqTjdiTkVzaGR1Ni11UlljQUE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T12:00:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
-      "description": "Paribu CEO Yasin Oral said hackers stole $13.6 million from the exchange’s hot wallets in 12 minutes before its security system blocked further unauthorized requests.",
-      "link": "https://cointelegraph.com/news/paribu-13-6-million-hot-wallet-theft-withdrawals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T11:46:08+00:00",
-      "category": "قانون‌گذاری"
     }
   ]
 }
