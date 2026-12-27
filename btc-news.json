@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-27T11:24:30.138769+00:00",
+  "updatedAt": "2026-12-27T12:18:21.273835+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
+      "description": "Sovereign Bitcoin holdings went from a symbol of mainstream adoption to a source of market anxiety as threats of government sales held traders hostage.",
+      "link": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-27T12:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate - Bleap",
       "description": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate Bleap",
@@ -634,14 +642,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-23T12:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
-      "description": "Paribu CEO Yasin Oral said hackers stole $13.6 million from the exchange’s hot wallets in 12 minutes before its security system blocked further unauthorized requests.",
-      "link": "https://cointelegraph.com/news/paribu-13-6-million-hot-wallet-theft-withdrawals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T11:46:08+00:00",
-      "category": "قانون‌گذاری"
     }
   ]
 }
