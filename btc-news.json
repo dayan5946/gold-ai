@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:54:45.483898+00:00",
+  "updatedAt": "2026-12-27T16:52:59.471510+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -26,14 +26,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-27T12:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
-      "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjY1hWb2lCbW9MYnRyTGVIcEhYNW1wd0pNdjhDWHBnSlZzUXZIMEUzNXRfemUwMDhwYlNLUmZIZUJJUEZlTmZ4a3NfMkRrejFMMDUtRm5paFgwTEthVDRtamNuNy1iWVREZm9CNW9mMFY?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:13:21+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate - Bleap",
@@ -124,6 +116,14 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
+      "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.000003669 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T00:33:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "FCR Crypto Had a $2.45 Million Valuation but Only $1,905 in SOL Reserves - Coinpaper",
       "description": "FCR Crypto Had a $2.45 Million Valuation but Only $1,905 in SOL Reserves Coinpaper",
       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUTg2MS1WTEtUTTVYUDdKb1dxSVNNQ0lHRW1keGJqa0c0UFJnRkxjc2xVdXVJMVBJbXFSNnNNb3VHNmFPSW1EdElucHc5a01CSm5DVi1sU3VJd005d3RINDlPQllfWVBHZm1VcDlIS1RiZjFTZ01SR2djbkYyUmJ1bVBKdUh4OUtDbnJRMFFhUk50Sl8wTGZPMVprMEFYY3c?oc=5",
@@ -186,14 +186,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-26T12:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash - Yahoo Finance",
-      "description": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRHhHeXJJc1ZRYnNIakVCZjRSRjFEV0hhOEF1b3dpYlZhQjB2cU9ZS1hZTWpnOFBvbWVtVUpXU3VSNS1WZTE0UFJLZTZQYUZvUzBUVklUMWpYdGhnamF2ejlJbTVxWU0zNlB4Qm5CMFpSd0hENm9yZmxJTWxwai1TaWRoOUZ5TFBraXV6MmtmSU1CWXUtLVBWZ3Q1bnU5dHdYOEE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T09:23:01+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Fed: Markets Price in an 85% Chance of Another Rate Hike in January - Cointribune",
@@ -380,14 +372,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Federal Crypto Reserve (FCR) - $0.09149 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.09149 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T00:16:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
       "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5FdmtOR21ZcHZYOS1iVnJFMXMwMmlkcEt2OVRTUDB4eFhITUdvQUNLVE8xXzlwWXRIWU5FWnJWMk9SOU83VmM4bm1RdHNLNmlGVjZQZ0hpUUdTZXVDMFlBZURpOE9HREF0TGt5MWF2eURUdHV0cHp5eDRB?oc=5",
@@ -556,6 +540,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
+      "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-23T18:52:38+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
       "description": "The new rules are set to take effect in July 2027, introducing authorization requirements for crypto businesses and a tax framework for investors’ profits.",
       "link": "https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -642,6 +634,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T11:46:08+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "How to survive a merry little crypto interrogation this Christmas",
+      "description": "Four crypto insiders help navigate awkward Christmas dinner questions about Bitcoin losses, quantum threats, Wall Street and gambling.",
+      "link": "https://cointelegraph.com/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T11:00:00+00:00",
+      "category": "بازار رمزارز"
     }
   ]
 }
