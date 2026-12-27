@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-27T19:01:08.943548+00:00",
+  "updatedAt": "2026-12-27T19:51:46.073432+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "How to talk to journalists: State of Crypto",
+      "description": "Happy holidays! Let's do some media training.",
+      "link": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-27T19:30:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "The $10B question: Where is crypto safe after 2026?",
       "description": "A record year of crypto thefts exposed vulnerabilities in exchanges and hardware wallets, while advances in AI are changing both attacks and defenses.",
@@ -42,6 +50,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-27T12:00:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
+      "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjY1hWb2lCbW9MYnRyTGVIcEhYNW1wd0pNdjhDWHBnSlZzUXZIMEUzNXRfemUwMDhwYlNLUmZIZUJJUEZlTmZ4a3NfMkRrejFMMDUtRm5paFgwTEthVDRtamNuNy1iWVREZm9CNW9mMFY?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:13:21+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate - Bleap",
@@ -516,14 +532,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Experimental crypto projects are ditching decimals to let miners train AI",
-      "description": "Experimental projects on Bitcointalk, Shbeeb Coin and NeuralBlock, are using pure whole-number math to turn AI training into proof-of-work mining.",
-      "link": "https://www.coindesk.com/markets/2026/12/24/experimental-crypto-projects-are-ditching-decimals-to-let-miners-train-ai",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-24T06:12:18+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
       "description": "A Bank of Korea survey also found that around 40% of respondents planned to increase their equity investments in crypto exchanges.",
       "link": "https://cointelegraph.com/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -588,6 +596,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
+      "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-23T18:52:38+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
       "description": "The new rules are set to take effect in July 2027, introducing authorization requirements for crypto businesses and a tax framework for investors’ profits.",
       "link": "https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -626,22 +642,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-23T16:46:36+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "House Leaders Urge Financial Institutions to Transition to Post-Quantum Cryptography ‘Immediately’",
-      "description": "Bitcoin Magazine House Leaders Urge Financial Institutions to Transition to Post-Quantum Cryptography ‘Immediately’ The chairs and ranking members of the House Financial Services and Intelligence committees called the shift to post-quantum cryptography a “no-fail mission” for the economy and national security. This post House Leaders Urge Financial Institutions to Transition to Post-Quantum Cryptography ‘Immediately’ first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/house-leaders-urge-financial-institutions",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-23T16:38:08+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "China Proposes Wider Definition of Crypto Mining That Covers Rig Production, Sales and Repairs",
-      "description": "Bitcoin Magazine China Proposes Wider Definition of Crypto Mining That Covers Rig Production, Sales and Repairs China’s top planning agency released a draft Tuesday that would count the import, production, sale, storage and repair of mining machines as mining, with comments due by Jan. 21, 2027. This post China Proposes Wider Definition of Crypto Mining That Covers Rig Production, Sales and Repairs first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/china-proposes-wider-crypto-mining",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-23T16:00:00+00:00",
-      "category": "بازار رمزارز"
     }
   ]
 }
