@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-28T20:57:44.681560+00:00",
+  "updatedAt": "2026-12-28T21:54:58.341307+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
+      "description": "Malicious clones of Bitget Wallet’s AI agent tools were uploaded on Christmas Day, targeting users’ private keys and attempting to redirect crypto transfers.",
+      "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T21:14:45+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
+      "description": "The contribution could reduce Aave’s treasury holdings outside its native token, raising questions about funding future growth and token buybacks.",
+      "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T20:56:12+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
       "description": "The agency's proposed rules could open new distribution channels for tokenized investments and put Wall Street brokers in more direct competition with crypto exchanges, industry experts said.",
@@ -356,12 +372,28 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Gold vs Bitcoin: Which asset performs better during economic uncertainty? - www.equiti.com",
+      "description": "Gold vs Bitcoin: Which asset performs better during economic uncertainty? www.equiti.com",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQTFNTUxLWHg2TkN3ZFRqMktVTkJEYlVIRUo3d0E5Wmp6aVlXYmlyTmxpRlQ0M01UZEJmUUZtSmFaSTFrSkRheS1HaWlvaF9iOW9nUEV5WWd0TmF5YzlEQ0hvcnFrMDFNTGNCRkpXa1A1RVJHSG5OZ0gwSUw0c0FUZklFQTAzQW5GRUtiZFRjckZYMGpXTW5qN0FLLXNTVENZalBmY29JUkRRSnpQbUxDa3JuZXM2bzg2?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T12:08:57+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
       "description": "Sovereign Bitcoin holdings went from a symbol of mainstream adoption to a source of market anxiety as threats of government sales held traders hostage.",
       "link": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-27T12:00:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
+      "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FR2o5NlNUUWkzMnNOYXlLTmZxdGJmbmE1LVBWdHRDVHlfTDh6bUpKQ3hwc1FXcmNtTVpPTXdpek1EX3NZbnRSUWt0WGx2VlVjN1BZSFpxUGtaTEExdHZkQndZWDlwMWhYQ2pSVVBUSlE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T09:08:44+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
@@ -402,14 +434,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-26T12:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Fed: Markets Price in an 85% Chance of Another Rate Hike in January - Cointribune",
-      "description": "Fed: Markets Price in an 85% Chance of Another Rate Hike in January Cointribune",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSUpLMVFTRm1CZkExRVRHd2U4ZGdfLTBjajRoQUNCbWxMUHlnQ3QyS2NLTnFBenFEMGNoOElYS0x1a3ZkWVBacVlaTXhUU0NXTzRrb1lQWFE4bGNhUm9zV0QxcDhzRXNrcy1acTJBLWpJQ2ZuWEhSUnNla3NlaU1sT2tvYWExakJRejBxcF83RDhyaTlVUDJEQWszVFhoUQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T07:31:13+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
@@ -508,14 +532,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "6 of the biggest crypto security questions this year",
-      "description": "With over $9 billion in crypto stolen this year, we ask security experts the burning questions on holders’ minds heading into 2027.",
-      "link": "https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T01:49:00+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation - Traders Union",
       "description": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation Traders Union",
       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdGZaRnM2QUg3MGpVdkpWRnNnVW55Tjc3azQxT1NjeDBTR25TQ3lmOERlT0RUaHhPbVJoc3JCZkJNYUlldXU5UW9WWGZ4ZC1uSy02V1ctU2xYcDBxX05BSzhTaC1qTDR6ajNNa1UydGJfR0JZYkZkb0QtVGtQU3daczZCUW03RHQ4ZVVTSWw4X0NmMVBBUGdGUzBUYw?oc=5",
@@ -530,14 +546,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-24T19:30:24+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan",
-      "description": "AI advances are pushing banks to upgrade their security systems years earlier than expected, according to Etherealize co-founder Danny Ryan.",
-      "link": "https://cointelegraph.com/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-24T18:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
@@ -578,14 +586,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-22T09:10:55+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-      "description": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-12-21T21:00:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
 }
