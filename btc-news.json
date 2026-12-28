@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-28T09:23:27.875469+00:00",
+  "updatedAt": "2026-12-28T10:37:12.255207+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Lido moves $400 million in ether after contractor breach cuts staking returns",
+      "description": "Launchnodes shut down affected systems as a precaution, while Lido estimates the disruption could cost depositors 421 ETH in penalties and missed rewards.",
+      "link": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T10:20:49+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt",
+      "description": "The Binance-controlled South Korean exchange also resumed accepting sell orders and plans to restore buy orders in stages following a hacking threat.",
+      "link": "https://cointelegraph.com/news/gopax-resumes-crypto-deposits-withdrawals-52-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T10:02:14+00:00",
+      "category": "ریسک و امنیت"
+    },
     {
       "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
       "description": "Mt. Gox transfers $1.66 billion in bitcoin from dormant wallets, leaving just $1.4 million as creditor repayments drag on more than a decade after the 2014 hack.",
@@ -34,6 +50,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-28T07:07:51+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Crypto Events This Week: Fed Minutes, Jobless Claims and Options Expiry - TradingView",
+      "description": "Crypto Events This Week: Fed Minutes, Jobless Claims and Options Expiry TradingView",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaFlTRjBDbF8tSFdQM05POHRVY29PWDQ5LV9nQkI4N2E2RktPLXBwU2NkSE9oVUk0eENNY3dKWkFlOFpGU01NQm5aT0xSUFo1TGdmdk8yamVoODdOZDlWZ2ZaOW1LNDlrTHVkWjUtcEQtYmxmNHFhZUd3VDZ1TkcxZEstUGQ1bzhTVDFPTU5rcVQzT0FhQjhBb1VZX2FNYVlKS1F6aTVoSDAwVTRqNnUyeTl4elVVTGRtOWNuVGtsTGx0MzRSSGdScg?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-28T06:21:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Here’s what happened in crypto today",
@@ -153,30 +177,6 @@
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxbzhSQVVNSXJIcUhqYjhEZ28xTURTUjRxOHNwS3hhcFV2NVV2N1J2Tm9HeVBYT1dVNkdRcHdYZmpXWnVvQ05wdzZtMXg5Z3lWWEFBTmtwTm9hMkh4dzFFWkR0c0NETXh2dUZocEpGQQ?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T11:13:21+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate - Bleap",
-      "description": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBJbWd0YS1DTndDUjFYZmZrNE1TeS1zd2t1S3Zadk5DMFVtZ1B5YzlMV3hZQ19HWjZ6N3YtZW9mTWhwNEZqZ2g5cjZxQUoxbmJtR2RDUTYyU3UzV2lBa2RYNmVfd1JmTmEwRmxvQmhCMms?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:13:21+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to PIEVERSE - Federal Crypto Reserve to Pieverse Token Live Exchange Rate - Bleap",
-      "description": "1 FCR to PIEVERSE - Federal Crypto Reserve to Pieverse Token Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MYWFzam01SUpnZWhqUlhvLUp2VXozUXliaG04a2FnMThoZ2gzOGNLM2RVcU56QzVwWHd0QVRlMDhXWElQdm90NXZPZDhmVU8wakdZYWJrZ2RELTk2Z29FR01LRkJZZ1BNZVNrdklaNUh5eEtpeFE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:05+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to UGR - Federal Crypto Reserve to United Gold Reserve Live Exchange Rate - Bleap",
-      "description": "1 FCR to UGR - Federal Crypto Reserve to United Gold Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOSzF5TkpSZE1uNlZFZmNvR3pUSGVwRkhTcWJZNzNkZ0ZPbTI5WXRsNEJhQjJLWnpsZ1hkM2V1MGozcFJMZWc2RHQyWW83S0FOaUljMllhQlJLWVlscTFQVHBUbzlxSXgzZThWRzhrQ1ZQaXgzOEZpOTRnYVRLemdBcThFc1g?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:04+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
@@ -338,14 +338,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T12:31:51+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
-      "description": "Customers can buy bitcoin and ether with rubles through Sberbank’s Android app and website, with transfers to outside wallets planned for early 2027.",
-      "link": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-25T12:30:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
@@ -522,14 +514,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T18:08:28+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
-      "description": "Traders are pricing in an 85% chance of a January rate hike, while US spot Bitcoin ETF net outflows have reached $2 billion in December.",
-      "link": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-23T17:40:18+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets",
