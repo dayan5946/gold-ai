@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-28T19:59:02.825566+00:00",
+  "updatedAt": "2026-12-28T20:57:44.681560+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
+      "description": "The agency's proposed rules could open new distribution channels for tokenized investments and put Wall Street brokers in more direct competition with crypto exchanges, industry experts said.",
+      "link": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T20:34:24+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
       "description": "The project will retire its blockchain in February, joining a growing number of crypto projects shifting resources from network infrastructure to application development.",
@@ -88,7 +96,7 @@
       "description": "What Happens to the Reserve if the Bill Does Not Pass StealthEX",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE05YldzcDM5V0lvN1N3QWtkVVZkM0VRd0lVTmN3RHpyM0pvazVwWGhUemFPX1FSQnZtWTczZVFsOW95V3FRQkVzWGxJMTJhVDZNOGNndjlneTVRakNfUU1RdA?oc=5",
       "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T14:37:30+00:00",
+      "publishedAt": "2026-12-28T14:42:59+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
@@ -474,14 +482,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T13:31:41+00:00",
       "category": "ریسک و امنیت"
-    },
-    {
-      "title": "The SEC is breaking down the barriers between Wall Street and crypto",
-      "description": "Three regulatory developments this month could make it easier for investors to trade, hold and move assets between traditional and blockchain-based markets.",
-      "link": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-25T13:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
