@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-28T17:08:50.108023+00:00",
+  "updatedAt": "2026-12-28T17:58:23.371349+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
+      "description": "Bitcoin Magazine Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record Bitcoin’s mining difficulty fell 5.94% to 126.67 trillion on Sunday, leaving it 14.6% below its 2025 close with one adjustment left before the year ends in January. This post Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/bitcoin-mining-difficulty-falls-5-94-to",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-28T17:36:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders",
       "description": "Bitcoin Magazine The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders From The Global Issue: Inside Soweto West, Kibera, where a decade-old trust network — not a killer app — made a Bitcoin circular economy survive. This post The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders first appeared on Bitcoin Magazine and is written by Ronnie Mdawida .",
@@ -26,6 +34,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-28T16:03:41+00:00",
       "category": "ریسک و امنیت"
+    },
+    {
+      "title": "1 EUR to FCR - Euro to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 EUR to FCR - Euro to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBrUFhxZmsxSG5kby1zVWFvcm9pd0I2SlB0d3lKckg3czdJUTVZV3lxcDVrZkk1cUJWZmo1MTFiX3hLUUw3SHRjZlFrdHJwbWI5UTNHZkFmQ090elUwNzEweGsyZ2FyTmJuWEdfQ2RPMUs?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-28T15:46:37+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Strive (ASST) Buys 94 Bitcoin at $48,344, Lifting Holdings to 44,444 BTC",
@@ -316,14 +332,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "1 FCR to TRX - Federal Crypto Reserve to Tron Live Exchange Rate - Bleap",
-      "description": "1 FCR to TRX - Federal Crypto Reserve to Tron Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00MXFueW5Wa1p5VW9VbWNxakJvSHZmSkYzTXJkRnpYZkZhaWVzeE9HSkNhMDZFbzd5bFJKSHhIdlkzTTRBNjlMZFpwYk9ZNmJkTlgwRUswMzlvalRpNncwOENaaFFEZUZwSS1kWEdpOA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T09:18:30+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
       "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FR2o5NlNUUWkzMnNOYXlLTmZxdGJmbmE1LVBWdHRDVHlfTDh6bUpKQ3hwc1FXcmNtTVpPTXdpek1EX3NZbnRSUWt0WGx2VlVjN1BZSFpxUGtaTEExdHZkQndZWDlwMWhYQ2pSVVBUSlE?oc=5",
@@ -538,14 +546,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T16:26:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
-      "description": "▶ Bitcoin Magazine Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF Bitcoin for Corporations director of business development Allen Helm shares his 2027 outlook for Bitcoin treasury companies like Strategy, Strive and Metaplanet. This post Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-23T23:15:20+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
