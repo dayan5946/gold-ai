@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-28T21:17:19.514872+00:00",
+  "updatedAt": "2026-12-28T22:19:03.731871+00:00",
   "macroIndicators": {
     "source": "FRED · Federal Reserve Bank of St. Louis",
     "sourceUrl": "https://fred.stlouisfed.org/graph/",
-    "updatedAt": "2026-12-28T21:17:19.514872+00:00",
+    "updatedAt": "2026-12-28T22:19:03.731871+00:00",
     "indicators": {
       "yield": {
         "label": "بازده اوراق خزانه ۱۰ساله",
-        "value": 5.02,
+        "value": 5.04,
         "unit": "%",
-        "date": "2026-12-22",
-        "previousValue": 5.02,
-        "previousDate": "2026-12-21",
-        "change": 0.0,
+        "date": "2026-12-24",
+        "previousValue": 5.03,
+        "previousDate": "2026-12-23",
+        "change": 0.01,
         "maxAgeDays": 7,
         "directionThreshold": 0.03
       },
       "dollar": {
         "label": "شاخص گسترده دلار آمریکا",
-        "value": 125.8799,
+        "value": 125.3748,
         "unit": "index",
-        "date": "2026-12-18",
-        "previousValue": 125.7824,
-        "previousDate": "2026-12-17",
-        "change": 0.0975,
+        "date": "2026-12-24",
+        "previousValue": 125.7082,
+        "previousDate": "2026-12-23",
+        "change": -0.3334,
         "maxAgeDays": 14,
         "directionThreshold": 0.1
       },
       "real_yield": {
         "label": "بازده واقعی اوراق ۱۰ساله (TIPS)",
-        "value": 2.86,
+        "value": 2.87,
         "unit": "%",
-        "date": "2026-12-22",
-        "previousValue": 2.87,
-        "previousDate": "2026-12-21",
-        "change": -0.01,
+        "date": "2026-12-24",
+        "previousValue": 2.86,
+        "previousDate": "2026-12-23",
+        "change": 0.01,
         "maxAgeDays": 7,
         "directionThreshold": 0.02
       }
@@ -42,7 +42,7 @@
     "note": "آخرین دو مشاهده منتشرشده برای محاسبه تغییر؛ داده‌ها روزانه/با تأخیرند و قیمت لحظه‌ای نیستند."
   },
   "macroIndicatorsError": null,
-  "checkedAt": "2026-12-28T21:17:19.514872+00:00",
+  "checkedAt": "2026-12-28T22:19:03.731871+00:00",
   "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
   "sourceUrl": "https://www.bls.gov/schedule/",
   "status": "ok",
