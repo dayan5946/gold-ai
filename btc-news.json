@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-28T12:32:55.179618+00:00",
+  "updatedAt": "2026-12-28T13:49:48.830776+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T13:30:05+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
+      "description": "Crypto exchanges could assess how projects protect private keys and whether they are implementing plans to adopt post-quantum cryptography.",
+      "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T13:02:24+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
       "description": "eCash urged users who accessed its Cashtab web wallet during a nearly five-hour window on Sunday to move their funds to newly created wallets.",
@@ -108,14 +124,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T06:00:00+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
       "description": "Years of big XRP rallies have all run into the same old wall on the annual price chart.",
       "link": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
@@ -162,6 +170,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T01:41:23+00:00",
       "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.000003669 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T23:37:00+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
@@ -220,28 +236,20 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "1 SOL to FCR - Solana to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 SOL to FCR - Solana to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxbzhSQVVNSXJIcUhqYjhEZ28xTURTUjRxOHNwS3hhcFV2NVV2N1J2Tm9HeVBYT1dVNkdRcHdYZmpXWnVvQ05wdzZtMXg5Z3lWWEFBTmtwTm9hMkh4dzFFWkR0c0NETXh2dUZocEpGQQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:13:21+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
       "description": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound BigGo Finance",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zLTE5OVNiQ1h0UEgyLXhWSTByMVNDemRhZFNDZ3M5U2pCLS04eG8zSHY4VG8ycF9sWUhkUjIxUnc5NVo5elVjNjZ4d0ZvRFVWazd5VmhrSG5RWUtzUWl5cDc5RnVzUFI3eUlPSDNnbmdlS2hkRWc?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T04:55:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.000003669 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T00:33:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash - BeInCrypto",
-      "description": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LLTRHc3pIZWN6QzJNb19udzAwVjl3SC1LWUlSNVJMc2V0QktzN3lSMzc3aDRrRDdzZE8xdUgwZ1VmOEdxMDcxQ3hRRUVMaFVXYVB0dXVDWlZTa1NTUFBxeWJSZWx3V0FWRkotMlhXRk54S0tNcmxOb3dfWQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T19:02:09+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "US crypto regulation: The year in review and what’s at stake in 2027",
@@ -473,14 +481,6 @@
       "link": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T09:08:08+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
-      "description": "A Bank of Korea survey also found that around 40% of respondents planned to increase their equity investments in crypto exchanges.",
-      "link": "https://cointelegraph.com/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-24T04:27:05+00:00",
       "category": "بازار رمزارز"
     },
     {
