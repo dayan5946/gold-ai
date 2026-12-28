@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-28T03:39:02.109742+00:00",
+  "updatedAt": "2026-12-28T04:51:33.546092+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
+      "description": "Bitcoin fell about 2% as Asian tech stocks retreated after President Donald Trump said he would let tighter limits on U.S. chip sales to China become law. XRP was the weakest of the major tokens, down nearly 3%.",
+      "link": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T04:04:25+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
       "description": "Bitcoin has fallen between Christmas and New Year’s Eve in seven out of the past 10 years.",
@@ -105,6 +113,14 @@
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5Y0RLbU5Xc01qVWF2NjFrV3kyUVlRc05YRWIyajJEdW45ZjhlYjZtTnpJOTFHV3Jmbl9YX09lUDRYN0NLa1p4X0J3OFJxZzJfa0tNYXB1VERRMEpaZVdjLS1JUEpiZkI3LXBBVWtvNU0?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T11:13:21+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 HTX to FCR - HTX to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 HTX to FCR - HTX to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LWjRiOGFlRUxwMEdpM0ZyeTMyQTBLRHlQUzNndGVSRExmZXpyak9rNWNkbmJZbFl0QnJjTTVGOC0yVzl6OG5hRVlYV0JLQ1VzRWZ4RHVhbVgxaEZ2MG1Nb3VXTXBpRlJMT3JjbzIwWQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:10:08+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
@@ -282,14 +298,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-26T17:30:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "What Would Another Fed Rate Hike Mean for Crypto & Stocks? - Coinpaper",
-      "description": "What Would Another Fed Rate Hike Mean for Crypto & Stocks? Coinpaper",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaVZLZW5uUFE3Qk90V3AyalJXbU4yRGZHVzlTYzBuZnBvbHVaMWN1YXhVT0phVkloT0NRdThwcEI1T2V3VXZPVWVlNnJta2QxU05ZTlA2R1IxTC1IVUFCTHNYWFd0RVdVeHZiQXg3SnJaYmczaVZYYU5NNlY3cUJSR0E1UHFjdmRaSm5qYlpwTEc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T17:19:05+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 - BitKE",
@@ -561,14 +569,6 @@
       "link": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T09:08:08+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
-      "description": "Buyers and sellers are locked in a standoff, and a break either way could set bitcoin's next big move, with bears holding a slight edge.",
-      "link": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-24T07:41:12+00:00",
       "category": "بازار رمزارز"
     },
     {
