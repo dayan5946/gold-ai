@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-28T16:05:08.987834+00:00",
+  "updatedAt": "2026-12-28T17:08:50.108023+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders",
+      "description": "Bitcoin Magazine The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders From The Global Issue: Inside Soweto West, Kibera, where a decade-old trust network — not a killer app — made a Bitcoin circular economy survive. This post The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders first appeared on Bitcoin Magazine and is written by Ronnie Mdawida .",
+      "link": "https://bitcoinmagazine.com/print/the-global-issue-the-trust-protocol-how-kibera-is-building-a-bitcoin-economy-meant-to-outlive-its-founders",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-28T16:57:19+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
+      "description": "The US dollar held near a 21-month high, while Bitcoin traders faced potential short liquidations around $49,000 as geopolitical uncertainty weighed on markets.",
+      "link": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T16:43:29+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals",
       "description": "Bitcoin Magazine Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals Coinbase said a deposit processing bug let attackers take “a small amount” of its corporate cash on Christmas Day, while on-chain trackers counted $80 million to $86 million in withdrawals. This post Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals first app",
@@ -284,12 +300,36 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Gold vs Bitcoin: Which asset performs better during economic uncertainty? - www.equiti.com",
+      "description": "Gold vs Bitcoin: Which asset performs better during economic uncertainty? www.equiti.com",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQTFNTUxLWHg2TkN3ZFRqMktVTkJEYlVIRUo3d0E5Wmp6aVlXYmlyTmxpRlQ0M01UZEJmUUZtSmFaSTFrSkRheS1HaWlvaF9iOW9nUEV5WWd0TmF5YzlEQ0hvcnFrMDFNTGNCRkpXa1A1RVJHSG5OZ0gwSUw0c0FUZklFQTAzQW5GRUtiZFRjckZYMGpXTW5qN0FLLXNTVENZalBmY29JUkRRSnpQbUxDa3JuZXM2bzg2?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T12:08:57+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
       "description": "Sovereign Bitcoin holdings went from a symbol of mainstream adoption to a source of market anxiety as threats of government sales held traders hostage.",
       "link": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-27T12:00:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "1 FCR to TRX - Federal Crypto Reserve to Tron Live Exchange Rate - Bleap",
+      "description": "1 FCR to TRX - Federal Crypto Reserve to Tron Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00MXFueW5Wa1p5VW9VbWNxakJvSHZmSkYzTXJkRnpYZkZhaWVzeE9HSkNhMDZFbzd5bFJKSHhIdlkzTTRBNjlMZFpwYk9ZNmJkTlgwRUswMzlvalRpNncwOENaaFFEZUZwSS1kWEdpOA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T09:18:30+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
+      "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FR2o5NlNUUWkzMnNOYXlLTmZxdGJmbmE1LVBWdHRDVHlfTDh6bUpKQ3hwc1FXcmNtTVpPTXdpek1EX3NZbnRSUWt0WGx2VlVjN1BZSFpxUGtaTEExdHZkQndZWDlwMWhYQ2pSVVBUSlE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T09:08:44+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
@@ -500,28 +540,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Russia’s largest bank Sberbank rolls out crypto trading",
-      "description": "Sberbank has launched Bitcoin and Ether trading in its banking app, after receiving more than 40,000 crypto wallet applications since early December.",
-      "link": "https://cointelegraph.com/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-24T12:24:16+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
       "description": "▶ Bitcoin Magazine Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF Bitcoin for Corporations director of business development Allen Helm shares his 2027 outlook for Bitcoin treasury companies like Strategy, Strive and Metaplanet. This post Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF first appeared on Bitcoin Magazine and is written by Patrick Green .",
       "link": "https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf",
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-23T23:15:20+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO",
-      "description": "▶ Bitcoin Magazine Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO UTEXO co-founder Viktor Ihnatiuk joins BMTV on the day of the first mainnet issuance of Tether's USDT on the Bitcoin network. This post Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "link": "https://bitcoinmagazine.com/videos/tethers-usdt-launches-on-the-bitcoin-network-viktor-ihnatiuk-utexo",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-23T22:15:30+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
