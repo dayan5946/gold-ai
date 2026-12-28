@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-28T04:51:33.546092+00:00",
+  "updatedAt": "2026-12-28T06:16:51.395850+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T06:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
+      "description": "Years of big XRP rallies have all run into the same old wall on the annual price chart.",
+      "link": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T05:31:28+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
+      "description": "Sunday’s 5.94% cut left difficulty below its January starting point, with no further adjustment expected this year. CoinDesk’s review found annual increases even during the 2018 crash and China’s 2021 mining ban.",
+      "link": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-28T05:08:50+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
+      "description": "At least 13 crypto projects and platforms were targeted over three days, while banks across Asia suspended or restricted digital banking services.",
+      "link": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T04:50:19+00:00",
+      "category": "ریسک و امنیت"
+    },
     {
       "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
       "description": "Bitcoin fell about 2% as Asian tech stocks retreated after President Donald Trump said he would let tighter limits on U.S. chip sales to China become law. XRP was the weakest of the major tokens, down nearly 3%.",
@@ -60,14 +92,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
-      "description": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zLTE5OVNiQ1h0UEgyLXhWSTByMVNDemRhZFNDZ3M5U2pCLS04eG8zSHY4VG8ycF9sWUhkUjIxUnc5NVo5elVjNjZ4d0ZvRFVWazd5VmhrSG5RWUtzUWl5cDc5RnVzUFI3eUlPSDNnbmdlS2hkRWc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T16:32:18+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "The West is building walls. Build your plan B first",
       "description": "I sold my apartment and moved my savings into Bitcoin, but taking my money with me turned out to be easier than finding a place to call home.",
       "link": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -87,6 +111,14 @@
       "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
       "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjY1hWb2lCbW9MYnRyTGVIcEhYNW1wd0pNdjhDWHBnSlZzUXZIMEUzNXRfemUwMDhwYlNLUmZIZUJJUEZlTmZ4a3NfMkRrejFMMDUtRm5paFgwTEthVDRtamNuNy1iWVREZm9CNW9mMFY?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T11:13:21+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 FCR to HYPE - Federal Crypto Reserve to Hyperliquid Live Exchange Rate - Bleap",
+      "description": "1 FCR to HYPE - Federal Crypto Reserve to Hyperliquid Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA2eUxCZ2FnaGtQakVTOWtsMXNVVXZwM1MtVXNaY1VNYjdMUFdoTjM5R0RLWW5lU0ZvTDU5T0tzZlF6a0phRzZoRzZ4VGhWdG5sRXlaWFVUX3lidUVkUzkzanYzR0FuRDJPNG5GeFU4am0?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T11:13:21+00:00",
       "category": "ETF و سرمایه نهادی"
@@ -252,20 +284,12 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "1 FCR to USDT - Federal Crypto Reserve to Tether Live Exchange Rate - Bleap",
-      "description": "1 FCR to USDT - Federal Crypto Reserve to Tether Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE03dXRyU3R2Q0tWYVRXTm9vc2RPeXBMUEZuU3hybVlqa0h3TnpaVFZBbThTRmZKMnBBc0hrLWhleVZxaF9mM2JXcDlLVGVxSlV0ci16dnRfOF9kZm9Ha1B3SEJja2tIN2E5SWF5VjhTay0?oc=5",
+      "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
+      "description": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zLTE5OVNiQ1h0UEgyLXhWSTByMVNDemRhZFNDZ3M5U2pCLS04eG8zSHY4VG8ycF9sWUhkUjIxUnc5NVo5elVjNjZ4d0ZvRFVWazd5VmhrSG5RWUtzUWl5cDc5RnVzUFI3eUlPSDNnbmdlS2hkRWc?oc=5",
       "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T09:14:36+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
-      "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FR2o5NlNUUWkzMnNOYXlLTmZxdGJmbmE1LVBWdHRDVHlfTDh6bUpKQ3hwc1FXcmNtTVpPTXdpek1EX3NZbnRSUWt0WGx2VlVjN1BZSFpxUGtaTEExdHZkQndZWDlwMWhYQ2pSVVBUSlE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T09:08:44+00:00",
-      "category": "ETF و سرمایه نهادی"
+      "publishedAt": "2026-12-27T04:55:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Crypto Market 2026 Scoreboard: Bitcoin Down 43%, Ether 47%, XRP 56% With Five Days Left - FinanceFeeds",
@@ -404,14 +428,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T13:33:38+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Coinbase confirms exploit on Christmas, says user funds safe",
       "description": "Coinbase said a deposit processing bug led to the theft of corporate cash but said the attackers did not gain access to its systems or customer accounts.",
       "link": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -476,14 +492,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin jumps above $50,000 in Christmas trading as risk aversion eases",
-      "description": "Bitcoin rose almost 5% over 24 hours to reach its highest level in two weeks after President Trump ruled out attacks on Iran in the immediate future.",
-      "link": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-25T06:12:21+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "6 of the biggest crypto security questions this year",
       "description": "With over $9 billion in crypto stolen this year, we ask security experts the burning questions on holders’ minds heading into 2027.",
       "link": "https://cointelegraph.com/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -537,14 +545,6 @@
       "link": "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-24T16:26:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
-      "description": "Bitmine Chairman Tom Lee got grilled over his $188 million pay package after his company has, to date, lost about $11 billion on its ether bet.",
-      "link": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-24T13:17:43+00:00",
       "category": "بازار رمزارز"
     },
     {
