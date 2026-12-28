@@ -1,24 +1,8 @@
 {
-  "updatedAt": "2026-12-27T23:48:34.813250+00:00",
+  "updatedAt": "2026-12-28T01:31:44.575484+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
-    {
-      "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
-      "description": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ Crypto Briefing",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSzRDY2tIdHBlalgwZ21TYmV0ampIZmY1Njh3WHZZbklralg5VzUxMG1COFNmZnd5MnNIa2JpVjgyblVWSTVPMU42VVBHTVFrTmNfOXlGdmpZdEY3aG0ySkkwb28wejJRWGtpTlRfbmRZbk4xMnc1bGRvS19pVEpWaHowaXd0bHNfTkpzMEN3Y1U3Zw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T21:30:24+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Zcash ETF Beats Bitcoin and Ethereum Funds: Can ZEC Reach $1,000? - Coinpaper",
-      "description": "Zcash ETF Beats Bitcoin and Ethereum Funds: Can ZEC Reach $1,000? Coinpaper",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORlhudzlfZmN2dEI3VnVtMVRINFJwNjdobERnaXFOSzhsWkhvRzlINDJ1QlFzV3d1dmdzMXoyaXBYanhwOHNWUk1JVmhOS3RkVjVGbER1SWt2MDJ6MGlwSF84bVFRcE16dDBqT1hnci1PSDl5RDIyLVlURFZvdGpMUTN1eUQyRU9hal9HdWRLMkZvTFhZ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T21:29:44+00:00",
-      "category": "بازار رمزارز"
-    },
     {
       "title": "How to talk to journalists: State of Crypto",
       "description": "Happy holidays! Let's do some media training.",
@@ -36,14 +20,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
-      "description": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zLTE5OVNiQ1h0UEgyLXhWSTByMVNDemRhZFNDZ3M5U2pCLS04eG8zSHY4VG8ycF9sWUhkUjIxUnc5NVo5elVjNjZ4d0ZvRFVWazd5VmhrSG5RWUtzUWl5cDc5RnVzUFI3eUlPSDNnbmdlS2hkRWc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T16:32:18+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "The West is building walls. Build your plan B first",
       "description": "I sold my apartment and moved my savings into Bitcoin, but taking my money with me turned out to be easier than finding a place to call home.",
       "link": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -57,182 +33,6 @@
       "link": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-27T12:00:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
-      "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBjY1hWb2lCbW9MYnRyTGVIcEhYNW1wd0pNdjhDWHBnSlZzUXZIMEUzNXRfemUwMDhwYlNLUmZIZUJJUEZlTmZ4a3NfMkRrejFMMDUtRm5paFgwTEthVDRtamNuNy1iWVREZm9CNW9mMFY?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:13:21+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate - Bleap",
-      "description": "1 FCR to PAXG - Federal Crypto Reserve to PAX Gold Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBJbWd0YS1DTndDUjFYZmZrNE1TeS1zd2t1S3Zadk5DMFVtZ1B5YzlMV3hZQ19HWjZ6N3YtZW9mTWhwNEZqZ2g5cjZxQUoxbmJtR2RDUTYyU3UzV2lBa2RYNmVfd1JmTmEwRmxvQmhCMms?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:13:21+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to HBAR - Federal Crypto Reserve to Hedera Live Exchange Rate - Bleap",
-      "description": "1 FCR to HBAR - Federal Crypto Reserve to Hedera Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB5Y0RLbU5Xc01qVWF2NjFrV3kyUVlRc05YRWIyajJEdW45ZjhlYjZtTnpJOTFHV3Jmbl9YX09lUDRYN0NLa1p4X0J3OFJxZzJfa0tNYXB1VERRMEpaZVdjLS1JUEpiZkI3LXBBVWtvNU0?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:13:21+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 PYUSD to FCR - PayPal USD to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 PYUSD to FCR - PayPal USD to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0U2pwaFp6WVBBYVlMaU5DTldxeTdwZEtiMWN2RmdwNVo3eWVDeGlOZFVKV2h2bWZMOGdfRUhZQU1BWnd2amk0ODJsUi1QSlplcVliRTBTeWVUWEc2NWRZU1ZhUEhvbGFjMnozN1VMNnlCdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:08+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 AAVE to FCR - Aave to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ETUNmRFhhcjRqSHd2M0tNZlhwelZOM200aWYxMFduc1dxT0RhX2o1RXVOYVYtN1dXZ20ta080TG5vTTdacDItTDROa01QY21NamVWN3FsMG9oR2lFTGZUaXl1N1dhWnVnczZfNlVHRk4?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:08+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 AWETH to FCR - Aave v3 WETH to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 AWETH to FCR - Aave v3 WETH to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1qSDJqcFNuQlJ1VXdxYW55T2xyZ3dCcmpURlFFZ2xPX2ltWmJTZkRva29NbkQxVFRjUU1meXlCclFMNnBBOXl1bTFxREVESjBjekdRM0Y0czJMVnQ1aWZFTVFHSEs5MlJoOVpWNnRzRnktdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:08+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to ADA - Federal Crypto Reserve to Cardano Live Exchange Rate - Bleap",
-      "description": "1 FCR to ADA - Federal Crypto Reserve to Cardano Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5rd1FpRnpEaWRwVzlqai1UZzMtNjNGdmc2cnpVQkV4QS1aZEFldnVpdFFRNDNRci0xVk1TMnc5aUNuQVMyVGxZdExLRVd6X3BRR29rSFFNeFlpT1drZmR6TE9XdUtFUHZ6UVViSmlLbw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:07+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to PIEVERSE - Federal Crypto Reserve to Pieverse Token Live Exchange Rate - Bleap",
-      "description": "1 FCR to PIEVERSE - Federal Crypto Reserve to Pieverse Token Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1MYWFzam01SUpnZWhqUlhvLUp2VXozUXliaG04a2FnMThoZ2gzOGNLM2RVcU56QzVwWHd0QVRlMDhXWElQdm90NXZPZDhmVU8wakdZYWJrZ2RELTk2Z29FR01LRkJZZ1BNZVNrdklaNUh5eEtpeFE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:05+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to HTX - Federal Crypto Reserve to HTX Live Exchange Rate - Bleap",
-      "description": "1 FCR to HTX - Federal Crypto Reserve to HTX Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBhY2NtWGREbThSdVFwcGJ1MkpEM0wwTlBDR0NtMFU0c2l0ZmhiR3lKMWxxTXlzX1lqcmRwaDI4YVdkMGcyclVWQ2hveklVV0VzeURwVFh4MUFodzhDZjQ4RlM3bDNXMzVTVzB3YWJvRQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:04+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to PEPE - Federal Crypto Reserve to Pepe Live Exchange Rate - Bleap",
-      "description": "1 FCR to PEPE - Federal Crypto Reserve to Pepe Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tSTY4N0dVWEpCOU96YlhsbG5kcko3dENWOWFMYzRNQ285djNZVklmdFhLdDVOM2UyN0JqZXJ4NDdYaGdIYlNMem9GUno3ei11MUtzRWxCMklBdHNsNV9zMV9vUFgySDFmZzBuNUpINWg?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:10:04+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 TON to FCR - Toncoin to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 TON to FCR - Toncoin to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1QaExPcl9wVTU0U0ExYWNRSnB0VnlJRTRhbmI5dUZHZTRoWHNyX1ptQ1RIcW4tMWpQY3pmUjZBRTV0SC0zQ0hEcFExNEI4ZnNjMXI0VGJEckc0NHgzWlR4QjEwQ082OWxsTmVSUW9lNA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:09:18+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to LEO - Federal Crypto Reserve to Bitfinex LEO Token Live Exchange Rate - Bleap",
-      "description": "1 FCR to LEO - Federal Crypto Reserve to Bitfinex LEO Token Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE96UU9KdXFsUnFBWl9HTDhmS1hMbFZ4Z1Y1YnpxcVFia1FtZFpxNXl4ZTR6R3RvTXNhUENENC1UdjFkcndCYkpYTTJWZDNpd29PSk1OOHk3SHhIV3JWblV0WlVlUzBuODVNblZBOFdVMA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:09:17+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 ENA to FCR - Ethena to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 ENA to FCR - Ethena to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5pTFZXMTA4UmJER3NaTFZDNUFXWHVJNHpNVDg0bzZyZXZQTGp0NmRWMm9kQTY1eXR4OS10c2EyUmJZZDVJYW1lbEhyUDBWNmNEenRGVVhSVDFyWk15YjVzNWJkY1dvVkZoYmJFUHE1OA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:09:17+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 TRX to FCR - Tron to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 TRX to FCR - Tron to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFA3ZW5SOU1GcC1JcURKUWNLWEFqdXZmRUJmMGp2ZWp2SndZUERJcDVHX24yWC0zbm9XdHNJeFFiNHlJU25SOG42YkR6SW1wZC02OU1vWGVlQ2Q3RTVpUHE5OUpMTHQ1TlU4OExpUktMcw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T11:08:11+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 HYPE to FCR - Hyperliquid to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 HYPE to FCR - Hyperliquid to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wc0NCNzhVOWkwem5aVlc0RjlWOHp0OTFFbWlEUi1kTDVoQU9UQlhIejRkeFRWUWZ6SjY1akpSc1NLcnZaTUp5dHhmcUlOR3N4Um9IcVBsY1M0RGhQZExNWW9taVF1RlRQU24zX2xEOEo?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T10:58:53+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 MORPHO to FCR - Morpho to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 MORPHO to FCR - Morpho to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBreG11R0N6aW5wYUs1dHRqRERyYlZqRWF1OE9SS1lPZF9QUFlYSnNNOV9hcGw4SC1kcnBVZVA1NEp6ZjB1RDAwNWZ3ZHJORWc1Q2JnQ2o3UlZ0UXk3SVFlaWdJbXNrMjdRTDRSbzNla2RmRGc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T10:58:52+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to TRX - Federal Crypto Reserve to Tron Live Exchange Rate - Bleap",
-      "description": "1 FCR to TRX - Federal Crypto Reserve to Tron Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00MXFueW5Wa1p5VW9VbWNxakJvSHZmSkYzTXJkRnpYZkZhaWVzeE9HSkNhMDZFbzd5bFJKSHhIdlkzTTRBNjlMZFpwYk9ZNmJkTlgwRUswMzlvalRpNncwOENaaFFEZUZwSS1kWEdpOA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T09:18:30+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to USDT - Federal Crypto Reserve to Tether Live Exchange Rate - Bleap",
-      "description": "1 FCR to USDT - Federal Crypto Reserve to Tether Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE03dXRyU3R2Q0tWYVRXTm9vc2RPeXBMUEZuU3hybVlqa0h3TnpaVFZBbThTRmZKMnBBc0hrLWhleVZxaF9mM2JXcDlLVGVxSlV0ci16dnRfOF9kZm9Ha1B3SEJja2tIN2E5SWF5VjhTay0?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T09:14:36+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
-      "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FR2o5NlNUUWkzMnNOYXlLTmZxdGJmbmE1LVBWdHRDVHlfTDh6bUpKQ3hwc1FXcmNtTVpPTXdpek1EX3NZbnRSUWt0WGx2VlVjN1BZSFpxUGtaTEExdHZkQndZWDlwMWhYQ2pSVVBUSlE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T09:08:44+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.000003669 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T00:33:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Crypto Market 2026 Scoreboard: Bitcoin Down 43%, Ether 47%, XRP 56% With Five Days Left - FinanceFeeds",
-      "description": "Crypto Market 2026 Scoreboard: Bitcoin Down 43%, Ether 47%, XRP 56% With Five Days Left FinanceFeeds",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONVZ4cF9Xci04UnFoLXZsRE9yRVBSSkdIY2ZqNGFMeDYzU1VaTnphWWNhVHNZeHl0QzdiZDhKLVRaTVNidlRZRk9PaHNKdjc5b0dPZDR4eVRYQ19BQ0dNS3Y4QmRiZE1mSkhWSUNMWUhvNFdmaHlkWjhCOVdUMnFtbkhKYTJTOENTbWhTRE16WkpPS0c4eXdPejhaZ2Mxejc3dHZheGVONmp0TEU?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T21:08:15+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash - BeInCrypto",
-      "description": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LLTRHc3pIZWN6QzJNb19udzAwVjl3SC1LWUlSNVJMc2V0QktzN3lSMzc3aDRrRDdzZE8xdUgwZ1VmOEdxMDcxQ3hRRUVMaFVXYVB0dXVDWlZTa1NTUFBxeWJSZWx3V0FWRkotMlhXRk54S0tNcmxOb3dfWQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T19:02:09+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -252,22 +52,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "What Would Another Fed Rate Hike Mean for Crypto & Stocks? - Coinpaper",
-      "description": "What Would Another Fed Rate Hike Mean for Crypto & Stocks? Coinpaper",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaVZLZW5uUFE3Qk90V3AyalJXbU4yRGZHVzlTYzBuZnBvbHVaMWN1YXhVT0phVkloT0NRdThwcEI1T2V3VXZPVWVlNnJta2QxU05ZTlA2R1IxTC1IVUFCTHNYWFd0RVdVeHZiQXg3SnJaYmczaVZYYU5NNlY3cUJSR0E1UHFjdmRaSm5qYlpwTEc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T17:19:05+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 - BitKE",
-      "description": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 BitKE",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTVZVZ19qSVAzVEs2ZFVEN0xubnk2TTJTSFdMTE5wU3cxaW92eGo0TUZEaXpoNTZxZTNmLXo4SXhVVnBPajBWRDVCdnJyTDFuYzZuMGM5Z0ZKUHRtY0pScHozc0ZXcnpuU2dYbFJxb295QURXdVhOeDdLRk85UG1ZcWlJeC1YaFht?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T13:00:11+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
       "description": "A University of Amsterdam study found that a widely used training dataset lets models peek at the future. The top model's score fell from 0.846 to 0.291 once the leak was closed, low enough that a far simpler model beats it.",
       "link": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
@@ -284,22 +68,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Fed: Markets Price in an 85% Chance of Another Rate Hike in January - Cointribune",
-      "description": "Fed: Markets Price in an 85% Chance of Another Rate Hike in January Cointribune",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSUpLMVFTRm1CZkExRVRHd2U4ZGdfLTBjajRoQUNCbWxMUHlnQ3QyS2NLTnFBenFEMGNoOElYS0x1a3ZkWVBacVlaTXhUU0NXTzRrb1lQWFE4bGNhUm9zV0QxcDhzRXNrcy1acTJBLWpJQ2ZuWEhSUnNla3NlaU1sT2tvYWExakJRejBxcF83RDhyaTlVUDJEQWszVFhoUQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T07:31:13+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Coin Edition’s 2026 Crypto Review: Did Institutional Bitcoin Adoption Pass the Bear Market Test? - Cryptonews.net",
-      "description": "Coin Edition’s 2026 Crypto Review: Did Institutional Bitcoin Adoption Pass the Bear Market Test? Cryptonews.net",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5FX3UzV2lrUmg3WHEwajBPSUpuU1M0ZzdEZlFnNjl6WXFFOElLMm5FXzdabHFGWFNxb1IzY2QzWm1WWE5UREpGSnJMdWJKWEN6YVBaUXdMUG8?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T05:45:44+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
       "description": "Tokyo Electric Power's grid arm quietly handed Agile Energy X to a company owned by the subsidiary's president. Its next mine is meant to run on natural gas that bubbles up at Toyotomi Onsen, a hot-spring resort in northern Hokkaido.",
       "link": "https://www.coindesk.com/tech/2026/12/26/japan-s-biggest-power-company-sold-its-bitcoin-miner-business-an-onsen-may-give-it-a-second-life",
@@ -314,22 +82,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T21:50:46+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Coinbase Expects Federal Reserve Interest Rates and Quantum Computing Security to Impact Bitcoin Price in 2027 - Crowdfund Insider",
-      "description": "Coinbase Expects Federal Reserve Interest Rates and Quantum Computing Security to Impact Bitcoin Price in 2027 Crowdfund Insider",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQMHF2Z2lPaVE3X29lVWc2SVAyMWl5aERCMHhINmlpa0VxdWxsTUpPdW9ZcThXQnlXakZpT2hpb3JSdGtRUkU2ZmhSckFTcUowNDJDeGlLd3V2a05COGVYUWVfdDctbFI2U3NOQ3ZsWjhXOUxKQmR1WkZteWpNMEM1dXFrdlZQaENNRFh2LW96Y01zYXI3R3FMSC1Ccy1RaHp5UnVfOVlxXzRmMzJmQ29GRFcyY0c0T2ozQ2wzNUh2T09NcDJpWEhlN0x3UzQ0WGVCMmhmcUpyd1FUcXJTdXBvNG1HNXNsSXhNT05TRXBRTFE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T20:42:45+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin's Wall Street Takeover Tests Its 'Decentralization' Identity… Institutional Holdings Hit Record High - BigGo Finance",
-      "description": "Bitcoin's Wall Street Takeover Tests Its 'Decentralization' Identity… Institutional Holdings Hit Record High BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4zWDBXS2M2SGRkRzdBS3ppNUhWc2VBSzlSbUo5anJ3N214T0tMTnc3dHNpS2FMZ1ZkWC1adGhBbFJERkhGMk1TSEJtSWtWMmE1d1VDOWoxak02MFBYU1pTUmlmRTBVazVucmN0VEZCZmU5bmIyVGc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T18:55:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin went mainstream, but can it stay revolutionary?",
@@ -466,14 +218,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T01:49:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation - Traders Union",
-      "description": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation Traders Union",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdGZaRnM2QUg3MGpVdkpWRnNnVW55Tjc3azQxT1NjeDBTR25TQ3lmOERlT0RUaHhPbVJoc3JCZkJNYUlldXU5UW9WWGZ4ZC1uSy02V1ctU2xYcDBxX05BSzhTaC1qTDR6ajNNa1UydGJfR0JZYkZkb0QtVGtQU3daczZCUW03RHQ4ZVVTSWw4X0NmMVBBUGdGUzBUYw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T20:48:38+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "How to Talk Bitcoin to Your Relatives Over the Holidays",
@@ -620,14 +364,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
-      "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T18:52:38+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
       "description": "The new rules are set to take effect in July 2027, introducing authorization requirements for crypto businesses and a tax framework for investors’ profits.",
       "link": "https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -641,6 +377,78 @@
       "link": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-23T17:40:18+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets",
+      "description": "Bitcoin Magazine Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets Morgan Stanley global digital asset strategist Felix Stratmann said Bitcoin lags Ethereum and Solana on quantum preparations, while arguing that the security risk does not invalidate the digital asset thesis. This post Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Ass",
+      "link": "https://bitcoinmagazine.com/news/morgan-stanley-strategist-says-bitcoin",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-23T17:15:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
+      "description": "The OCC is reviewing financial backstop requirements for stablecoin issuers ahead of the GENIUS Act’s January implementation.",
+      "link": "https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T17:14:51+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
+      "description": "Bitcoin Magazine Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report The bitcoin price fell to a low of $46,073 on Wednesday after November PCE inflation topped forecasts, paring a Tuesday rally that carried it to $49,500. This post Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-23T16:46:36+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "House Leaders Urge Financial Institutions to Transition to Post-Quantum Cryptography ‘Immediately’",
+      "description": "Bitcoin Magazine House Leaders Urge Financial Institutions to Transition to Post-Quantum Cryptography ‘Immediately’ The chairs and ranking members of the House Financial Services and Intelligence committees called the shift to post-quantum cryptography a “no-fail mission” for the economy and national security. This post House Leaders Urge Financial Institutions to Transition to Post-Quantum Cryptography ‘Immediately’ first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/house-leaders-urge-financial-institutions",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-23T16:38:08+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "China Proposes Wider Definition of Crypto Mining That Covers Rig Production, Sales and Repairs",
+      "description": "Bitcoin Magazine China Proposes Wider Definition of Crypto Mining That Covers Rig Production, Sales and Repairs China’s top planning agency released a draft Tuesday that would count the import, production, sale, storage and repair of mining machines as mining, with comments due by Jan. 21, 2027. This post China Proposes Wider Definition of Crypto Mining That Covers Rig Production, Sales and Repairs first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/china-proposes-wider-crypto-mining",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-23T16:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "UAE investor exits 49% WLFI stake ahead of US probes: Report",
+      "description": "A UAE royal-backed investor donated its 49% stake in World Liberty Financial to a US charitable trust after agreeing to pay $500 million for it in 2025.",
+      "link": "https://cointelegraph.com/news/uae-investor-exit-world-liberty-stake-us-probes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T12:54:54+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
+      "description": "PQ Orbit would introduce quantum-resistant validator signatures on Ethereum, but smaller validators could face greater fluctuations in staking rewards.",
+      "link": "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T12:30:44+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Paribu puts hot wallet theft at $13.6M as withdrawals resume",
+      "description": "Paribu CEO Yasin Oral said hackers stole $13.6 million from the exchange’s hot wallets in 12 minutes before its security system blocked further unauthorized requests.",
+      "link": "https://cointelegraph.com/news/paribu-13-6-million-hot-wallet-theft-withdrawals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-23T11:46:08+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "description": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-21T21:00:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
