@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-28T13:04:55.974344+00:00",
+  "updatedAt": "2026-12-28T14:14:18.403326+00:00",
   "macroIndicators": {
     "source": "FRED · Federal Reserve Bank of St. Louis",
     "sourceUrl": "https://fred.stlouisfed.org/graph/",
-    "updatedAt": "2026-12-28T13:04:55.974344+00:00",
+    "updatedAt": "2026-12-28T14:14:18.403326+00:00",
     "indicators": {
       "yield": {
         "label": "بازده اوراق خزانه ۱۰ساله",
@@ -42,7 +42,7 @@
     "note": "آخرین دو مشاهده منتشرشده برای محاسبه تغییر؛ داده‌ها روزانه/با تأخیرند و قیمت لحظه‌ای نیستند."
   },
   "macroIndicatorsError": null,
-  "checkedAt": "2026-12-28T13:04:55.974344+00:00",
+  "checkedAt": "2026-12-28T14:14:18.403326+00:00",
   "source": "Official U.S. release schedules: BLS, BEA and Federal Reserve",
   "sourceUrl": "https://www.bls.gov/schedule/",
   "status": "ok",
@@ -216,6 +216,21 @@
       "date": "2027-02-05T13:30:00+00:00",
       "event": "Employment Situation for January 2027",
       "category": "Employment / NFP",
+      "country": "United States",
+      "reference": "",
+      "actual": "",
+      "forecast": "",
+      "previous": "",
+      "importance": 3,
+      "source": "U.S. Bureau of Labor Statistics",
+      "sourceUrl": "https://www.bls.gov/schedule/2027/02_sched_list.htm",
+      "url": "https://www.bls.gov/schedule/",
+      "dataType": "official_release_schedule"
+    },
+    {
+      "date": "2027-02-11T13:30:00+00:00",
+      "event": "Consumer Price Index for January 2027",
+      "category": "Inflation / CPI",
       "country": "United States",
       "reference": "",
       "actual": "",
