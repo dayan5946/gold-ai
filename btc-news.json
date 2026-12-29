@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-29T04:23:02.429392+00:00",
+  "updatedAt": "2026-12-29T06:11:55.780115+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
+      "description": "Zcash's ZEC led a crypto rebound as Asian stocks rallied and investors looked past U.S. chip-export curbs and Monday's U.S. strike on Cuba. Bitcoin rose 1% to just under $49,200, while XRP slid more than 2%.",
+      "link": "https://www.coindesk.com/markets/2026/12/29/zcash-jumps-5-as-bitcoin-ether-and-sol-climb-with-asian-chip-stocks",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T05:10:02+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Coinbase hacker probed crypto exchanges for 19 months before attack",
+      "description": "Blockchain analytics firm BitOK estimates the attacker stole $87.6 million from Coinbase using just $409,000 in stablecoins.",
+      "link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T04:57:30+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
+      "description": "Developer Jean Pablo has proposed a draft standard for hardware wallets to handle BIP-360 transactions.",
+      "link": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T04:52:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
       "description": "Nearly two-thirds of the loans are backed by Kelp DAO’s rsETH, the token at the center of April’s $292 million exploit.",
@@ -396,14 +420,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound - BigGo Finance",
-      "description": "Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0zLTE5OVNiQ1h0UEgyLXhWSTByMVNDemRhZFNDZ3M5U2pCLS04eG8zSHY4VG8ycF9sWUhkUjIxUnc5NVo5elVjNjZ4d0ZvRFVWazd5VmhrSG5RWUtzUWl5cDc5RnVzUFI3eUlPSDNnbmdlS2hkRWc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T04:55:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "US crypto regulation: The year in review and what’s at stake in 2027",
       "description": "US regulators advanced rules for stablecoins, crypto custody and trading in 2026, but a shift in congressional power leaves the future of broader reforms uncertain.",
       "link": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -476,22 +492,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "It’s time to update the store-of-value definition in the age of AI and hacking",
-      "description": "Value no longer means just protecting private and public wealth and well-being from inflation, but also preserving privacy and ensuring security from cyber risks.",
-      "link": "https://www.coindesk.com/opinion/2026/12/25/it-s-time-to-update-the-store-of-value-definition-in-the-age-of-ai-and-hacking",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-25T15:00:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Coinbase exploited for more than $80 million through deposit-processing bug",
-      "description": "An attacker found a bug at the crypto exchange, and helped themselves to USDC and cbBTC. Customer funds were unaffected, the company said.",
-      "link": "https://www.coindesk.com/business/2026/12/25/coinbase-exploited-for-usd80-million",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-25T14:24:30+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
       "title": "Bitcoin: The Fed Stole Christmas",
       "description": "▶ Bitcoin Magazine Bitcoin: The Fed Stole Christmas BMTV's Sean Hagan marks the Federal Reserve's 113th birthday by making the case that the Fed stole Christmas. This post Bitcoin: The Fed Stole Christmas first appeared on Bitcoin Magazine and is written by Patrick Green .",
       "link": "https://bitcoinmagazine.com/videos/bitcoin-the-fed-stole-christmas",
@@ -514,14 +514,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T12:31:51+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
-      "description": "Bitcoin climbed to its highest level since Dec. 10 on Christmas Day, but a potential “death cross” in January could signal further weakness.",
-      "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T09:42:25+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation - Traders Union",
