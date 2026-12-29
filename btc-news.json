@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-29T17:29:42.673713+00:00",
+  "updatedAt": "2026-12-29T18:25:54.767824+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+      "description": "The incident comes less than three weeks after the Brazilian exchange published its first proof-of-reserves report following a court order.",
+      "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T17:41:49+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
       "description": "Bitcoin could fall toward $45,000 as geopolitical uncertainty and monetary policy concerns drive long-term government bond yields higher.",
@@ -172,20 +180,20 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
+      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T09:19:58+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
       "description": "CoinShares’ James Butterfill said the year’s withdrawals amount to just 13% of the net inflows US spot Bitcoin ETFs attracted in their first two years.",
       "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T08:29:09+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
-      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T07:34:48+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
@@ -282,14 +290,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T19:17:10+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Trump calls Federal Reserve ‘most dangerous enemy’ over rate hikes - Crypto Briefing",
-      "description": "Trump calls Federal Reserve ‘most dangerous enemy’ over rate hikes Crypto Briefing",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPS1VETm1VaVB0TFJlT2NHbEJYMkdkVkJVSWh6T0lnLXo3OTN5ZHg4ZERUZ2Nucmp5R2xpb3NOVUNDTlZuNHNnb2tMbVM3RFkxamJRaDBQaGZKLW8tdjJMTTlxb2tPYmtEdGVyN0l6a2h5b3NQU25JenVER1l1YzltMERkcmxObEY0RzR1bVI2SkNxbzl0cVBn?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T18:33:20+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
@@ -492,14 +492,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-      "description": "Bitcoin has fallen between Christmas and New Year’s Eve in seven out of the past 10 years.",
-      "link": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T03:28:24+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
       "description": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ Crypto Briefing",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSzRDY2tIdHBlalgwZ21TYmV0ampIZmY1Njh3WHZZbklralg5VzUxMG1COFNmZnd5MnNIa2JpVjgyblVWSTVPMU42VVBHTVFrTmNfOXlGdmpZdEY3aG0ySkkwb28wejJRWGtpTlRfbmRZbk4xMnc1bGRvS19pVEpWaHowaXd0bHNfTkpzMEN3Y1U3Zw?oc=5",
@@ -514,6 +506,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T21:29:44+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-26T00:47:07+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
