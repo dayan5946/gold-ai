@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-29T22:18:58.524849+00:00",
+  "updatedAt": "2026-12-29T23:18:17.994450+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "21Shares to shutter 9 US crypto ETFs in January",
+      "description": "The latest closures include Ethereum and Solana staking ETFs and a Dogecoin ETF, following a “routine review” of the asset manager’s US product lineup.",
+      "link": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T23:02:40+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T22:19:46+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
       "description": "Strategy spent $1.17 billion repurchasing preferred stock in four weeks, more than 10 times its investment in Bitcoin.",
@@ -170,14 +186,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-29T13:45:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T13:28:28+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve",
@@ -444,14 +452,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "Can crypto self-custody survive the next decade?",
-      "description": "After a turbulent year for crypto self-custody, experts see a need for stronger hardware wallet security and less reliance on traditional recovery phrases.",
-      "link": "https://cointelegraph.com/magazine/self-custody-hardware-wallets-next-decade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T12:00:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
       "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
@@ -514,14 +514,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-28T05:08:50+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
-      "description": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ Crypto Briefing",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSzRDY2tIdHBlalgwZ21TYmV0ampIZmY1Njh3WHZZbklralg5VzUxMG1COFNmZnd5MnNIa2JpVjgyblVWSTVPMU42VVBHTVFrTmNfOXlGdmpZdEY3aG0ySkkwb28wejJRWGtpTlRfbmRZbk4xMnc1bGRvS19pVEpWaHowaXd0bHNfTkpzMEN3Y1U3Zw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T21:30:24+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Zcash ETF Beats Bitcoin and Ethereum Funds: Can ZEC Reach $1,000? - Coinpaper",
