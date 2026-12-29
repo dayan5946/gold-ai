@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-29T14:33:08.058723+00:00",
+  "updatedAt": "2026-12-29T15:33:05.954795+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
+      "description": "A decade ago, Wall Street banks sought to replicate blockchain technology on private networks while stripping away one of its defining features.",
+      "link": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T15:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
       "description": "Bitcoin Magazine How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk SALT Lending compares bitcoin-backed loans with SBA loans on funding speed, credit checks, rates, terms and risk, noting that each option carries trade-offs. This post How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk first appeared on Bitcoin Magazine and is written by Bitcoin Magazine .",
@@ -146,14 +154,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T08:29:09+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
-      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T07:34:48+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
@@ -500,12 +500,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "The $10B question: Where is crypto safe after 2026?",
-      "description": "A record year of crypto thefts exposed vulnerabilities in exchanges and hardware wallets, while advances in AI are changing both attacks and defenses.",
-      "link": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-27T18:00:00+00:00",
-      "category": "بازار رمزارز"
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-26T00:47:07+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
