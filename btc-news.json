@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-29T06:11:55.780115+00:00",
+  "updatedAt": "2026-12-29T07:40:17.951512+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
+      "description": "What looked like an isolated mishap after a ChatGPT query in April turned out to be part of a yearlong network of fake download sites now going after login credentials for Claude Code and Cursor.",
+      "link": "https://www.coindesk.com/tech/2026/12/29/crypto-mining-campaign-that-fooled-chatgpt-now-targets-claude-code-and-cursor-logins",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T07:05:23+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "U.S. 10-year yield could log its first year-end above 5% since 2001",
+      "description": "The 10-year yield appears on track to end the year above 5%, the first such instance since 2001.",
+      "link": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T06:55:28+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
       "description": "Zcash's ZEC led a crypto rebound as Asian stocks rallied and investors looked past U.S. chip-export curbs and Monday's U.S. strike on Cuba. Bitcoin rose 1% to just under $49,200, while XRP slid more than 2%.",
@@ -12,7 +28,7 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Coinbase hacker probed crypto exchanges for 19 months before attack",
+      "title": "Coinbase hacker began prepping 19 months before attack: BitOK",
       "description": "Blockchain analytics firm BitOK estimates the attacker stole $87.6 million from Coinbase using just $409,000 in stablecoins.",
       "link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
@@ -26,6 +42,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-29T04:52:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T03:17:09+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
@@ -58,14 +82,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T20:56:12+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
-      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T20:49:34+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
@@ -452,14 +468,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.",
-      "description": "Tokyo Electric Power's grid arm quietly handed Agile Energy X to a company owned by the subsidiary's president. Its next mine is meant to run on natural gas that bubbles up at Toyotomi Onsen, a hot-spring resort in northern Hokkaido.",
-      "link": "https://www.coindesk.com/tech/2026/12/26/japan-s-biggest-power-company-sold-its-bitcoin-miner-business-an-onsen-may-give-it-a-second-life",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-26T02:00:00+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
       "description": "An onchain analysis estimates that validators holding $289 million in Ether stopped performing their duties two days before Lido disclosed the breach.",
       "link": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -468,20 +476,20 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUFNqUVp2anVXREhGMEROb284WEpsVEI4NTBFNDZUUG1Pb1NLY3FmR2ZhZmp1aTEzLURYU3RXRmI0QnN6Y0xaOGExUzhEVW14a0I1UkZRRWx0MElyRGNMdkJkSWZYU0FVSktpLU9oWEgzdXB6c2Voa1UxcHdKUkdQUA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T19:46:12+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Bitcoin went mainstream, but can it stay revolutionary?",
       "description": "As Wall Street embraces Bitcoin, its growing institutional adoption raises questions about its original promise of financial freedom, individual sovereignty and decentralization.",
       "link": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T18:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
-      "description": "Venice says it has passed 6 million registered users and is buying its own chips to run more AI models itself. Today, who can see a user’s request depends on which model they choose.",
-      "link": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-25T17:00:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
