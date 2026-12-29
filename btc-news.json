@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-28T23:55:24.429557+00:00",
+  "updatedAt": "2026-12-29T02:06:55.623996+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+      "description": "Nearly two-thirds of the loans are backed by Kelp DAO’s rsETH, the token at the center of April’s $292 million exploit.",
+      "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T00:20:45+00:00",
+      "category": "ریسک و امنیت"
+    },
     {
       "title": "Here’s what happened in crypto today",
       "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
@@ -521,14 +529,6 @@
       "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T09:42:25+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
-      "description": "US spot Bitcoin ETFs ended the holiday-shortened trading week with $7.6 million in net inflows after investors withdrew nearly $294 million on Monday and Tuesday.",
-      "link": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T08:44:07+00:00",
       "category": "بازار رمزارز"
     },
     {
