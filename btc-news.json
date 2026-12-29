@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T08:39:02.506912+00:00",
+  "updatedAt": "2026-12-29T09:37:10.786738+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -10,6 +10,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T08:29:09+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T07:34:48+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
@@ -58,14 +66,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-29T03:58:34+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
-      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T03:17:09+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
@@ -570,14 +570,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-22T11:33:53+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes - Hedgeweek",
-      "description": "Bitcoin ETF outflows hit $7.4bn as institutional enthusiasm wanes Hedgeweek",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONl95QUhRczlYY2lzamg3ZmtndXJEVC1rMUhoRG9MUDh6LXoyWHZpT1pFR3ZKemt2cmFheUhTUWdJUHpLUC1sR3cwTWNKT1VqRWJCRkhlclduWHI2ZWtrR0tmeHdLMnpFR2tDVjlQWDliYzYxblVVUlJQR013RDlDREJSZ0Jyald6WFdOcWM1YmVXcHZKR2c?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T09:10:55+00:00",
-      "category": "ETF و سرمایه نهادی"
     }
   ]
 }
