@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-29T19:36:33.851396+00:00",
+  "updatedAt": "2026-12-29T20:28:39.061568+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax",
+      "description": "Bitcoin Magazine India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax India's Standing Committee on Finance presented its report on virtual digital assets to Parliament on Tuesday and asked the tax board to assess the 30% tax and 1% TDS. This post India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax first appeared on Bitcoin Magazine and is written b",
+      "link": "https://bitcoinmagazine.com/news/indias-parliamentary-finance-committee-says-country-is-not-ready-for-comprehensive-crypto-regulation-urges-review-of-30-tax",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-29T19:50:17+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Judge Halts Single-Stock Perpetuals at Coinbase (COIN), Kalshi and Bitnomial, Citing Investor Risks",
+      "description": "Bitcoin Magazine Judge Halts Single-Stock Perpetuals at Coinbase (COIN), Kalshi and Bitnomial, Citing Investor Risks Judge Lorna G. Schofield gave the Commodity Futures Trading Commission seven days to comply, suspending approvals for contracts with daily trading volume above $1 billion. This post Judge Halts Single-Stock Perpetuals at Coinbase (COIN), Kalshi and Bitnomial, Citing Investor Risks first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/judge-halts-stock-perpetuals-at-coinbase",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-29T19:43:55+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
       "description": "A Wall Street group whose members include Cboe and Citadel Securities won a preliminary injunction after Kalshi recorded $10.75 billion in trading volume in November.",
@@ -156,6 +172,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes - Cryptonews.net",
+      "description": "Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes Cryptonews.net",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5DQktKbmR0VTd0LTJsSVNrQ0N0bWRYSC1KUFU5XzJPZmNtdkJJRDhFTmJTS0VqSXNUSUx6ek1pY3JHSzUya2RycnhiUnAxaGwyT0V0T0pOeDE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T12:44:19+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership",
       "description": "Bitcoin Magazine Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership Nomura agreed on Monday to sell its entire stake in Laser Digital, a platform serving more than 100 clients, to Marex, with the sale expected to close in 2027. This post Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/news/nomura-nmr-agrees-to-sell-laser-digital",
@@ -276,14 +300,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes - Coinpedia",
-      "description": "Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes Coinpedia",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxON0lwNHpiT0U0ekhQZHpkQWtlZDVCd1ZDNGIwbzF3Zi0xRjU1ZlMwaXh2MVNwTG9fb2NQVHNiU0RENFJQMjZSMzdxNmpzTGVVZUJkek1Zcng5OEVvd3duNlJpNkVLWDVCaGJfWk5GUlJ5NHYxdGlnVGdDOU96OHJ2VjVacV9OcDd0R0lLNHVxVGkzUXdPT3lPRFZMeVRLbkdFNFFBaERwUWtPbFB3SmpJV3FsMkZjWUhmU1Y1UjJLMNIBxAFBVV95cUxPeHhlNGVRa09COVFCT2MwVlVmNXNhVnp1c1VYeWthQ09WdTlwVVhyNHNXckh0VDBacE1EbnV3bHlKVHJOakg2T0RSRzdjbnVMR0V1cUdmc0NMVF9nSzBCbHI0ZnVyUjBVLW81Wm5YY2d1VlVmeGEtdTFfSWpwdkNXQ0JHckR6YVFjZFJpOGRWWHQxWDk1MEV6OGRmNnlJZjVZcEdHakJGQW9fODA4aGJFZE56VVJLUGJHSXZxNDZ2S3lseE1M?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T03:58:34+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
       "description": "Nearly two-thirds of the loans are backed by Kelp DAO’s rsETH, the token at the center of April’s $292 million exploit.",
       "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -348,28 +364,12 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders",
-      "description": "Bitcoin Magazine The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders From The Global Issue: Inside Soweto West, Kibera, where a decade-old trust network — not a killer app — made a Bitcoin circular economy survive. This post The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders first appeared on Bitcoin Magazine and is written by Ronnie Mdawida .",
-      "link": "https://bitcoinmagazine.com/print/the-global-issue-the-trust-protocol-how-kibera-is-building-a-bitcoin-economy-meant-to-outlive-its-founders",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-28T16:57:19+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
       "description": "The US dollar held near a 21-month high, while Bitcoin traders faced potential short liquidations around $49,000 as geopolitical uncertainty weighed on markets.",
       "link": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T16:43:29+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals",
-      "description": "Bitcoin Magazine Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals Coinbase said a deposit processing bug let attackers take “a small amount” of its corporate cash on Christmas Day, while on-chain trackers counted $80 million to $86 million in withdrawals. This post Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals first app",
-      "link": "https://bitcoinmagazine.com/news/coinbase-coin-confirms-christmas-exploit",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-28T16:03:41+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
