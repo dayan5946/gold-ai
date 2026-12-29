@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-29T18:25:54.767824+00:00",
+  "updatedAt": "2026-12-29T19:36:33.851396+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
+      "description": "A Wall Street group whose members include Cboe and Citadel Securities won a preliminary injunction after Kalshi recorded $10.75 billion in trading volume in November.",
+      "link": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T19:11:41+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Argentina rules out crypto payments for citizenship amid economic recession",
+      "description": "The decision comes as Bitcoin heads for a second consecutive annual loss and Argentina seeks foreign capital to meet its debt obligations.",
+      "link": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T19:07:10+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "description": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-29T19:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return - Bitbo",
+      "description": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return Bitbo",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmSjg4dTY1ZUVLbjh3ME9zOEtUSnp4UGVGLUdXWlRKeVFnemliVENiSUpuc1VPWXRWbXRBLXA3TmhZRExqc0ZWQnRLcWVrVjlZNXltblpoWEJfUzhKcFFaSlR1a19vb0tO?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T18:10:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
       "description": "The incident comes less than three weeks after the Brazilian exchange published its first proof-of-reserves report following a court order.",
@@ -25,6 +57,14 @@
       "link": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
       "source": "CoinDesk",
       "publishedAt": "2026-12-29T15:36:05+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Crypto Predictions for 2027: Seven Rules Investors Can’t Afford to Ignore - TradingView",
+      "description": "Crypto Predictions for 2027: Seven Rules Investors Can’t Afford to Ignore TradingView",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZGc0M2M5QlJueXdZR3RBQVlTUWZyYm5aMWw1eUlnUlBVYVhyekpocGhKS080bGVPYlJuZjZLYWZyM19ZZ1MyclU4Uk93Qzk0SU12X0lUOG9GZndoSmJnMlk3NkZucmpsbTFzVzNnOFlEdll6RGhkLTdESk5XRHdTTnpyWWxmMk1TT2d6Vy1kaWtSamlDXzcxZnpHM2xZc1BnZ1dJU1lUN1V0TS1hRTd6NHhQdFBZYkU3LWVERmg0ZE1jZi1rNUtkLUhuR20?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T15:26:00+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -473,22 +513,6 @@
       "link": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
       "source": "CoinDesk",
       "publishedAt": "2026-12-28T05:08:50+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
-      "description": "At least 13 crypto projects and platforms were targeted over three days, while banks across Asia suspended or restricted digital banking services.",
-      "link": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T04:50:19+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
-      "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
-      "description": "Bitcoin fell about 2% as Asian tech stocks retreated after President Donald Trump said he would let tighter limits on U.S. chip sales to China become law. XRP was the weakest of the major tokens, down nearly 3%.",
-      "link": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T04:04:25+00:00",
       "category": "بازار رمزارز"
     },
     {
