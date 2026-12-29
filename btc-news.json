@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-29T09:37:10.786738+00:00",
+  "updatedAt": "2026-12-29T10:34:28.565513+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Lido plans January governance vote for post-quantum staking transition",
+      "description": "Lido’s proposed migration would require node operators to register quantum-resistant keys or risk losing about 73 days of staking rewards.",
+      "link": "https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T09:42:18+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
       "description": "CoinShares’ James Butterfill said the year’s withdrawals amount to just 13% of the net inflows US spot Bitcoin ETFs attracted in their first two years.",
@@ -164,6 +172,14 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
+      "title": "Fed Rate Decisions: 3 Ways They Move Bitcoin and Crypto - FinanceFeeds",
+      "description": "Fed Rate Decisions: 3 Ways They Move Bitcoin and Crypto FinanceFeeds",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaTBBR3J5UEdkdUVYRTgwdGRuLTI5dFNWa0RvSEpEWktjaWNUOHdEOG4yalh1Q0VvbXdnTVRCaGd6a3lpZkZzQ0llZkNvV01PdjFSVzI0SzlnX3RMREd0bmI5X1hlX3ByZGwzd3YwOWppRlFjVWpuOHhyNGltZkY0MGdSV1JMTkstZjlkUlE1T3prR01COFJEckZhZ2VmQ3JxcVZv?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-28T16:12:23+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals",
       "description": "Bitcoin Magazine Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals Coinbase said a deposit processing bug let attackers take “a small amount” of its corporate cash on Christmas Day, while on-chain trackers counted $80 million to $86 million in withdrawals. This post Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals first app",
       "link": "https://bitcoinmagazine.com/news/coinbase-coin-confirms-christmas-exploit",
@@ -186,14 +202,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-28T14:57:58+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "What Happens to the Reserve if the Bill Does Not Pass - StealthEX",
-      "description": "What Happens to the Reserve if the Bill Does Not Pass StealthEX",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE05YldzcDM5V0lvN1N3QWtkVVZkM0VRd0lVTmN3RHpyM0pvazVwWGhUemFPX1FSQnZtWTczZVFsOW95V3FRQkVzWGxJMTJhVDZNOGNndjlneTVRakNfUU1RdA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T14:42:59+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs, Surrendering Its Christmas Move Above $50,000",
@@ -274,14 +282,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T10:36:35+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T10:36:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness - Facebook",
@@ -386,6 +386,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T01:41:23+00:00",
       "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.000003669 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-27T23:37:00+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
@@ -498,14 +506,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-25T18:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
-      "description": "Historical market patterns suggest Bitcoin remains vulnerable to fresh lows in the three months following a major sell-off.",
-      "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T16:04:58+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin: The Fed Stole Christmas",
