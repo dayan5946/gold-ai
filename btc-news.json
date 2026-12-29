@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-29T10:34:28.565513+00:00",
+  "updatedAt": "2026-12-29T11:31:55.257937+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
+      "description": "The largest stablecoin's share of the crypto market cap has held above its historical 9% ceiling for 27 straight days, clouding bitcoin's rebound.",
+      "link": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T11:15:28+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
+      "description": "Bitcoin rebounded 25% from its December low of $40,800, but investors continued to realize losses as previously purchased coins changed hands at lower prices.",
+      "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T11:00:20+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Crypto’s biggest market winners and losers of 2026",
+      "description": "Buybacks and privacy propelled projects like Hyperliquid, Pump.fun, Zcash and Monero, while Bitcoin, XRP and the Trump-linked WLFI struggled throughout 2026.",
+      "link": "https://cointelegraph.com/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T11:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
+      "description": "Russia’s new crypto tax law requires intermediaries to withhold taxes from 2028, following legislation introducing progressive rates of 13% to 22%.",
+      "link": "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T10:35:56+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Lido plans January governance vote for post-quantum staking transition",
       "description": "Lido’s proposed migration would require node operators to register quantum-resistant keys or risk losing about 73 days of staking rewards.",
@@ -172,28 +204,12 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Fed Rate Decisions: 3 Ways They Move Bitcoin and Crypto - FinanceFeeds",
-      "description": "Fed Rate Decisions: 3 Ways They Move Bitcoin and Crypto FinanceFeeds",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaTBBR3J5UEdkdUVYRTgwdGRuLTI5dFNWa0RvSEpEWktjaWNUOHdEOG4yalh1Q0VvbXdnTVRCaGd6a3lpZkZzQ0llZkNvV01PdjFSVzI0SzlnX3RMREd0bmI5X1hlX3ByZGwzd3YwOWppRlFjVWpuOHhyNGltZkY0MGdSV1JMTkstZjlkUlE1T3prR01COFJEckZhZ2VmQ3JxcVZv?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T16:12:23+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals",
       "description": "Bitcoin Magazine Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals Coinbase said a deposit processing bug let attackers take “a small amount” of its corporate cash on Christmas Day, while on-chain trackers counted $80 million to $86 million in withdrawals. This post Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals first app",
       "link": "https://bitcoinmagazine.com/news/coinbase-coin-confirms-christmas-exploit",
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-28T16:03:41+00:00",
       "category": "ریسک و امنیت"
-    },
-    {
-      "title": "1 EUR to FCR - Euro to Federal Crypto Reserve Live Exchange Rate - Bleap",
-      "description": "1 EUR to FCR - Euro to Federal Crypto Reserve Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBrUFhxZmsxSG5kby1zVWFvcm9pd0I2SlB0d3lKckg3czdJUTVZV3lxcDVrZkk1cUJWZmo1MTFiX3hLUUw3SHRjZlFrdHJwbWI5UTNHZkFmQ090elUwNzEweGsyZ2FyTmJuWEdfQ2RPMUs?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T15:46:37+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Strive (ASST) Buys 94 Bitcoin at $48,344, Lifting Holdings to 44,444 BTC",
@@ -396,14 +412,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
-      "description": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ Crypto Briefing",
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSzRDY2tIdHBlalgwZ21TYmV0ampIZmY1Njh3WHZZbklralg5VzUxMG1COFNmZnd5MnNIa2JpVjgyblVWSTVPMU42VVBHTVFrTmNfOXlGdmpZdEY3aG0ySkkwb28wejJRWGtpTlRfbmRZbk4xMnc1bGRvS19pVEpWaHowaXd0bHNfTkpzMEN3Y1U3Zw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T21:30:24+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Zcash ETF Beats Bitcoin and Ethereum Funds: Can ZEC Reach $1,000? - Coinpaper",
       "description": "Zcash ETF Beats Bitcoin and Ethereum Funds: Can ZEC Reach $1,000? Coinpaper",
       "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORlhudzlfZmN2dEI3VnVtMVRINFJwNjdobERnaXFOSzhsWkhvRzlINDJ1QlFzV3d1dmdzMXoyaXBYanhwOHNWUk1JVmhOS3RkVjVGbER1SWt2MDJ6MGlwSF84bVFRcE16dDBqT1hnci1PSDl5RDIyLVlURFZvdGpMUTN1eUQyRU9hal9HdWRLMkZvTFhZ?oc=5",
@@ -468,43 +476,11 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
-      "description": "A University of Amsterdam study found that a widely used training dataset lets models peek at the future. The top model's score fell from 0.846 to 0.291 once the leak was closed, low enough that a far simpler model beats it.",
-      "link": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-26T12:30:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
-      "description": "ESMA’s MiCA register faces scrutiny over broken white paper links, duplicate provider records and missing firms as the regulator prepares a new system for 2027.",
-      "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-26T12:00:00+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
-      "description": "An onchain analysis estimates that validators holding $289 million in Ether stopped performing their duties two days before Lido disclosed the breach.",
-      "link": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T21:50:46+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
       "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap Coinbase",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUFNqUVp2anVXREhGMEROb284WEpsVEI4NTBFNDZUUG1Pb1NLY3FmR2ZhZmp1aTEzLURYU3RXRmI0QnN6Y0xaOGExUzhEVW14a0I1UkZRRWx0MElyRGNMdkJkSWZYU0FVSktpLU9oWEgzdXB6c2Voa1UxcHdKUkdQUA?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T19:46:12+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin went mainstream, but can it stay revolutionary?",
-      "description": "As Wall Street embraces Bitcoin, its growing institutional adoption raises questions about its original promise of financial freedom, individual sovereignty and decentralization.",
-      "link": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T18:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
