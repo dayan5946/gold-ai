@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-29T16:32:24.273415+00:00",
+  "updatedAt": "2026-12-29T17:29:42.673713+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
+      "description": "Bitcoin could fall toward $45,000 as geopolitical uncertainty and monetary policy concerns drive long-term government bond yields higher.",
+      "link": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T16:52:31+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers",
       "description": "Developers are targeting January to bring the system to Ironwood, which holds about 4 million ZEC. They say it would also help wallets prepare private payments faster.",
@@ -116,6 +124,14 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "BlackRock Dominates Overnight Bitcoin ETF Trading as XRP Derivatives Activity Rebounds - Tekedia",
+      "description": "BlackRock Dominates Overnight Bitcoin ETF Trading as XRP Derivatives Activity Rebounds Tekedia",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTS03YV84SmJENkhjNk1xbDNKOUhGTWJPcmpfV21nT1N5SUNPbWpMekdjOWk5T3hwbkJGamM3Q1hDZ1RsZU5fdWtYQ1RnWVhScTNtZHZwYkxXdUNNM25aM3AxakVvOVBEQmVsaDloZnZFZDBYZTBOSlJsb1ZTUVlkMVJtcUdwX2Y3T21sSkpNV2c1Vlh6WnJ4MXFLd1Y4cHhoODcyYlhMMXRTN2tRSDJnNQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T11:18:10+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
       "description": "The largest stablecoin's share of the crypto market cap has held above its historical 9% ceiling for 27 straight days, clouding bitcoin's rebound.",
       "link": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
@@ -154,14 +170,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T09:42:18+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
-      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T09:19:58+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
@@ -490,14 +498,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T03:28:24+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
-      "description": "Crypto hackers didn’t take Christmas off, with Coinbase among the firms hit over the holiday. Meanwhile, Bitcoin briefly reclaimed $50,000 and Ethereum developers advanced plans to tackle quantum threats.",
-      "link": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T01:41:23+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
