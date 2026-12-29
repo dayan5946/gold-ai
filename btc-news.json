@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-29T07:40:17.951512+00:00",
+  "updatedAt": "2026-12-29T08:39:02.506912+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+      "description": "CoinShares’ James Butterfill said the year’s withdrawals amount to just 13% of the net inflows US spot Bitcoin ETFs attracted in their first two years.",
+      "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T08:29:09+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
       "description": "What looked like an isolated mishap after a ChatGPT query in April turned out to be part of a yearlong network of fake download sites now going after login credentials for Claude Code and Cursor.",
@@ -41,6 +49,14 @@
       "link": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
       "source": "CoinDesk",
       "publishedAt": "2026-12-29T04:52:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes - Coinpedia",
+      "description": "Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes Coinpedia",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxON0lwNHpiT0U0ekhQZHpkQWtlZDVCd1ZDNGIwbzF3Zi0xRjU1ZlMwaXh2MVNwTG9fb2NQVHNiU0RENFJQMjZSMzdxNmpzTGVVZUJkek1Zcng5OEVvd3duNlJpNkVLWDVCaGJfWk5GUlJ5NHYxdGlnVGdDOU96OHJ2VjVacV9OcDd0R0lLNHVxVGkzUXdPT3lPRFZMeVRLbkdFNFFBaERwUWtPbFB3SmpJV3FsMkZjWUhmU1Y1UjJLMNIBxAFBVV95cUxPeHhlNGVRa09COVFCT2MwVlVmNXNhVnp1c1VYeWthQ09WdTlwVVhyNHNXckh0VDBacE1EbnV3bHlKVHJOakg2T0RSRzdjbnVMR0V1cUdmc0NMVF9nSzBCbHI0ZnVyUjBVLW81Wm5YY2d1VlVmeGEtdTFfSWpwdkNXQ0JHckR6YVFjZFJpOGRWWHQxWDk1MEV6OGRmNnlJZjVZcEdHakJGQW9fODA4aGJFZE56VVJLUGJHSXZxNDZ2S3lseE1M?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T03:58:34+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -324,14 +340,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Crypto Events This Week: Fed Minutes, Jobless Claims and Options Expiry - TradingView",
-      "description": "Crypto Events This Week: Fed Minutes, Jobless Claims and Options Expiry TradingView",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQaFlTRjBDbF8tSFdQM05POHRVY29PWDQ5LV9nQkI4N2E2RktPLXBwU2NkSE9oVUk0eENNY3dKWkFlOFpGU01NQm5aT0xSUFo1TGdmdk8yamVoODdOZDlWZ2ZaOW1LNDlrTHVkWjUtcEQtYmxmNHFhZUd3VDZ1TkcxZEstUGQ1bzhTVDFPTU5rcVQzT0FhQjhBb1VZX2FNYVlKS1F6aTVoSDAwVTRqNnUyeTl4elVVTGRtOWNuVGtsTGx0MzRSSGdScg?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T06:21:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
       "description": "Years of big XRP rallies have all run into the same old wall on the annual price chart.",
       "link": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
@@ -506,14 +514,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-25T14:00:05+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Coinbase confirms exploit on Christmas, says user funds safe",
-      "description": "Coinbase said a deposit processing bug led to the theft of corporate cash but said the attackers did not gain access to its systems or customer accounts.",
-      "link": "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-25T13:31:41+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
