@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-29T21:25:25.784450+00:00",
+  "updatedAt": "2026-12-29T22:18:58.524849+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+      "description": "Strategy spent $1.17 billion repurchasing preferred stock in four weeks, more than 10 times its investment in Bitcoin.",
+      "link": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T22:12:43+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Polygon’s $1T stablecoin year follows shift toward payments",
+      "description": "Polygon processed a record 2.4 billion transactions in 2026 as it expanded its payments business in emerging markets and sought new sources of revenue.",
+      "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T22:09:54+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+      "description": "Save is winding down after more than five years of operations, following a $10,000 exploit affecting three of its lending pools.",
+      "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T21:59:45+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
+      "description": "With customer withdrawals suspended since August, uncertainty over BitMart’s remaining assets is growing ahead of a January court hearing.",
+      "link": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-29T21:25:13+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Ethereum to pause attester slashing amid AI security concerns",
       "description": "The Jan. 7 upgrade aims to protect validators from mass financial penalties while Ethereum transitions to quantum-resistant signatures.",
@@ -420,30 +452,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "UK clarifies when 0.5% transfer tax applies to tokenized funds",
-      "description": "HMRC expects standard tokenized fund transfers to qualify for existing tax relief, provided ownership changes are reflected in official registers.",
-      "link": "https://cointelegraph.com/news/uk-tokenized-fund-tax-rules-05-transfer-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T11:56:31+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Nomura agrees to sell crypto subsidiary Laser Digital to Marex",
-      "description": "Nomura plans to continue expanding its digital asset business despite selling Laser Digital, which incurred trading losses in late 2025.",
-      "link": "https://cointelegraph.com/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T11:39:47+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
-      "description": "Bitcoin retreated from two-week highs as traders weighed US military strikes on Cuba and the transfer of $1.66 billion in Bitcoin from Mt. Gox-linked wallets.",
-      "link": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T10:36:35+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
       "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
@@ -465,14 +473,6 @@
       "link": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
       "source": "CoinDesk",
       "publishedAt": "2026-12-28T10:20:49+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
-      "title": "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt",
-      "description": "The Binance-controlled South Korean exchange also resumed accepting sell orders and plans to restore buy orders in stages following a hacking threat.",
-      "link": "https://cointelegraph.com/news/gopax-resumes-crypto-deposits-withdrawals-52-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T10:02:14+00:00",
       "category": "ریسک و امنیت"
     },
     {
@@ -540,6 +540,14 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Canada - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Canada Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTkU1NTM2UWQ3Wk01ZkViRl85anYwZ0Q2U2FYMzN6UExQem14ME1lYm40TDRtRDFaX3JmVUNZc1JZdWg0ZjlEN0ItUFRTTmVnVm9GX2VZekplSVlhTGozMTV0MkRsMFFvck5XTmdhMFQ5azBjT3Y4YWJhUExuYUl1Nw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T14:30:20+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
       "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUk9KVVFVU2RxdEN6bmRoRExVbG0tWklTNGN6MlhUNGg4REVvOHkxMVU0eC01LTlCUzBaSTI1ODFxYk8yMzF3MkFYb285amUtc3QxUmRPUWVreV80eG5ENGFZYVJzTC16dmpfVDJPMkdCNjY4d2piZHhn?oc=5",
@@ -570,14 +578,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-23T12:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry - Legal 500",
-      "description": "Federal Reserve's New Master Account Guidelines Provide Transparent Path For Crypto Industry Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNbEdWVmxSbXNWU0pZMVdrWl9URVNrRHFiX3lTQzJGbjFQU2s5MjNLOXlFRDRnMGlzcFlndENFV0x3WF9icVFXS2V5X2pDNGdUeTZmNkdWUnI5Qm1oOHA0SkJEQVowTGRsWHZUbTlDM1Q3RDVFcHlKRUc1ZkZ1cUZvLXdTWHF4X3NaU0NKb3pzai1lLWJGa2VTcFFqQTJ4aDA3aDNrZlVDVUczNXRRLUZ3VTNlNkI3WENaQXdhc0plSmxVRTJQeGdLaGJKX2ZtbGxsM3UxYXJiOW5QR2tOVHJ1V1RmNU4wMXZvb0JRNjJ1WmJhU0p1Zkhv?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-22T21:36:16+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
 }
