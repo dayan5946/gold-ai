@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-29T15:33:05.954795+00:00",
+  "updatedAt": "2026-12-29T16:32:24.273415+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers",
+      "description": "Developers are targeting January to bring the system to Ironwood, which holds about 4 million ZEC. They say it would also help wallets prepare private payments faster.",
+      "link": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-29T15:36:05+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Extends $449 Million ETF Inflow Streak Ahead of ‘Evergreen’ January - TradingView",
+      "description": "Bitcoin Extends $449 Million ETF Inflow Streak Ahead of ‘Evergreen’ January TradingView",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdWNBWnlSY0o5MkpqaEYxZmotd3lHTlg5VTYyVnJma1RIT3ZkOHRxSDhXZUd2UHlFb2MwNHN4SC1rT0tBOU5RQ0loLWZLT0JGLUZVNEE2c3duMjJIcXhHNG5Dc3pMTGh4a1AzME5qV3BSNURBZkN4Nno0MHphSlpkdUY5LTl5T1dxSi1uU2JZWjd0X3o5VnBUbkRlNGtSVUpQQkFZVEotVDE5dEJPVWVKbko0cnpHcFJrZ19wbTJoS1NpQnRyMmtyNXJB?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T15:09:30+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
       "description": "A decade ago, Wall Street banks sought to replicate blockchain technology on private networks while stripping away one of its defining features.",
@@ -154,6 +170,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T08:29:09+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T07:34:48+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
@@ -364,6 +388,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-28T10:36:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness - Facebook",
       "description": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness Facebook",
       "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOR2htTXNrcXNLb3dBYlk0bVlHb3cwVkpidWdZMFg2aThja25qeEVCUXJtMHBIZkpndWl0bGJuLVBXTERsd0tOLWVpd1RIRzFzYVE2enA5Qk5DU2VlU0ZaZ2pYX011NUlPZ3ROVGYyZjBxNmMtczdlc0o3ZjJHRmZRWU16NGlQbkVBeFNkT1hweXlJbXBLVjIxNlJ0cUZQaFNJZWpZcHJwMUk1T0t2QnVfdk1pOE1oVTlrdjFBbHRJa0ZTcHNlMjZnbU1kY3UyekxYb0ZfbVJEQjZZN0hiVm53LVpR?oc=5",
@@ -468,14 +500,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.000003669 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-27T23:37:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
       "description": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ Crypto Briefing",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSzRDY2tIdHBlalgwZ21TYmV0ampIZmY1Njh3WHZZbklralg5VzUxMG1COFNmZnd5MnNIa2JpVjgyblVWSTVPMU42VVBHTVFrTmNfOXlGdmpZdEY3aG0ySkkwb28wejJRWGtpTlRfbmRZbk4xMnc1bGRvS19pVEpWaHowaXd0bHNfTkpzMEN3Y1U3Zw?oc=5",
@@ -490,22 +514,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T21:29:44+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "How to talk to journalists: State of Crypto",
-      "description": "Happy holidays! Let's do some media training.",
-      "link": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-27T19:30:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock - Coinbase",
-      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap: federal crypto reserve, fcr crypto, federal crypto reserve stock Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAwR1BBTzFRLUZCUW9iT0xXLUgxbVVqYi10RmdpMjZ2aW5KT01YdTZBWlZvYzZZMmlkSXhZbk9NdmY4VVF2NFF6Qm9xbjBldVhwc1pxVzRzc0RIdVlvVEpoRk4zSDVmZTVENm9ocmRMUm1wcHNTaVdtVQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T00:47:07+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
