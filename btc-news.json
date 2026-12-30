@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-30T01:47:21.035000+00:00",
+  "updatedAt": "2026-12-30T03:06:45.157168+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
+      "description": "Mustafa Suleyman predicts AI agents will be able to run entire companies in 2027, earn their own keep and purchase resources needed to keep themselves running.",
+      "link": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T01:54:18+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "21Shares to shutter 9 US crypto ETFs in January",
       "description": "The latest closures include Ethereum and Solana staking ETFs and a Dogecoin ETF, following a “routine review” of the asset manager’s US product lineup.",
@@ -284,14 +292,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
-      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T09:19:58+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
       "description": "CoinShares’ James Butterfill said the year’s withdrawals amount to just 13% of the net inflows US spot Bitcoin ETFs attracted in their first two years.",
       "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -314,6 +314,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-29T06:55:28+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
+      "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T05:46:55+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
@@ -436,14 +444,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
-      "description": "eCash urged users who accessed its Cashtab web wallet during a nearly five-hour window on Sunday to move their funds to newly created wallets.",
-      "link": "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T12:16:09+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
       "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
       "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
@@ -514,6 +514,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-27T21:30:24+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Australia - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Australia Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaGhfU1Atamlvb2txZDduRmlXcHhpOW1CZEM5cklJVjZjTU5LRW9rMU5hQTZLQk1WeXN6Z1FjWnFJNWY5MG5FbVFraGFIU201dW9CTnZTYU1LVThqNjB5bTJPQVVPanB5WUZQTHlJMlY2QXFHTDlUdWlNTVVUYzdHRQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T23:30:52+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
