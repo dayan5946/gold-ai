@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-30T09:34:32.025249+00:00",
+  "updatedAt": "2026-12-30T10:30:54.399349+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+      "description": "Buyers could propel Bitcoin past $50,000 amid relatively weak selling pressure near the top of its trading range, according to Glassnode.",
+      "link": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T10:25:56+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "South Korea blocks Naver’s $11.3 billion takeover of crypto exchange Upbit’s parent",
+      "description": "Regulators cited potential unfair advantages in search visibility and control over the emerging won-denominated stablecoin market.",
+      "link": "https://www.coindesk.com/business/2026/12/30/south-korea-blocks-naver-s-usd11-3-billion-takeover-of-crypto-exchange-upbit-s-parent",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T10:15:47+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Venice’s AI token, VVV, extends December gains to nearly 60% as AI sales fund buybacks",
+      "description": "The AI platform uses part of its sales to buy and destroy VVV, and plans to halve the number of new tokens it creates annually, with cuts starting Jan. 5.",
+      "link": "https://www.coindesk.com/markets/2026/12/30/venice-s-ai-token-vvv-extends-december-gains-to-nearly-60-as-ai-sales-fund-buybacks",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T10:14:59+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+      "description": "About $39 million worth of TAO left five Bittensor accounts before block production stopped, while Wrapped TAO plunged 77%.",
+      "link": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T10:01:06+00:00",
+      "category": "ریسک و امنیت"
+    },
     {
       "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
       "description": "A contributor has asked the XRP Ledger Foundation's board to review a core validator over his ties to xrp.cafe and First Ledger.",
@@ -41,6 +73,14 @@
       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPX3dRUWtoSnNXVGxhTGdob281ZVItMUdlbU9md2JPS0ZvQy1lNWR2OTJHcmxsUXVjUzEyT0hGZldxS2VvRjBQZ0VmcGZuenc2U1BBaExPTlFTckp2dzBBckplT1RiRlB1bzJZWldBQ3pnNkhLZzdEYy1rd2ZNX3ZpT0JTRUJ6ck1zX0lwZVkyR0NqaFFybjlZd2E5cGJlQ01WRkRURE96bHQ5RmotQzdWUnl4cFB0dlZo?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T06:48:10+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
+      "description": "Bitcoin Rises Ahead of Fed Minutes Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMTNybWRfd1dza2pBcWZ5eW1KTElIUUtuQlRkc0pLWkNmUUl0TE1YN05NNC00YzR2S0o0MmpwckRlY1loTFhOWDZhem5kNXVVeW9EZGJybDJrZ3BLY3QxTVRtN0Q1bS1yRmhlYVlIQ3FMa2VUNElCY2hMWTJYbjgtZjBmbUo?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T06:44:58+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
@@ -233,14 +273,6 @@
       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZGc0M2M5QlJueXdZR3RBQVlTUWZyYm5aMWw1eUlnUlBVYVhyekpocGhKS080bGVPYlJuZjZLYWZyM19ZZ1MyclU4Uk93Qzk0SU12X0lUOG9GZndoSmJnMlk3NkZucmpsbTFzVzNnOFlEdll6RGhkLTdESk5XRHdTTnpyWWxmMk1TT2d6Vy1kaWtSamlDXzcxZnpHM2xZc1BnZ1dJU1lUN1V0TS1hRTd6NHhQdFBZYkU3LWVERmg0ZE1jZi1rNUtkLUhuR20?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-29T15:26:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin Extends $449 Million ETF Inflow Streak Ahead of ‘Evergreen’ January - TradingView",
-      "description": "Bitcoin Extends $449 Million ETF Inflow Streak Ahead of ‘Evergreen’ January TradingView",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdWNBWnlSY0o5MkpqaEYxZmotd3lHTlg5VTYyVnJma1RIT3ZkOHRxSDhXZUd2UHlFb2MwNHN4SC1rT0tBOU5RQ0loLWZLT0JGLUZVNEE2c3duMjJIcXhHNG5Dc3pMTGh4a1AzME5qV3BSNURBZkN4Nno0MHphSlpkdUY5LTl5T1dxSi1uU2JZWjd0X3o5VnBUbkRlNGtSVUpQQkFZVEotVDE5dEJPVWVKbko0cnpHcFJrZ19wbTJoS1NpQnRyMmtyNXJB?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T15:09:30+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -460,27 +492,11 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
-      "description": "The agency's proposed rules could open new distribution channels for tokenized investments and put Wall Street brokers in more direct competition with crypto exchanges, industry experts said.",
-      "link": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T20:34:24+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
       "description": "The project will retire its blockchain in February, joining a growing number of crypto projects shifting resources from network infrastructure to application development.",
       "link": "https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T19:40:06+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
-      "description": "Central bank buying and ETF inflows have cushioned gold’s decline, while US spot Bitcoin ETFs face their first year of net outflows.",
-      "link": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T19:17:10+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -500,14 +516,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
-      "description": "The US dollar held near a 21-month high, while Bitcoin traders faced potential short liquidations around $49,000 as geopolitical uncertainty weighed on markets.",
-      "link": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T16:43:29+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
       "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
@@ -522,14 +530,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-28T10:26:38+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Lido moves $400 million in ether after contractor breach cuts staking returns",
-      "description": "Launchnodes shut down affected systems as a precaution, while Lido estimates the disruption could cost depositors 421 ETH in penalties and missed rewards.",
-      "link": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T10:20:49+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Australia - Coinbase",
