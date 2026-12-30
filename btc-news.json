@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-30T04:13:27.666359+00:00",
+  "updatedAt": "2026-12-30T05:16:10.624361+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
+      "description": "The issuer will liquidate its ether staking, solana staking and dogecoin funds a week after pulling six others. The nine held just under $29 million combined, against more than $1 billion in its bitcoin fund.",
+      "link": "https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T05:04:37+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin and gold slide as Cuba fears lift yields, ZEC jumps 7%",
+      "description": "Bitcoin fell 2% and gold headed for a fourth monthly loss after worries that the U.S. strike on Cuba could turn into a long conflict pushed Treasury yields higher. ZEC bucked the slide with a 7% gain, while HYPE dropped more than 5%.",
+      "link": "https://www.coindesk.com/markets/2026/12/30/bitcoin-slips-under-usd48-000-with-gold-as-cuba-fears-lift-yields-zec-jumps-7",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T04:50:01+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
       "description": "Coinbase said it detected the fraudulent deposits within eight minutes and has since introduced an automated safeguard to halt Solana processing.",
@@ -10,6 +26,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T03:58:16+00:00",
       "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Record Dollars, No Bid: Why Bitcoin Is Losing the Liquidity Trade - Blockhead",
+      "description": "Record Dollars, No Bid: Why Bitcoin Is Losing the Liquidity Trade Blockhead",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQM1RsSkRTZkJHbVlOM211WmtlWmZBSFNVVW81b29ZcG1UWTVaNmZQLVE4aF9SUEMwVjhsMWpDTTNIX2R1aDQ0QUdyNks3VmxwMlZIc3IxY0dRMnEzOWpCbFBaOUZEa1cxNDlkSWFaRDZPU1MwQVdEYTYzRmE4NnhCYXhIakpVV2ZnUEhJVklZdWlncmtIUlZfOGVKUG9YZXJ2RHc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T03:20:51+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
@@ -26,14 +50,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T23:02:40+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T22:19:46+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
@@ -300,6 +316,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
+      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T09:19:58+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
       "description": "CoinShares’ James Butterfill said the year’s withdrawals amount to just 13% of the net inflows US spot Bitcoin ETFs attracted in their first two years.",
       "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -444,6 +468,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
+      "description": "Crypto exchanges could assess how projects protect private keys and whether they are implementing plans to adopt post-quantum cryptography.",
+      "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-28T13:02:24+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
       "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
@@ -489,22 +521,6 @@
       "link": "https://www.coindesk.com/markets/2026/12/28/trump-names-america-s-most-dangerous-enemy-and-it-s-the-same-one-early-bitcoiners-fought",
       "source": "CoinDesk",
       "publishedAt": "2026-12-28T07:07:51+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
-      "description": "Years of big XRP rallies have all run into the same old wall on the annual price chart.",
-      "link": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T05:31:28+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
-      "description": "Sunday’s 5.94% cut left difficulty below its January starting point, with no further adjustment expected this year. CoinDesk’s review found annual increases even during the 2018 crash and China’s 2021 mining ban.",
-      "link": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T05:08:50+00:00",
       "category": "بازار رمزارز"
     },
     {
