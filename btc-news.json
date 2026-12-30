@@ -1,14 +1,62 @@
 {
-  "updatedAt": "2026-12-30T22:25:11.944521+00:00",
+  "updatedAt": "2026-12-30T23:20:02.885342+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - Nasdaq",
+      "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3h0ZWNTdmRnV3lZNlpJTlh3NTJjOVJhY1Q0ZHJ4cmdMRVNOY3ZlZnlzZ0p4RDd1a09uTjlpWDlsN1FHUHBrcU1xOVFwMHBRRzQ1clpib21kMXFhN21janNyUVRpdEtqcC1LLVJubVB3RDRzZ0xHRHljbk14bFRhNE01UUNWd3dDaXE1Yy1QMEl1eFRseHJ1bFBNV1dqcVZ1akJqM3hDYUZoT2NSejFQZDFB?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T22:37:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
+      "description": "Bitcoin Magazine Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally The bitcoin price surged to $49,946.35 on Wednesday evening, up 3.8% from its early-afternoon low, even as Fed minutes signaled more rate hikes and crypto stocks closed lower. This post Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-30T22:36:25+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade",
+      "description": "Bitcoin Magazine Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade Waystone and the rival Hashstone proposal now share the same basic approach to a new bitcoin output type after the Waystone team agreed to allow standalone secp256k1, though the post-quantum upgrade remains a set of draft BIPs with no activation details. This post Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade first appeared on Bitcoin Magazine and is written by Micah Zimme",
+      "link": "https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-30T22:34:33+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s",
+      "description": "Bitcoin Magazine NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s The NSA and four other U.S. government offices urged companies to speed up their move to post-quantum cryptography, flagging categories that include the elliptic curve behind bitcoin's signatures. This post NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-30T22:32:39+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T22:19:54+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Trump signs law banning war, death bets on US prediction markets: Report",
       "description": "Lucrative wagers on Polymarket ahead of US military strikes on Cuba have renewed insider trading concerns, highlighting the limits of the new law’s reach.",
       "link": "https://cointelegraph.com/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T22:11:27+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals - Bitcoin News",
+      "description": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdjhXaVM2MmRSYmtMcFRQMkFqMjlHNVZudkFhNEd6bjZCN2p5bFJYdE5mWlBTMlZyZG1rdTRlM2l4Ry1SeTNyNjNxSDRBX21hX0p4Y0JEN3RBaWM4NWZHcWJHUGtxUEVSRXhWY3d3bWo4cGJkaW5rNWJ1bmZ3cU5ZMm12MEREaTdPMGRVbk9WVVVjTXdLS0plZHM1Nm8wX2J2WWd5YXg1eF8tUQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T22:00:00+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -108,14 +156,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals - Bitcoin News",
-      "description": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdjhXaVM2MmRSYmtMcFRQMkFqMjlHNVZudkFhNEd6bjZCN2p5bFJYdE5mWlBTMlZyZG1rdTRlM2l4Ry1SeTNyNjNxSDRBX21hX0p4Y0JEN3RBaWM4NWZHcWJHUGtxUEVSRXhWY3d3bWo4cGJkaW5rNWJ1bmZ3cU5ZMm12MEREaTdPMGRVbk9WVVVjTXdLS0plZHM1Nm8wX2J2WWd5YXg1eF8tUQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T17:10:57+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "New York says new stablecoin regime meets GENIUS Act standards",
       "description": "The state is seeking to certify its stablecoin issuer guidance as compliant with the federal law that's going into effect in 19 days.",
       "link": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
@@ -212,14 +252,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T13:20:30+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
       "description": "CFTC Chairman Michael Selig said the agency plans to appeal the ruling, which affects contracts on Coinbase, Bitnomial and Kalshi.",
       "link": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -250,14 +282,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T13:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh - Investing.com",
-      "description": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh Investing.com",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPX3dRUWtoSnNXVGxhTGdob281ZVItMUdlbU9md2JPS0ZvQy1lNWR2OTJHcmxsUXVjUzEyT0hGZldxS2VvRjBQZ0VmcGZuenc2U1BBaExPTlFTckp2dzBBckplT1RiRlB1bzJZWldBQ3pnNkhLZzdEYy1rd2ZNX3ZpT0JTRUJ6ck1zX0lwZVkyR0NqaFFybjlZd2E5cGJlQ01WRkRURE96bHQ5RmotQzdWUnl4cFB0dlZo?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T11:56:14+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
@@ -554,30 +578,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-29T14:30:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Vietnam Grants SCEX Its First Crypto Exchange License as Domestic Investors Face Six-Month Deadline",
-      "description": "Bitcoin Magazine Vietnam Grants SCEX Its First Crypto Exchange License as Domestic Investors Face Six-Month Deadline Vietnam licensed SCEX, which holds $384.8 million in charter capital, and the exchange set Jan. 5, 2027, as the start of services for investors. This post Vietnam Grants SCEX Its First Crypto Exchange License as Domestic Investors Face Six-Month Deadline first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/vietnam-grants-scex-its-first-crypto-exchange-license-as-domestic-investors-face-six-month-deadline",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-29T14:15:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Putin Signs Law Making Illegal Crypto Mining in Russia a Crime, With Prison Terms of Up to Five Years",
-      "description": "Bitcoin Magazine Putin Signs Law Making Illegal Crypto Mining in Russia a Crime, With Prison Terms of Up to Five Years Putin signed a law on Dec. 28 setting criminal penalties for unregistered crypto miners and mining infrastructure operators, with an effective date of Jan. 7, 2027. This post Putin Signs Law Making Illegal Crypto Mining in Russia a Crime, With Prison Terms of Up to Five Years first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/putin-signs-law-making-illegal-crypto-min",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-29T13:45:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve",
-      "description": "Bitcoin Magazine Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve Kazakhstan's Deputy Prime Minister Zhaslan Madiyev announced the project on Tuesday, five months after the government approved rules trading capped electricity prices for mined coins. This post Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/kazakhstan-launches-first-bitcoin",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-29T13:15:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
