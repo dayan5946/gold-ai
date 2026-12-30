@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-30T10:30:54.399349+00:00",
+  "updatedAt": "2026-12-30T11:26:11.387364+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
+      "description": "Tokenized financial assets, institutional Bitcoin investments and prediction markets emerging as new financial data tools are some of the crypto trends that may shape the sector’s adoption in 2027.",
+      "link": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T11:00:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
       "description": "Buyers could propel Bitcoin past $50,000 amid relatively weak selling pressure near the top of its trading range, according to Glassnode.",
@@ -124,6 +132,14 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
+      "title": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? - Cryptonews.net",
+      "description": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? Cryptonews.net",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KYnQwc3ZENVE3NTlrMkJrVE9idFQ2MDE1S2RENFUtYkgydUhtMnBzMEFCWGNqMVR3V3BfZzk5UVk0TURWZ0d0NEdLdHNLYzUtbldVdERDVmlYdw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T04:48:50+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
       "description": "Coinbase said it detected the fraudulent deposits within eight minutes and has since introduced an automated safeguard to halt Solana processing.",
       "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -234,14 +250,6 @@
       "source": "Federal Reserve",
       "publishedAt": "2026-12-29T19:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return - Bitbo",
-      "description": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return Bitbo",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmSjg4dTY1ZUVLbjh3ME9zOEtUSnp4UGVGLUdXWlRKeVFnemliVENiSUpuc1VPWXRWbXRBLXA3TmhZRExqc0ZWQnRLcWVrVjlZNXltblpoWEJfUzhKcFFaSlR1a19vb0tO?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T18:10:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
@@ -492,14 +500,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
-      "description": "The project will retire its blockchain in February, joining a growing number of crypto projects shifting resources from network infrastructure to application development.",
-      "link": "https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T19:40:06+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
       "description": "Bitcoin Magazine Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record Bitcoin’s mining difficulty fell 5.94% to 126.67 trillion on Sunday, leaving it 14.6% below its 2025 close with one adjustment left before the year ends in January. This post Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/news/bitcoin-mining-difficulty-falls-5-94-to",
@@ -514,14 +514,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-28T17:30:23+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T10:36:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness - Facebook",
