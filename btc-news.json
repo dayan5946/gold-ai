@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-30T17:27:57.463076+00:00",
+  "updatedAt": "2026-12-30T18:23:29.373616+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals - Bitcoin News",
+      "description": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdjhXaVM2MmRSYmtMcFRQMkFqMjlHNVZudkFhNEd6bjZCN2p5bFJYdE5mWlBTMlZyZG1rdTRlM2l4Ry1SeTNyNjNxSDRBX21hX0p4Y0JEN3RBaWM4NWZHcWJHUGtxUEVSRXhWY3d3bWo4cGJkaW5rNWJ1bmZ3cU5ZMm12MEREaTdPMGRVbk9WVVVjTXdLS0plZHM1Nm8wX2J2WWd5YXg1eF8tUQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T17:10:57+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "New York says new stablecoin regime meets GENIUS Act standards",
       "description": "The state is seeking to certify its stablecoin issuer guidance as compliant with the federal law that's going into effect in 19 days.",
@@ -36,6 +44,14 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
+      "title": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth - Bitcoin News",
+      "description": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ0tEaElHbFFCRW8tcl9RendZdzVIV0RNSEl4cjZacE9YUWJGRFZvQ3JWeTU2UUxNMF92QTlpdDlSXzUyVTAtYndsOTNQeTZwYU5vX0xGTUwyZ0JHWHRoQ3h2REhzTld3LXJjM21hMTNpeDIwOTdUOERPdmpqb1FXcFFfV1B3SzkwTXdBMXlLMzZ3X2NtalF1Wkp4SQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T15:27:46+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
       "description": "The exchange said customer assets were untouched, and the attacker rehearsed the exploit for months.",
       "link": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
@@ -66,14 +82,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-30T14:25:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 - CryptoRank",
-      "description": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 CryptoRank",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYWJzVWs5TENLWV9sWFRFekY3bWo3b3BDczRxMC1iS2I0QTB6T2hNUFlLNHcydDB6MGNVbmEyYnNsR2VqeE5KX1dPMXc4X0hvWV9USnZrOU02WXVRZDdkM0NqRzdhUDBkdWxlUm1EZmhaN0ttNzlqZW40QWxleVd2NE5WNF9iNXhlZXNoanY5dFZRMk9DTzYzeTZRQmZNNmJTZjVTTzVqWEFwdW1XX2Y2a19Hbw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T14:19:06+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin Price Holds Near $48,600 and Heads for Worst Year Since 2022 as Fed Minutes Loom",
@@ -130,6 +138,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T13:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh - Investing.com",
+      "description": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh Investing.com",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPX3dRUWtoSnNXVGxhTGdob281ZVItMUdlbU9md2JPS0ZvQy1lNWR2OTJHcmxsUXVjUzEyT0hGZldxS2VvRjBQZ0VmcGZuenc2U1BBaExPTlFTckp2dzBBckplT1RiRlB1bzJZWldBQ3pnNkhLZzdEYy1rd2ZNX3ZpT0JTRUJ6ck1zX0lwZVkyR0NqaFFybjlZd2E5cGJlQ01WRkRURE96bHQ5RmotQzdWUnl4cFB0dlZo?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T11:56:14+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
@@ -276,6 +292,14 @@
       "category": "ریسک و امنیت"
     },
     {
+      "title": "Record Dollars, No Bid: Why Bitcoin Is Losing the Liquidity Trade - Blockhead",
+      "description": "Record Dollars, No Bid: Why Bitcoin Is Losing the Liquidity Trade Blockhead",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQM1RsSkRTZkJHbVlOM211WmtlWmZBSFNVVW81b29ZcG1UWTVaNmZQLVE4aF9SUEMwVjhsMWpDTTNIX2R1aDQ0QUdyNks3VmxwMlZIc3IxY0dRMnEzOWpCbFBaOUZEa1cxNDlkSWFaRDZPU1MwQVdEYTYzRmE4NnhCYXhIakpVV2ZnUEhJVklZdWlncmtIUlZfOGVKUG9YZXJ2RHc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T03:20:51+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Federal Reserve Rate Hikes Before 2027: Reshaping the Landscape of Five Major Crypto Assets - Moomoo",
       "description": "Federal Reserve Rate Hikes Before 2027: Reshaping the Landscape of Five Major Crypto Assets Moomoo",
       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWTJIVUJXNUk3aEV5NEtqUHp2c3V5eml5bkxEU3JWdXc0ZDg3WEZfcmdDallPOEw5UkFfcGQ2V0pfYjY0WV8tYnBPdTJkd1RoY3R1RnlfcE1ZZ29pdlFjdGxQLXpoWENxQ1RTQ1B3RC1zcFdPOTRseG9DV2Y5dDNDejF6UlBtcWlMME5lOXlyekdGeWUtNFZDdTIyTDdzamhZTkVrYTd6c3RqM3N3Wnc?oc=5",
@@ -380,14 +404,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return - Bitbo",
-      "description": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return Bitbo",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmSjg4dTY1ZUVLbjh3ME9zOEtUSnp4UGVGLUdXWlRKeVFnemliVENiSUpuc1VPWXRWbXRBLXA3TmhZRExqc0ZWQnRLcWVrVjlZNXltblpoWEJfUzhKcFFaSlR1a19vb0tO?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T18:10:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
       "description": "The incident comes less than three weeks after the Brazilian exchange published its first proof-of-reserves report following a court order.",
       "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -409,6 +425,14 @@
       "link": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
       "source": "CoinDesk",
       "publishedAt": "2026-12-29T15:36:05+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Crypto Predictions for 2027: Seven Rules Investors Can’t Afford to Ignore - TradingView",
+      "description": "Crypto Predictions for 2027: Seven Rules Investors Can’t Afford to Ignore TradingView",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZGc0M2M5QlJueXdZR3RBQVlTUWZyYm5aMWw1eUlnUlBVYVhyekpocGhKS080bGVPYlJuZjZLYWZyM19ZZ1MyclU4Uk93Qzk0SU12X0lUOG9GZndoSmJnMlk3NkZucmpsbTFzVzNnOFlEdll6RGhkLTdESk5XRHdTTnpyWWxmMk1TT2d6Vy1kaWtSamlDXzcxZnpHM2xZc1BnZ1dJU1lUN1V0TS1hRTd6NHhQdFBZYkU3LWVERmg0ZE1jZi1rNUtkLUhuR20?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T15:26:00+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -524,22 +548,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness - Facebook",
-      "description": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness Facebook",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOR2htTXNrcXNLb3dBYlk0bVlHb3cwVkpidWdZMFg2aThja25qeEVCUXJtMHBIZkpndWl0bGJuLVBXTERsd0tOLWVpd1RIRzFzYVE2enA5Qk5DU2VlU0ZaZ2pYX011NUlPZ3ROVGYyZjBxNmMtczdlc0o3ZjJHRmZRWU16NGlQbkVBeFNkT1hweXlJbXBLVjIxNlJ0cUZQaFNJZWpZcHJwMUk1T0t2QnVfdk1pOE1oVTlrdjFBbHRJa0ZTcHNlMjZnbU1kY3UyekxYb0ZfbVJEQjZZN0hiVm53LVpR?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T10:26:38+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 - BitKE",
-      "description": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 BitKE",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTVZVZ19qSVAzVEs2ZFVEN0xubnk2TTJTSFdMTE5wU3cxaW92eGo0TUZEaXpoNTZxZTNmLXo4SXhVVnBPajBWRDVCdnJyTDFuYzZuMGM5Z0ZKUHRtY0pScHozc0ZXcnpuU2dYbFJxb295QURXdVhOeDdLRk85UG1ZcWlJeC1YaFht?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-26T13:00:11+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Australia - Coinbase",
       "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Australia Coinbase",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaGhfU1Atamlvb2txZDduRmlXcHhpOW1CZEM5cklJVjZjTU5LRW9rMU5hQTZLQk1WeXN6Z1FjWnFJNWY5MG5FbVFraGFIU201dW9CTnZTYU1LVThqNjB5bTJPQVVPanB5WUZQTHlJMlY2QXFHTDlUdWlNTVVUYzdHRQ?oc=5",
@@ -556,33 +564,33 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
+      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Canada - Coinbase",
+      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Canada Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTkU1NTM2UWQ3Wk01ZkViRl85anYwZ0Q2U2FYMzN6UExQem14ME1lYm40TDRtRDFaX3JmVUNZc1JZdWg0ZjlEN0ItUFRTTmVnVm9GX2VZekplSVlhTGozMTV0MkRsMFFvck5XTmdhMFQ5azBjT3Y4YWJhUExuYUl1Nw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T14:30:20+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
+      "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUk9KVVFVU2RxdEN6bmRoRExVbG0tWklTNGN6MlhUNGg4REVvOHkxMVU0eC01LTlCUzBaSTI1ODFxYk8yMzF3MkFYb285amUtc3QxUmRPUWVreV80eG5ENGFZYVJzTC16dmpfVDJPMkdCNjY4d2piZHhn?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-25T12:31:51+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation - Traders Union",
+      "description": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation Traders Union",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdGZaRnM2QUg3MGpVdkpWRnNnVW55Tjc3azQxT1NjeDBTR25TQ3lmOERlT0RUaHhPbVJoc3JCZkJNYUlldXU5UW9WWGZ4ZC1uSy02V1ctU2xYcDBxX05BSzhTaC1qTDR6ajNNa1UydGJfR0JZYkZkb0QtVGtQU3daczZCUW03RHQ4ZVVTSWw4X0NmMVBBUGdGUzBUYw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-24T20:48:38+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
       "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T18:52:38+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "The IRS May Be Coming for Crypto ETFs Next: Which Funds Are at Risk? - BeInCrypto",
-      "description": "The IRS May Be Coming for Crypto ETFs Next: Which Funds Are at Risk? BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94X0JpMHV4Tm9BeGF2dlQ5TDBNOUVNdU1IdGhnaEJMaEY1bmJ3WVZyRzh0V1dKa3pJby1abDNsd2lJTldpeFRySXV4LTJEd1NTQXBnd3ZHMlNCS29Na2g0VXNGemg5dw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T18:52:38+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Citi Sells Clients on Bitcoin ETFs Despite $1 Billion Outflows - BeInCrypto",
-      "description": "Citi Sells Clients on Bitcoin ETFs Despite $1 Billion Outflows BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1hQkRiNVBmZE5QRVJCb3h1dWo2djJfT1NVdy1TaWdIUzc1M3dONGk5WHNYcnFobjhwX1lvZE5wQjFiMG94UlNwUTZQZ09KT1lwcWRTajBma1hHcEVkdGpDdUtnejF4bXE1U2R6YndUMUtyWjQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T18:52:38+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Abu Dhabi Opens Crypto ETF Market to Grayscale, But Investors Face Familiar Trade-Offs - BeInCrypto",
-      "description": "Abu Dhabi Opens Crypto ETF Market to Grayscale, But Investors Face Familiar Trade-Offs BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ORXlZMXAwdTl4cHIyX0s1dnF6ZzRlc2E5SGlaZl9NYkl3NlQ0U2V5SnFXRWh1QmhXWm5paUhRTElmV2dlNWdvanVQd3pCVDIySnlkdERjSFhtUFV1eTZkNlgxUmpmMTZNTVE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-23T18:52:38+00:00",
       "category": "بازار رمزارز"
