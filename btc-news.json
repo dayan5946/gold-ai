@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-30T07:30:16.873995+00:00",
+  "updatedAt": "2026-12-30T08:37:52.423783+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
+      "description": "EU crypto platforms face a Friday deadline to collect tax residency details from existing users, with missing information potentially blocking withdrawals.",
+      "link": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T08:09:35+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
+      "description": "The FTC warned that the deal could restrict competition in eight markets, including crypto trading, online payments and won-denominated stablecoin issuance.",
+      "link": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T07:44:17+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin slips as Treasury yields top 5%, ETF outflows return - Investing.com",
       "description": "Bitcoin slips as Treasury yields top 5%, ETF outflows return Investing.com",
@@ -300,14 +316,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "BlackRock Dominates Overnight Bitcoin ETF Trading as XRP Derivatives Activity Rebounds - Tekedia",
-      "description": "BlackRock Dominates Overnight Bitcoin ETF Trading as XRP Derivatives Activity Rebounds Tekedia",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTS03YV84SmJENkhjNk1xbDNKOUhGTWJPcmpfV21nT1N5SUNPbWpMekdjOWk5T3hwbkJGamM3Q1hDZ1RsZU5fdWtYQ1RnWVhScTNtZHZwYkxXdUNNM25aM3AxakVvOVBEQmVsaDloZnZFZDBYZTBOSlJsb1ZTUVlkMVJtcUdwX2Y3T21sSkpNV2c1Vlh6WnJ4MXFLd1Y4cHhoODcyYlhMMXRTN2tRSDJnNQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T11:18:10+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
       "description": "The largest stablecoin's share of the crypto market cap has held above its historical 9% ceiling for 27 straight days, clouding bitcoin's rebound.",
       "link": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
@@ -482,22 +490,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T16:43:29+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
-      "description": "Strategy raised $300 million through common stock sales, using the proceeds to repurchase preferred shares and add $57.4 million to its cash balance.",
-      "link": "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T14:17:03+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Vietnam grants first crypto exchange license to SCEX",
-      "description": "Domestic investors could face penalties for trading through unlicensed platforms six months after Vietnam issued its first crypto exchange license.",
-      "link": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T13:48:41+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
