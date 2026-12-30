@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-30T14:55:52.048207+00:00",
+  "updatedAt": "2026-12-30T15:53:08.736088+00:00",
   "items": [
+    {
+      "title": "Major Economic Indicators Latest Numbers",
+      "description": "Consumer Price Index (CPI): -0.1% in Nov 2026 News Release Historical Data Unemployment Rate: 4.0% in Nov 2026 News Release Historical Data Payroll Employment: -6,000(p) in Nov 2026 News Release Historical Data Average Hourly Earnings: +$0.08(p) in Nov 2026 News Release Historical Data Producer Price Index - Final Demand: -0.1%(p) in Nov 2026 News Release Historical Data Employment Cost Index (ECI): +0.8% in 3rd Qtr of 2026 News Release Historical Data Productivity: +4.9%(r) in 3rd Qtr of 2026 N",
+      "url": "https://www.bls.gov/bls/",
+      "source": "BLS · latest indicators official",
+      "category": "تورم آمریکا",
+      "importance": "high",
+      "publishedAt": "2026-12-30T15:02:04+00:00"
+    },
     {
       "title": "Gold's weakest year since 2013 is the US Dollar's best in over a decade - FXStreet",
       "description": "Gold's weakest year since 2013 is the US Dollar's best in over a decade FXStreet",
@@ -101,15 +110,6 @@
       "publishedAt": "2026-12-30T07:42:12+00:00"
     },
     {
-      "title": "Gold falls 1.5% on Dec 29 as dollar firms before Fed minutes - jiji press",
-      "description": "Gold falls 1.5% on Dec 29 as dollar firms before Fed minutes jiji press",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VTkItYkRMakJsdTY1bE5sZUIzOFVsMGE3ZmlFMnFTMEZqeDFrWklGcWZDMjdJeHRuMEZ1V2FNblJ5R3Fjai1iOWVUZUpvMUx5YzFjM0drelkwZEdrakdNcmJmdnNNYlJXbGF1NFZR?oc=5",
-      "source": "Google News · secondary coverage",
-      "category": "داده‌های اقتصاد و دلار",
-      "importance": "medium",
-      "publishedAt": "2026-12-30T03:16:53+00:00"
-    },
-    {
       "title": "Gold Price Forecast: XAU/USD sees a profit-taking pullback ahead of FOMC Minutes - FXStreet",
       "description": "Gold Price Forecast: XAU/USD sees a profit-taking pullback ahead of FOMC Minutes FXStreet",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUjV1RjFZZkNMM2x3M21UNFQycFpmZWMxYTZUTzFMUXJBMGdCWlVMUkRoNURwckpUVTdRTmRUN0J2UmdnenFxVGY2aWtQMzhlLXVSa0xUeldCNFZyUVZHdHc3ZE1LNXFIT0RTTGs4aXpIT1pieTFSTzJNRHFlTkI2ZlJObXY1NWhIeWZtdEJWTUtNT2tOOEN2eVVtNzBhemQ4QTFpTEhSb0RLdmRpdGhrcVk1bk1nU1dOcXpZUjhpYlhHYl9q?oc=5",
@@ -137,15 +137,6 @@
       "publishedAt": "2026-12-30T02:21:43+00:00"
     },
     {
-      "title": "Global Gold Hits More Than One-Month Low as US Dollar and Treasury Yields Rise Together - BigGo Finance",
-      "description": "Global Gold Hits More Than One-Month Low as US Dollar and Treasury Yields Rise Together BigGo Finance",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB5Q19lR0FJbF9xREVoLU9DejBSVERvdHBTT3A5bE04WWJzaHRyUjNTXzBvX2dWa3NjTFNIdGdHSUtVR2tETGlwTl8tZS1ZdllYekRLcTc3ckcwbnp1NXhrN2ZybnlFa2tmeXB3d0hXNzkwUUhmVFE?oc=5",
-      "source": "Google News · secondary coverage",
-      "category": "داده‌های اقتصاد و دلار",
-      "importance": "medium",
-      "publishedAt": "2026-12-30T01:35:00+00:00"
-    },
-    {
       "title": "Precious Metals Retreat as Dollar Hits Yearly High, Yields Stay Elevated - NAI500",
       "description": "Precious Metals Retreat as Dollar Hits Yearly High, Yields Stay Elevated NAI500",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORHhqLUlNZnNIdmMzS2dGaGdFX2F1Si1FNnlDSTRtX05RRV9LY21nWFFPV2pRdDZPQkV6NXNYbEJDZEVNZ2J5WjFHU1pJLTh6NnItRno1TkhoX0pVNWc0UU1yM3hGZVd2MDN0LWEtSG5ZR0wxMEMzQlQyN1htenNlNmU0ZVhzVm9pOFJvakIyTHA0RTJxU3VmUnpOekdRaVFtalBoYmZWRQ?oc=5",
@@ -153,6 +144,15 @@
       "category": "داده‌های اقتصاد و دلار",
       "importance": "medium",
       "publishedAt": "2026-12-30T00:52:34+00:00"
+    },
+    {
+      "title": "Gold falls 1.5% on Dec 29 as dollar firms before Fed minutes - Nation Thailand",
+      "description": "Gold falls 1.5% on Dec 29 as dollar firms before Fed minutes Nation Thailand",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1IZXd0d2JYQjBYRmFhVXlaQnBFVjJlTF8tcnFJdjBBN0kyS3BOYnRabHdUQ2ZvTUJacTNtck9wc1dsbTdNbkVJb1pQcUZmb0g4cFpvN0dMcmxNQVZKMVNHeEl0dlg5RWVzNDJCWHgzM2E0bThEREE?oc=5",
+      "source": "Google News · secondary coverage",
+      "category": "داده‌های اقتصاد و دلار",
+      "importance": "medium",
+      "publishedAt": "2026-12-29T23:56:00+00:00"
     },
     {
       "title": "December 30 Financial Morning Brief: Sustained strength in the US dollar continues to exert downward pressure, with gold prices potentially testing the $3,500 level; geopolitical risks and holiday factors intertwine, leading to cautious dec",
