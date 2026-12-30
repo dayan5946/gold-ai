@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-30T08:37:52.423783+00:00",
+  "updatedAt": "2026-12-30T09:34:32.025249+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
+      "description": "A contributor has asked the XRP Ledger Foundation's board to review a core validator over his ties to xrp.cafe and First Ledger.",
+      "link": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T09:18:02+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 - Coinpaper",
+      "description": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTFc0R1ZuTktXM2RJUmtISm5BYVhoeS1qaGZSenVaSm1EVUE3TGJ3ODhqbjNRREZ4UGVPR0JsM2cxa2tlRUxsOFNYS3NaS3F3TkpLSDFmSFhRUUJRSFdwZEs4MjVxSV9EYVp3RmxIYlpUYy1kSGk5ZFZyRDB1T1ljUHk4OUI0ZjBacnRsNnYtQnkzdEp0QTFhSEduQXlWNDJqTEx1UHpR?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T09:15:55+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
       "description": "EU crypto platforms face a Friday deadline to collect tax residency details from existing users, with missing information potentially blocking withdrawals.",
@@ -513,14 +529,6 @@
       "link": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
       "source": "CoinDesk",
       "publishedAt": "2026-12-28T10:20:49+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
-      "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
-      "description": "Mt. Gox transfers $1.66 billion in bitcoin from dormant wallets, leaving just $1.4 million as creditor repayments drag on more than a decade after the 2014 hack.",
-      "link": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T08:35:30+00:00",
       "category": "ریسک و امنیت"
     },
     {
