@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-30T14:37:54.973759+00:00",
+  "updatedAt": "2026-12-30T15:33:20.209695+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth - Bitcoin News",
+      "description": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ0tEaElHbFFCRW8tcl9RendZdzVIV0RNSEl4cjZacE9YUWJGRFZvQ3JWeTU2UUxNMF92QTlpdDlSXzUyVTAtYndsOTNQeTZwYU5vX0xGTUwyZ0JHWHRoQ3h2REhzTld3LXJjM21hMTNpeDIwOTdUOERPdmpqb1FXcFFfV1B3SzkwTXdBMXlLMzZ3X2NtalF1Wkp4SQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T15:27:46+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
+      "description": "The exchange said customer assets were untouched, and the attacker rehearsed the exploit for months.",
+      "link": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T15:11:40+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline",
+      "description": "Bitcoin Magazine CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline Selig said the Commodity Futures Trading Commission was disappointed with Judge Lorna G. Schofield’s decision to suspend contract approvals covering a market with daily volume above $1 billion. This post CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/cftc-chairman-michael-selig-vows-to-appeal",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-30T15:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks",
       "description": "Bitcoin Magazine South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks South Korea's Fair Trade Commission rejected an examiner’s recommendation for conditional approval, warning that combining Naver’s payment business with Upbit could give one group control of the won stablecoin market. This post South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks first appeared on Bitcoin Magazine ",
@@ -60,9 +84,9 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "Victus Global Founders: Public BTC ETF Outflows Misread 2027 Institutional Crypto Liquidity - EIN News",
-      "description": "Victus Global Founders: Public BTC ETF Outflows Misread 2027 Institutional Crypto Liquidity EIN News",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQlNVVmZvdFdSYVBTa3U3amJQY2hqMUJ2X0RrN3FSR3pEMmFBUDVYRUR0UU14cG1YdFBuQld5X1hKTnU2NFFDOGNCRVktYWEtZkExZlhJSGFhdlkxOVdXdXRQRkV2bVNRQ0RBdF9xRUVidktQTThBNDlIVGJJcDdSR3d3Q1dCMWxwaWcwUDVSYllySDlqSzhFazBGNjAyZENTektFWC1URnBzdEdWQms3QkNwcXZUZnQ4RkpEbzdMZGg1N3lYV0pfSEY4b1Y?oc=5",
+      "title": "Victus Global Founders: Public BTC ETF Outflows Misread 2027 Institutional Crypto Liquidity - EIN Presswire",
+      "description": "Victus Global Founders: Public BTC ETF Outflows Misread 2027 Institutional Crypto Liquidity EIN Presswire",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPZ3BwMlZ4SVRxQ2RzQWVISGhhUFJCc3ItVG1yc3lWQ05CMU94VVZKSVhXenk5UDFhSVNKQWNyVVd6YjQ5WWVNcDVpZUNYdXBqVkFEbDMxOGd4RDBNUWNZX0gtRVprSmV6S0JpUmVkclJsTV9EeTFLR3g4YWY1Q2MyZjB6QjZnamVtZUN0dlZOSjBNczdNSThMemdZMWFGVVZOZ19fTGZvYVF3cGREcU85eUdGSzg2bEFLcHBHLUw0YkhJOGZlQzVCSG5CaDJuWkJIUUxZ?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T13:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
@@ -144,7 +168,7 @@
       "description": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 Coinpaper",
       "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTFc0R1ZuTktXM2RJUmtISm5BYVhoeS1qaGZSenVaSm1EVUE3TGJ3ODhqbjNRREZ4UGVPR0JsM2cxa2tlRUxsOFNYS3NaS3F3TkpLSDFmSFhRUUJRSFdwZEs4MjVxSV9EYVp3RmxIYlpUYy1kSGk5ZFZyRDB1T1ljUHk4OUI0ZjBacnRsNnYtQnkzdEp0QTFhSEduQXlWNDJqTEx1UHpR?oc=5",
       "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T09:15:55+00:00",
+      "publishedAt": "2026-12-30T09:15:56+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
@@ -428,14 +452,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership",
-      "description": "Bitcoin Magazine Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership Nomura agreed on Monday to sell its entire stake in Laser Digital, a platform serving more than 100 clients, to Marex, with the sale expected to close in 2027. This post Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/nomura-nmr-agrees-to-sell-laser-digital",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-29T12:39:25+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
       "description": "Kazakhstan is adding Bitcoin from its first strategic mining project to its national crypto reserve, whose current size remains unclear.",
       "link": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -508,14 +524,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "U.S. 10-year yield could log its first year-end above 5% since 2001",
-      "description": "The 10-year yield appears on track to end the year above 5%, the first such instance since 2001.",
-      "link": "https://www.coindesk.com/markets/2026/12/29/u-s-10-year-yield-is-on-track-to-end-the-year-above-5-for-the-first-time-since-2001",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-29T06:55:28+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
       "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
@@ -529,14 +537,6 @@
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-28T10:36:00+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness - Facebook",
-      "description": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness Facebook",
-      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOR2htTXNrcXNLb3dBYlk0bVlHb3cwVkpidWdZMFg2aThja25qeEVCUXJtMHBIZkpndWl0bGJuLVBXTERsd0tOLWVpd1RIRzFzYVE2enA5Qk5DU2VlU0ZaZ2pYX011NUlPZ3ROVGYyZjBxNmMtczdlc0o3ZjJHRmZRWU16NGlQbkVBeFNkT1hweXlJbXBLVjIxNlJ0cUZQaFNJZWpZcHJwMUk1T0t2QnVfdk1pOE1oVTlrdjFBbHRJa0ZTcHNlMjZnbU1kY3UyekxYb0ZfbVJEQjZZN0hiVm53LVpR?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T10:26:38+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
