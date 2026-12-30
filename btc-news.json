@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-30T05:16:10.624361+00:00",
+  "updatedAt": "2026-12-30T06:11:27.076514+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
+      "description": "Indian authorities allege the exchange used stablecoins to buy cryptocurrencies overseas without complying with foreign exchange laws. A parliamentary report suggests the practice is widespread among domestic exchanges.",
+      "link": "https://www.coindesk.com/policy/2026/12/30/india-names-coinswitch-in-usd5-billion-crypto-foreign-exchange-investigation",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T06:01:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T06:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
+      "description": "Each bear-market low in bitcoin and XRP has sunk further below the 200-week average than the one before, a sign crypto's parabolic era may be over.",
+      "link": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T05:47:16+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
       "description": "The issuer will liquidate its ether staking, solana staking and dogecoin funds a week after pulling six others. The nine held just under $29 million combined, against more than $1 billion in its bitcoin fund.",
@@ -468,14 +492,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
-      "description": "Crypto exchanges could assess how projects protect private keys and whether they are implementing plans to adopt post-quantum cryptography.",
-      "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T13:02:24+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
       "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
       "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
@@ -506,22 +522,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-28T08:35:30+00:00",
       "category": "ریسک و امنیت"
-    },
-    {
-      "title": "U.S. launches military strike on Cuba. Bitcoin and gold drop",
-      "description": "Perceived safe haven assets traded under pressure after Trump announced an airstrike on Cuba.",
-      "link": "https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T07:54:30+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Trump names America's most dangerous enemy, and it's the same one early bitcoiners fought",
-      "description": "Trump called the U.S. central bank \"most dangerous enemy,\" and that's the same institution early bitcoiners set out to fight.",
-      "link": "https://www.coindesk.com/markets/2026/12/28/trump-names-america-s-most-dangerous-enemy-and-it-s-the-same-one-early-bitcoiners-fought",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-28T07:07:51+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Trump calls Federal Reserve ‘biggest and most dangerous enemy’ - Crypto Briefing",
