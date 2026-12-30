@@ -1,8 +1,40 @@
 {
-  "updatedAt": "2026-12-30T15:33:20.209695+00:00",
+  "updatedAt": "2026-12-30T16:29:19.326579+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+      "description": "A legal challenge by CME could force Coinbase to seek a new clearing partner for its leveraged Bitcoin perpetuals business in the US.",
+      "link": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T16:21:32+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing",
+      "description": "Bitcoin Magazine Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing Coinbase said an attacker used a flaw in its Solana deposit processing to make fake deposits across 54 accounts, and that the attacker had tested the method since May 2025. This post Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
+      "link": "https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-30T16:16:26+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+      "description": "Bitcoin gained ground as investors weighed the outlook for monetary tightening in early 2027.",
+      "link": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T15:59:01+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Bitcoin nears $49,000, Ether approaches $1,600; analysts flag volatility amid ETF outflows - The Economic Times",
+      "description": "Bitcoin nears $49,000, Ether approaches $1,600; analysts flag volatility amid ETF outflows The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOVF9CTGdlZzE2ZGs4bGVuTlNBWDFqWWF3ZV9tOUYxdHVJUmFzRzV5NklLeFgwZElMOEE1NFM3X09RQ3ZvTFJCd3d1eVpLYmptME9EamNBZjJEOEJWRlpyYkpUWHA4TWhkM0R1NGd6MEFnbFNDNUc3aTFkTE5wNERMT2p0YUxiR0dIRDg3eFp2aFpmTnJfdDRJYU1fM2tYelJ0MHJKWHotZnN1ZmJVTkxtblR3bm5kRktfN1pkOUdPdmplVHdzbFd4VFU5Qk9RaC05bk5UQmlDelZYNzNKR1ozX2pEOE1JS2dudXJ0TDFfZjhJUTZYbnRXb3E3WUR2TWc5bXB30gGIAkFVX3lxTE1XSnVkeG91T0w5aVRBdi0xdGZJcEdXUDhhTUdSR25ySkJ1LVJZb1kyR2ZjaXVsLUFqRjIza2JXZmVKZ1BibFNrU3Q3dWU5R0pYOWh1aWdyOTNaOTBNNWk4RzdQUmFxdF9nOVl3YUt2dmVoUWNrb2xEeG5CbU5TdE5LTEVLQWRjNURpMDl4YWtkS2d4V0tqSGNGczBfOFpseUdYcDEyYUFrWlZ4MTNTOUM0aUNFWC1zcnpvSFJDV1J0SU9QRG1EbUxmd1pCcXljTTNIcVR5dXNUbDZwMEFnOUpveEVoTXBEcWRqV2lBRHlERkszMUZyZXBxYUItYzhWdWk4Y2JOdGE3MA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T15:28:18+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth - Bitcoin News",
       "description": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth Bitcoin News",
@@ -18,6 +50,14 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-30T15:11:40+00:00",
       "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Crypto Long & Short: 10 crypto predictions for 2027 and a report card for 2026",
+      "description": "AI agents are starting to pay with stablecoins, and AI models are testing the cryptography that protects blockchains. Paul Veradittakit of Pantera Capital explains what that convergence means for 2027, makes 10 predictions and scores last year’s nine calls, from a 9 on prediction market buyouts to a 2 on crypto IPOs.",
+      "link": "https://www.coindesk.com/coindesk-indices/2026/12/30/crypto-long-and-short-10-crypto-predictions-for-2027-and-a-report-card-for-2026",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T15:00:53+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline",
@@ -428,14 +468,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns",
-      "description": "Bitcoin Magazine North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns South Korea’s intelligence agency said North Korea took 9.3 trillion won from overseas crypto firms, including Binance, to evade international sanctions. This post North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
-      "link": "https://bitcoinmagazine.com/news/south-koreas-nis-puts-north-koreas-2026",
-      "source": "Bitcoin Magazine",
-      "publishedAt": "2026-12-29T13:00:54+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
       "description": "The Central Asian mining hub offers participating operators long-term electricity contracts in exchange for a share of their coins after power costs.",
       "link": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
@@ -492,14 +524,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Lido plans January governance vote for post-quantum staking transition",
-      "description": "Lido’s proposed migration would require node operators to register quantum-resistant keys or risk losing about 73 days of staking rewards.",
-      "link": "https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T09:42:18+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
       "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
       "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
@@ -508,36 +532,12 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-      "description": "CoinShares’ James Butterfill said the year’s withdrawals amount to just 13% of the net inflows US spot Bitcoin ETFs attracted in their first two years.",
-      "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T08:29:09+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Crypto mining campaign that fooled ChatGPT now targets Claude Code and Cursor logins",
-      "description": "What looked like an isolated mishap after a ChatGPT query in April turned out to be part of a yearlong network of fake download sites now going after login credentials for Claude Code and Cursor.",
-      "link": "https://www.coindesk.com/tech/2026/12/29/crypto-mining-campaign-that-fooled-chatgpt-now-targets-claude-code-and-cursor-logins",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-29T07:05:23+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
       "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-29T05:46:55+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-28T10:36:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Australia - Coinbase",
