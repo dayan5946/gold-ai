@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-30T19:37:03.571681+00:00",
+  "updatedAt": "2026-12-30T20:28:30.330521+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
+      "description": "Zcash’s native token ZEC is up more than 80% this year as ETF inflows exceed $260 million and developers work to improve network security.",
+      "link": "https://cointelegraph.com/news/zcash-nears-1k-back-to-back-annual-gains-despite-crypto-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T20:04:25+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+      "description": "The state updated its regulatory framework as it seeks federal certification to continue supervising stablecoin issuers.",
+      "link": "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T19:38:27+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low - CoinDesk",
+      "description": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low CoinDesk",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeXdjSTBieGN6WXJybzJUSmZuVXVKdzBaOE10N0dPbDhCMjg5bmYwUjhIQ0llZVpfUUt1dW9XWXBCOHR5OGw1dkp1ZGNzQ1U5ZUM5MnBWZHVHX2pSZGt3MHhfQVFKM3czbDd0bHlReGtUOExYOHRaM1M2Q1RXRUZGYXB2dF9RWElud3JmRU5XU2xVT0VmREtXVDdBa3RkRzdvTWg1dDd3YXJtY3FpcGc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T19:37:14+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
       "description": "\"Almost all\" participants said further rate hikes would be appropriate, according to the minutes of the Federal Open Market Committee's early December policy meeting.",
@@ -18,14 +42,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T19:09:45+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-      "description": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-12-30T19:00:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bittensor co-founder pledges to repay users after $39M hack",
@@ -122,6 +138,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-30T14:25:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Texas Bitcoin Reserve Backer James Talarico to Join Senate Banking Committee - bloomingbit",
+      "description": "Texas Bitcoin Reserve Backer James Talarico to Join Senate Banking Committee bloomingbit",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5JeGg5NERJTlgxRmptN1FwbmhwYjJWZ2I1aWN5cXdBb3o5Uy03MXFVVVJOeFdMN3ZoV0tuaXZ2SldVRk0wVlM1SVRsYXFvR3BKdldrRw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T14:22:33+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin Price Holds Near $48,600 and Heads for Worst Year Since 2022 as Fed Minutes Loom",
@@ -274,6 +298,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T07:44:17+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin Stumbles Below $48,000 as 10-Year Treasury Yield Breaches 5% and ETF Outflows Resume - BigGo Finance",
+      "description": "Bitcoin Stumbles Below $48,000 as 10-Year Treasury Yield Breaches 5% and ETF Outflows Resume BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IR3RyWkdtekY0NUU4ZVM5ZHZQN3hESmRwM1B0akxKUnB5cnlfRmlkelREcnp1cy1abFNZQng0dktyVTBjWXdKTXRiblVxUWZqQmhBcDFyVThoWUdkTTlxNF9GSFRvdHZyb1IxTk8wLVNkYS01Snc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T07:35:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
@@ -436,12 +468,12 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
-      "description": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-12-29T19:00:00+00:00",
-      "category": "قانون‌گذاری"
+      "title": "Ripple National Trust Bank listed alongside BNY, Goldman Sachs and State Street by OCC - Crypto News",
+      "description": "Ripple National Trust Bank listed alongside BNY, Goldman Sachs and State Street by OCC Crypto News",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ETktvT1BjYUp3dlppazd0LUZiYXNmNEZCUHMxcS1kSGdMMURnVDBjX0k0cE9iUURlM1N0RTRwWVN4elFnZG1CenVjRXpNbDJRSk9TSDNXdEFLdVNQcHBKUUw5WTN4dkVxc1gzM3ZMSy1XaVE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T18:46:14+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
@@ -465,14 +497,6 @@
       "link": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
       "source": "CoinDesk",
       "publishedAt": "2026-12-29T15:36:05+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Crypto Predictions for 2027: Seven Rules Investors Can’t Afford to Ignore - TradingView",
-      "description": "Crypto Predictions for 2027: Seven Rules Investors Can’t Afford to Ignore TradingView",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZGc0M2M5QlJueXdZR3RBQVlTUWZyYm5aMWw1eUlnUlBVYVhyekpocGhKS080bGVPYlJuZjZLYWZyM19ZZ1MyclU4Uk93Qzk0SU12X0lUOG9GZndoSmJnMlk3NkZucmpsbTFzVzNnOFlEdll6RGhkLTdESk5XRHdTTnpyWWxmMk1TT2d6Vy1kaWtSamlDXzcxZnpHM2xZc1BnZ1dJU1lUN1V0TS1hRTd6NHhQdFBZYkU3LWVERmg0ZE1jZi1rNUtkLUhuR20?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T15:26:00+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -532,22 +556,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
-      "description": "Kazakhstan is adding Bitcoin from its first strategic mining project to its national crypto reserve, whose current size remains unclear.",
-      "link": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T12:11:54+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
-      "description": "Bitcoin rebounded 25% from its December low of $40,800, but investors continued to realize losses as previously purchased coins changed hands at lower prices.",
-      "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T11:00:20+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
       "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
       "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
@@ -585,14 +593,6 @@
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTkU1NTM2UWQ3Wk01ZkViRl85anYwZ0Q2U2FYMzN6UExQem14ME1lYm40TDRtRDFaX3JmVUNZc1JZdWg0ZjlEN0ItUFRTTmVnVm9GX2VZekplSVlhTGozMTV0MkRsMFFvck5XTmdhMFQ5azBjT3Y4YWJhUExuYUl1Nw?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T14:30:20+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate - Bleap",
-      "description": "1 FCR to AAVE - Federal Crypto Reserve to Aave Live Exchange Rate Bleap",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1tUk9KVVFVU2RxdEN6bmRoRExVbG0tWklTNGN6MlhUNGg4REVvOHkxMVU0eC01LTlCUzBaSTI1ODFxYk8yMzF3MkFYb285amUtc3QxUmRPUWVreV80eG5ENGFZYVJzTC16dmpfVDJPMkdCNjY4d2piZHhn?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T12:31:51+00:00",
       "category": "ETF و سرمایه نهادی"
     }
   ]
