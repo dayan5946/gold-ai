@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-30T03:06:45.157168+00:00",
+  "updatedAt": "2026-12-30T04:13:27.666359+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+      "description": "Coinbase said it detected the fraudulent deposits within eight minutes and has since introduced an automated safeguard to halt Solana processing.",
+      "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T03:58:16+00:00",
+      "category": "ریسک و امنیت"
+    },
     {
       "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
       "description": "Mustafa Suleyman predicts AI agents will be able to run entire companies in 2027, earn their own keep and purchase resources needed to keep themselves running.",
@@ -433,14 +441,6 @@
       "link": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-28T13:48:41+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
-      "description": "Crypto exchanges could assess how projects protect private keys and whether they are implementing plans to adopt post-quantum cryptography.",
-      "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T13:02:24+00:00",
       "category": "بازار رمزارز"
     },
     {
