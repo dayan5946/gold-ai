@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-30T20:28:30.330521+00:00",
+  "updatedAt": "2026-12-30T21:24:22.619071+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-style bear market looming? Here's what crypto traders need to watch - The Economic Times",
+      "description": "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-style bear market looming? Here's what crypto traders need to watch The Economic Times",
+      "link": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxNb1lwTFpaaE5GRDJpZFY5ZkYzT1dXV1AwNDJRaHM2V2RyQkZGSW9xX2Z3UFRZSVNhUUFocl8xak83WlhhbF9falhmaVYtNUdYSU9VRHhpNXdnU0tpTTM3dlhjdVB1VW5vREhvTXBNb29uREE5Mi1lNWhUNm4tQTh0cHJJazBEX3Bwc0g4cnRKZDBVVXlRck5VVGphUkc2RWlBRjJDemhFaWN0ZXNDQ3RTc0RWUVF1QVJWcWRlemI0SHBTVzl1a0xaWHVPVGI2S2hMbnVDcENGTGNnLVVINXNtRzhKTVNZTWNWUUI1bXhDX1dkbnMxNnBGOGJOb3pzOTdzMTZXMFltaV9Jbktjc2lDYnE2STFVZEZMTUNQVXJpdjhHaUt1WEdoR2UwWmI4MFBEWWRKeWwtbU4yRGZrc2Fra04xaHhUbVgwQ0J4djktNkdsV3c?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T20:24:03+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
       "description": "Zcash’s native token ZEC is up more than 80% this year as ETF inflows exceed $260 million and developers work to improve network security.",
@@ -10,6 +18,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T20:04:25+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth - Bitcoin News",
+      "description": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ0tEaElHbFFCRW8tcl9RendZdzVIV0RNSEl4cjZacE9YUWJGRFZvQ3JWeTU2UUxNMF92QTlpdDlSXzUyVTAtYndsOTNQeTZwYU5vX0xGTUwyZ0JHWHRoQ3h2REhzTld3LXJjM21hMTNpeDIwOTdUOERPdmpqb1FXcFFfV1B3SzkwTXdBMXlLMzZ3X2NtalF1Wkp4SQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T20:00:00+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
@@ -44,6 +60,14 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "description": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-30T19:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Bittensor co-founder pledges to repay users after $39M hack",
       "description": "Around $14 million in stolen TAO has been recovered as the decentralized AI network delays resuming operations.",
       "link": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -76,6 +100,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "New York says new stablecoin regime meets GENIUS Act standards - CoinDesk",
+      "description": "New York says new stablecoin regime meets GENIUS Act standards CoinDesk",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQmJTUEYxclh6Wms3U2JNdk5CcmZoT0RPZU9wWjljTTNITjdkME5nSmVxMDYyVG91MGVoSnNyREhpd2tYOWJkeGNqQUpOSlNQTkdkMm1Oa1NqZnRNRzBnLUVqQl9aQlZvbWtDQmNWdGhrQWRFOTI1SUpGeFFiOC1WZHl5XzJYQ0U5ellPZThtTDdNNEdBZUZBd3lZSGhGOTRWdW9vekRkeHA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T16:47:55+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
       "description": "A legal challenge by CME could force Coinbase to seek a new clearing partner for its leveraged Bitcoin perpetuals business in the US.",
       "link": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -98,14 +130,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T15:59:01+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth - Bitcoin News",
-      "description": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQ0tEaElHbFFCRW8tcl9RendZdzVIV0RNSEl4cjZacE9YUWJGRFZvQ3JWeTU2UUxNMF92QTlpdDlSXzUyVTAtYndsOTNQeTZwYU5vX0xGTUwyZ0JHWHRoQ3h2REhzTld3LXJjM21hMTNpeDIwOTdUOERPdmpqb1FXcFFfV1B3SzkwTXdBMXlLMzZ3X2NtalF1Wkp4SQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T15:27:46+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
@@ -465,6 +489,14 @@
       "link": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T19:07:10+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "description": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-29T19:00:00+00:00",
       "category": "قانون‌گذاری"
     },
     {
