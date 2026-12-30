@@ -1,8 +1,56 @@
 {
-  "updatedAt": "2026-12-30T12:26:23.581510+00:00",
+  "updatedAt": "2026-12-30T13:43:39.718467+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T13:20:30+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+      "description": "CFTC Chairman Michael Selig said the agency plans to appeal the ruling, which affects contracts on Coinbase, Bitnomial and Kalshi.",
+      "link": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T13:07:52+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
+      "description": "The Bitcoin network has seen a near 100% uptime since it launched, and its advocates say not even a zombie apocalypse could bring it down",
+      "link": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T13:03:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bittensor founder pledges to repay users after reported $36 million TAO hack",
+      "description": "Some 91,000 TAO has reportedly been recovered, while the attacker converted tokens moved across three blockchains into more than $12 million in ether.",
+      "link": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T13:01:01+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Victus Global Founders: Public BTC ETF Outflows Misread 2027 Institutional Crypto Liquidity - EIN News",
+      "description": "Victus Global Founders: Public BTC ETF Outflows Misread 2027 Institutional Crypto Liquidity EIN News",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQlNVVmZvdFdSYVBTa3U3amJQY2hqMUJ2X0RrN3FSR3pEMmFBUDVYRUR0UU14cG1YdFBuQld5X1hKTnU2NFFDOGNCRVktYWEtZkExZlhJSGFhdlkxOVdXdXRQRkV2bVNRQ0RBdF9xRUVidktQTThBNDlIVGJJcDdSR3d3Q1dCMWxwaWcwUDVSYllySDlqSzhFazBGNjAyZENTektFWC1URnBzdEdWQms3QkNwcXZUZnQ4RkpEbzdMZGg1N3lYV0pfSEY4b1Y?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T13:00:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh - Investing.com",
+      "description": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh Investing.com",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPX3dRUWtoSnNXVGxhTGdob281ZVItMUdlbU9md2JPS0ZvQy1lNWR2OTJHcmxsUXVjUzEyT0hGZldxS2VvRjBQZ0VmcGZuenc2U1BBaExPTlFTckp2dzBBckplT1RiRlB1bzJZWldBQ3pnNkhLZzdEYy1rd2ZNX3ZpT0JTRUJ6ck1zX0lwZVkyR0NqaFFybjlZd2E5cGJlQ01WRkRURE96bHQ5RmotQzdWUnl4cFB0dlZo?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T11:56:14+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
       "description": "Exchanges like Bitvavo, Bybit EU, and Bitonic warned users of trading or withdrawal blocks if they failed to provide details.",
@@ -92,14 +140,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin slips as Treasury yields top 5%, ETF outflows return - Investing.com",
-      "description": "Bitcoin slips as Treasury yields top 5%, ETF outflows return Investing.com",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPX3dRUWtoSnNXVGxhTGdob281ZVItMUdlbU9md2JPS0ZvQy1lNWR2OTJHcmxsUXVjUzEyT0hGZldxS2VvRjBQZ0VmcGZuenc2U1BBaExPTlFTckp2dzBBckplT1RiRlB1bzJZWldBQ3pnNkhLZzdEYy1rd2ZNX3ZpT0JTRUJ6ck1zX0lwZVkyR0NqaFFybjlZd2E5cGJlQ01WRkRURE96bHQ5RmotQzdWUnl4cFB0dlZo?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T06:48:10+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
       "description": "Bitcoin Rises Ahead of Fed Minutes Moomoo",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMTNybWRfd1dza2pBcWZ5eW1KTElIUUtuQlRkc0pLWkNmUUl0TE1YN05NNC00YzR2S0o0MmpwckRlY1loTFhOWDZhem5kNXVVeW9EZGJybDJrZ3BLY3QxTVRtN0Q1bS1yRmhlYVlIQ3FMa2VUNElCY2hMWTJYbjgtZjBmbUo?oc=5",
@@ -114,14 +154,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-30T06:01:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T06:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
@@ -468,35 +500,11 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks",
-      "description": "Zcash's ZEC led a crypto rebound as Asian stocks rallied and investors looked past U.S. chip-export curbs and Monday's U.S. strike on Cuba. Bitcoin rose 1% to just under $49,200, while XRP slid more than 2%.",
-      "link": "https://www.coindesk.com/markets/2026/12/29/zcash-jumps-5-as-bitcoin-ether-and-sol-climb-with-asian-chip-stocks",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-29T05:10:02+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Coinbase hacker began prepping 19 months before attack: BitOK",
       "description": "Blockchain analytics firm BitOK estimates the attacker stole $87.6 million from Coinbase using just $409,000 in stablecoins.",
       "link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T04:57:30+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
-      "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-      "description": "Nearly two-thirds of the loans are backed by Kelp DAO’s rsETH, the token at the center of April’s $292 million exploit.",
-      "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T00:20:45+00:00",
-      "category": "ریسک و امنیت"
-    },
-    {
-      "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
-      "description": "Malicious clones of Bitget Wallet’s AI agent tools were uploaded on Christmas Day, targeting users’ private keys and attempting to redirect crypto transfers.",
-      "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T21:14:45+00:00",
       "category": "ریسک و امنیت"
     },
     {
