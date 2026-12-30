@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-30T11:26:11.387364+00:00",
+  "updatedAt": "2026-12-30T12:26:23.581510+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
+      "description": "Exchanges like Bitvavo, Bybit EU, and Bitonic warned users of trading or withdrawal blocks if they failed to provide details.",
+      "link": "https://www.coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T11:55:26+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+      "description": "Coinbase director Conor Grogan analyzed Bitcoin’s earliest mining activity and identified another 20,800 BTC potentially belonging to Satoshi Nakamoto.",
+      "link": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T11:44:23+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
       "description": "Tokenized financial assets, institutional Bitcoin investments and prediction markets emerging as new financial data tools are some of the crypto trends that may shape the sector’s adoption in 2027.",
@@ -468,14 +484,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "Bitcoin's quantum upgrade needs wallet rules, and now it has a draft",
-      "description": "Developer Jean Pablo has proposed a draft standard for hardware wallets to handle BIP-360 transactions.",
-      "link": "https://www.coindesk.com/tech/2026/12/29/bitcoin-s-quantum-upgrade-needs-wallet-rules-and-now-it-has-a-draft",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-29T04:52:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
       "description": "Nearly two-thirds of the loans are backed by Kelp DAO’s rsETH, the token at the center of April’s $292 million exploit.",
       "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -492,14 +500,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
-      "description": "The contribution could reduce Aave’s treasury holdings outside its native token, raising questions about funding future growth and token buybacks.",
-      "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-28T20:56:12+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
       "description": "Bitcoin Magazine Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record Bitcoin’s mining difficulty fell 5.94% to 126.67 trillion on Sunday, leaving it 14.6% below its 2025 close with one adjustment left before the year ends in January. This post Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/news/bitcoin-mining-difficulty-falls-5-94-to",
@@ -514,6 +514,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-28T17:30:23+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Crypto Reserve (FCR) - $0.08826 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.08826 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBOYzdjalpULTFXSEwwbzZjdlNiSWhHVy03S0luSzNtTkgyVDZQTlFWS19qOVRNYnVVVEtKTHYtMmE0NjhLS19OYUdTRE5XeXdWYVIwUjBGTnlmMld6SnFxYmR3Z3NLM0ZyakVvQ3FZVURzQQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-28T10:36:00+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Explore what the contrasting trends of corporate Bitcoin accumulation and ETF outflows reveal about institutional sentiment, and understand the key factors that could influence Bitcoin’s recovery in 2027, with insights from Pratyush Shah, Head of Investments, BlackLane Capital. Tune-in to 'Crypto Market Pulse' powered by CoinSwitch only on Zee Business. CoinSwitch *The segment is exclusively aimed at crypto education and awareness. #CryptoMarketPulse #CoinSwitch #ZeeBusiness - Facebook",
@@ -569,14 +577,6 @@
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-23T18:52:38+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Payments, fintech, and crypto 2026 roundup and what to watch for in 2027 - White & Case LLP",
-      "description": "Payments, fintech, and crypto 2026 roundup and what to watch for in 2027 White & Case LLP",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc2ZCY1ROQ2J1Z1k2NVdYV1phNUM2WEU0VEpUOWx6M2hVLWpObnpPdlZocUh3Zkl1U3NJX2NxLXNjVEZlNXJJMmZXajYxdkRpa2g0b0luNm5XZGQ1RUtQRDVCcDZyRk44VXNVVHpHbXdrSmwxcmY0R3FEYTB2b1NtbmZGc2VmaWV5czVTSlRDWWhqTjdiTkVzaGR1Ni11UlljQUE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T12:00:00+00:00",
       "category": "بازار رمزارز"
     }
   ]
