@@ -1,8 +1,48 @@
 {
-  "updatedAt": "2026-12-30T18:23:29.373616+00:00",
+  "updatedAt": "2026-12-30T19:37:03.571681+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
+      "description": "\"Almost all\" participants said further rate hikes would be appropriate, according to the minutes of the Federal Open Market Committee's early December policy meeting.",
+      "link": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-30T19:32:04+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+      "description": "Researchers claim to have developed a faster method for attacking two elliptic curves using conventional computers, though Bitcoin and Ethereum face no immediate threat.",
+      "link": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T19:09:45+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "description": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "source": "Federal Reserve",
+      "publishedAt": "2026-12-30T19:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bittensor co-founder pledges to repay users after $39M hack",
+      "description": "Around $14 million in stolen TAO has been recovered as the decentralized AI network delays resuming operations.",
+      "link": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T18:25:50+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "CoinShares Forecasts Bitcoin to Trade Between $60,000 and $90,000 Next Year; Rate Cuts and Whale Buying Are the Keys to a Breakout - BigGo Finance",
+      "description": "CoinShares Forecasts Bitcoin to Trade Between $60,000 and $90,000 Next Year; Rate Cuts and Whale Buying Are the Keys to a Breakout BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5tOGtLODBRMGtJNEtTWE1VeHFwSklueWNXWU1hYURqMzA1WnNDZGlqQUt1ZEJGMk95NHRFWG5uQW4yMUo2WURiWGtIZ1dqRjI3bXd4d2V1RS13cWJkTE51WHdQdjk3dzBpQzFyQkROTjM5MXZmaUE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T18:15:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals - Bitcoin News",
       "description": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals Bitcoin News",
@@ -484,14 +524,6 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
-      "description": "The Central Asian mining hub offers participating operators long-term electricity contracts in exchange for a share of their coins after power costs.",
-      "link": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-29T12:58:52+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "South Korea’s FTC backs plan to let crypto exchanges hire market makers",
       "description": "The FTC said the plan could narrow the liquidity gap between small and large crypto exchanges and curb price swings when tokens begin trading.",
       "link": "https://cointelegraph.com/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -514,22 +546,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T11:00:20+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Crypto’s biggest market winners and losers of 2026",
-      "description": "Buybacks and privacy propelled projects like Hyperliquid, Pump.fun, Zcash and Monero, while Bitcoin, XRP and the Trump-linked WLFI struggled throughout 2026.",
-      "link": "https://cointelegraph.com/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T11:00:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
-      "description": "Russia’s new crypto tax law requires intermediaries to withhold taxes from 2028, following legislation introducing progressive rates of 13% to 22%.",
-      "link": "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T10:35:56+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
@@ -578,22 +594,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T12:31:51+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation - Traders Union",
-      "description": "Bitcoin climbs with higher US inflation expectations fueling Federal Reserve rate hike speculation Traders Union",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdGZaRnM2QUg3MGpVdkpWRnNnVW55Tjc3azQxT1NjeDBTR25TQ3lmOERlT0RUaHhPbVJoc3JCZkJNYUlldXU5UW9WWGZ4ZC1uSy02V1ctU2xYcDBxX05BSzhTaC1qTDR6ajNNa1UydGJfR0JZYkZkb0QtVGtQU3daczZCUW03RHQ4ZVVTSWw4X0NmMVBBUGdGUzBUYw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-24T20:48:38+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds - BeInCrypto",
-      "description": "Big Banks Piled Into Bitcoin ETFs Weeks Before $2.35 Billion Fled the Funds BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40MlFoQkRNWkN3MktfazFBWGVqQ0d5SWViMmZOLXN3aUZoWW04Qzhpd2FKVDdydnJpUWJQNExjR1dlLThBZ3BWUEJ4RzQtdHBRSmRvelNadUxjb3pndHlwQTVGV1NQUVBlS0E?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-23T18:52:38+00:00",
-      "category": "بازار رمزارز"
     }
   ]
 }
