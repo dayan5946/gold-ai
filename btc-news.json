@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-30T23:20:02.885342+00:00",
+  "updatedAt": "2026-12-31T00:19:30.149720+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "US agencies name cryptographic algorithms at risk from AI advances",
+      "description": "Five agencies urged faster migration away from vulnerable cryptography after mathematical discoveries by AI labs.",
+      "link": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-30T23:26:58+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - Nasdaq",
       "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead Nasdaq",
@@ -562,14 +570,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T16:52:31+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
-      "description": "A decade ago, Wall Street banks sought to replicate blockchain technology on private networks while stripping away one of its defining features.",
-      "link": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T15:00:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
