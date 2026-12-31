@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-31T10:04:44.563118+00:00",
+  "updatedAt": "2026-12-31T11:01:44.057779+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+      "description": "Bitcoin transaction fees fell to their lowest level since January 2020, even as the number of daily transactions rose 37% over Christmas week.",
+      "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T10:25:50+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
       "description": "US spot Bitcoin ETFs are on track for their first year of net outflows since launching in 2024, with investors pulling $7.34 billion so far this year.",
@@ -66,14 +74,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T02:11:52+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks - Legal 500",
-      "description": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQLXB6OS1HajdnNVNjRFRlam1JNXNNVzBYV0lDMEdvYjRYSmZRWDE0VXRJbUt5eXVReS1HUkNtLTBfUlJNRmlMSGg1cVR6WmZNcHA4S3YtUjlOaF9TTk1kUFFsMG4zbm9VdjUzekxKT2x1TDcyVmdMZzRjVURtc1NFYzJId09SdFV1bllVVlhlZ0ZzTmlkQlhXNnlSQ0lJaGZGVU5MQTNmZmh6RHdhdUZvM0c0Ty1GRGhKRHpUMEdLekp3Y2RSMFZFZU1yWkJuZVZ4VG4yejIzdDd0R2lrZXZzLTE2M1J5QU8wUXhsNEtlZkF3d1NHbEp2Q0VmbjR2Nml6QmZz?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T01:46:45+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? - Coinpaper",
@@ -388,7 +388,7 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play",
       "description": "Buyers could propel Bitcoin past $50,000 amid relatively weak selling pressure near the top of its trading range, according to Glassnode.",
       "link": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
@@ -554,14 +554,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T21:25:13+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Ethereum to pause attester slashing amid AI security concerns",
-      "description": "The Jan. 7 upgrade aims to protect validators from mass financial penalties while Ethereum transitions to quantum-resistant signatures.",
-      "link": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T20:35:54+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax",
