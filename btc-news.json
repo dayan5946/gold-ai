@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-31T11:01:44.057779+00:00",
+  "updatedAt": "2026-12-31T11:56:53.928203+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "The 10 Biggest US Crypto Regulatory Advances of 2026 - Bitcoin News",
+      "description": "The 10 Biggest US Crypto Regulatory Advances of 2026 Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaWdZNDBSdzZMaTJnZkU3Tm12YkJrWXR6akNtUUpNQnBxSUZ3LVN6MUVxdFI1ZDNlVXZ0RjlVWnlyNlpYb0VmNE1ldUxoZkEwX3NoNXpHTllWRVVIZ3kwdXg4VnVBam1DVVoxb192MHh0SUxOOGVWZnZkSXh5SVhaNDZzWXZRRWFlRWFwakk3LWhyd05jMUFN?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T11:09:29+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "DeepSeek Model Sees Bitcoin at $61,000 by End-2027, With Fed Policy as the Deciding Factor - BigGo Finance",
+      "description": "DeepSeek Model Sees Bitcoin at $61,000 by End-2027, With Fed Policy as the Deciding Factor BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DYzQzeHRucGw5b1VJMFpaUnh2Q1ZtS2xEMEJwVUN6Q3YwM2s2aVcwRHUtS0JOb1VoTlB4Q0RsS3o3VG00XzNaVjRfZ3hhNVluaUJmMlZvNXFZWXd1Z25fVWR3bUY1dWZIZWdGVlk2UDdCVXljbXc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T11:06:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
       "description": "Bitcoin transaction fees fell to their lowest level since January 2020, even as the number of daily transactions rose 37% over Christmas week.",
@@ -60,6 +76,14 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
+      "title": "Federal Crypto Reserve (FCR) - $0.000003513 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.000003513 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9pTUlyYmpSZHlYSkpsVkxzTUdPckdjVk5DQWZUQzJHcXhNSVgwTkxWOHo4TGJ1dlVXTWlpU3dqRTdsSGZNOVJyaTFWbUdCRll5Z3lpa0hlR0xZdHZYbmNOOWVaYS11TGhPODRkUzNrYXM5Zw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T04:27:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
       "description": "Bitcoin’s early Thursday rally came amid quantum-security developments and hawkish Fed minutes.",
       "link": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -74,6 +98,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T02:11:52+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks - Legal 500",
+      "description": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQLXB6OS1HajdnNVNjRFRlam1JNXNNVzBYV0lDMEdvYjRYSmZRWDE0VXRJbUt5eXVReS1HUkNtLTBfUlJNRmlMSGg1cVR6WmZNcHA4S3YtUjlOaF9TTk1kUFFsMG4zbm9VdjUzekxKT2x1TDcyVmdMZzRjVURtc1NFYzJId09SdFV1bllVVlhlZ0ZzTmlkQlhXNnlSQ0lJaGZGVU5MQTNmZmh6RHdhdUZvM0c0Ty1GRGhKRHpUMEdLekp3Y2RSMFZFZU1yWkJuZVZ4VG4yejIzdDd0R2lrZXZzLTE2M1J5QU8wUXhsNEtlZkF3d1NHbEp2Q0VmbjR2Nml6QmZz?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T01:46:45+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? - Coinpaper",
@@ -169,14 +201,6 @@
       "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0zUmpZdG1MTFYxdTZlMXpNbVlJeG5YRDNpamNMOEs0S0Y5bVF1WFI3VXdIQVB3QzNzSG1pT2FWRUlKTmkyMWE4TEpLdGtDMUNoc1EzX1RMNVhuMlR3M1FTXzlMc1R0S1NSaGRNT2VKZUFyUlhv?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T20:25:31+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.000003669 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ybEN0SnBXWlZld1ZFSXg2STZqbUJjRG00SjJKR2ItbDRDeWoxTlU2Wmsza3g5SVhHQkFST0tySjR6NTRTREN1cnMwT1ZrNkZVQ1ZDRExrTEI1ejBrdWJIMUdiWktHZTBkUTZwYktSRmJndHhRWEE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T20:22:00+00:00",
       "category": "ETF و سرمایه نهادی"
     },
     {
