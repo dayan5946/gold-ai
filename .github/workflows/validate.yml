@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - "index.html"
+      - "src/**"
+      - "tests/**"
       - "scripts/**.py"
       - "*.json"
       - "data/*.json"
@@ -10,6 +12,8 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "src/**"
+      - "tests/**"
       - "scripts/**.py"
       - "*.json"
       - "data/*.json"
@@ -58,6 +62,8 @@ jobs:
           print(f"Extracted {len(parser.inline)} inline script(s)")
           PY
           for file in /tmp/gold-ai-inline-*.js; do node --check "$file"; done
+      - name: Run Smart Money engine tests
+        run: node --test tests/*.test.mjs
       - name: Compile Python scripts
         run: python -m compileall -q scripts
       - name: Validate JSON files
