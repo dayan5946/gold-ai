@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-31T14:17:46.086343+00:00",
+  "updatedAt": "2026-12-31T15:32:19.188829+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Crypto's center of gravity moves to New York",
+      "description": "As retail demand wanes and Wall Street embraces tokenization, crypto firms are moving closer to their next crop of customers: financial institutions.",
+      "link": "https://www.coindesk.com/tokenization/2026/12/30/crypto-s-center-of-gravity-moves-to-new-york",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-31T15:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Here’s what happened in crypto today",
       "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
@@ -60,6 +68,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch - BeInCrypto",
+      "description": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch BeInCrypto",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTQ0lvSE82N0tUeXIxcTBfR2JkdWJyTWR1X2dUZmtzYVZ6SC1tNXpIM0lYcjhrYmU5UVZHaGVEeVFTZUluZjF6U1hOYm4yODNWdDU4dE1CQXFITDRXV3hnbTk2ZGxMSm0tY2FLd0R3?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T10:59:45+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
       "description": "Bitcoin transaction fees fell to their lowest level since January 2020, even as the number of daily transactions rose 37% over Christmas week.",
       "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -81,14 +97,6 @@
       "link": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
       "source": "CoinDesk",
       "publishedAt": "2026-12-31T07:29:15+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch - BeInCrypto",
-      "description": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTQ0lvSE82N0tUeXIxcTBfR2JkdWJyTWR1X2dUZmtzYVZ6SC1tNXpIM0lYcjhrYmU5UVZHaGVEeVFTZUluZjF6U1hOYm4yODNWdDU4dE1CQXFITDRXV3hnbTk2ZGxMSm0tY2FLd0R3?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T07:21:40+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -521,14 +529,6 @@
       "link": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
       "source": "CoinDesk",
       "publishedAt": "2026-12-30T05:47:16+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
-      "description": "The issuer will liquidate its ether staking, solana staking and dogecoin funds a week after pulling six others. The nine held just under $29 million combined, against more than $1 billion in its bitcoin fund.",
-      "link": "https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-30T05:04:37+00:00",
       "category": "بازار رمزارز"
     },
     {
