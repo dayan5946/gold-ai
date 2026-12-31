@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:04:55.218602+00:00",
+  "updatedAt": "2026-12-31T10:04:44.563118+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -17,6 +17,14 @@
       "link": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
       "source": "CoinDesk",
       "publishedAt": "2026-12-31T07:29:15+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch - BeInCrypto",
+      "description": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch BeInCrypto",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTQ0lvSE82N0tUeXIxcTBfR2JkdWJyTWR1X2dUZmtzYVZ6SC1tNXpIM0lYcjhrYmU5UVZHaGVEeVFTZUluZjF6U1hOYm4yODNWdDU4dE1CQXFITDRXV3hnbTk2ZGxMSm0tY2FLd0R3?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T07:21:40+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -58,6 +66,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T02:11:52+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks - Legal 500",
+      "description": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQLXB6OS1HajdnNVNjRFRlam1JNXNNVzBYV0lDMEdvYjRYSmZRWDE0VXRJbUt5eXVReS1HUkNtLTBfUlJNRmlMSGg1cVR6WmZNcHA4S3YtUjlOaF9TTk1kUFFsMG4zbm9VdjUzekxKT2x1TDcyVmdMZzRjVURtc1NFYzJId09SdFV1bllVVlhlZ0ZzTmlkQlhXNnlSQ0lJaGZGVU5MQTNmZmh6RHdhdUZvM0c0Ty1GRGhKRHpUMEdLekp3Y2RSMFZFZU1yWkJuZVZ4VG4yejIzdDd0R2lrZXZzLTE2M1J5QU8wUXhsNEtlZkF3d1NHbEp2Q0VmbjR2Nml6QmZz?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T01:46:45+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? - Coinpaper",
@@ -601,14 +617,6 @@
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUFNqUVp2anVXREhGMEROb284WEpsVEI4NTBFNDZUUG1Pb1NLY3FmR2ZhZmp1aTEzLURYU3RXRmI0QnN6Y0xaOGExUzhEVW14a0I1UkZRRWx0MElyRGNMdkJkSWZYU0FVSktpLU9oWEgzdXB6c2Voa1UxcHdKUkdQUA?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T19:46:12+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Federal Crypto Reserve Price (FCR) - Coinbase",
-      "description": "Federal Crypto Reserve Price (FCR) Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTkU1NTM2UWQ3Wk01ZkViRl85anYwZ0Q2U2FYMzN6UExQem14ME1lYm40TDRtRDFaX3JmVUNZc1JZdWg0ZjlEN0ItUFRTTmVnVm9GX2VZekplSVlhTGozMTV0MkRsMFFvck5XTmdhMFQ5azBjT3Y4YWJhUExuYUl1Nw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T14:30:20+00:00",
       "category": "ETF و سرمایه نهادی"
     }
   ]
