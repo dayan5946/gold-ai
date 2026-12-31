@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-31T13:17:02.836023+00:00",
+  "updatedAt": "2026-12-31T14:17:46.086343+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T14:10:18+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "The 10 Biggest US Crypto Regulatory Advances of 2026 - Bitcoin News",
+      "description": "The 10 Biggest US Crypto Regulatory Advances of 2026 Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaWdZNDBSdzZMaTJnZkU3Tm12YkJrWXR6akNtUUpNQnBxSUZ3LVN6MUVxdFI1ZDNlVXZ0RjlVWnlyNlpYb0VmNE1ldUxoZkEwX3NoNXpHTllWRVVIZ3kwdXg4VnVBam1DVVoxb192MHh0SUxOOGVWZnZkSXh5SVhaNDZzWXZRRWFlRWFwakk3LWhyd05jMUFN?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T13:40:47+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
+      "title": "Bitcoin Price Climbs Past $51K as Zcash and Dash Lead Gains Despite Hawkish Federal Reserve Minutes and Progress on Quantum-Resistant Upgrades - Crowdfund Insider",
+      "description": "Bitcoin Price Climbs Past $51K as Zcash and Dash Lead Gains Despite Hawkish Federal Reserve Minutes and Progress on Quantum-Resistant Upgrades Crowdfund Insider",
+      "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPdkFHRmtwRmhZRnVuWHVqaDZ2YTJhaVhJMm91aHFtNVVoem56YWlXdDAtSnd2Ry1DSEloR29MOVBtMmppbElyVXRSM2lweExtdDN6eGVoUTdpcDZSenFtNmVLekM4VWJNRGQxd1RkbVZkSnAtbGI4R1Flanp5OHpDUFQxeTJOaUJIaERsdElFQVJJQ0M2U3lfWlVNdDNLbjAyVjVZZmFnQ3o5SGs2SmJzMTlSTVQ4dVdXckttbEc5emlMQ1dGT05sbUp5VjA3enl4YlhrcFVwNnRpbVZXelFXUzI5WnprbndJQlE5bUdUeXRCc3BvcE1Tc1FSbUd4M1dtbDNHUFV0U1EtSnJKOF9OTGFuUmhCeW9zbEE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T13:24:24+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
       "description": "Arisk traced funds to wallets linked to 19 incidents since September, with proceeds from earlier exploits helping finance subsequent attacks.",
@@ -18,14 +42,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-31T12:30:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "The 10 Biggest US Crypto Regulatory Advances of 2026 - Bitcoin News",
-      "description": "The 10 Biggest US Crypto Regulatory Advances of 2026 Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaWdZNDBSdzZMaTJnZkU3Tm12YkJrWXR6akNtUUpNQnBxSUZ3LVN6MUVxdFI1ZDNlVXZ0RjlVWnlyNlpYb0VmNE1ldUxoZkEwX3NoNXpHTllWRVVIZ3kwdXg4VnVBam1DVVoxb192MHh0SUxOOGVWZnZkSXh5SVhaNDZzWXZRRWFlRWFwakk3LWhyd05jMUFN?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T11:09:29+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "DeepSeek Model Sees Bitcoin at $61,000 by End-2027, With Fed Policy as the Deciding Factor - BigGo Finance",
@@ -74,14 +90,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T07:21:40+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-31T06:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
