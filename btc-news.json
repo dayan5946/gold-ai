@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:23:35.649703+00:00",
+  "updatedAt": "2026-12-31T23:19:28.333389+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -34,14 +34,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-31T16:59:29+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Could Ripple’s Banking License Give XRP Access to the Federal Reserve? - Yahoo Finance",
-      "description": "Could Ripple’s Banking License Give XRP Access to the Federal Reserve? Yahoo Finance",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON25YaGtnVWs5eWIzai1zV2RRX1BXeXBkWm9iVm12YXo0Ykx2Yy1OSVBDV0VMOUhLLUZVRFVmZWszTDZWenJnT2hjYnA0REtZNXViVmp5TTAtcFFxZW9jcENwOTAyOWhOYnZCZ1R1QTZJbmZlX3kxRGI3ckY2el9SM2w5SnNWaDA4YmhlMTNiaXp4VjR0ZEhSNFNoUkdEdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T16:42:39+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Could Ripple’s Banking License Give XRP Access to the Federal Reserve? - 24/7 Wall St.",
@@ -194,14 +186,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-31T02:14:05+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin Surges Over 7% Intraday Past $51,000 to Hit One-Month High - TradingKey",
-      "description": "Bitcoin Surges Over 7% Intraday Past $51,000 to Hit One-Month High TradingKey",
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVDdqWXp2Njg4YUVTZ19YY2FqU19FcXplZ3VlTmZ4bkRkZGFYOUxVYmdFYmJHN1FsSXNpeTJYV0xZV0ZLdHBqcXQ5QUZnamVvZkZwcy1STGVTV01oMmZZMEZPMGlGeDNzMnJhOVRBbWNWYVdJNzYxdk9aUmx1X0VGeXB0TjltMUVRNjNmQkdMQlQ5UXlrVV9GUnJTVzVDM0xNdWlGSEtLakxTZzRSRmpzM0dudWhsUHZzU0F3?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T02:11:52+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks - Legal 500",
@@ -370,14 +354,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T18:25:50+00:00",
       "category": "ریسک و امنیت"
-    },
-    {
-      "title": "CoinShares Forecasts Bitcoin to Trade Between $60,000 and $90,000 Next Year; Rate Cuts and Whale Buying Are the Keys to a Breakout - BigGo Finance",
-      "description": "CoinShares Forecasts Bitcoin to Trade Between $60,000 and $90,000 Next Year; Rate Cuts and Whale Buying Are the Keys to a Breakout BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5tOGtLODBRMGtJNEtTWE1VeHFwSklueWNXWU1hYURqMzA1WnNDZGlqQUt1ZEJGMk95NHRFWG5uQW4yMUo2WURiWGtIZ1dqRjI3bXd4d2V1RS13cWJkTE51WHdQdjk3dzBpQzFyQkROTjM5MXZmaUE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T18:15:00+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "New York says new stablecoin regime meets GENIUS Act standards",
@@ -588,14 +564,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? - Cryptonews.net",
-      "description": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? Cryptonews.net",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KYnQwc3ZENVE3NTlrMkJrVE9idFQ2MDE1S2RENFUtYkgydUhtMnBzMEFCWGNqMVR3V3BfZzk5UVk0TURWZ0d0NEdLdHNLYzUtbldVdERDVmlYdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T04:49:17+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
       "description": "Coinbase said it detected the fraudulent deposits within eight minutes and has since introduced an automated safeguard to halt Solana processing.",
       "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -642,6 +610,30 @@
       "source": "Federal Reserve",
       "publishedAt": "2026-12-29T19:00:00+00:00",
       "category": "قانون‌گذاری"
+    },
+    {
+      "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
+      "description": "Bitcoin Magazine How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk SALT Lending compares bitcoin-backed loans with SBA loans on funding speed, credit checks, rates, terms and risk, noting that each option carries trade-offs. This post How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk first appeared on Bitcoin Magazine and is written by Bitcoin Magazine .",
+      "link": "https://bitcoinmagazine.com/business/how-bitcoin-backed-loans-and-sba-loans",
+      "source": "Bitcoin Magazine",
+      "publishedAt": "2026-12-29T14:30:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
+      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T09:19:58+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
+      "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T05:46:55+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
 }
