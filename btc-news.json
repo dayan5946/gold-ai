@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-31T07:55:55.561236+00:00",
+  "updatedAt": "2026-12-31T09:04:55.218602+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+      "description": "US spot Bitcoin ETFs are on track for their first year of net outflows since launching in 2024, with investors pulling $7.34 billion so far this year.",
+      "link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T08:38:29+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out",
       "description": "Federal cyber officials flagged older encryption tools for immediate updates, including pairing-based cryptography, a method widely used across major blockchains, while cutting phase-out deadlines by years.",
@@ -52,14 +60,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks - Legal 500",
-      "description": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQLXB6OS1HajdnNVNjRFRlam1JNXNNVzBYV0lDMEdvYjRYSmZRWDE0VXRJbUt5eXVReS1HUkNtLTBfUlJNRmlMSGg1cVR6WmZNcHA4S3YtUjlOaF9TTk1kUFFsMG4zbm9VdjUzekxKT2x1TDcyVmdMZzRjVURtc1NFYzJId09SdFV1bllVVlhlZ0ZzTmlkQlhXNnlSQ0lJaGZGVU5MQTNmZmh6RHdhdUZvM0c0Ty1GRGhKRHpUMEdLekp3Y2RSMFZFZU1yWkJuZVZ4VG4yejIzdDd0R2lrZXZzLTE2M1J5QU8wUXhsNEtlZkF3d1NHbEp2Q0VmbjR2Nml6QmZz?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T01:46:45+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? - Coinpaper",
       "description": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? Coinpaper",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYU9UNlhmRTRuT0Y3QmxlSUppSHFLUGotUjhqTWZldmFyeG53MUEzc3UzSkZpTHhFM04yd3N1clk5ZFlGQVNBTF9CYU5GRHFYejB1TnVaWnNVRDZEMzRJbURyV3pWdFB0OWk2czFVQ0s3Y0ljT1pjS3VVRW1QRlhuZU5Cd1kwV2I4OENtUlBFNi13Sldhd21xVw?oc=5",
@@ -84,14 +84,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - Nasdaq",
-      "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3h0ZWNTdmRnV3lZNlpJTlh3NTJjOVJhY1Q0ZHJ4cmdMRVNOY3ZlZnlzZ0p4RDd1a09uTjlpWDlsN1FHUHBrcU1xOVFwMHBRRzQ1clpib21kMXFhN21janNyUVRpdEtqcC1LLVJubVB3RDRzZ0xHRHljbk14bFRhNE01UUNWd3dDaXE1Yy1QMEl1eFRseHJ1bFBNV1dqcVZ1akJqM3hDYUZoT2NSejFQZDFB?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T22:37:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
       "title": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
       "description": "Bitcoin Magazine Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally The bitcoin price surged to $49,946.35 on Wednesday evening, up 3.8% from its early-afternoon low, even as Fed minutes signaled more rate hikes and crypto stocks closed lower. This post Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000",
@@ -114,6 +106,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-30T22:32:39+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - The Motley Fool",
+      "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQblcyZkVDTkVHUlhrLWVkcVBzM0dHQmpTcXNkNFk3QVM2RVNBbzQ1VzNmck9ILWZQRzJrZHczMUhKbmhCOVhEcG9TRnZlRkpzemxFSVdpcU44SXpNZmxGYmRpb21tMUV3Z2N2SkRyZFBVckJRclhkeUNGb2prdC1YbVh4bUk0WVkxRVVRYlBwbThSSDI3T2NFeHJPUnF4TFJYbW5XUWJxMHdRTlZmekdrbDBvYjJONV9hSzBtOXBsNl9XekJtSFQ2SExvM2N4WTgzeU5CZ2xPelJpRmlseFhCb05DbW41Nlk?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T22:17:02+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Trump signs law banning war, death bets on US prediction markets: Report",
@@ -146,6 +146,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T20:53:43+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "James Talarico joins Senate Banking Committee after backing Texas Bitcoin reserve - Crypto News",
+      "description": "James Talarico joins Senate Banking Committee after backing Texas Bitcoin reserve Crypto News",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0zUmpZdG1MTFYxdTZlMXpNbVlJeG5YRDNpamNMOEs0S0Y5bVF1WFI3VXdIQVB3QzNzSG1pT2FWRUlKTmkyMWE4TEpLdGtDMUNoc1EzX1RMNVhuMlR3M1FTXzlMc1R0S1NSaGRNT2VKZUFyUlhv?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T20:25:31+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
@@ -556,14 +564,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Argentina rules out crypto payments for citizenship amid economic recession",
-      "description": "The decision comes as Bitcoin heads for a second consecutive annual loss and Argentina seeks foreign capital to meet its debt obligations.",
-      "link": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T19:07:10+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
       "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
       "description": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
@@ -604,8 +604,8 @@
       "category": "ETF و سرمایه نهادی"
     },
     {
-      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Canada - Coinbase",
-      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase Canada Coinbase",
+      "title": "Federal Crypto Reserve Price (FCR) - Coinbase",
+      "description": "Federal Crypto Reserve Price (FCR) Coinbase",
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTkU1NTM2UWQ3Wk01ZkViRl85anYwZ0Q2U2FYMzN6UExQem14ME1lYm40TDRtRDFaX3JmVUNZc1JZdWg0ZjlEN0ItUFRTTmVnVm9GX2VZekplSVlhTGozMTV0MkRsMFFvck5XTmdhMFQ5azBjT3Y4YWJhUExuYUl1Nw?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-25T14:30:20+00:00",
