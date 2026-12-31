@@ -32,9 +32,10 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,volatility){
 export function analyzeSmartMoney(input,options={}){
  const cfg={...DEFAULTS,...options},m15=normalizeBars(input?.m15||[]),h1=normalizeBars(input?.h1||[]),m5=normalizeBars(input?.m5||[]),now=Number.isFinite(input?.now)?input.now:Date.now();
  const wait=(reason,extra={})=>({status:"WAIT",reason,...extra});
- if(m15.length<40||h1.length<20||m5.length<12)return wait("تعداد کندل بسته‌شده برای تحلیل چندتایم‌فریمی کافی نیست.");
+ if(m15.length<40||h1.length<20)return wait("تعداد کندل بسته‌شده M15 یا H1 کافی نیست.");
  const bar=last(m15),age=now-bar.time;if(!Number.isFinite(age)||age< -60_000||age>cfg.maxAgeMs)return wait("آخرین کندل M15 قدیمی یا زمان آن نامعتبر است.");
  if(input?.signalsToday>=cfg.maxSignalsPerDay)return wait("سقف روزانه سیگنال پر شده است.");
+ if(m5.length<12)return wait("تعداد کندل بسته‌شده M5 کافی نیست.");
  const volatility=atr(m15,cfg.atrPeriod),spread=Number(input?.spread);if(!volatility||!Number.isFinite(spread)||spread<0)return wait("ATR یا اسپرد فید معتبر نیست.");
  if(spread/volatility>cfg.maxSpreadAtr)return wait("اسپرد نسبت به نوسان بازار بیش از حد مجاز است.");
  const p=confirmedPivots(m15,cfg.pivotLeft,cfg.pivotRight),hp=confirmedPivots(h1,cfg.pivotLeft,cfg.pivotRight),mp=confirmedPivots(m5,2,2);
