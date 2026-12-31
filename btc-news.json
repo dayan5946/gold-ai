@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:35:26.272880+00:00",
+  "updatedAt": "2026-12-31T04:39:29.585730+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -28,7 +28,15 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "US agencies name cryptographic algorithms at risk from AI advances",
+      "title": "Federal Crypto Reserve Price (FCR) - Coinbase",
+      "description": "Federal Crypto Reserve Price (FCR) Coinbase",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaGhfU1Atamlvb2txZDduRmlXcHhpOW1CZEM5cklJVjZjTU5LRW9rMU5hQTZLQk1WeXN6Z1FjWnFJNWY5MG5FbVFraGFIU201dW9CTnZTYU1LVThqNjB5bTJPQVVPanB5WUZQTHlJMlY2QXFHTDlUdWlNTVVUYzdHRQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T00:35:19+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "NSA names cryptographic algorithms at risk from AI advances",
       "description": "Cryptography professor Matthew Green says the warning reinforces the urgency of Ethereum’s planned move to quantum-resistant validator signatures.",
       "link": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
@@ -106,14 +114,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-30T21:43:03+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-styl - The Economic Times",
-      "description": "Bitcoin price prediction 2027: Will BTC USD hit $100,000 after the New Year begins or is another 2022-styl The Economic Times",
-      "link": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxNb1lwTFpaaE5GRDJpZFY5ZkYzT1dXV1AwNDJRaHM2V2RyQkZGSW9xX2Z3UFRZSVNhUUFocl8xak83WlhhbF9falhmaVYtNUdYSU9VRHhpNXdnU0tpTTM3dlhjdVB1VW5vREhvTXBNb29uREE5Mi1lNWhUNm4tQTh0cHJJazBEX3Bwc0g4cnRKZDBVVXlRck5VVGphUkc2RWlBRjJDemhFaWN0ZXNDQ3RTc0RWUVF1QVJWcWRlemI0SHBTVzl1a0xaWHVPVGI2S2hMbnVDcENGTGNnLVVINXNtRzhKTVNZTWNWUUI1bXhDX1dkbnMxNnBGOGJOb3pzOTdzMTZXMFltaV9Jbktjc2lDYnE2STFVZEZMTUNQVXJpdjhHaUt1WEdoR2UwWmI4MFBEWWRKeWwtbU4yRGZrc2Fra04xaHhUbVgwQ0J4djktNkdsV3fSAdgCQVVfeXFMT2MteC1Db09jdndxUDFwSjFQR3A1bDEwRmw4YS1QX3M0XzFXOTNkeE5Rb0JOdWc4TTRVQzZXcUlQWS11NUlSRjhSZkhqbkFGV0htbU9Ob3otcGswbkExNGpQZEJxbUpJLVl3bFR6MXBRRGR3UWpPQmhOaW9zNm5BUUpsdmJKSVRMZl9Qb2RTVW1FalhMVjVOSS1EdEtILUtTTXBQakFvR0pwYlFadnU0cTNkNlVvUmdpVUl0TTdaaWVqN0hyWXBWa1p5ZUJhRlhpWmhKMHc0SjJJSF9JOVcyTXc1SkZnZExrRDJsLVRudDM5SjdkX1plMzExOXExTGl3dU9xZlBrRzNKR05yVk4tSEl1bFpXR1RiTkZNMzhocHlvLU14WkEwMG93Vm5mMW8xTmFYeGJzTFdGeHZGeWFIZElLRGNTVlJxWGtFclh6MkdVMUcxa1JONm4?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T20:24:03+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Federal Crypto Reserve (FCR) - $0.000003669 - Bleap",
@@ -314,6 +314,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T13:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh - Investing.com",
+      "description": "Bitcoin edges up to $48.6k as Treasury yields, ETF outflows weigh Investing.com",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPX3dRUWtoSnNXVGxhTGdob281ZVItMUdlbU9md2JPS0ZvQy1lNWR2OTJHcmxsUXVjUzEyT0hGZldxS2VvRjBQZ0VmcGZuenc2U1BBaExPTlFTckp2dzBBckplT1RiRlB1bzJZWldBQ3pnNkhLZzdEYy1rd2ZNX3ZpT0JTRUJ6ck1zX0lwZVkyR0NqaFFybjlZd2E5cGJlQ01WRkRURE96bHQ5RmotQzdWUnl4cFB0dlZo?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T11:56:14+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
@@ -594,14 +602,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-29T05:46:55+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Crypto Reserve Price (FCR) - Coinbase",
-      "description": "Federal Crypto Reserve Price (FCR) Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaGhfU1Atamlvb2txZDduRmlXcHhpOW1CZEM5cklJVjZjTU5LRW9rMU5hQTZLQk1WeXN6Z1FjWnFJNWY5MG5FbVFraGFIU201dW9CTnZTYU1LVThqNjB5bTJPQVVPanB5WUZQTHlJMlY2QXFHTDlUdWlNTVVUYzdHRQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T23:30:52+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
