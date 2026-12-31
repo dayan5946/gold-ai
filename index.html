@@ -71,6 +71,24 @@ button:disabled{opacity:.6;cursor:wait}
 .chart-frame iframe{width:100%;height:100%;border:0}
 @media(max-width:480px){.chart-frame{height:420px}}
 </style>
+<style>
+.sm-v1-panel{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#13243a,#0b1524);text-align:right}
+.sm-v1-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sm-v1-head h2{margin:0;color:var(--gold);font-size:16px}
+.sm-v1-head button{margin:0;padding:8px 12px;font-size:11px}
+.sm-v1-status{margin:10px 0;color:var(--muted);font-size:11px}
+.sm-v1-status.good{color:var(--green)}.sm-v1-status.bad{color:var(--red)}
+.sm-v1-signal{margin:12px 0;padding:13px;border-radius:10px;text-align:center;font-weight:800;font-size:18px;background:#17263a}
+.sm-v1-signal.buy{color:var(--green);border:1px solid #287d60}
+.sm-v1-signal.sell{color:var(--red);border:1px solid #884444}
+.sm-v1-signal.wait{color:var(--gold);border:1px solid var(--line)}
+.sm-v1-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sm-v1-grid>div{padding:9px 5px;background:#0b1524;border:1px solid var(--line);border-radius:9px;text-align:center;min-width:0}
+.sm-v1-grid small{display:block;color:var(--muted);font-size:10px}
+.sm-v1-grid b{display:block;margin-top:4px;font-size:12px;direction:ltr;overflow-wrap:anywhere}
+.sm-v1-reason{font-size:11px;line-height:1.9;color:var(--muted);margin:12px 0 0}
+.sm-v1-warning{font-size:10px;color:var(--muted);line-height:1.8;margin:10px 0 0}
+</style>
 </head>
 <body>
 <main>
@@ -100,6 +118,26 @@ button:disabled{opacity:.6;cursor:wait}
     <div class="signal-frame"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"interval":"1h","width":"100%","isTransparent":true,"height":"360","symbol":"ICMARKETS:XAUUSD","showIntervalTabs":false,"displayMode":"single","locale":"en","colorTheme":"dark"}</script></div></div>
    </article>
   </div>
+  <section class="sm-v1-panel" id="smV1Panel" aria-label="موتور اسمارت مانی نسخه اول">
+ <div class="sm-v1-head"><h2>GOLD AI TRADER V1 · SMART MONEY</h2><button id="smV1Refresh" type="button">تحلیل مجدد</button></div>
+ <div id="smV1Status" class="sm-v1-status">در حال اتصال به فید کندل…</div>
+ <div id="smV1Signal" class="sm-v1-signal wait">WAIT · در انتظار تحلیل</div>
+ <div class="sm-v1-grid">
+  <div><small>امتیاز قدرت ستاپ</small><b id="smV1Score">—</b></div>
+  <div><small>سیگنال‌های امروز</small><b id="smV1Count">0 / 5</b></div>
+  <div><small>اسپرد فید</small><b id="smV1Spread">—</b></div>
+ </div>
+ <div class="sm-v1-grid" style="margin-top:8px">
+  <div><small>ناحیه ورود</small><b id="smV1Entry">—</b></div>
+  <div><small>حد ضرر</small><b id="smV1SL">—</b></div>
+  <div><small>ریسک به بازده</small><b id="smV1RR">—</b></div>
+  <div><small>هدف اول</small><b id="smV1TP1">—</b></div>
+  <div><small>هدف دوم</small><b id="smV1TP2">—</b></div>
+  <div><small>هدف سوم</small><b id="smV1TP3">—</b></div>
+ </div>
+ <p id="smV1Reason" class="sm-v1-reason">دلایل ستاپ پس از دریافت کندل‌های معتبر نمایش داده می‌شود.</p>
+ <p class="sm-v1-warning">امتیاز، احتمال برد نیست. موتور آزمایشی است و به فید biquote متکی است؛ ممکن است با قیمت و اسپرد بروکر شما تفاوت داشته باشد. هیچ معامله‌ای خودکار باز نمی‌شود. اگر داده تازه یا ستاپ کافی نباشد، خروجی WAIT است.</p>
+</section>
   <div class="live-engine">
    <div class="engine-head"><div><strong>موتور سیگنال زنده GOLD AI</strong><small>تحلیل مستقل کندل‌های M5 / M15 / H1</small></div><button id="analyzeNow" type="button">تحلیل مجدد</button></div>
    <div id="engineStatus" class="engine-status" aria-live="polite">در حال دریافت داده کندلی معتبر…</div>
@@ -552,5 +590,6 @@ refreshBtn.addEventListener('click',getLiveGoldPrice);
 getLiveGoldPrice();
 setInterval(getLiveGoldPrice,30000);
 </script>
+<script type="module" src="./src/smart-money-dashboard.mjs"></script>
 </body>
 </html>
