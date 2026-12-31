@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2026-12-31T05:38:31.264648+00:00",
+  "updatedAt": "2026-12-31T06:40:41.012295+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T06:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
       "description": "Matt Corallo says new Bitcoin wallets should avoid relying solely on secp256k1, even as the revised Waystone proposal allows it as a standalone option.",
@@ -554,14 +562,6 @@
       "source": "Federal Reserve",
       "publishedAt": "2026-12-29T19:00:00+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
-      "description": "The incident comes less than three weeks after the Brazilian exchange published its first proof-of-reserves report following a court order.",
-      "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T17:41:49+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
