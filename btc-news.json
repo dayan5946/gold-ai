@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-31T11:56:53.928203+00:00",
+  "updatedAt": "2026-12-31T13:17:02.836023+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+      "description": "Arisk traced funds to wallets linked to 19 incidents since September, with proceeds from earlier exploits helping finance subsequent attacks.",
+      "link": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T12:40:29+00:00",
+      "category": "ریسک و امنیت"
+    },
+    {
+      "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+      "description": "Three presidential vetoes have left Poland unable to issue MiCA licenses, but firms licensed elsewhere in the EU can still serve Polish customers.",
+      "link": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T12:30:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "The 10 Biggest US Crypto Regulatory Advances of 2026 - Bitcoin News",
       "description": "The 10 Biggest US Crypto Regulatory Advances of 2026 Bitcoin News",
@@ -18,6 +34,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T11:06:00+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "New York’s Stablecoin Regime Heads for Federal Review After State Adopts New Rules - unchainedcrypto.com",
+      "description": "New York’s Stablecoin Regime Heads for Federal Review After State Adopts New Rules unchainedcrypto.com",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTU9CUjdwLXpCbjBPeVVudHU3VVI2Q1RkdF9iX1BBRlYxVEkxMjFpcEdGaWdodlRvMkV6eWdwSWVzWGZVbDlKSElOQmYxbVdKRUd0elZ1NzdaMVlpay1BcnVhdGdVZVJtVnFsa0pCdW9pTmpTeGxBVElLY3l0MHd2WlYtVV9yd2MyMGFXbUo4MjQ5VjB5VGFXU3lSMDltUVg0VFNXTFloWi1rdWZCRnRj?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T11:00:00+00:00",
+      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
@@ -98,14 +122,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T02:11:52+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks - Legal 500",
-      "description": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQLXB6OS1HajdnNVNjRFRlam1JNXNNVzBYV0lDMEdvYjRYSmZRWDE0VXRJbUt5eXVReS1HUkNtLTBfUlJNRmlMSGg1cVR6WmZNcHA4S3YtUjlOaF9TTk1kUFFsMG4zbm9VdjUzekxKT2x1TDcyVmdMZzRjVURtc1NFYzJId09SdFV1bllVVlhlZ0ZzTmlkQlhXNnlSQ0lJaGZGVU5MQTNmZmh6RHdhdUZvM0c0Ty1GRGhKRHpUMEdLekp3Y2RSMFZFZU1yWkJuZVZ4VG4yejIzdDd0R2lrZXZzLTE2M1J5QU8wUXhsNEtlZkF3d1NHbEp2Q0VmbjR2Nml6QmZz?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T01:46:45+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? - Coinpaper",
@@ -561,22 +577,6 @@
       "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-29T22:09:54+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Solana lender Save to shut down after exploit, citing AI security risks",
-      "description": "Save is winding down after more than five years of operations, following a $10,000 exploit affecting three of its lending pools.",
-      "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T21:59:45+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
-      "description": "With customer withdrawals suspended since August, uncertainty over BitMart’s remaining assets is growing ahead of a January court hearing.",
-      "link": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T21:25:13+00:00",
       "category": "بازار رمزارز"
     },
     {
