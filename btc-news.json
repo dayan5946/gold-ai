@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-31T17:29:41.204055+00:00",
+  "updatedAt": "2026-12-31T18:24:46.402661+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+      "description": "From making stablecoins part of everyday life to preparing blockchains for quantum computing, crypto executives share their priorities for the year ahead.",
+      "link": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T18:00:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
+      "description": "Bitcoin sought to close the yearly candle above a key psychological level while stocks slumped into the year’s last Wall Street trading session.",
+      "link": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T17:32:01+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
       "description": "Justin Drake warned that pools relying on the BN254 elliptic curve could be drained within days or weeks, though he provided no publicly verifiable proof.",
@@ -122,14 +138,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-31T10:25:50+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "NEAR Stock? How Much Could Its First US ETF Change Institutional Demand? - CryptoRank",
-      "description": "NEAR Stock? How Much Could Its First US ETF Change Institutional Demand? CryptoRank",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQV9wcVREYkxFQ1llV3V1REd1S1l0OGtRaHpZOHVNY2dHRDJhZG1fbE9xRVEzcjM1SDdZTnl2a0Yxc3Q1LV9aYVRoWUlBaFF1WGhuNmdGSU9UOTZwZjlOM1loa003QjJrT1BBNEVDMnFrbE1YX1ptYjRSUU5tNmIyRFlUMDlzckJpTV91Vkl0WnlscVBKWXBCSnN2MkV3QTMzOXg4V0cyM0h3RWg2?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T09:37:45+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
@@ -596,22 +604,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "21Shares to shutter 9 US crypto ETFs in January",
-      "description": "The latest closures include Ethereum and Solana staking ETFs and a Dogecoin ETF, following a “routine review” of the asset manager’s US product lineup.",
-      "link": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T23:02:40+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
-      "description": "Strategy spent $1.17 billion repurchasing preferred stock in four weeks, more than 10 times its investment in Bitcoin.",
-      "link": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T22:12:43+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax",
       "description": "Bitcoin Magazine India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax India's Standing Committee on Finance presented its report on virtual digital assets to Parliament on Tuesday and asked the tax board to assess the 30% tax and 1% TDS. This post India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax first appeared on Bitcoin Magazine and is written b",
       "link": "https://bitcoinmagazine.com/news/indias-parliamentary-finance-committee-says-country-is-not-ready-for-comprehensive-crypto-regulation-urges-review-of-30-tax",
@@ -642,6 +634,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-29T14:30:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
+      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T09:19:58+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
 }
