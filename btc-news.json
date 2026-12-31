@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2026-12-31T16:32:18.959819+00:00",
+  "updatedAt": "2026-12-31T17:29:41.204055+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+      "description": "Justin Drake warned that pools relying on the BN254 elliptic curve could be drained within days or weeks, though he provided no publicly verifiable proof.",
+      "link": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2026-12-31T16:59:29+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Could Ripple’s Banking License Give XRP Access to the Federal Reserve? - Yahoo Finance",
+      "description": "Could Ripple’s Banking License Give XRP Access to the Federal Reserve? Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON25YaGtnVWs5eWIzai1zV2RRX1BXeXBkWm9iVm12YXo0Ykx2Yy1OSVBDV0VMOUhLLUZVRFVmZWszTDZWenJnT2hjYnA0REtZNXViVmp5TTAtcFFxZW9jcENwOTAyOWhOYnZCZ1R1QTZJbmZlX3kxRGI3ckY2el9SM2w5SnNWaDA4YmhlMTNiaXp4VjR0ZEhSNFNoUkdEdw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T16:42:39+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Could Ripple’s Banking License Give XRP Access to the Federal Reserve? - 24/7 Wall St.",
+      "description": "Could Ripple’s Banking License Give XRP Access to the Federal Reserve? 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNakhKOUtZVkduUVg3MUEyLTI0NnhLbWRPb0hQV19qYWU5NWE2SDgwRjNMYWthMnNLOEZZYmhEcGJReE1TLUUtZDlpVUxqTkVBUzFsTTYxN21ScUsyZzQ4eFFyUnQ4blJXWmg5eXB5WGo3dFhVNGVjMTJWQ0xIWXlmTGk4MXlIOER4RTFHOElNeWFld2EydlVpMW1tZjg5emxpTm40RzdGZXZQeU9TSTZkYWg3aDYxdlgwNnJfSkEwVHJmZWwzcEE?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T16:42:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
     {
       "title": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes",
       "description": "The president approved a 15% tariff on copper imports, and is also reportedly considering major military strikes against Iran.",
@@ -20,6 +44,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "The 10 Biggest US Crypto Regulatory Advances of 2026 - Bitcoin News",
+      "description": "The 10 Biggest US Crypto Regulatory Advances of 2026 Bitcoin News",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaWdZNDBSdzZMaTJnZkU3Tm12YkJrWXR6akNtUUpNQnBxSUZ3LVN6MUVxdFI1ZDNlVXZ0RjlVWnlyNlpYb0VmNE1ldUxoZkEwX3NoNXpHTllWRVVIZ3kwdXg4VnVBam1DVVoxb192MHh0SUxOOGVWZnZkSXh5SVhaNDZzWXZRRWFlRWFwakk3LWhyd05jMUFN?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T16:00:00+00:00",
+      "category": "قانون‌گذاری"
+    },
+    {
       "title": "Crypto's center of gravity moves to New York",
       "description": "As retail demand wanes and Wall Street embraces tokenization, crypto firms are moving closer to their next crop of customers: financial institutions.",
       "link": "https://www.coindesk.com/tokenization/2026/12/30/crypto-s-center-of-gravity-moves-to-new-york",
@@ -33,14 +65,6 @@
       "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-31T14:10:18+00:00",
-      "category": "قانون‌گذاری"
-    },
-    {
-      "title": "The 10 Biggest US Crypto Regulatory Advances of 2026 - Bitcoin News",
-      "description": "The 10 Biggest US Crypto Regulatory Advances of 2026 Bitcoin News",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNaWdZNDBSdzZMaTJnZkU3Tm12YkJrWXR6akNtUUpNQnBxSUZ3LVN6MUVxdFI1ZDNlVXZ0RjlVWnlyNlpYb0VmNE1ldUxoZkEwX3NoNXpHTllWRVVIZ3kwdXg4VnVBam1DVVoxb192MHh0SUxOOGVWZnZkSXh5SVhaNDZzWXZRRWFlRWFwakk3LWhyd05jMUFN?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T13:40:47+00:00",
       "category": "قانون‌گذاری"
     },
     {
@@ -162,6 +186,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T02:11:52+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks - Legal 500",
+      "description": "Federal Reserve And FDIC Withdraw Crypto-Asset Guidance For Banks; OCC Issues Clarification For Banks Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQLXB6OS1HajdnNVNjRFRlam1JNXNNVzBYV0lDMEdvYjRYSmZRWDE0VXRJbUt5eXVReS1HUkNtLTBfUlJNRmlMSGg1cVR6WmZNcHA4S3YtUjlOaF9TTk1kUFFsMG4zbm9VdjUzekxKT2x1TDcyVmdMZzRjVURtc1NFYzJId09SdFV1bllVVlhlZ0ZzTmlkQlhXNnlSQ0lJaGZGVU5MQTNmZmh6RHdhdUZvM0c0Ty1GRGhKRHpUMEdLekp3Y2RSMFZFZU1yWkJuZVZ4VG4yejIzdDd0R2lrZXZzLTE2M1J5QU8wUXhsNEtlZkF3d1NHbEp2Q0VmbjR2Nml6QmZz?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T01:46:45+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? - Coinpaper",
@@ -328,14 +360,6 @@
       "description": "The state is seeking to certify its stablecoin issuer guidance as compliant with the federal law that's going into effect in 19 days.",
       "link": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
       "source": "CoinDesk",
-      "publishedAt": "2026-12-30T16:47:55+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "New York says new stablecoin regime meets GENIUS Act standards - CoinDesk",
-      "description": "New York says new stablecoin regime meets GENIUS Act standards CoinDesk",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQmJTUEYxclh6Wms3U2JNdk5CcmZoT0RPZU9wWjljTTNITjdkME5nSmVxMDYyVG91MGVoSnNyREhpd2tYOWJkeGNqQUpOSlNQTkdkMm1Oa1NqZnRNRzBnLUVqQl9aQlZvbWtDQmNWdGhrQWRFOTI1SUpGeFFiOC1WZHl5XzJYQ0U5ellPZThtTDdNNEdBZUZBd3lZSGhGOTRWdW9vekRkeHA?oc=5",
-      "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T16:47:55+00:00",
       "category": "بازار رمزارز"
     },
@@ -588,14 +612,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Polygon’s $1T stablecoin year follows shift toward payments",
-      "description": "Polygon processed a record 2.4 billion transactions in 2026 as it expanded its payments business in emerging markets and sought new sources of revenue.",
-      "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-29T22:09:54+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax",
       "description": "Bitcoin Magazine India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax India's Standing Committee on Finance presented its report on virtual digital assets to Parliament on Tuesday and asked the tax board to assess the 30% tax and 1% TDS. This post India’s Parliamentary Finance Committee Says Country Is Not Ready for Comprehensive Crypto Regulation, Urges Review of 30% Tax first appeared on Bitcoin Magazine and is written b",
       "link": "https://bitcoinmagazine.com/news/indias-parliamentary-finance-committee-says-country-is-not-ready-for-comprehensive-crypto-regulation-urges-review-of-30-tax",
@@ -626,22 +642,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-29T14:30:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
-      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
-      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T09:19:58+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision - Forex.com",
-      "description": "Bitcoin Forecast: BTC moves back toward 75k ahead of the Federal Reserve decision Forex.com",
-      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdDhsUUFpUW8yVjRvOWM2UFJreXRLNW9BY3BOS1dWLTNhMmdsUmRSbUVrTFVCcXlBYmpkZmdJazkxNmxWTDdYbTNxT0ZHSGJiRFpld0t4clRLbTZmbWdhaDZLLXMxaUJDbjY2Z3cyQ05ZenFQTnRFd19nWDNsM3RDN3pkdWFqbkVqNmxseDVQOXZOWnZqeGtGRDdnU1dQY213ZTdaalNpVm0tVm51TEtnUjZmQWpZWms5SnRLTC1YeGF3UVYzTFE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-29T05:46:55+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
 }
