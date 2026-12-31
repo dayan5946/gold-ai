@@ -89,11 +89,9 @@ function detectRecentRetest(bars, pivot, side, volatility) {
   if (!pivot || !Number.isFinite(volatility)) return false;
   const recent = bars.slice(Math.max(0, bars.length - 5), bars.length - 1);
   const tolerance = volatility * 0.25;
-  let breakIndex = -1;
-  for (let i = 0; i < recent.length; i++) {
-    const broke = side === "BUY" ? recent[i].close > pivot.price : recent[i].close < pivot.price;
-    if (broke) breakIndex = i;
-  }
+  const breakIndex = recent.findIndex(b =>
+    side === "BUY" ? b.close > pivot.price : b.close < pivot.price
+  );
   if (breakIndex < 0) return false;
   const retested = recent.slice(breakIndex + 1).some(b =>
     side === "BUY" ? b.low <= pivot.price + tolerance && b.close >= pivot.price
