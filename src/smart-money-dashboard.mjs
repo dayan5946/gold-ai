@@ -1,147 +1,18 @@
 import { analyzeSmartMoney } from "./smart-money-engine.mjs";
-
-const $ = id => document.getElementById(id);
-const panel = $("smV1Panel");
-const statusEl = $("smV1Status");
-const refresh = $("smV1Refresh");
-const fmt = value => Number(value).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const api = "https://biquote.io/api/XAUUSD/ohlc";
-
-function timestamp(value) {
-  if (value === undefined || value === null) return NaN;
-  if (typeof value === "number" || /^\d+(\.\d+)?$/.test(String(value).trim())) {
-    const n = Number(value); return n < 1e12 ? n * 1000 : n;
-  }
-  return new Date(value).getTime();
-}
-function normalize(payload, minutes) {
-  const raw = Array.isArray(payload) ? payload : payload?.bars;
-  if (!Array.isArray(raw)) throw new Error("ساختار پاسخ کندل‌ها معتبر نیست.");
-  const step = minutes * 60_000;
-  const bars = raw.filter(b => b && b.isOpen !== true).map(b => {
-    const openTime = timestamp(b.openTime ?? b.time ?? b.timestamp);
-    return {
-      time: openTime + step,
-      open: Number(b.open), high: Number(b.high),
-      low: Number(b.low), close: Number(b.close)
-    };
-  }).filter(b => Number.isFinite(b.time) &&
-    [b.open,b.high,b.low,b.close].every(Number.isFinite) &&
-    b.high >= Math.max(b.open,b.close,b.low) &&
-    b.low <= Math.min(b.open,b.close,b.high) &&
-    b.time <= Date.now() + 60_000
-  ).sort((a,b) => a.time-b.time);
-  return bars;
-}
-async function getJson(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12_000);
-  try {
-    const response = await fetch(url,{cache:"no-store",headers:{Accept:"application/json"},signal:controller.signal});
-    if (!response.ok) throw new Error("API پاسخ HTTP "+response.status+" داد.");
-    return await response.json();
-  } catch (error) {
-    if (error.name === "AbortError") throw new Error("مهلت دریافت داده تمام شد.");
-    if (error instanceof TypeError) throw new Error("اتصال به فید برقرار نشد (شبکه یا CORS).");
-    throw error;
-  } finally { clearTimeout(timer); }
-}
-async function candles(tf, limit, minutes) {
-  const data = await getJson(api+"?interval="+tf+"&limit="+limit);
-  return normalize(data,minutes);
-}
-function dailyCounter() {
-  const day = new Date().toLocaleDateString("en-CA");
-  try {
-    const saved = JSON.parse(localStorage.getItem("goldAiSmV1Daily") || "{}");
-    return saved.day === day ? saved : {day,count:0};
-  } catch { return {day,count:0}; }
-}
-function recordSignal(result) {
-  if (!["BUY","SELL"].includes(result.status)) return;
-  const state = dailyCounter();
-  const key = "goldAiSmV1LastSignal";
-  const last = localStorage.getItem(key);
-  const identity = result.status + ":" + result.candleTime;
-  if (last === identity) return;
-  state.count += 1;
-  localStorage.setItem("goldAiSmV1Daily",JSON.stringify(state));
-  localStorage.setItem(key,identity);
-}
-function setValue(id,value) { $(id).textContent = value; }
-function resetLevels() {
-  ["smV1Entry","smV1SL","smV1TP1","smV1TP2","smV1TP3","smV1RR"].forEach(id=>setValue(id,"—"));
-}
-function render(result, source, spread) {
-  const state = dailyCounter();
-  setValue("smV1Count",state.count+" / 5");
-  setValue("smV1Spread",fmt(spread));
-  setValue("smV1Source",source);
-  if (result.status === "WAIT") {
-    setValue("smV1Signal","WAIT · فعلاً ورود نداریم");
-    $("smV1Signal").className = "sm-v1-signal wait";
-    setValue("smV1Score",result.candidate ? result.candidate.score+"/100" : "—");
-    setValue("smV1Reason",result.reason || "ستاپ کامل نیست.");
-    resetLevels();
-    return;
-  }
-  recordSignal(result);
-  const refreshed = dailyCounter();
-  setValue("smV1Count",refreshed.count+" / 5");
-  setValue("smV1Signal",result.status+" · ستاپ شناسایی شد");
-  $("smV1Signal").className = "sm-v1-signal "+(result.status==="BUY"?"buy":"sell");
-  setValue("smV1Score",result.score+"/100");
-  setValue("smV1Entry",fmt(result.entryZone.low)+" – "+fmt(result.entryZone.high));
-  setValue("smV1SL",fmt(result.stopLoss));
-  setValue("smV1TP1",fmt(result.tp1));
-  setValue("smV1TP2",fmt(result.tp2));
-  setValue("smV1TP3",fmt(result.tp3));
-  setValue("smV1RR",result.rewardRisk.toFixed(2)+"R");
-  const c = result.confluence;
-  const evidence = [
-    c.sweep?"شکار نقدینگی":"بدون Sweep",
-    c.retest?"پولبک":"بدون پولبک",
-    c.fvg?"FVG":"بدون FVG",
-    c.orderBlock?"Order Block":"بدون OB",
-    c.displacement?"حرکت قدرتمند":"بدون Displacement",
-    c.h1Opposed?"خلاف زمینه H1":c.h1Aligned?"همسو با H1":"H1 خنثی",
-    c.m5Aligned?"تأیید M5":"بدون تأیید M5"
-  ];
-  setValue("smV1Reason",evidence.join(" · ")+" | "+result.trigger+" | اعتبار تا "+new Date(result.expiresAt).toLocaleTimeString("fa-IR"));
-}
-async function run() {
-  refresh.disabled = true;
-  statusEl.textContent = "در حال دریافت کندل‌های بسته‌شده M5 / M15 / H1…";
-  statusEl.className = "sm-v1-status";
-  try {
-    const [m5,m15,h1,quote] = await Promise.all([
-      candles("5m",120,5), candles("15m",120,15), candles("1h",80,60),
-      getJson("https://biquote.io/api/XAUUSD?allowStale=false")
-    ]);
-    const bid = Number(quote.bid), ask = Number(quote.ask);
-    const quoteTime = timestamp(quote.timestamp ?? quote.time);
-    if (!Number.isFinite(bid)||!Number.isFinite(ask)||ask<=bid) throw new Error("قیمت Bid/Ask معتبر نیست.");
-    if (!Number.isFinite(quoteTime)||Date.now()-quoteTime>300_000||quoteTime>Date.now()+60_000)
-      throw new Error("قیمت لحظه‌ای قدیمی یا زمان آن نامعتبر است.");
-    if (m15.length<40||h1.length<20||m5.length<12) throw new Error("تاریخچه کندل کافی نیست.");
-    const spread = ask-bid;
-    const result = analyzeSmartMoney({
-      m5,m15,h1,spread,now:Date.now(),signalsToday:dailyCounter().count
-    });
-    render(result,"biquote XAUUSD",spread);
-    const latest = new Date(m15.at(-1).time).toLocaleTimeString("fa-IR");
-    statusEl.textContent = "فید دریافت شد · آخرین کندل بسته‌شده M15: "+latest+" · به‌روزرسانی "+new Date().toLocaleTimeString("fa-IR");
-    statusEl.className = "sm-v1-status good";
-  } catch (error) {
-    setValue("smV1Signal","WAIT · داده معتبر در دسترس نیست");
-    $("smV1Signal").className = "sm-v1-signal wait";
-    setValue("smV1Reason",error.message || "خطای نامشخص");
-    setValue("smV1Score","—");
-    resetLevels();
-    statusEl.textContent = "تحلیل متوقف شد؛ تا دریافت داده تازه سیگنال صادر نمی‌شود.";
-    statusEl.className = "sm-v1-status bad";
-  } finally { refresh.disabled = false; }
-}
-refresh.addEventListener("click",run);
-run();
-setInterval(run,60_000);
+const $=id=>document.getElementById(id),api="https://biquote.io/api/XAUUSD/ohlc";
+const fmt=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function stamp(v){if(v==null)return NaN;const n=Number(v);return Number.isFinite(n)?(n<1e12?n*1000:n):new Date(v).getTime()}
+async function json(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{cache:"no-store",headers:{Accept:"application/json"},signal:c.signal});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}catch(e){if(e.name==="AbortError")throw Error("مهلت دریافت داده تمام شد");if(e instanceof TypeError)throw Error("اتصال فید ناموفق است؛ شبکه یا CORS را بررسی کن");throw e}finally{clearTimeout(t)}}
+function normalize(payload,minutes){const raw=Array.isArray(payload)?payload:payload?.bars;if(!Array.isArray(raw))throw Error("ساختار کندل‌های فید قابل‌تشخیص نیست");const step=minutes*60000;return raw.filter(x=>x&&x.isOpen!==true).map(x=>({time:stamp(x.openTime??x.time??x.timestamp)+step,open:Number(x.open),high:Number(x.high),low:Number(x.low),close:Number(x.close),volume:Number(x.volume??x.tickVolume??0)})).filter(x=>Number.isFinite(x.time)&&[x.open,x.high,x.low,x.close].every(Number.isFinite)&&x.high>=Math.max(x.open,x.close,x.low)&&x.low<=Math.min(x.open,x.close,x.high)&&x.time<=Date.now()+60000).sort((a,b)=>a.time-b.time)}
+async function candles(tf,n,min){return normalize(await json(api+"?interval="+tf+"&limit="+n),min)}
+function dayState(){const day=new Date().toLocaleDateString("en-CA");try{const x=JSON.parse(localStorage.getItem("goldaiUnifiedDaily")||"{}");return x.day===day?x:{day,count:0}}catch{return{day,count:0}}}
+function record(r){if(!["BUY","SELL"].includes(r.status))return;const s=dayState(),key=r.status+":"+r.candleTime;if(localStorage.getItem("goldaiUnifiedLast")===key)return;s.count++;localStorage.setItem("goldaiUnifiedDaily",JSON.stringify(s));localStorage.setItem("goldaiUnifiedLast",key)}
+function set(id,v){$(id).textContent=v}
+function strength(bars){const xs=bars.slice(-24);let buy=0,sell=0;for(const b of xs){const range=Math.max(b.high-b.low,.00001),body=Math.abs(b.close-b.open)/range,weight=b.volume>0?Math.sqrt(b.volume):1;const score=body*weight;if(b.close>b.open)buy+=score;else if(b.close<b.open)sell+=score}const total=buy+sell||1;return{buy:buy/total*100,sell:sell/total*100}}
+function render(r,m5,spread){const s=strength(m5),state=dayState();set("buyPower",s.buy.toFixed(0)+"٪");set("sellPower",s.sell.toFixed(0)+"٪");set("buyBar",s.buy.toFixed(0)+"%");set("sellBar",s.sell.toFixed(0)+"%");set("dailyCount",state.count+" / 5");set("spread",fmt(spread));set("buyScore",r.analysis?.buyScore??r.candidate?.score??"—");set("sellScore",r.analysis?.sellScore??"—");set("atrValue",r.analysis?fmt(r.analysis.atr):"—");set("swingHigh",r.analysis?.structure.high?fmt(r.analysis.structure.high):"—");set("swingLow",r.analysis?.structure.low?fmt(r.analysis.structure.low):"—");
+ const box=$("signal");box.className="signal "+(r.status==="BUY"?"buy":r.status==="SELL"?"sell":"wait");set("signal",r.status==="WAIT"?"WAIT · فعلاً ورود نداریم":r.status+" · ستاپ شناسایی شد");
+ if(r.status==="WAIT"){["entry","sl","tp1","tp2","tp3","rr","score"].forEach(x=>set(x,"—"));set("reason",r.reason);return}
+ record(r);set("dailyCount",dayState().count+" / 5");set("score",r.score+"/100");set("entry",fmt(r.entryZone.low)+" – "+fmt(r.entryZone.high));set("sl",fmt(r.stopLoss));set("tp1",fmt(r.tp1));set("tp2",fmt(r.tp2));set("tp3",fmt(r.tp3));set("rr",r.rewardRisk.toFixed(2)+"R");
+ const c=r.confluence;set("reason",[c.sweep?"شکار نقدینگی":"بدون Sweep",c.bosRetest?"شکست و پولبک":"بدون پولبک",c.fvg?"FVG":"بدون FVG",c.orderBlock?"Order Block":"بدون OB",c.displacement?"Displacement":"بدون حرکت قدرتمند",c.h1Aligned?"همسو با H1":c.h1Opposed?"خلاف H1":"H1 خنثی",c.m5Aligned?"تأیید ساختار M5":"بدون تأیید M5"].join(" · "))}
+async function run(){const btn=$("analyze"),status=$("feedStatus");btn.disabled=true;status.className="feed-status";status.textContent="در حال دریافت کندل‌های بسته‌شده M5 / M15 / H1…";try{const [m5,m15,h1,q]=await Promise.all([candles("5m",120,5),candles("15m",120,15),candles("1h",80,60),json("https://biquote.io/api/XAUUSD?allowStale=false")]);const bid=Number(q.bid),ask=Number(q.ask),qt=stamp(q.timestamp??q.time);if(!Number.isFinite(bid)||!Number.isFinite(ask)||ask<=bid)throw Error("قیمت Bid/Ask معتبر نیست");if(!Number.isFinite(qt)||Date.now()-qt>300000||qt>Date.now()+60000)throw Error("قیمت زنده فید قدیمی است");if(m5.length<40||m15.length<40||h1.length<20)throw Error("تاریخچه کندل کافی نیست");const spread=ask-bid,r=analyzeSmartMoney({m5,m15,h1,spread,now:Date.now(),signalsToday:dayState().count});render(r,m5,spread);status.textContent="اتصال معتبر · آخرین کندل M15: "+new Date(m15.at(-1).time).toLocaleTimeString("fa-IR")+" · بروزرسانی: "+new Date().toLocaleTimeString("fa-IR");status.className="feed-status good"}catch(e){status.textContent="تحلیل متوقف شد: "+(e.message||"خطای نامشخص");status.className="feed-status bad";$("signal").className="signal wait";set("signal","WAIT · داده معتبر در دسترس نیست");set("reason",e.message||"خطای فید");["entry","sl","tp1","tp2","tp3","rr","score"].forEach(x=>set(x,"—"))}finally{btn.disabled=false}}
+$("analyze").addEventListener("click",run);run();setInterval(run,60000);
