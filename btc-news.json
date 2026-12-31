@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-31T15:32:19.188829+00:00",
+  "updatedAt": "2026-12-31T16:32:18.959819+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes",
+      "description": "The president approved a 15% tariff on copper imports, and is also reportedly considering major military strikes against Iran.",
+      "link": "https://www.coindesk.com/markets/2026/12/31/nye-day-massacre-bond-market-melts-down-hitting-bitcoin-as-trump-approves-copper-tariffs-mulls-iran-strikes",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-31T16:02:46+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing",
+      "description": "",
+      "link": "https://www.coindesk.com/coindesk-indices/2026/12/31/crypto-for-advisors-crypto-is-about-to-get-boring-and-that-s-a-good-thing",
+      "source": "CoinDesk",
+      "publishedAt": "2026-12-31T16:02:11+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Crypto's center of gravity moves to New York",
       "description": "As retail demand wanes and Wall Street embraces tokenization, crypto firms are moving closer to their next crop of customers: financial institutions.",
@@ -82,6 +98,14 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-31T10:25:50+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "NEAR Stock? How Much Could Its First US ETF Change Institutional Demand? - CryptoRank",
+      "description": "NEAR Stock? How Much Could Its First US ETF Change Institutional Demand? CryptoRank",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQV9wcVREYkxFQ1llV3V1REd1S1l0OGtRaHpZOHVNY2dHRDJhZG1fbE9xRVEzcjM1SDdZTnl2a0Yxc3Q1LV9aYVRoWUlBaFF1WGhuNmdGSU9UOTZwZjlOM1loa003QjJrT1BBNEVDMnFrbE1YX1ptYjRSUU5tNmIyRFlUMDlzckJpTV91Vkl0WnlscVBKWXBCSnN2MkV3QTMzOXg4V0cyM0h3RWg2?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T09:37:45+00:00",
+      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
@@ -516,22 +540,6 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
-      "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
-      "description": "Indian authorities allege the exchange used stablecoins to buy cryptocurrencies overseas without complying with foreign exchange laws. A parliamentary report suggests the practice is widespread among domestic exchanges.",
-      "link": "https://www.coindesk.com/policy/2026/12/30/india-names-coinswitch-in-usd5-billion-crypto-foreign-exchange-investigation",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-30T06:01:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
-      "description": "Each bear-market low in bitcoin and XRP has sunk further below the 200-week average than the one before, a sign crypto's parabolic era may be over.",
-      "link": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-30T05:47:16+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? - Cryptonews.net",
       "description": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? Cryptonews.net",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KYnQwc3ZENVE3NTlrMkJrVE9idFQ2MDE1S2RENFUtYkgydUhtMnBzMEFCWGNqMVR3V3BfZzk5UVk0TURWZ0d0NEdLdHNLYzUtbldVdERDVmlYdw?oc=5",
@@ -634,14 +642,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-29T05:46:55+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap - Coinbase",
-      "description": "Federal Crypto Reserve Price, FCR Price, Live Charts, and Marketcap Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUFNqUVp2anVXREhGMEROb284WEpsVEI4NTBFNDZUUG1Pb1NLY3FmR2ZhZmp1aTEzLURYU3RXRmI0QnN6Y0xaOGExUzhEVW14a0I1UkZRRWx0MElyRGNMdkJkSWZYU0FVSktpLU9oWEgzdXB6c2Voa1UxcHdKUkdQUA?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-25T19:46:12+00:00",
-      "category": "ETF و سرمایه نهادی"
     }
   ]
 }
