@@ -1,4 +1,5 @@
-import { analyzeSmartMoney, atr, confirmedPivots } from "./smart-money-engine.mjs";\nimport { scanOrderFlow } from "./order-flow-scanner.mjs";
+import { analyzeSmartMoney, atr, confirmedPivots } from "./smart-money-engine.mjs";
+import { scanOrderFlow } from "./order-flow-scanner.mjs";
 const $=id=>document.getElementById(id),api="https://biquote.io/api/XAUUSD";
 const fmt=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 function stamp(v){if(v==null)return NaN;if(typeof v==="number"||/^\\d+(\\.\\d+)?$/.test(String(v))){const n=Number(v);return Number.isFinite(n)?(n<1e12?n*1000:n):NaN}return new Date(v).getTime()}
