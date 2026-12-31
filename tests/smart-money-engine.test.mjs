@@ -5,14 +5,15 @@ const bar = (time, open, high, low, close) => ({ time, open, high, low, close })
 
 test("pivot waits for right-side confirmation", () => {
   const bars = [bar(1,5,6,4,5),bar(2,5,8,4,7),bar(3,7,10,6,9),bar(4,9,7,5,6),bar(5,6,6,4,5)];
-  assert.equal(confirmedPivots(bars.slice(0,4),1,1).highs.length,0);
+  assert.equal(confirmedPivots(bars.slice(0,3),1,1).highs.length,0);
   const pivots = confirmedPivots(bars,1,1);
   assert.equal(pivots.highs.length,1);
   assert.equal(pivots.highs[0].confirmedAt,3);
 });
 test("detects bullish and bearish FVGs", () => {
   const bars = [bar(1,10,12,9,11),bar(2,11,14,10,13),bar(3,13,15,12.5,14),bar(4,14,15,13,14),bar(5,14,14.5,11,12)];
-  const gaps = findFvgs(bars);
+  const bearish = [bar(1,10,12,9,11),bar(2,8,9,7,8),bar(3,7,8.5,6.5,7)];
+  const gaps = [...findFvgs(bars),...findFvgs(bearish)];
   assert.ok(gaps.some(x => x.side === "BULL"));
   assert.ok(gaps.some(x => x.side === "BEAR"));
 });
