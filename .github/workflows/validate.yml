@@ -6,6 +6,7 @@ on:
       - "src/**"
       - "tests/**"
       - "scripts/**.py"
+      - "scripts/**/*.mjs"
       - "*.json"
       - "data/*.json"
       - ".github/workflows/validate.yml"
