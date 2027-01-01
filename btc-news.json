@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2027-01-01T13:16:00.709773+00:00",
+  "updatedAt": "2027-01-01T14:13:23.958329+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin Plunges 42% Year-to-Date: Struggling to Recover by… - Longbridge",
+      "description": "Bitcoin Plunges 42% Year-to-Date: Struggling to Recover by… Longbridge",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ib1RSNlUxNFdMZ0MtV19jWFhvcTk3UEtLWG1iSml1d1ZzWVdzaWtmX2NuZWJ4ajJZNW9CcklCUlFDeTA1MXdqZ2RmUHMxRnJITWc?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2027-01-01T13:49:07+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
+      "description": "US spot Bitcoin ETFs attracted $155.9 million in the final trading week of 2026, ending a year in which Bitcoin’s price fell more than 43%.",
+      "link": "https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2027-01-01T13:33:03+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2027-01-01T13:31:03+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
       "description": "Bitcoin fell below $50,000 just hours before the end of 2026, closing the year down 43.6% after losing 17.2% in December alone.",
@@ -98,14 +122,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-31T15:00:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "description": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-31T14:10:18+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "Bitcoin Price Climbs Past $51K as Zcash and Dash Lead Gains Despite Hawkish Federal Reserve Minutes and Progress on Quantum-Resistant Upgrades - Crowdfund Insider",
@@ -220,6 +236,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - Nasdaq",
+      "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3h0ZWNTdmRnV3lZNlpJTlh3NTJjOVJhY1Q0ZHJ4cmdMRVNOY3ZlZnlzZ0p4RDd1a09uTjlpWDlsN1FHUHBrcU1xOVFwMHBRRzQ1clpib21kMXFhN21janNyUVRpdEtqcC1LLVJubVB3RDRzZ0xHRHljbk14bFRhNE01UUNWd3dDaXE1Yy1QMEl1eFRseHJ1bFBNV1dqcVZ1akJqM3hDYUZoT2NSejFQZDFB?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T22:37:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
       "description": "Bitcoin Magazine Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally The bitcoin price surged to $49,946.35 on Wednesday evening, up 3.8% from its early-afternoon low, even as Fed minutes signaled more rate hikes and crypto stocks closed lower. This post Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "link": "https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000",
@@ -242,14 +266,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-30T22:32:39+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - The Motley Fool",
-      "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead The Motley Fool",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQblcyZkVDTkVHUlhrLWVkcVBzM0dHQmpTcXNkNFk3QVM2RVNBbzQ1VzNmck9ILWZQRzJrZHczMUhKbmhCOVhEcG9TRnZlRkpzemxFSVdpcU44SXpNZmxGYmRpb21tMUV3Z2N2SkRyZFBVckJRclhkeUNGb2prdC1YbVh4bUk0WVkxRVVRYlBwbThSSDI3T2NFeHJPUnF4TFJYbW5XUWJxMHdRTlZmekdrbDBvYjJONV9hSzBtOXBsNl9XekJtSFQ2SExvM2N4WTgzeU5CZ2xPelJpRmlseFhCb05DbW41Nlk?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T22:17:02+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Trump signs law banning war, death bets on US prediction markets: Report",
@@ -540,27 +556,11 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
-      "description": "The FTC warned that the deal could restrict competition in eight markets, including crypto trading, online payments and won-denominated stablecoin issuance.",
-      "link": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T07:44:17+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
       "description": "Bitcoin Rises Ahead of Fed Minutes Moomoo",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMTNybWRfd1dza2pBcWZ5eW1KTElIUUtuQlRkc0pLWkNmUUl0TE1YN05NNC00YzR2S0o0MmpwckRlY1loTFhOWDZhem5kNXVVeW9EZGJybDJrZ3BLY3QxTVRtN0Q1bS1yRmhlYVlIQ3FMa2VUNElCY2hMWTJYbjgtZjBmbUo?oc=5",
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T06:44:58+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? - Cryptonews.net",
-      "description": "Could Ripple Hold Billions in RLUSD Reserves Directly at the Federal Reserve? Cryptonews.net",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KYnQwc3ZENVE3NTlrMkJrVE9idFQ2MDE1S2RENFUtYkgydUhtMnBzMEFCWGNqMVR3V3BfZzk5UVk0TURWZ0d0NEdLdHNLYzUtbldVdERDVmlYdw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T04:49:17+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
