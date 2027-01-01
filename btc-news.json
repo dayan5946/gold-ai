@@ -1,8 +1,32 @@
 {
-  "updatedAt": "2027-01-01T16:59:15.292954+00:00",
+  "updatedAt": "2027-01-01T17:50:21.252167+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
+      "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1NNXhsUG4yQkJzUllPNGZ3Rjk4MXhQRndtTFpMaDRxRkszUzEzb3Q5cUZraTVxWThoSkphdHBBcldmQjA1YW91eTh2Z3JrMm52eGhGVHY4Vi1JVDZkdGdhcVhJcmVCSVY4aklqcF83cF8?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2027-01-01T17:18:38+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "Where crypto’s biggest predictions went wrong in 2026",
+      "description": "Rising interest rates, political setbacks and emerging security threats upended some of the industry’s most optimistic forecasts.",
+      "link": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2027-01-01T17:13:39+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "Federal Crypto Reserve (FCR) - $0.3628 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.3628 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBza3hzcy1aLWZHNGFuWEpGOTFoWlBiaUV0Wm1mMUFNSzBjc2JfUlZwNk9Nams2V01TdEZfeEJ6TG9rTDIzSUkzRWhMVXJJdXo5WjRyeHhGa3FNNEZPeDNtdjdqT0VLTjZlSHJ1clg3bmNSQQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2027-01-01T16:23:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
       "description": "Lower mining difficulty offers relief to remaining Bitcoin miners, but long-term AI contracts could make a recovery in hashrate more challenging.",
@@ -66,14 +90,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2027-01-01T11:43:13+00:00",
       "category": "ریسک و امنیت"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.000003513 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.000003513 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9pTUlyYmpSZHlYSkpsVkxzTUdPckdjVk5DQWZUQzJHcXhNSVgwTkxWOHo4TGJ1dlVXTWlpU3dqRTdsSGZNOVJyaTFWbUdCRll5Z3lpa0hlR0xZdHZYbmNOOWVaYS11TGhPODRkUzNrYXM5Zw?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T20:47:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
@@ -170,14 +186,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-31T12:30:00+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "DeepSeek Model Sees Bitcoin at $61,000 by End-2027, With Fed Policy as the Deciding Factor - BigGo Finance",
-      "description": "DeepSeek Model Sees Bitcoin at $61,000 by End-2027, With Fed Policy as the Deciding Factor BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DYzQzeHRucGw5b1VJMFpaUnh2Q1ZtS2xEMEJwVUN6Q3YwM2s2aVcwRHUtS0JOb1VoTlB4Q0RsS3o3VG00XzNaVjRfZ3hhNVluaUJmMlZvNXFZWXd1Z25fVWR3bUY1dWZIZWdGVlk2UDdCVXljbXc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T11:06:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "New York’s Stablecoin Regime Heads for Federal Review After State Adopts New Rules - unchainedcrypto.com",
@@ -530,14 +538,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-30T10:15:47+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "Bittensor stops producing blocks amid suspected crypto exploit",
-      "description": "About $39 million worth of TAO left five Bittensor accounts before block production stopped, while Wrapped TAO plunged 77%.",
-      "link": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T10:01:06+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 - Coinpaper",
