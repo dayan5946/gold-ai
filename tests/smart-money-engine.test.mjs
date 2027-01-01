@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { confirmedPivots, findFvgs, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
+import { confirmedPivots, findFvgs, findFvgRetest, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
 const bar = (time, open, high, low, close) => ({ time, open, high, low, close });
 
 test("pivot waits for right-side confirmation", () => {
@@ -16,6 +16,29 @@ test("detects bullish and bearish FVGs", () => {
   const gaps = [...findFvgs(bars),...findFvgs(bearish)];
   assert.ok(gaps.some(x => x.side === "BULL"));
   assert.ok(gaps.some(x => x.side === "BEAR"));
+});
+
+test("validates first bullish FVG retest with bullish rejection", () => {
+  const bars = [
+    bar(1,9,10,8,9),
+    bar(2,10,12,9,11),
+    bar(3,11.5,13,11,12.5),
+    bar(4,12,12.5,11.5,12),
+    bar(5,10.7,11.5,10.5,11.4)
+  ];
+  const retest = findFvgRetest(bars,"BUY");
+  assert.ok(retest);
+  assert.equal(retest.side,"BULL");
+});
+test("rejects an FVG already invalidated before retest", () => {
+  const bars = [
+    bar(1,9,10,8,9),
+    bar(2,10,12,9,11),
+    bar(3,11.5,13,11,12.5),
+    bar(4,10.2,10.5,9.5,9.8),
+    bar(5,10.7,11.5,10.5,11.4)
+  ];
+  assert.equal(findFvgRetest(bars,"BUY"),null);
 });
 test("ATR is null until enough bars exist", () => {
   assert.equal(atr([bar(1,10,11,9,10),bar(2,10,12,9,11)],14),null);
