@@ -19,8 +19,10 @@ FEEDS = [
     ("BLS · Employment", "https://blsmon1.bls.gov/feed/empsit.rss", "blsmon1.bls.gov"),
     ("BLS · PPI inflation", "https://blsmon1.bls.gov/feed/ppi.rss", "blsmon1.bls.gov"),
     ("BEA · Economic releases", "https://apps.bea.gov/rss/rss.xml", "bea.gov"),
+    ("ECB · Press releases", "https://www.ecb.europa.eu/rss/press.html", "ecb.europa.eu"),
+    ("Bank of Japan · News", "https://www.boj.or.jp/en/rss/whatsnew.xml", "boj.or.jp"),
 ]
-KEYWORDS = re.compile(r"fed|fomc|interest rate|monetary|inflation|consumer price|producer price|employment|payroll|unemployment|jobs report|pce|gdp|treasury|economic growth", re.I)
+KEYWORDS = re.compile(r"fed|fomc|interest rate|monetary|inflation|consumer price|producer price|employment|payroll|unemployment|jobs report|pce|gdp|treasury|economic growth|central bank|ecb|boj|bank of japan|euro area|tariff|sanction|geopolit|war|conflict|ceasefire|safe haven|safe-haven", re.I)
 NOW = datetime.now(timezone.utc)
 CUTOFF = NOW - timedelta(hours=72)
 
