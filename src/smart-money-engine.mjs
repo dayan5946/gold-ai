@@ -2,7 +2,7 @@
  * GOLD AI — Smart Money engine v2.
  * Closed candles only. Heuristic confluence score, not win probability.
  */
-const DEFAULTS=Object.freeze({pivotLeft:3,pivotRight:3,atrPeriod:14,minConfidence:55,minRewardRisk:1.5,stopAtrBuffer:.15,maxStopAtr:3,maxSpreadAtr:.16,maxAgeMs:20*60_000,maxSignalsPerDay:8,entryZoneAtr:.10});
+const DEFAULTS=Object.freeze({pivotLeft:3,pivotRight:3,atrPeriod:14,minConfidence:45,minRewardRisk:1.5,stopAtrBuffer:.15,maxStopAtr:3,maxSpreadAtr:.16,maxAgeMs:20*60_000,maxSignalsPerDay:12,entryZoneAtr:.10});
 const last=a=>a[a.length-1];
 function validBar(b){return b&&Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite)&&b.high>=Math.max(b.open,b.close,b.low)&&b.low<=Math.min(b.open,b.close,b.high)}
 function normalizeBars(bars){if(!Array.isArray(bars))throw new TypeError("bars must be an array");const a=bars.map(b=>({...b}));for(let i=0;i<a.length;i++){if(!validBar(a[i]))throw new TypeError("invalid OHLC bar at index "+i);if(i&&a[i].time<=a[i-1].time)throw new TypeError("bar timestamps must be strictly increasing")}return a}
