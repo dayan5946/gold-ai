@@ -74,7 +74,7 @@ function runThreshold(threshold,setupMode="COMBINED"){
   const grossR=exit===null?null:(side==="BUY"?(exit-entry):(entry-exit))/risk;
   const costR=exit===null?null:((2*slip+commissionOz)/risk);
   const netR=exit===null?null:grossR-costR;
-  const t={side,score:sig.score,trigger:sig.trigger,signalTime,entryTime:eb.time,entry,sl,tp,risk,exitTime:exitIndex>=0?m5[exitIndex].time:null,exit,outcome,grossR:exit===null?null:+grossR.toFixed(4),netR:exit===null?null:+netR.toFixed(4),spreadAtSignal:b.spread};
+  const t={side,score:sig.score,trigger:sig.trigger,signalTime,entryTime:signalTime,entryBarCloseTime:eb.time,entry,sl,tp,risk,exitTime:exitIndex>=0?m5[exitIndex].time:null,exit,outcome,grossR:exit===null?null:+grossR.toFixed(4),netR:exit===null?null:+netR.toFixed(4),spreadAtSignal:b.spread};
   trades.push(t);
   if(exitIndex>=0)lastExit=m5[exitIndex].time;
  }
