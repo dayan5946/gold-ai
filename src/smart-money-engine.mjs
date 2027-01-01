@@ -2,7 +2,7 @@
  * GOLD AI — Smart Money engine v2.
  * Closed candles only. Heuristic confluence score, not win probability.
  */
-const DEFAULTS=Object.freeze({pivotLeft:3,pivotRight:3,atrPeriod:14,minConfidence:60,minRewardRisk:1.5,stopAtrBuffer:.15,maxStopAtr:3,maxSpreadAtr:.16,maxAgeMs:20*60_000,maxSignalsPerDay:5,entryZoneAtr:.10});
+const DEFAULTS=Object.freeze({pivotLeft:3,pivotRight:3,atrPeriod:14,minConfidence:55,minRewardRisk:1.5,stopAtrBuffer:.15,maxStopAtr:3,maxSpreadAtr:.16,maxAgeMs:20*60_000,maxSignalsPerDay:8,entryZoneAtr:.10});
 const last=a=>a[a.length-1];
 function validBar(b){return b&&Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite)&&b.high>=Math.max(b.open,b.close,b.low)&&b.low<=Math.min(b.open,b.close,b.high)}
 function normalizeBars(bars){if(!Array.isArray(bars))throw new TypeError("bars must be an array");const a=bars.map(b=>({...b}));for(let i=0;i<a.length;i++){if(!validBar(a[i]))throw new TypeError("invalid OHLC bar at index "+i);if(i&&a[i].time<=a[i-1].time)throw new TypeError("bar timestamps must be strictly increasing")}return a}
@@ -57,6 +57,26 @@ export function findLiquidityRetest(pivots,bars,side,atrValue){
  }
  return null;
 }
+export function findBosRetest(bars,swing,side,atrValue,lookback=5){
+ if(!swing||!Number.isFinite(atrValue)||atrValue<=0||bars.length<2)return null;
+ const i=bars.length-1,b=bars[i],from=Math.max(0,i-lookback);let breakIndex=-1;
+ for(let j=from;j<i;j++){if(side==="BUY"?bars[j].close>swing.price:bars[j].close<swing.price)breakIndex=j;}
+ if(breakIndex<0)return null;
+ const touched=side==="BUY"?b.low<=swing.price+atrValue*.15&&b.high>=swing.price-atrValue*.05:b.high>=swing.price-atrValue*.15&&b.low<=swing.price+atrValue*.05;
+ const range=Math.max(b.high-b.low,.000001),closeLoc=side==="BUY"?(b.close-b.low)/range:(b.high-b.close)/range;
+ const rejected=side==="BUY"?b.close>b.open&&b.close>=swing.price&&closeLoc>=.55:b.close<b.open&&b.close<=swing.price&&closeLoc>=.55;
+ return touched&&rejected?{price:swing.price,breakIndex,retestIndex:i,retest:true,rejection:true}:null;
+}
+export function findLevelRetest(bars,pivots,side,atrValue){
+ if(!Number.isFinite(atrValue)||atrValue<=0||bars.length<2)return null;
+ const levels=(side==="BUY"?pivots.lows:pivots.highs).filter(x=>x.confirmedAt<bars.length-1).slice(-8),b=last(bars),range=Math.max(b.high-b.low,.000001),closeLoc=side==="BUY"?(b.close-b.low)/range:(b.high-b.close)/range;
+ for(let n=levels.length-1;n>=0;n--){
+  const level=levels[n].price,touched=side==="BUY"?b.low<=level+atrValue*.12&&b.high>=level-atrValue*.05:b.high>=level-atrValue*.12&&b.low<=level+atrValue*.05;
+  const rejected=side==="BUY"?b.close>b.open&&b.close>level&&closeLoc>=.58:b.close<b.open&&b.close<level&&closeLoc>=.58;
+  if(touched&&rejected)return{side,price:level,pivotIndex:levels[n].index,touched:true,rejection:true};
+ }
+ return null;
+}
 function poolNear(pivots,atrValue){const xs=pivots.slice(-12);for(let i=xs.length-1;i>=0;i--)for(let j=i-1;j>=0;j--)if(Math.abs(xs[i].price-xs[j].price)<=atrValue*.12)return{price:(xs[i].price+xs[j].price)/2,index:xs[i].index};return null}
 function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const i=bars.length-1,b=bars[i],priorHigh=pivots.highs.filter(x=>x.confirmedAt<i),priorLow=pivots.lows.filter(x=>x.confirmedAt<i);
@@ -80,10 +100,9 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const orderBlock=!!ob&&b.low<=ob.high+v*.12&&b.high>=ob.low-v*.12;
  const body=Math.abs(b.close-b.open),range=Math.max(b.high-b.low,.000001),closeLoc=side==="BUY"?(b.close-b.low)/range:(b.high-b.close)/range;
  const displacement=(side==="BUY"?b.close>b.open:b.close<b.open)&&body>=v*.5&&closeLoc>=.68;
- const broke=!!swing&&recent.some(x=>side==="BUY"?x.close>swing.price:x.close<swing.price);
- const retested=broke&&recent.some(x=>side==="BUY"?x.low<=swing.price+v*.15&&x.close>=swing.price:x.high>=swing.price-v*.15&&x.close<=swing.price);
- const bosRetest=!!swing&&retested;
- const score=Math.max(0,Math.min(100,(sweep?30:0)+(rejection?15:0)+(bosRetest?18:0)+(pool?5:0)+(fvgRetest?30:0)+(liquidityRetest?28:0)+(orderBlock?8:0)+(displacement?12:0)+(h1Aligned?5:0)+(m5Aligned?8:0)-(h1Opposed?5:0)));
+ const bosRetest=!!findBosRetest(bars,swing,side,v);
+ const levelRetest=!!findLevelRetest(bars,pivots,side,v);
+ const score=Math.max(0,Math.min(100,(sweep?30:0)+(rejection?15:0)+(bosRetest?22:0)+(levelRetest?18:0)+(pool?5:0)+(fvgRetest?30:0)+(liquidityRetest?28:0)+(orderBlock?18:0)+(displacement?12:0)+(h1Aligned?5:0)+(m5Aligned?8:0)-(h1Opposed?5:0)));
  const reasons=[];if(!sweep&&!bosRetest)reasons.push("نیاز به Sweep تازه روی آخرین کندل بسته‌شده یا شکست‌وپولبک");if(sweep&&!rejection)reasons.push("هانت دیده شد اما برگشت کندل ضعیف است");if(!fvgRetest&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(fvgRetest)reasons.push("برگشت و واکنش معتبر به FVG تازه");if(liquidityRetest)reasons.push("بازگشت و رد قیمت از نقدینگی باقی‌مانده");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
  return{side,score,sweep,rejection,bosRetest,equalLiquidity:!!pool,liquidityRetest,fvg,fvgRetest,orderBlock,displacement,h1Aligned,h1Opposed,m5Aligned,swing,ob,gap,blockers:reasons};
 }
