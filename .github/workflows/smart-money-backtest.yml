@@ -4,6 +4,7 @@ on:
     paths:
       - "scripts/backtest_smart_money.mjs"
       - "src/smart-money-engine.mjs"
+      - "src/backtest-execution.mjs"
       - "src/order-flow-scanner.mjs"
       - ".github/workflows/smart-money-backtest.yml"
   workflow_dispatch:
@@ -44,7 +45,7 @@ jobs:
           path: smart-money-backtest-report.json
           if-no-files-found: error
       - name: Publish Smart Money report to main
-        if: github.ref == "refs/heads/main"
+        if: ${{ github.ref == 'refs/heads/main' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
