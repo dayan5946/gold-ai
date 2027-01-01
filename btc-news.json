@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T05:18:50.695503+00:00",
+  "updatedAt": "2027-01-01T06:41:27.582436+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -210,14 +210,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T01:36:07+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve Price (FCR) - Coinbase",
-      "description": "Federal Crypto Reserve Price (FCR) Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaGhfU1Atamlvb2txZDduRmlXcHhpOW1CZEM5cklJVjZjTU5LRW9rMU5hQTZLQk1WeXN6Z1FjWnFJNWY5MG5FbVFraGFIU201dW9CTnZTYU1LVThqNjB5bTJPQVVPanB5WUZQTHlJMlY2QXFHTDlUdWlNTVVUYzdHRQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T00:35:19+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "NSA names cryptographic algorithms at risk from AI advances",
@@ -642,6 +634,14 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-29T14:30:00+00:00",
       "category": "بازار رمزارز"
+    },
+    {
+      "title": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations - Legal 500",
+      "description": "Federal Reserve Withdraws Crypto-Related Guidance Including Notification Requirements For Banking Organizations Legal 500",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNNkN6Znk5bXVwOWtIZmJvRHFVWE9yV3MwNFZuRHRIaXBHdjF4OHdLYnAyY01Zb2pnNmlSRDJNODVrLVRMREsxX1RxbXN3SVIyLXE4QVhTUVJWN09NNFhWd1AyMEx6NkxjRjR5UXVkZGFteDRtM0JTNkZpbElfWnlsRXI4bUg4VnkzMlVFOGxzRUo0cnFoblphQ1Fhc2NtdE85bnVTemVyVE5HMjdZNVZGaDNIQndhSnhmR2R2cHY2UnRSbVJPd05CZHpESTdsRlM5Y3dPMW1xckRNWGs0dUI2V1pIZUVpX0p6dS1BOVROM09tb0xSeG1ldC1oLTFDRThpdEk4Vg?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T09:19:58+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
     }
   ]
 }
