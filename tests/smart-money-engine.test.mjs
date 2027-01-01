@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, findBosRetest, findLevelRetest, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
+import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, findBosRetest, findLevelRetest, detectH1Trend, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
 const bar = (time, open, high, low, close) => ({ time, open, high, low, close });
 
 test("pivot waits for right-side confirmation", () => {
@@ -130,4 +130,21 @@ test("detects a confirmed support reaction as a level retest", () => {
   const result = findLevelRetest(bars,pivots,"BUY",1);
   assert.ok(result);
   assert.equal(result.price,100);
+});
+
+test("detects bullish H1 structure from higher highs and higher lows", () => {
+  const bars = Array.from({length:20},(_,i)=>bar(i+1,100,102,98,100));
+  const pivots = {
+    highs:[{price:105,confirmedAt:5},{price:110,confirmedAt:12}],
+    lows:[{price:95,confirmedAt:6},{price:100,confirmedAt:13}]
+  };
+  assert.equal(detectH1Trend(bars,pivots,1).bias,"BUY");
+});
+test("detects bearish H1 structure from lower highs and lower lows", () => {
+  const bars = Array.from({length:20},(_,i)=>bar(i+1,100,102,98,100));
+  const pivots = {
+    highs:[{price:110,confirmedAt:5},{price:105,confirmedAt:12}],
+    lows:[{price:100,confirmedAt:6},{price:95,confirmedAt:13}]
+  };
+  assert.equal(detectH1Trend(bars,pivots,1).bias,"SELL");
 });
