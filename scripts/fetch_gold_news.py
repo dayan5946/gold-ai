@@ -87,7 +87,7 @@ ordered = sorted(unique.values(), key=lambda item: item["publishedAt"], reverse=
 payload = {
     "generatedAt": int(time.time() * 1000),
     "status": "error" if not ordered and errors else ("partial" if errors else "ok"),
-    "provider": "Official US government RSS feeds",
+    "provider": "Official central-bank and statistical-agency RSS feeds",
     "items": ordered,
     "sourceErrors": errors,
     "directionMethod": "Headline sentiment is not guessed. XAUUSD price reaction after publication determines the live bias.",
