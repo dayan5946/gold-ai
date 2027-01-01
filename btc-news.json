@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2027-01-01T11:55:53.215085+00:00",
+  "updatedAt": "2027-01-01T13:16:00.709773+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+      "description": "Bitcoin fell below $50,000 just hours before the end of 2026, closing the year down 43.6% after losing 17.2% in December alone.",
+      "link": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2027-01-01T12:20:41+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
       "description": "Relay said no user funds were at risk and that it was working on a fix after identifying the source of the incident.",
@@ -340,14 +348,6 @@
       "category": "ریسک و امنیت"
     },
     {
-      "title": "CoinShares Forecasts Bitcoin to Trade Between $60,000 and $90,000 Next Year; Rate Cuts and Whale Buying Are the Keys to a Breakout - BigGo Finance",
-      "description": "CoinShares Forecasts Bitcoin to Trade Between $60,000 and $90,000 Next Year; Rate Cuts and Whale Buying Are the Keys to a Breakout BigGo Finance",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5tOGtLODBRMGtJNEtTWE1VeHFwSklueWNXWU1hYURqMzA1WnNDZGlqQUt1ZEJGMk95NHRFWG5uQW4yMUo2WURiWGtIZ1dqRjI3bXd4d2V1RS13cWJkTE51WHdQdjk3dzBpQzFyQkROTjM5MXZmaUE?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T18:15:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "New York says new stablecoin regime meets GENIUS Act standards",
       "description": "The state is seeking to certify its stablecoin issuer guidance as compliant with the federal law that's going into effect in 19 days.",
       "link": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
@@ -562,14 +562,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T04:49:17+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-      "description": "Coinbase said it detected the fraudulent deposits within eight minutes and has since introduced an automated safeguard to halt Solana processing.",
-      "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T03:58:16+00:00",
-      "category": "ریسک و امنیت"
     },
     {
       "title": "Federal Reserve Rate Hikes Before 2027: Reshaping the Landscape of Five Major Crypto Assets - Moomoo",
