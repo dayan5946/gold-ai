@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, findBosRetest, findLevelRetest, detectH1Trend, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
+import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, findBosRetest, findLevelRetest, detectH1Trend, analyzeSmartMoney, atr, findEmaPullback } from "../src/smart-money-engine.mjs";
 const bar = (time, open, high, low, close) => ({ time, open, high, low, close });
 
 test("pivot waits for right-side confirmation", () => {
@@ -58,7 +58,7 @@ test("rejects malformed candle ordering", () => {
 test("daily signal cap returns WAIT", () => {
   const m15 = Array.from({length:60},(_,i)=>bar(1_000_000+i*900_000,2000,2002,1998,2001));
   const h1 = Array.from({length:30},(_,i)=>bar(1_000_000+i*3_600_000,2000,2003,1997,2001));
-  const result = analyzeSmartMoney({m15,h1,spread:.2,signalsToday:8,now:m15.at(-1).time+1000});
+  const result = analyzeSmartMoney({m15,h1,spread:.2,signalsToday:12,now:m15.at(-1).time+1000});
   assert.equal(result.status,"WAIT");
   assert.match(result.reason,/سقف روزانه/);
 });
@@ -147,4 +147,17 @@ test("detects bearish H1 structure from lower highs and lower lows", () => {
     lows:[{price:100,confirmedAt:6},{price:95,confirmedAt:13}]
   };
   assert.equal(detectH1Trend(bars,pivots,1).bias,"SELL");
+});
+
+
+test("EMA pullback requires trend alignment and a closed-candle reclaim", () => {
+  const bars = Array.from({length:60},(_,i)=>bar(i+1,100+i*.2,100+i*.2+.3,100+i*.2-.3,100+i*.2));
+  const closes = bars.slice(0,-1).map(x=>x.close);
+  let fast = closes.slice(0,20).reduce((s,x)=>s+x,0)/20;
+  const k=2/21; for(let i=20;i<closes.length;i++) fast=closes[i]*k+fast*(1-k);
+  bars[bars.length-1]=bar(60,fast-.1,fast+.2,fast-.2,fast+.1);
+  const result=findEmaPullback(bars,"BUY",.6);
+  assert.ok(result);
+  assert.equal(result.reclaimed,true);
+  assert.equal(findEmaPullback(bars,"SELL",.6),null);
 });
