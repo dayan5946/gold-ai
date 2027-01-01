@@ -32,7 +32,7 @@ const m5=pair("m5"),m15=pair("m15"),h1=pair("h1");
 if(m5.length<1000||m15.length<500||h1.length<100)throw Error("Insufficient paired bid/ask history: M5 "+m5.length+", M15 "+m15.length+", H1 "+h1.length);
 const start=Date.now()-365*DAY;
 const iStart=m15.findIndex(x=>x.time>=start);
-if(iStart<0||m15.at(-1).time-m15[iStart].time<170*DAY)throw Error("Less than 170 days of M15 history available");
+if(iStart<0||m15.at(-1).time-m15[iStart].time<350*DAY)throw Error("Less than 170 days of M15 history available");
 const holdoutTime=m15[Math.floor(iStart+(m15.length-iStart)*.70)].time;
 const commissionOz=commission/contract;
 function stats(trades,label){
