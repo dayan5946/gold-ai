@@ -1,5 +1,5 @@
 {
-  "generatedAt": 1798832167618,
+  "generatedAt": 1798832221459,
   "status": "ok",
   "provider": "Official US government RSS feeds",
   "items": [
@@ -15,19 +15,6 @@
       "direction": "PENDING"
     }
   ],
-  "sourceErrors": [
-    {
-      "source": "BLS · CPI inflation",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "BLS · Employment",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "BLS · PPI inflation",
-      "error": "HTTP Error 403: Forbidden"
-    }
-  ],
+  "sourceErrors": [],
   "directionMethod": "Headline sentiment is not guessed. XAUUSD price reaction after publication determines the live bias."
 }
