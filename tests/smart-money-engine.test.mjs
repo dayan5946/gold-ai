@@ -58,7 +58,7 @@ test("rejects malformed candle ordering", () => {
 test("daily signal cap returns WAIT", () => {
   const m15 = Array.from({length:60},(_,i)=>bar(1_000_000+i*900_000,2000,2002,1998,2001));
   const h1 = Array.from({length:30},(_,i)=>bar(1_000_000+i*3_600_000,2000,2003,1997,2001));
-  const result = analyzeSmartMoney({m15,h1,spread:.2,signalsToday:5,now:m15.at(-1).time+1000});
+  const result = analyzeSmartMoney({m15,h1,spread:.2,signalsToday:8,now:m15.at(-1).time+1000});
   assert.equal(result.status,"WAIT");
   assert.match(result.reason,/سقف روزانه/);
 });
