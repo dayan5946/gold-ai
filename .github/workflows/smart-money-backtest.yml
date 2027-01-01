@@ -13,7 +13,7 @@ permissions:
   contents: write
 concurrency:
   group: gold-ai-smart-money-backtest
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   backtest:
     runs-on: ubuntu-latest
