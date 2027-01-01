@@ -15,9 +15,9 @@ from pathlib import Path
 
 FEEDS = [
     ("Federal Reserve · Monetary Policy", "https://www.federalreserve.gov/feeds/press_monetary.xml", "federalreserve.gov"),
-    ("BLS · CPI inflation", "https://www.bls.gov/feed/cpi.rss", "bls.gov"),
-    ("BLS · Employment", "https://www.bls.gov/feed/empsit.rss", "bls.gov"),
-    ("BLS · PPI inflation", "https://www.bls.gov/feed/ppi.rss", "bls.gov"),
+    ("BLS · CPI inflation", "https://blsmon1.bls.gov/feed/cpi.rss", "blsmon1.bls.gov"),
+    ("BLS · Employment", "https://blsmon1.bls.gov/feed/empsit.rss", "blsmon1.bls.gov"),
+    ("BLS · PPI inflation", "https://blsmon1.bls.gov/feed/ppi.rss", "blsmon1.bls.gov"),
     ("BEA · Economic releases", "https://apps.bea.gov/rss/rss.xml", "bea.gov"),
 ]
 KEYWORDS = re.compile(r"fed|fomc|interest rate|monetary|inflation|consumer price|producer price|employment|payroll|unemployment|jobs report|pce|gdp|treasury|economic growth", re.I)
@@ -84,7 +84,7 @@ unique = {item["id"]: item for item in items}
 ordered = sorted(unique.values(), key=lambda item: item["publishedAt"], reverse=True)[:60]
 payload = {
     "generatedAt": int(time.time() * 1000),
-    "status": "ok" if ordered or not errors else "partial",
+    "status": "error" if not ordered and errors else ("partial" if errors else "ok"),
     "provider": "Official US government RSS feeds",
     "items": ordered,
     "sourceErrors": errors,
