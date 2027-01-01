@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { confirmedPivots, findFvgs, findFvgRetest, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
+import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
 const bar = (time, open, high, low, close) => ({ time, open, high, low, close });
 
 test("pivot waits for right-side confirmation", () => {
@@ -61,4 +61,42 @@ test("daily signal cap returns WAIT", () => {
   const result = analyzeSmartMoney({m15,h1,spread:.2,signalsToday:5,now:m15.at(-1).time+1000});
   assert.equal(result.status,"WAIT");
   assert.match(result.reason,/سقف روزانه/);
+});
+
+test("signals first bullish retest of an untouched equal-low liquidity pool", () => {
+  const bars = [
+    bar(1,101,102,100,101),
+    bar(2,101,101.5,100,100.5),
+    bar(3,100.5,101.5,100.2,101),
+    bar(4,101,101.2,100,100.7),
+    bar(5,100.7,101.4,100.4,101.2),
+    bar(6,101.2,102,101,101.8),
+    bar(7,101.8,102.2,101.1,101.5),
+    bar(8,100.2,101,99.8,100.8)
+  ];
+  const pivots = { lows: [
+    {index:1,confirmedAt:2,price:100},
+    {index:3,confirmedAt:4,price:100.05}
+  ], highs: [] };
+  const result = findLiquidityRetest(pivots,bars,"BUY",2);
+  assert.ok(result);
+  assert.equal(result.side,"BUY");
+  assert.equal(result.retest,true);
+});
+test("does not signal liquidity retest after the pool was already closed through", () => {
+  const bars = [
+    bar(1,101,102,100,101),
+    bar(2,101,101.5,100,100.5),
+    bar(3,100.5,101.5,100.2,101),
+    bar(4,101,101.2,100,100.7),
+    bar(5,100.7,101.4,100.4,101.2),
+    bar(6,101.2,102,101,101.8),
+    bar(7,100.2,100.5,99.5,99.8),
+    bar(8,100.2,101,99.8,100.8)
+  ];
+  const pivots = { lows: [
+    {index:1,confirmedAt:2,price:100},
+    {index:3,confirmedAt:4,price:100.05}
+  ], highs: [] };
+  assert.equal(findLiquidityRetest(pivots,bars,"BUY",2),null);
 });
