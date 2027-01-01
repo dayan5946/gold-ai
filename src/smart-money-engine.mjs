@@ -2,7 +2,7 @@
  * GOLD AI — Smart Money engine v2.
  * Closed candles only. Heuristic confluence score, not win probability.
  */
-const DEFAULTS=Object.freeze({pivotLeft:3,pivotRight:3,atrPeriod:14,minConfidence:45,minRewardRisk:1.5,stopAtrBuffer:.15,maxStopAtr:3,maxSpreadAtr:.16,maxAgeMs:20*60_000,maxSignalsPerDay:12,entryZoneAtr:.10});
+const DEFAULTS=Object.freeze({pivotLeft:3,pivotRight:3,atrPeriod:14,minConfidence:45,minRewardRisk:1.5,stopAtrBuffer:.15,maxStopAtr:3,maxSpreadAtr:.16,maxAgeMs:20*60_000,maxSignalsPerDay:20,entryZoneAtr:.10,maxRiskUsd:5,lotSize:.01,contractSizeOz:100});
 const last=a=>a[a.length-1];
 function validBar(b){return b&&Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite)&&b.high>=Math.max(b.open,b.close,b.low)&&b.low<=Math.min(b.open,b.close,b.high)}
 function normalizeBars(bars){if(!Array.isArray(bars))throw new TypeError("bars must be an array");const a=bars.map(b=>({...b}));for(let i=0;i<a.length;i++){if(!validBar(a[i]))throw new TypeError("invalid OHLC bar at index "+i);if(i&&a[i].time<=a[i-1].time)throw new TypeError("bar timestamps must be strictly increasing")}return a}
@@ -57,15 +57,25 @@ export function findLiquidityRetest(pivots,bars,side,atrValue){
  }
  return null;
 }
-export function findBosRetest(bars,swing,side,atrValue,lookback=5){
- if(!swing||!Number.isFinite(atrValue)||atrValue<=0||bars.length<2)return null;
+export function findBosRetest(bars,swing,side,atrValue,lookback=6){
+ if(!swing||!Number.isFinite(atrValue)||atrValue<=0||bars.length<3)return null;
  const i=bars.length-1,b=bars[i],from=Math.max(0,i-lookback);let breakIndex=-1;
- for(let j=from;j<i;j++){if(side==="BUY"?bars[j].close>swing.price:bars[j].close<swing.price)breakIndex=j;}
+ for(let j=from;j<i;j++){
+  const x=bars[j],body=Math.abs(x.close-x.open),range=Math.max(x.high-x.low,.000001);
+  const directional=side==="BUY"?x.close>x.open:x.close<x.open;
+  const beyond=side==="BUY"?x.close>=swing.price+atrValue*.10:x.close<=swing.price-atrValue*.10;
+  const closeLoc=side==="BUY"?(x.close-x.low)/range:(x.high-x.close)/range;
+  if(directional&&beyond&&body>=atrValue*.25&&closeLoc>=.65)breakIndex=j;
+ }
  if(breakIndex<0)return null;
- const touched=side==="BUY"?b.low<=swing.price+atrValue*.15&&b.high>=swing.price-atrValue*.05:b.high>=swing.price-atrValue*.15&&b.low<=swing.price+atrValue*.05;
+ for(let j=breakIndex+1;j<i;j++){
+  if(side==="BUY"?bars[j].close<swing.price-atrValue*.05:bars[j].close>swing.price+atrValue*.05)return null;
+ }
+ const age=i-breakIndex;if(age<1||age>lookback)return null;
+ const touched=side==="BUY"?b.low<=swing.price+atrValue*.12&&b.high>=swing.price-atrValue*.04:b.high>=swing.price-atrValue*.12&&b.low<=swing.price+atrValue*.04;
  const range=Math.max(b.high-b.low,.000001),closeLoc=side==="BUY"?(b.close-b.low)/range:(b.high-b.close)/range;
- const rejected=side==="BUY"?b.close>b.open&&b.close>=swing.price&&closeLoc>=.55:b.close<b.open&&b.close<=swing.price&&closeLoc>=.55;
- return touched&&rejected?{price:swing.price,breakIndex,retestIndex:i,retest:true,rejection:true}:null;
+ const rejected=side==="BUY"?b.close>b.open&&b.close>=swing.price+atrValue*.02&&closeLoc>=.60:b.close<b.open&&b.close<=swing.price-atrValue*.02&&closeLoc>=.60;
+ return touched&&rejected?{price:swing.price,breakIndex,retestIndex:i,retest:true,rejection:true,breakStrength:true,fresh:true}:null;
 }
 export function findLevelRetest(bars,pivots,side,atrValue){
  if(!Number.isFinite(atrValue)||atrValue<=0||bars.length<2)return null;
@@ -149,16 +159,18 @@ export function analyzeSmartMoney(input,options={}){
  if(directionConflict)return wait("خبر تازه با واکنش تأییدشده خلاف روند ساختاری H1 است؛ تا روشن‌شدن جهت بازار ورود نمی‌دهیم.",{analysis:{trend,newsImpact:news,buyScore:candidates[0].score,sellScore:candidates[1].score,atr:volatility,orderFlow:flow??null,structure:{high:last(p.highs)?.price??null,low:last(p.lows)?.price??null},confluence:candidates}});
  const activeBias=trend.bias!=="NEUTRAL"?trend.bias:(newsConfirmed?news.bias:"NEUTRAL");
  const mode=String(options.setupMode||"COMBINED").toUpperCase();
- const eligible=candidates.filter(x=>{if(activeBias!=="NEUTRAL"&&x.side!==activeBias)return false;const confirmation=x.fvgRetest||x.orderBlock||x.displacement||x.liquidityRetest||x.levelRetest;if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;if(mode==="EMA_PULLBACK")return !!x.emaPullback&&(x.m5Aligned||x.displacement||x.orderBlock);if(mode==="FVG")return x.fvgRetest&&(x.displacement||x.orderBlock||x.sweep||x.bosRetest||x.liquidityRetest||x.m5Aligned);if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest&&(x.displacement||x.orderBlock||x.sweep||x.m5Aligned);if(mode==="ORDER_BLOCK_RETEST")return x.orderBlock&&(x.displacement||x.sweep||x.bosRetest||x.fvgRetest||x.m5Aligned);if(mode==="BOS_RETEST")return x.bosRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);if(mode==="LEVEL_RETEST")return x.levelRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);return(x.sweep||x.bosRetest||x.liquidityRetest||x.orderBlock||x.levelRetest||x.emaPullback)&&(confirmation||(x.emaPullback&&(x.m5Aligned||x.displacement||x.orderBlock)))});
+ const eligible=candidates.filter(x=>{const reversalOverride=x.sweep&&x.rejection&&(x.displacement||x.levelRetest||x.liquidityRetest)&&x.m5Aligned;if(activeBias!=="NEUTRAL"&&x.side!==activeBias&&!reversalOverride)return false;const confirmation=x.fvgRetest||x.orderBlock||x.displacement||x.liquidityRetest||x.levelRetest;if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;if(mode==="EMA_PULLBACK")return !!x.emaPullback&&(x.m5Aligned||x.displacement||x.orderBlock);if(mode==="FVG")return x.fvgRetest&&(x.displacement||x.orderBlock||x.sweep||x.bosRetest||x.liquidityRetest||x.m5Aligned);if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest&&(x.displacement||x.orderBlock||x.sweep||x.m5Aligned);if(mode==="ORDER_BLOCK_RETEST")return x.orderBlock&&(x.displacement||x.sweep||x.bosRetest||x.fvgRetest||x.m5Aligned);if(mode==="BOS_RETEST")return x.bosRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);if(mode==="LEVEL_RETEST")return x.levelRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);return((x.sweep&&x.rejection)||x.bosRetest||x.liquidityRetest||x.orderBlock||x.levelRetest||x.emaPullback||x.fvgRetest)&&(confirmation||(x.emaPullback&&(x.m5Aligned||x.displacement||x.orderBlock))||(x.fvgRetest&&x.m5Aligned))});
  eligible.sort((a,b)=>b.score-a.score);const best=eligible[0],directionalCandidates=activeBias==="NEUTRAL"?candidates:candidates.filter(x=>x.side===activeBias),analysis={buyScore:candidates[0].score,sellScore:candidates[1].score,atr:volatility,trend,newsImpact:news??null,activeBias,orderFlow:flow??null,structure:{high:last(p.highs)?.price??null,low:last(p.lows)?.price??null},confluence:candidates};
  if(!best){const top=[...directionalCandidates].sort((a,b)=>b.score-a.score)[0]||[...candidates].sort((a,b)=>b.score-a.score)[0];return wait(top.blockers.length?"هنوز ستاپ کامل نیست: "+top.blockers.slice(0,3).join("، "):"هنوز ترکیب معتبر ورود شکل نگرفته است.",{analysis,candidate:top})}
  if(best.score<cfg.minConfidence)return wait("ستاپ اولیه دیده شد اما امتیاز تأیید کافی نیست: "+best.blockers.slice(0,3).join("، "),{analysis,candidate:best});
  const entry=bar.close,anchor=best.side==="BUY"?Math.min(best.swing?.price??bar.low,best.ob?.low??bar.low):Math.max(best.swing?.price??bar.high,best.ob?.high??bar.high);
  const stop=best.side==="BUY"?anchor-volatility*cfg.stopAtrBuffer:anchor+volatility*cfg.stopAtrBuffer,risk=Math.abs(entry-stop);
  if(!Number.isFinite(risk)||risk<=0||risk>volatility*cfg.maxStopAtr)return wait("حد ضرر ساختاری بیش از حد دور یا نامعتبر است.",{analysis,candidate:best});
+ const riskUsd=risk*cfg.lotSize*cfg.contractSizeOz;
+ if(Number.isFinite(cfg.maxRiskUsd)&&riskUsd>cfg.maxRiskUsd)return wait("ریسک این حد ضرر برای ۰.۰۱ لات حدود "+riskUsd.toFixed(2)+" دلار است و از سقف "+cfg.maxRiskUsd+" دلار بیشتر می‌شود؛ حد ضرر را تنگ نمی‌کنیم.",{analysis,candidate:best,riskUsd,maxRiskUsd:cfg.maxRiskUsd});
  const levels=best.side==="BUY"?p.highs:p.lows,target=nearest(levels,entry,best.side)??entry+(best.side==="BUY"?1:-1)*risk*2,rr=Math.abs(target-entry)/risk;
  if(rr<cfg.minRewardRisk)return wait("نقدینگی هدف نزدیک است و نسبت ریسک به بازده مناسب نیست.",{analysis,candidate:best});
  const half=volatility*cfg.entryZoneAtr,dir=best.side==="BUY"?1:-1;
- return{status:best.side,score:best.score,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.liquidityRetest?"LIQUIDITY POOL RETEST + REJECTION":best.emaPullback?"EMA20 TREND PULLBACK":best.sweep?"LIQUIDITY SWEEP + RECLAIM":best.fvgRetest?"FVG RETEST + REJECTION":"BOS + RETEST",trend:trend.bias,newsBias:newsConfirmed?news.bias:"NEUTRAL",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
+ return{status:best.side,score:best.score,riskUsd,lotSize:cfg.lotSize,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.liquidityRetest?"LIQUIDITY POOL RETEST + REJECTION":best.emaPullback?"EMA20 TREND PULLBACK":best.sweep?"LIQUIDITY SWEEP + RECLAIM":best.fvgRetest?"FVG RETEST + REJECTION":"BOS + RETEST",trend:trend.bias,newsBias:newsConfirmed?news.bias:"NEUTRAL",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
 }
 export const SMART_MONEY_DEFAULTS=DEFAULTS;
