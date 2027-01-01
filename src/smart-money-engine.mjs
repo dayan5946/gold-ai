@@ -87,6 +87,17 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const reasons=[];if(!sweep&&!bosRetest)reasons.push("نیاز به Sweep تازه روی آخرین کندل بسته‌شده یا شکست‌وپولبک");if(sweep&&!rejection)reasons.push("هانت دیده شد اما برگشت کندل ضعیف است");if(!fvgRetest&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(fvgRetest)reasons.push("برگشت و واکنش معتبر به FVG تازه");if(liquidityRetest)reasons.push("بازگشت و رد قیمت از نقدینگی باقی‌مانده");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
  return{side,score,sweep,rejection,bosRetest,equalLiquidity:!!pool,liquidityRetest,fvg,fvgRetest,orderBlock,displacement,h1Aligned,h1Opposed,m5Aligned,swing,ob,gap,blockers:reasons};
 }
+export function isEligibleSetup(x,mode="COMBINED"){
+ const confirmation=x.fvg||x.orderBlock||x.displacement||x.liquidityRetest;
+ if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;
+ // A fresh, untouched FVG retest already includes a directional rejection candle;
+ // do not demand a second, unrelated confirmation on top of that setup.
+ if(mode==="FVG")return !!x.fvgRetest;
+ if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest&&confirmation;
+ if(mode==="ORDER_BLOCK_RETEST")return x.orderBlock&&(x.displacement||x.sweep||x.bosRetest||x.fvgRetest);
+ if(mode==="BOS_RETEST")return x.bosRetest&&confirmation;
+ return(x.sweep||x.bosRetest||x.liquidityRetest||x.orderBlock||x.fvgRetest)&&confirmation;
+}
 function nearest(items,price,side){const xs=items.map(x=>x.price).filter(x=>side==="BUY"?x>price:x<price);return xs.length?(side==="BUY"?Math.min(...xs):Math.max(...xs)):null}
 export function analyzeSmartMoney(input,options={}){
  const cfg={...DEFAULTS,...options},m15=normalizeBars(input?.m15||[]),h1=normalizeBars(input?.h1||[]),m5=normalizeBars(input?.m5||[]),now=Number.isFinite(input?.now)?input.now:Date.now();
@@ -100,7 +111,7 @@ export function analyzeSmartMoney(input,options={}){
  const p=confirmedPivots(m15,cfg.pivotLeft,cfg.pivotRight),hp=confirmedPivots(h1,cfg.pivotLeft,cfg.pivotRight),mp=confirmedPivots(m5,2,2);
  const flow=input?.orderFlow,candidates=["BUY","SELL"].map(s=>{const x=sideSetup(s,m15,h1,m5,p,hp,mp,volatility);if(flow?.available){const sig=flow.signals||{},hint=s==="BUY"?(sig.bullishAbsorption||sig.bullishDivergence):(sig.bearishAbsorption||sig.bearishDivergence),aligned=flow.bias===s,conflict=flow.bias!=="NEUTRAL"&&!aligned&&!hint,bonus=(aligned?Math.min(4,flow.score):0)+(hint?Math.min(3,(sig.bullishAbsorption||sig.bearishAbsorption?2:0)+(sig.bullishDivergence||sig.bearishDivergence?2:0)):0),penalty=conflict?Math.min(5,flow.score):0;x.orderFlowAligned=aligned;x.orderFlowHint=!!hint;x.orderFlowConflict=conflict;x.orderFlowScore=bonus-penalty;x.score=Math.max(0,Math.min(100,x.score+bonus-penalty))}return x});
  const mode=String(options.setupMode||"COMBINED").toUpperCase();
- const eligible=candidates.filter(x=>{const confirmation=x.fvg||x.orderBlock||x.displacement||x.liquidityRetest;if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;if(mode==="FVG")return x.fvgRetest&&(x.displacement||x.orderBlock||x.sweep||x.bosRetest||x.liquidityRetest);if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest&&confirmation;if(mode==="ORDER_BLOCK_RETEST")return x.orderBlock&&(x.displacement||x.sweep||x.bosRetest||x.fvgRetest);if(mode==="BOS_RETEST")return x.bosRetest&&confirmation;return(x.sweep||x.bosRetest||x.liquidityRetest||x.orderBlock)&&confirmation});
+ const eligible=candidates.filter(x=>isEligibleSetup(x,mode));
  eligible.sort((a,b)=>b.score-a.score);const best=eligible[0],analysis={buyScore:candidates[0].score,sellScore:candidates[1].score,atr:volatility,orderFlow:flow??null,structure:{high:last(p.highs)?.price??null,low:last(p.lows)?.price??null},confluence:candidates};
  if(!best){const top=[...candidates].sort((a,b)=>b.score-a.score)[0];return wait(top.blockers.length?"هنوز ستاپ کامل نیست: "+top.blockers.slice(0,3).join("، "):"هنوز ترکیب معتبر ورود شکل نگرفته است.",{analysis,candidate:top})}
  if(best.score<cfg.minConfidence)return wait("ستاپ اولیه دیده شد اما امتیاز تأیید کافی نیست: "+best.blockers.slice(0,3).join("، "),{analysis,candidate:best});
