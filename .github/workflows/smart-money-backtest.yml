@@ -33,7 +33,7 @@ jobs:
               npx --yes dukascopy-node@1.52.0 -i xauusd -from "$FROM" -to "$TO" -t "$TF" -p "$SIDE" -f csv -dir ./data -fn "xauusd-$TF-$SIDE" --retries 3 --batch-size 5 --batch-pause 1000
             done
           done
-      - name: Run 365-day walk-forward Smart Money backtest at confidence 60, 70 and 80
+      - name: Run 365-day walk-forward Smart Money backtest at confidence 50, 55 and 60
         env:
           XAUUSD_COMMISSION_USD_PER_LOT_ROUND_TURN: "0"
           XAUUSD_CONTRACT_SIZE_OZ: "100"
