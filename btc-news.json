@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T03:05:23.696859+00:00",
+  "updatedAt": "2027-01-01T04:14:41.039108+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -140,6 +140,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "NEAR Stock? How Much Could Its First US ETF Change Institutional Demand? - CryptoRank",
+      "description": "NEAR Stock? How Much Could Its First US ETF Change Institutional Demand? CryptoRank",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQV9wcVREYkxFQ1llV3V1REd1S1l0OGtRaHpZOHVNY2dHRDJhZG1fbE9xRVEzcjM1SDdZTnl2a0Yxc3Q1LV9aYVRoWUlBaFF1WGhuNmdGSU9UOTZwZjlOM1loa003QjJrT1BBNEVDMnFrbE1YX1ptYjRSUU5tNmIyRFlUMDlzckJpTV91Vkl0WnlscVBKWXBCSnN2MkV3QTMzOXg4V0cyM0h3RWg2?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T09:37:45+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
       "description": "US spot Bitcoin ETFs are on track for their first year of net outflows since launching in 2024, with investors pulling $7.34 billion so far this year.",
       "link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -194,14 +202,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-31T01:36:07+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Federal Crypto Reserve Price (FCR) - Coinbase",
-      "description": "Federal Crypto Reserve Price (FCR) Coinbase",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaGhfU1Atamlvb2txZDduRmlXcHhpOW1CZEM5cklJVjZjTU5LRW9rMU5hQTZLQk1WeXN6Z1FjWnFJNWY5MG5FbVFraGFIU201dW9CTnZTYU1LVThqNjB5bTJPQVVPanB5WUZQTHlJMlY2QXFHTDlUdWlNTVVUYzdHRQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T00:35:19+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "NSA names cryptographic algorithms at risk from AI advances",
