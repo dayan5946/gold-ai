@@ -161,3 +161,22 @@ test("EMA pullback requires trend alignment and a closed-candle reclaim", () => 
   assert.equal(result.reclaimed,true);
   assert.equal(findEmaPullback(bars,"SELL",.6),null);
 });
+
+test("BOS retest rejects a weak wick-only break", () => {
+  const bars = [
+    bar(1,99,100,98,99),
+    bar(2,99.2,101.5,99,99.4),
+    bar(3,100.1,100.5,99.8,100.3)
+  ];
+  assert.equal(findBosRetest(bars,{price:100},"BUY",1),null);
+});
+
+test("BOS retest rejects a break invalidated before the retest", () => {
+  const bars = [
+    bar(1,99,100,98,99),
+    bar(2,100.1,101.5,100,101.2),
+    bar(3,100.2,100.4,99.7,99.8),
+    bar(4,100.1,100.5,99.9,100.3)
+  ];
+  assert.equal(findBosRetest(bars,{price:100},"BUY",1),null);
+});
