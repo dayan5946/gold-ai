@@ -71,8 +71,8 @@ for source, url, domain in FEEDS:
                 continue
             identity = hashlib.sha256((domain + "|" + link).encode()).hexdigest()[:20]
             items.append({
-                "id": identity, "title": re.sub(r"\\s+", " ", title)[:350],
-                "summary": re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", summary))[:700],
+                "id": identity, "title": re.sub(r"\s+", " ", title)[:350],
+                "summary": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", summary))[:700],
                 "url": link, "source": source, "domain": domain,
                 "publishedAt": int(published.timestamp() * 1000),
                 "verifiedSource": True, "direction": "PENDING",
@@ -92,5 +92,5 @@ payload = {
 }
 out = Path("data/gold-news.json")
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"Published {len(ordered)} recent macro headlines; {len(errors)} feed errors")
