@@ -1,8 +1,33 @@
 {
-  "generatedAt": 0,
-  "status": "pending",
+  "generatedAt": 1798832167618,
+  "status": "ok",
   "provider": "Official US government RSS feeds",
-  "items": [],
-  "sourceErrors": [],
+  "items": [
+    {
+      "id": "8c95a24a05d33205d6e5",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "summary": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "source": "Federal Reserve · Monetary Policy",
+      "domain": "federalreserve.gov",
+      "publishedAt": 1798657200000,
+      "verifiedSource": true,
+      "direction": "PENDING"
+    }
+  ],
+  "sourceErrors": [
+    {
+      "source": "BLS · CPI inflation",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "BLS · Employment",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "BLS · PPI inflation",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
   "directionMethod": "Headline sentiment is not guessed. XAUUSD price reaction after publication determines the live bias."
 }
