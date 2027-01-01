@@ -114,7 +114,8 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const h1Opposed=side==="BUY"?!!h1Low&&h1last.close<h1Low.price:!!h1High&&h1last.close>h1High.price;
  const m5last=last(m5),m5High=last(m5p.highs.filter(x=>x.confirmedAt<m5.length-1)),m5Low=last(m5p.lows.filter(x=>x.confirmedAt<m5.length-1));
  const m5Aligned=side==="BUY"?!!m5High&&m5last.close>m5High.price:!!m5Low&&m5last.close<m5Low.price;
- const gap=findFvgRetest(bars,side,160);\n const emaPullback=findEmaPullback(bars,side,v);
+ const gap=findFvgRetest(bars,side,160);
+ const emaPullback=findEmaPullback(bars,side,v);
  const liquidityRetest=findLiquidityRetest(pivots,bars,side,v);
  const fvg=!!gap,fvgRetest=!!gap;
  // Order block must precede a meaningful directional candle; arbitrary opposite candles are ignored.
