@@ -33,11 +33,13 @@ jobs:
               npx --yes dukascopy-node@1.52.0 -i xauusd -from "$FROM" -to "$TO" -t "$TF" -p "$SIDE" -f csv -dir ./data -fn "xauusd-$TF-$SIDE" --retries 3 --batch-size 5 --batch-pause 1000
             done
           done
-      - name: Run 90-day walk-forward Smart Money backtest at confidence 50, 55 and 60
+      - name: Run 90-day walk-forward Smart Money backtest at confidence 45, 50 and 55
         env:
-          XAUUSD_COMMISSION_USD_PER_LOT_ROUND_TURN: "0"
+          XAUUSD_COMMISSION_USD_PER_LOT_ROUND_TURN: "5"
           XAUUSD_CONTRACT_SIZE_OZ: "100"
           XAUUSD_SLIPPAGE_PER_SIDE: "0.05"
+          XAUUSD_BACKTEST_LOT_SIZE: "0.01"
+          XAUUSD_MAX_RISK_USD: "5"
         run: node scripts/backtest_smart_money.mjs
       - name: Publish Smart Money report artifact
         uses: actions/upload-artifact@v4
