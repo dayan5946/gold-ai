@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
+import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, findBosRetest, findLevelRetest, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
 const bar = (time, open, high, low, close) => ({ time, open, high, low, close });
 
 test("pivot waits for right-side confirmation", () => {
@@ -99,4 +99,35 @@ test("does not signal liquidity retest after the pool was already closed through
     {index:3,confirmedAt:4,price:100.05}
   ], highs: [] };
   assert.equal(findLiquidityRetest(pivots,bars,"BUY",2),null);
+});
+
+test("BOS retest requires a prior break and a rejecting retest candle", () => {
+  const bars = [
+    bar(1,99,100,98,99),
+    bar(2,100.5,102,100.2,101.5),
+    bar(3,100.2,101.4,99.9,101.2)
+  ];
+  const result = findBosRetest(bars,{price:100},"BUY",1);
+  assert.ok(result);
+  assert.equal(result.retest,true);
+  assert.equal(result.breakIndex,1);
+});
+test("BOS retest rejects a close back below the broken level", () => {
+  const bars = [
+    bar(1,99,100,98,99),
+    bar(2,100.5,102,100.2,101.5),
+    bar(3,100.2,100.4,99.5,99.8)
+  ];
+  assert.equal(findBosRetest(bars,{price:100},"BUY",1),null);
+});
+test("detects a confirmed support reaction as a level retest", () => {
+  const bars = [
+    bar(1,101,102,100,101),
+    bar(2,100.5,101,99.8,100),
+    bar(3,100,101,99.9,100.8)
+  ];
+  const pivots = {lows:[{index:1,confirmedAt:1,price:100}],highs:[]};
+  const result = findLevelRetest(bars,pivots,"BUY",1);
+  assert.ok(result);
+  assert.equal(result.price,100);
 });
