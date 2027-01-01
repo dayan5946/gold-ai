@@ -37,7 +37,14 @@ jobs:
           XAUUSD_CONTRACT_SIZE_OZ: "100"
           XAUUSD_SLIPPAGE_PER_SIDE: "0.05"
         run: node scripts/backtest_smart_money.mjs
-      - name: Publish Smart Money report
+      - name: Upload Smart Money report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smart-money-backtest-report
+          path: smart-money-backtest-report.json
+          if-no-files-found: error
+      - name: Publish Smart Money report to main
+        if: github.ref == "refs/heads/main"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
