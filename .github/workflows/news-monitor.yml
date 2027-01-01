@@ -1,0 +1,36 @@
+name: GOLD AI official macro news monitor
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  push:
+    paths:
+      - "scripts/fetch_gold_news.py"
+      - ".github/workflows/news-monitor.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gold-ai-news-monitor
+  cancel-in-progress: true
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch official macro RSS headlines
+        run: python scripts/fetch_gold_news.py
+      - name: Publish changed news feed
+        run: |
+          git add data/gold-news.json
+          if git diff --cached --quiet; then
+            echo "No new macro headlines."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(news): refresh official macro headlines"
+          git push
