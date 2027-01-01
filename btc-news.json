@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T23:19:28.333389+00:00",
+  "updatedAt": "2027-01-01T00:19:10.433679+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
@@ -340,14 +340,6 @@
       "category": "قانون‌گذاری"
     },
     {
-      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-      "description": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-12-30T19:00:00+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bittensor co-founder pledges to repay users after $39M hack",
       "description": "Around $14 million in stolen TAO has been recovered as the decentralized AI network delays resuming operations.",
       "link": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -532,14 +524,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 - Coinpaper",
-      "description": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 Coinpaper",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTFc0R1ZuTktXM2RJUmtISm5BYVhoeS1qaGZSenVaSm1EVUE3TGJ3ODhqbjNRREZ4UGVPR0JsM2cxa2tlRUxsOFNYS3NaS3F3TkpLSDFmSFhRUUJRSFdwZEs4MjVxSV9EYVp3RmxIYlpUYy1kSGk5ZFZyRDB1T1ljUHk4OUI0ZjBacnRsNnYtQnkzdEp0QTFhSEduQXlWNDJqTEx1UHpR?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T09:15:56+00:00",
-      "category": "ETF و سرمایه نهادی"
-    },
-    {
       "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
       "description": "EU crypto platforms face a Friday deadline to collect tax residency details from existing users, with missing information potentially blocking withdrawals.",
       "link": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -602,14 +586,6 @@
       "source": "Bitcoin Magazine",
       "publishedAt": "2026-12-29T19:43:55+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
-      "description": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
-      "source": "Federal Reserve",
-      "publishedAt": "2026-12-29T19:00:00+00:00",
-      "category": "قانون‌گذاری"
     },
     {
       "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
