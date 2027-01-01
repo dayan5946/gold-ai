@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2027-01-01T21:51:07.620311+00:00",
+  "updatedAt": "2027-01-01T22:52:17.748589+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Federal Crypto Reserve (FCR) - $0.3662 - Bleap",
+      "description": "Federal Crypto Reserve (FCR) - $0.3662 Bleap",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBza3hzcy1aLWZHNGFuWEpGOTFoWlBiaUV0Wm1mMUFNSzBjc2JfUlZwNk9Nams2V01TdEZfeEJ6TG9rTDIzSUkzRWhMVXJJdXo5WjRyeHhGa3FNNEZPeDNtdjdqT0VLTjZlSHJ1clg3bmNSQQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2027-01-01T20:29:00+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
+      "title": "1 EUR to FCR - Euro to Federal Crypto Reserve Live Exchange Rate - Bleap",
+      "description": "1 EUR to FCR - Euro to Federal Crypto Reserve Live Exchange Rate Bleap",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9abXRHSWdCYU84M0JTc3c2ZkpkWF9zYldycExPQ0txcFhkNlh2VkNBZ2RyeENwZjRGN3c3ZV9ZWk9OR2sycW56aHQ0eE1OOU9zaEdyNnhpczhfS0NibDcyUFJTcERWRVlTWmFfdnprczQ?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2027-01-01T17:22:53+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
     {
       "title": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate - Bleap",
       "description": "1 FCR to EUR - Federal Crypto Reserve to Euro Live Exchange Rate Bleap",
@@ -18,14 +34,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2027-01-01T17:13:39+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
-    },
-    {
-      "title": "Federal Crypto Reserve (FCR) - $0.3628 - Bleap",
-      "description": "Federal Crypto Reserve (FCR) - $0.3628 Bleap",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBza3hzcy1aLWZHNGFuWEpGOTFoWlBiaUV0Wm1mMUFNSzBjc2JfUlZwNk9Nams2V01TdEZfeEJ6TG9rTDIzSUkzRWhMVXJJdXo5WjRyeHhGa3FNNEZPeDNtdjdqT0VLTjZlSHJ1clg3bmNSQQ?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2027-01-01T16:23:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
@@ -49,14 +57,6 @@
       "link": "https://www.coindesk.com/opinion/2027/01/01/10-outrageous-forecasts-for-2027",
       "source": "CoinDesk",
       "publishedAt": "2027-01-01T15:46:53+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Bitcoin Plunges 42% Year-to-Date: Struggling to Recover by… - Longbridge",
-      "description": "Bitcoin Plunges 42% Year-to-Date: Struggling to Recover by… Longbridge",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9ib1RSNlUxNFdMZ0MtV19jWFhvcTk3UEtLWG1iSml1d1ZzWVdzaWtmX2NuZWJ4ajJZNW9CcklCUlFDeTA1MXdqZ2RmUHMxRnJITWc?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2027-01-01T13:49:07+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -196,14 +196,6 @@
       "category": "بازار رمزارز"
     },
     {
-      "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch - BeInCrypto",
-      "description": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch BeInCrypto",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBTQ0lvSE82N0tUeXIxcTBfR2JkdWJyTWR1X2dUZmtzYVZ6SC1tNXpIM0lYcjhrYmU5UVZHaGVEeVFTZUluZjF6U1hOYm4yODNWdDU4dE1CQXFITDRXV3hnbTk2ZGxMSm0tY2FLd0R3?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-31T10:59:45+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
       "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
       "description": "Bitcoin transaction fees fell to their lowest level since January 2020, even as the number of daily transactions rose 37% over Christmas week.",
       "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -236,6 +228,14 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "The Federal Reserve's Hawkish Pivot: AI Drives Up Inflation, Intense Long-Short Battle for Bitcoin in 2027 - Moomoo",
+      "description": "The Federal Reserve's Hawkish Pivot: AI Drives Up Inflation, Intense Long-Short Battle for Bitcoin in 2027 Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQenlVTXVZRWpGM3ljTVpQLXk5WWs1MnQ2WDROWURPUkdNTG9wWGRSZjl3M09hNE1nalk1V01jVFY0dE1Qc2pKVnlBMHNQQmVEaS1oUkFVMG9Sa0ZiY0VVRmctbENhWG95TkZQRHROb1A4R1ZpNWdTN202OFpCNGhQNEtmQmx5WlB0aWkzbVJKT3FUWHd1b2JpX0N4VWJfY2E1MFQyZA?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T05:05:00+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
       "description": "Zcash and DASH lead the gains, even as hawkish Fed minutes lift the dollar.",
       "link": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
@@ -260,20 +260,20 @@
       "category": "سیاست پولی و اقتصاد کلان"
     },
     {
+      "title": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? - Coinpaper",
+      "description": "Bitcoin Price Prediction 2027: How High Could BTC Rise From $51,000? Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYU9UNlhmRTRuT0Y3QmxlSUppSHFLUGotUjhqTWZldmFyeG53MUEzc3UzSkZpTHhFM04yd3N1clk5ZFlGQVNBTF9CYU5GRHFYejB1TnVaWnNVRDZEMzRJbURyV3pWdFB0OWk2czFVQ0s3Y0ljT1pjS3VVRW1QRlhuZU5Cd1kwV2I4OENtUlBFNi13Sldhd21xVw?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-31T01:36:07+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "NSA names cryptographic algorithms at risk from AI advances",
       "description": "Cryptography professor Matthew Green says the warning reinforces the urgency of Ethereum’s planned move to quantum-resistant validator signatures.",
       "link": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T23:26:58+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - Nasdaq",
-      "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOU3h0ZWNTdmRnV3lZNlpJTlh3NTJjOVJhY1Q0ZHJ4cmdMRVNOY3ZlZnlzZ0p4RDd1a09uTjlpWDlsN1FHUHBrcU1xOVFwMHBRRzQ1clpib21kMXFhN21janNyUVRpdEtqcC1LLVJubVB3RDRzZ0xHRHljbk14bFRhNE01UUNWd3dDaXE1Yy1QMEl1eFRseHJ1bFBNV1dqcVZ1akJqM3hDYUZoT2NSejFQZDFB?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T22:37:00+00:00",
-      "category": "سیاست پولی و اقتصاد کلان"
     },
     {
       "title": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
@@ -300,6 +300,14 @@
       "category": "بازار رمزارز"
     },
     {
+      "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead - The Motley Fool",
+      "description": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead The Motley Fool",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQblcyZkVDTkVHUlhrLWVkcVBzM0dHQmpTcXNkNFk3QVM2RVNBbzQ1VzNmck9ILWZQRzJrZHczMUhKbmhCOVhEcG9TRnZlRkpzemxFSVdpcU44SXpNZmxGYmRpb21tMUV3Z2N2SkRyZFBVckJRclhkeUNGb2prdC1YbVh4bUk0WVkxRVVRYlBwbThSSDI3T2NFeHJPUnF4TFJYbW5XUWJxMHdRTlZmekdrbDBvYjJONV9hSzBtOXBsNl9XekJtSFQ2SExvM2N4WTgzeU5CZ2xPelJpRmlseFhCb05DbW41Nlk?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T22:17:02+00:00",
+      "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
       "title": "Trump signs law banning war, death bets on US prediction markets: Report",
       "description": "Lucrative wagers on Polymarket ahead of US military strikes on Cuba have renewed insider trading concerns, highlighting the limits of the new law’s reach.",
       "link": "https://cointelegraph.com/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -322,14 +330,6 @@
       "source": "CoinDesk",
       "publishedAt": "2026-12-30T21:43:03+00:00",
       "category": "قانون‌گذاری"
-    },
-    {
-      "title": "James Talarico joins Senate Banking Committee after backing Texas Bitcoin reserve - Crypto News",
-      "description": "James Talarico joins Senate Banking Committee after backing Texas Bitcoin reserve Crypto News",
-      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0zUmpZdG1MTFYxdTZlMXpNbVlJeG5YRDNpamNMOEs0S0Y5bVF1WFI3VXdIQVB3QzNzSG1pT2FWRUlKTmkyMWE4TEpLdGtDMUNoc1EzX1RMNVhuMlR3M1FTXzlMc1R0S1NSaGRNT2VKZUFyUlhv?oc=5",
-      "source": "Google News · Bitcoin macro",
-      "publishedAt": "2026-12-30T20:25:31+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
@@ -540,6 +540,14 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 - Coinpaper",
+      "description": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 Coinpaper",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTFc0R1ZuTktXM2RJUmtISm5BYVhoeS1qaGZSenVaSm1EVUE3TGJ3ODhqbjNRREZ4UGVPR0JsM2cxa2tlRUxsOFNYS3NaS3F3TkpLSDFmSFhRUUJRSFdwZEs4MjVxSV9EYVp3RmxIYlpUYy1kSGk5ZFZyRDB1T1ljUHk4OUI0ZjBacnRsNnYtQnkzdEp0QTFhSEduQXlWNDJqTEx1UHpR?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-30T09:15:56+00:00",
+      "category": "ETF و سرمایه نهادی"
+    },
+    {
       "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
       "description": "Bitcoin Rises Ahead of Fed Minutes Moomoo",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMTNybWRfd1dza2pBcWZ5eW1KTElIUUtuQlRkc0pLWkNmUUl0TE1YN05NNC00YzR2S0o0MmpwckRlY1loTFhOWDZhem5kNXVVeW9EZGJybDJrZ3BLY3QxTVRtN0Q1bS1yRmhlYVlIQ3FMa2VUNElCY2hMWTJYbjgtZjBmbUo?oc=5",
@@ -580,6 +588,14 @@
       "category": "قانون‌گذاری"
     },
     {
+      "title": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return - Bitbo",
+      "description": "Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return Bitbo",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBmSjg4dTY1ZUVLbjh3ME9zOEtUSnp4UGVGLUdXWlRKeVFnemliVENiSUpuc1VPWXRWbXRBLXA3TmhZRExqc0ZWQnRLcWVrVjlZNXltblpoWEJfUzhKcFFaSlR1a19vb0tO?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-29T18:10:00+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
       "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
       "description": "Bitcoin Magazine How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk SALT Lending compares bitcoin-backed loans with SBA loans on funding speed, credit checks, rates, terms and risk, noting that each option carries trade-offs. This post How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk first appeared on Bitcoin Magazine and is written by Bitcoin Magazine .",
       "link": "https://bitcoinmagazine.com/business/how-bitcoin-backed-loans-and-sba-loans",
@@ -602,6 +618,14 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-29T05:46:55+00:00",
       "category": "سیاست پولی و اقتصاد کلان"
+    },
+    {
+      "title": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 - BitKE",
+      "description": "INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 BitKE",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTVZVZ19qSVAzVEs2ZFVEN0xubnk2TTJTSFdMTE5wU3cxaW92eGo0TUZEaXpoNTZxZTNmLXo4SXhVVnBPajBWRDVCdnJyTDFuYzZuMGM5Z0ZKUHRtY0pScHozc0ZXcnpuU2dYbFJxb295QURXdVhOeDdLRk85UG1ZcWlJeC1YaFht?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2026-12-26T13:00:11+00:00",
+      "category": "ETF و سرمایه نهادی"
     }
   ]
 }
