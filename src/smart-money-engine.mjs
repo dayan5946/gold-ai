@@ -10,7 +10,7 @@ export function atr(bars,period=14){if(bars.length<=period)return null;const tr=
 export function confirmedPivots(bars,left=3,right=3){const highs=[],lows=[];for(let i=left;i<bars.length-right;i++){let hi=true,lo=true;for(let j=i-left;j<=i+right;j++){if(j===i)continue;if(bars[j].high>=bars[i].high)hi=false;if(bars[j].low<=bars[i].low)lo=false}if(hi)highs.push({index:i,confirmedAt:i+right,price:bars[i].high,time:bars[i].time});if(lo)lows.push({index:i,confirmedAt:i+right,price:bars[i].low,time:bars[i].time})}return{highs,lows}}
 export function findFvgs(bars,lookback=80){const out=[];for(let i=Math.max(2,bars.length-lookback);i<bars.length;i++){const a=bars[i-2],c=bars[i];if(c.low>a.high)out.push({side:"BULL",low:a.high,high:c.low,index:i,time:c.time});if(c.high<a.low)out.push({side:"BEAR",low:c.high,high:a.low,index:i,time:c.time})}return out}
 export function findFvgRetest(bars,side,lookback=80){
- const i=bars.length-1,b=bars[i],gaps=findFvgs(bars,lookback).filter(x=>x.side===(side==="BUY"?"BULL":"BEAR")&&x.index<i&&i-x.index<=24);
+ const i=bars.length-1,b=bars[i],gaps=findFvgs(bars,lookback).filter(x=>x.side===(side==="BUY"?"BULL":"BEAR")&&x.index<i&&i-x.index<=48);
  for(let n=gaps.length-1;n>=0;n--){
   const gap=gaps[n];let invalid=false,previousTouch=false;
   for(let j=gap.index+1;j<i;j++){
@@ -29,20 +29,20 @@ export function findFvgRetest(bars,side,lookback=80){
 export function findLiquidityRetest(pivots,bars,side,atrValue){
  const i=bars.length-1,b=bars[i],levels=side==="BUY"?pivots.lows:pivots.highs;
  if(!Number.isFinite(atrValue)||atrValue<=0||levels.length<2)return null;
- const recent=levels.filter(x=>x.confirmedAt<i).slice(-16),tol=atrValue*.08;
+ const recent=levels.filter(x=>x.confirmedAt<i).slice(-32),tol=atrValue*.10;
  for(let a=recent.length-1;a>=1;a--){
   for(let z=a-1;z>=0;z--){
    const newer=recent[a],older=recent[z],level=(newer.price+older.price)/2;
-   if(Math.abs(newer.price-older.price)>atrValue*.12)continue;
+   if(Math.abs(newer.price-older.price)>atrValue*.16)continue;
    let departed=false,invalid=false,previousReturn=false;
    for(let j=newer.confirmedAt+1;j<i;j++){
     const x=bars[j];
     if(side==="BUY"){
-     if(x.high>=level+atrValue*.35)departed=true;
+     if(x.high>=level+atrValue*.25)departed=true;
      if(x.close<level-tol)invalid=true;
      if(departed&&x.low<=level+tol)previousReturn=true;
     }else{
-     if(x.low<=level-atrValue*.35)departed=true;
+     if(x.low<=level-atrValue*.25)departed=true;
      if(x.close>level+tol)invalid=true;
      if(departed&&x.high>=level-tol)previousReturn=true;
     }
@@ -72,7 +72,7 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const h1Opposed=side==="BUY"?!!h1Low&&h1last.close<h1Low.price:!!h1High&&h1last.close>h1High.price;
  const m5last=last(m5),m5High=last(m5p.highs.filter(x=>x.confirmedAt<m5.length-1)),m5Low=last(m5p.lows.filter(x=>x.confirmedAt<m5.length-1));
  const m5Aligned=side==="BUY"?!!m5High&&m5last.close>m5High.price:!!m5Low&&m5last.close<m5Low.price;
- const gap=findFvgRetest(bars,side,80);
+ const gap=findFvgRetest(bars,side,160);
  const liquidityRetest=findLiquidityRetest(pivots,bars,side,v);
  const fvg=!!gap,fvgRetest=!!gap;
  // Order block must precede a meaningful directional candle; arbitrary opposite candles are ignored.
@@ -100,7 +100,7 @@ export function analyzeSmartMoney(input,options={}){
  const p=confirmedPivots(m15,cfg.pivotLeft,cfg.pivotRight),hp=confirmedPivots(h1,cfg.pivotLeft,cfg.pivotRight),mp=confirmedPivots(m5,2,2);
  const flow=input?.orderFlow,candidates=["BUY","SELL"].map(s=>{const x=sideSetup(s,m15,h1,m5,p,hp,mp,volatility);if(flow?.available){const sig=flow.signals||{},hint=s==="BUY"?(sig.bullishAbsorption||sig.bullishDivergence):(sig.bearishAbsorption||sig.bearishDivergence),aligned=flow.bias===s,conflict=flow.bias!=="NEUTRAL"&&!aligned&&!hint,bonus=(aligned?Math.min(4,flow.score):0)+(hint?Math.min(3,(sig.bullishAbsorption||sig.bearishAbsorption?2:0)+(sig.bullishDivergence||sig.bearishDivergence?2:0)):0),penalty=conflict?Math.min(5,flow.score):0;x.orderFlowAligned=aligned;x.orderFlowHint=!!hint;x.orderFlowConflict=conflict;x.orderFlowScore=bonus-penalty;x.score=Math.max(0,Math.min(100,x.score+bonus-penalty))}return x});
  const mode=String(options.setupMode||"COMBINED").toUpperCase();
- const eligible=candidates.filter(x=>{const confirmation=x.fvg||x.orderBlock||x.displacement||x.liquidityRetest;if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;if(mode==="FVG")return x.fvgRetest&&(x.displacement||x.orderBlock||x.sweep||x.bosRetest||x.liquidityRetest);if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest;return(x.sweep||x.bosRetest||x.liquidityRetest)&&confirmation});
+ const eligible=candidates.filter(x=>{const confirmation=x.fvg||x.orderBlock||x.displacement||x.liquidityRetest;if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;if(mode==="FVG")return x.fvgRetest&&(x.displacement||x.orderBlock||x.sweep||x.bosRetest||x.liquidityRetest);if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest&&confirmation;return(x.sweep||x.bosRetest||x.liquidityRetest)&&confirmation});
  eligible.sort((a,b)=>b.score-a.score);const best=eligible[0],analysis={buyScore:candidates[0].score,sellScore:candidates[1].score,atr:volatility,orderFlow:flow??null,structure:{high:last(p.highs)?.price??null,low:last(p.lows)?.price??null},confluence:candidates};
  if(!best){const top=[...candidates].sort((a,b)=>b.score-a.score)[0];return wait(top.blockers.length?"هنوز ستاپ کامل نیست: "+top.blockers.slice(0,3).join("، "):"هنوز ترکیب معتبر ورود شکل نگرفته است.",{analysis,candidate:top})}
  if(best.score<cfg.minConfidence)return wait("ستاپ اولیه دیده شد اما امتیاز تأیید کافی نیست: "+best.blockers.slice(0,3).join("، "),{analysis,candidate:best});
