@@ -26,6 +26,37 @@ export function findFvgRetest(bars,side,lookback=80){
  }
  return null;
 }
+export function findLiquidityRetest(pivots,bars,side,atrValue){
+ const i=bars.length-1,b=bars[i],levels=side==="BUY"?pivots.lows:pivots.highs;
+ if(!Number.isFinite(atrValue)||atrValue<=0||levels.length<2)return null;
+ const recent=levels.filter(x=>x.confirmedAt<i).slice(-16),tol=atrValue*.08;
+ for(let a=recent.length-1;a>=1;a--){
+  for(let z=a-1;z>=0;z--){
+   const newer=recent[a],older=recent[z],level=(newer.price+older.price)/2;
+   if(Math.abs(newer.price-older.price)>atrValue*.12)continue;
+   let departed=false,invalid=false,previousReturn=false;
+   for(let j=newer.confirmedAt+1;j<i;j++){
+    const x=bars[j];
+    if(side==="BUY"){
+     if(x.high>=level+atrValue*.35)departed=true;
+     if(x.close<level-tol)invalid=true;
+     if(departed&&x.low<=level+tol)previousReturn=true;
+    }else{
+     if(x.low<=level-atrValue*.35)departed=true;
+     if(x.close>level+tol)invalid=true;
+     if(departed&&x.high>=level-tol)previousReturn=true;
+    }
+   }
+   const touched=side==="BUY"?b.low<=level+tol&&b.high>=level-tol:b.high>=level-tol&&b.low<=level+tol;
+   const range=Math.max(b.high-b.low,.000001);
+   const closeLoc=side==="BUY"?(b.close-b.low)/range:(b.high-b.close)/range;
+   const directional=side==="BUY"?b.close>b.open&&b.close>level:b.close<b.open&&b.close<level;
+   if(!invalid&&!previousReturn&&departed&&touched&&directional&&closeLoc>=.60)
+    return{side,price:level,olderPivot:older.index,newerPivot:newer.index,departure:true,retest:true,rejection:true};
+  }
+ }
+ return null;
+}
 function poolNear(pivots,atrValue){const xs=pivots.slice(-12);for(let i=xs.length-1;i>=0;i--)for(let j=i-1;j>=0;j--)if(Math.abs(xs[i].price-xs[j].price)<=atrValue*.12)return{price:(xs[i].price+xs[j].price)/2,index:xs[i].index};return null}
 function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const i=bars.length-1,b=bars[i],priorHigh=pivots.highs.filter(x=>x.confirmedAt<i),priorLow=pivots.lows.filter(x=>x.confirmedAt<i);
@@ -42,6 +73,7 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const m5last=last(m5),m5High=last(m5p.highs.filter(x=>x.confirmedAt<m5.length-1)),m5Low=last(m5p.lows.filter(x=>x.confirmedAt<m5.length-1));
  const m5Aligned=side==="BUY"?!!m5High&&m5last.close>m5High.price:!!m5Low&&m5last.close<m5Low.price;
  const gap=findFvgRetest(bars,side,80);
+ const liquidityRetest=findLiquidityRetest(pivots,bars,side,v);
  const fvg=!!gap,fvgRetest=!!gap;
  // Order block must precede a meaningful directional candle; arbitrary opposite candles are ignored.
  let ob=null;for(let j=i-1;j>=Math.max(1,i-7);j--){const x=bars[j],next=bars[j+1],opposite=side==="BUY"?x.close<x.open:x.close>x.open,follow=side==="BUY"?next.close>next.open&&next.close-next.open>=v*.35:next.close<next.open&&next.open-next.close>=v*.35;if(opposite&&follow){ob={low:x.low,high:x.high,index:j};break}}
@@ -51,9 +83,9 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const broke=!!swing&&recent.some(x=>side==="BUY"?x.close>swing.price:x.close<swing.price);
  const retested=broke&&recent.some(x=>side==="BUY"?x.low<=swing.price+v*.15&&x.close>=swing.price:x.high>=swing.price-v*.15&&x.close<=swing.price);
  const bosRetest=!!swing&&retested;
- const score=Math.max(0,Math.min(100,(sweep?30:0)+(rejection?15:0)+(bosRetest?18:0)+(pool?5:0)+(fvgRetest?30:0)+(orderBlock?8:0)+(displacement?12:0)+(h1Aligned?5:0)+(m5Aligned?8:0)-(h1Opposed?5:0)));
- const reasons=[];if(!sweep&&!bosRetest)reasons.push("نیاز به Sweep تازه روی آخرین کندل بسته‌شده یا شکست‌وپولبک");if(sweep&&!rejection)reasons.push("هانت دیده شد اما برگشت کندل ضعیف است");if(!fvgRetest&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(fvgRetest)reasons.push("برگشت و واکنش معتبر به FVG تازه");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
- return{side,score,sweep,rejection,bosRetest,equalLiquidity:!!pool,fvg,fvgRetest,orderBlock,displacement,h1Aligned,h1Opposed,m5Aligned,swing,ob,gap,blockers:reasons};
+ const score=Math.max(0,Math.min(100,(sweep?30:0)+(rejection?15:0)+(bosRetest?18:0)+(pool?5:0)+(fvgRetest?30:0)+(liquidityRetest?28:0)+(orderBlock?8:0)+(displacement?12:0)+(h1Aligned?5:0)+(m5Aligned?8:0)-(h1Opposed?5:0)));
+ const reasons=[];if(!sweep&&!bosRetest)reasons.push("نیاز به Sweep تازه روی آخرین کندل بسته‌شده یا شکست‌وپولبک");if(sweep&&!rejection)reasons.push("هانت دیده شد اما برگشت کندل ضعیف است");if(!fvgRetest&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(fvgRetest)reasons.push("برگشت و واکنش معتبر به FVG تازه");if(liquidityRetest)reasons.push("بازگشت و رد قیمت از نقدینگی باقی‌مانده");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
+ return{side,score,sweep,rejection,bosRetest,equalLiquidity:!!pool,liquidityRetest,fvg,fvgRetest,orderBlock,displacement,h1Aligned,h1Opposed,m5Aligned,swing,ob,gap,blockers:reasons};
 }
 function nearest(items,price,side){const xs=items.map(x=>x.price).filter(x=>side==="BUY"?x>price:x<price);return xs.length?(side==="BUY"?Math.min(...xs):Math.max(...xs)):null}
 export function analyzeSmartMoney(input,options={}){
@@ -66,7 +98,7 @@ export function analyzeSmartMoney(input,options={}){
  const volatility=atr(m15,cfg.atrPeriod),spread=Number(input?.spread);if(!volatility||!Number.isFinite(spread)||spread<0)return wait("ATR یا اسپرد فید معتبر نیست.");
  if(spread/volatility>cfg.maxSpreadAtr)return wait("اسپرد نسبت به نوسان بازار بیش از حد مجاز است.");
  const p=confirmedPivots(m15,cfg.pivotLeft,cfg.pivotRight),hp=confirmedPivots(h1,cfg.pivotLeft,cfg.pivotRight),mp=confirmedPivots(m5,2,2);
- const flow=input?.orderFlow,candidates=["BUY","SELL"].map(s=>{const x=sideSetup(s,m15,h1,m5,p,hp,mp,volatility);if(flow?.available){const sig=flow.signals||{},hint=s==="BUY"?(sig.bullishAbsorption||sig.bullishDivergence):(sig.bearishAbsorption||sig.bearishDivergence),aligned=flow.bias===s,conflict=flow.bias!=="NEUTRAL"&&!aligned&&!hint,bonus=(aligned?Math.min(4,flow.score):0)+(hint?Math.min(3,(sig.bullishAbsorption||sig.bearishAbsorption?2:0)+(sig.bullishDivergence||sig.bearishDivergence?2:0)):0),penalty=conflict?Math.min(5,flow.score):0;x.orderFlowAligned=aligned;x.orderFlowHint=!!hint;x.orderFlowConflict=conflict;x.orderFlowScore=bonus-penalty;x.score=Math.max(0,Math.min(100,x.score+bonus-penalty))}return x}),eligible=candidates.filter(x=>(x.sweep||x.bosRetest)&&(x.fvg||x.orderBlock||x.displacement));
+ const flow=input?.orderFlow,candidates=["BUY","SELL"].map(s=>{const x=sideSetup(s,m15,h1,m5,p,hp,mp,volatility);if(flow?.available){const sig=flow.signals||{},hint=s==="BUY"?(sig.bullishAbsorption||sig.bullishDivergence):(sig.bearishAbsorption||sig.bearishDivergence),aligned=flow.bias===s,conflict=flow.bias!=="NEUTRAL"&&!aligned&&!hint,bonus=(aligned?Math.min(4,flow.score):0)+(hint?Math.min(3,(sig.bullishAbsorption||sig.bearishAbsorption?2:0)+(sig.bullishDivergence||sig.bearishDivergence?2:0)):0),penalty=conflict?Math.min(5,flow.score):0;x.orderFlowAligned=aligned;x.orderFlowHint=!!hint;x.orderFlowConflict=conflict;x.orderFlowScore=bonus-penalty;x.score=Math.max(0,Math.min(100,x.score+bonus-penalty))}return x}),eligible=candidates.filter(x=>(x.sweep||x.bosRetest||x.liquidityRetest)&&(x.fvg||x.orderBlock||x.displacement||x.liquidityRetest));
  eligible.sort((a,b)=>b.score-a.score);const best=eligible[0],analysis={buyScore:candidates[0].score,sellScore:candidates[1].score,atr:volatility,orderFlow:flow??null,structure:{high:last(p.highs)?.price??null,low:last(p.lows)?.price??null},confluence:candidates};
  if(!best){const top=[...candidates].sort((a,b)=>b.score-a.score)[0];return wait(top.blockers.length?"هنوز ستاپ کامل نیست: "+top.blockers.slice(0,3).join("، "):"هنوز ترکیب معتبر ورود شکل نگرفته است.",{analysis,candidate:top})}
  if(best.score<cfg.minConfidence)return wait("ستاپ اولیه دیده شد اما امتیاز تأیید کافی نیست: "+best.blockers.slice(0,3).join("، "),{analysis,candidate:best});
@@ -76,6 +108,6 @@ export function analyzeSmartMoney(input,options={}){
  const levels=best.side==="BUY"?p.highs:p.lows,target=nearest(levels,entry,best.side)??entry+(best.side==="BUY"?1:-1)*risk*2,rr=Math.abs(target-entry)/risk;
  if(rr<cfg.minRewardRisk)return wait("نقدینگی هدف نزدیک است و نسبت ریسک به بازده مناسب نیست.",{analysis,candidate:best});
  const half=volatility*cfg.entryZoneAtr,dir=best.side==="BUY"?1:-1;
- return{status:best.side,score:best.score,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.sweep?"LIQUIDITY SWEEP + RECLAIM":best.fvgRetest?"FVG RETEST + REJECTION":"BOS + RETEST",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
+ return{status:best.side,score:best.score,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.liquidityRetest?"LIQUIDITY POOL RETEST + REJECTION":best.sweep?"LIQUIDITY SWEEP + RECLAIM":best.fvgRetest?"FVG RETEST + REJECTION":"BOS + RETEST",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
 }
 export const SMART_MONEY_DEFAULTS=DEFAULTS;
