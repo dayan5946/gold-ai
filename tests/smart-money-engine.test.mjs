@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, analyzeSmartMoney, atr } from "../src/smart-money-engine.mjs";
+import { confirmedPivots, findFvgs, findFvgRetest, findLiquidityRetest, analyzeSmartMoney, atr, isEligibleSetup } from "../src/smart-money-engine.mjs";
+import { nextBarIndexAfterSignal } from "../src/backtest-execution.mjs";
 const bar = (time, open, high, low, close) => ({ time, open, high, low, close });
 
 test("pivot waits for right-side confirmation", () => {
@@ -99,4 +100,30 @@ test("does not signal liquidity retest after the pool was already closed through
     {index:3,confirmedAt:4,price:100.05}
   ], highs: [] };
   assert.equal(findLiquidityRetest(pivots,bars,"BUY",2),null);
+});
+
+
+test("a valid FVG retest is an independent eligible entry setup", () => {
+  const setup = { fvg: true, fvgRetest: true, sweep: false, rejection: false, bosRetest: false, liquidityRetest: false, orderBlock: false, displacement: false };
+  assert.equal(isEligibleSetup(setup, "FVG"), true);
+  assert.equal(isEligibleSetup(setup, "COMBINED"), true);
+});
+test("an FVG without a retest cannot trigger an entry", () => {
+  const setup = { fvg: true, fvgRetest: false, sweep: false, rejection: false, bosRetest: false, liquidityRetest: false, orderBlock: false, displacement: false };
+  assert.equal(isEligibleSetup(setup, "FVG"), false);
+  assert.equal(isEligibleSetup(setup, "COMBINED"), false);
+});
+
+
+test("backtest enters on the first M5 bar after the M15 signal close, not the just-closed bar", () => {
+  const bars = [{time:300000,open:100},{time:600000,open:101},{time:900000,open:102}];
+  assert.equal(nextBarIndexAfterSignal(bars,300000),1);
+});
+test("backtest finds the next available M5 bar after a signal timestamp", () => {
+  const bars = [{time:300000},{time:900000},{time:1200000}];
+  assert.equal(nextBarIndexAfterSignal(bars,300000),1);
+});
+test("backtest returns -1 when no post-signal M5 candle exists", () => {
+  const bars = [{time:300000},{time:600000}];
+  assert.equal(nextBarIndexAfterSignal(bars,600000),-1);
 });
