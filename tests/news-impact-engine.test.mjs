@@ -18,7 +18,7 @@ test("confirms bullish gold reaction only after enough post-news candles",()=>{
  assert.equal(result.bias,"BUY");
 });
 test("does not infer direction from a headline before price reaction",()=>{
- const result=assessGoldNewsImpact(feed,bars.slice(0,11),bars[10].time+1000);
+ const result=assessGoldNewsImpact(feed,bars.slice(0,11),feed.generatedAt);
  assert.equal(result.confirmed,false);
  assert.equal(result.state,"WAITING_FOR_REACTION");
 });
