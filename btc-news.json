@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2027-01-01T15:06:07.732807+00:00",
+  "updatedAt": "2027-01-01T16:01:22.766792+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "10 outrageous forecasts for 2027",
+      "description": "CoinDesk’s Omkar Goldbole offers ten outrageous scenarios meant to test the consensus for this year.",
+      "link": "https://www.coindesk.com/opinion/2027/01/01/10-outrageous-forecasts-for-2027",
+      "source": "CoinDesk",
+      "publishedAt": "2027-01-01T15:46:53+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin Plunges 42% Year-to-Date: Struggling to Recover by… - Longbridge",
       "description": "Bitcoin Plunges 42% Year-to-Date: Struggling to Recover by… Longbridge",
@@ -530,14 +538,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T10:01:06+00:00",
       "category": "ریسک و امنیت"
-    },
-    {
-      "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
-      "description": "A contributor has asked the XRP Ledger Foundation's board to review a core validator over his ties to xrp.cafe and First Ledger.",
-      "link": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-30T09:18:02+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin ETFs Lose $12.7 Million as Institutional Demand Falters Before 2027 - Coinpaper",
