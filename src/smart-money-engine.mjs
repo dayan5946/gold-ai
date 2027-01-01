@@ -14,8 +14,10 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const i=bars.length-1,b=bars[i],priorHigh=pivots.highs.filter(x=>x.confirmedAt<i),priorLow=pivots.lows.filter(x=>x.confirmedAt<i);
  const highs=priorHigh.slice(-12),lows=priorLow.slice(-12),pool=poolNear(side==="BUY"?lows:highs,v),swing=side==="BUY"?last(lows):last(highs);
  const recent=bars.slice(-4,-1),probe=bars.slice(-3),liq=pool?.price??swing?.price;
- const sweep=Number.isFinite(liq)&&probe.some(x=>side==="BUY"?x.low<liq-v*.025&&x.close>liq:x.high>liq+v*.025&&x.close<liq);
- const sweepBar=sweep?last(probe.filter(x=>side==="BUY"?x.low<liq-v*.025&&x.close>liq:x.high>liq+v*.025&&x.close<liq)):null;
+ // A valid sweep must happen on the latest CLOSED M15 candle and reclaim the level on that same close.
+ // Older sweeps are not carried forward as fresh entry triggers.
+ const sweepBar=Number.isFinite(liq)&&probe.some(x=>side==="BUY"?x.low<liq-v*.025&&x.close>liq:x.high>liq+v*.025&&x.close<liq)?last(probe.filter(x=>side==="BUY"?x.low<liq-v*.025&&x.close>liq:x.high>liq+v*.025&&x.close<liq)):null;
+ const sweep=!!sweepBar&&sweepBar===b;
  const rejection=!!sweepBar&&(side==="BUY"?(sweepBar.close-sweepBar.low)/(sweepBar.high-sweepBar.low||1)>=.6:(sweepBar.high-sweepBar.close)/(sweepBar.high-sweepBar.low||1)>=.6);
  const h1High=last(h1p.highs.filter(x=>x.confirmedAt<h1.length-1)),h1Low=last(h1p.lows.filter(x=>x.confirmedAt<h1.length-1)),h1last=last(h1);
  const h1Aligned=side==="BUY"?!!h1High&&h1last.close>h1High.price:!!h1Low&&h1last.close<h1Low.price;
@@ -32,8 +34,8 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const broke=!!swing&&recent.some(x=>side==="BUY"?x.close>swing.price:x.close<swing.price);
  const retested=broke&&recent.some(x=>side==="BUY"?x.low<=swing.price+v*.15&&x.close>=swing.price:x.high>=swing.price-v*.15&&x.close<=swing.price);
  const bosRetest=!!swing&&retested;
- const score=Math.max(0,Math.min(100,(sweep?25:0)+(rejection?7:0)+(bosRetest?18:0)+(pool?7:0)+(fvg?12:0)+(orderBlock?8:0)+(displacement?12:0)+(h1Aligned?5:0)+(m5Aligned?6:0)-(h1Opposed?5:0)));
- const reasons=[];if(!sweep&&!bosRetest)reasons.push("نیاز به Sweep یا شکست‌وپولبک");if(!fvg&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
+ const score=Math.max(0,Math.min(100,(sweep?30:0)+(rejection?15:0)+(bosRetest?18:0)+(pool?5:0)+(fvg?12:0)+(orderBlock?8:0)+(displacement?12:0)+(h1Aligned?5:0)+(m5Aligned?8:0)-(h1Opposed?5:0)));
+ const reasons=[];if(!sweep&&!bosRetest)reasons.push("نیاز به Sweep تازه روی آخرین کندل بسته‌شده یا شکست‌وپولبک");if(sweep&&!rejection)reasons.push("هانت دیده شد اما برگشت کندل ضعیف است");if(!fvg&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
  return{side,score,sweep,rejection,bosRetest,equalLiquidity:!!pool,fvg,orderBlock,displacement,h1Aligned,h1Opposed,m5Aligned,swing,ob,gap,blockers:reasons};
 }
 function nearest(items,price,side){const xs=items.map(x=>x.price).filter(x=>side==="BUY"?x>price:x<price);return xs.length?(side==="BUY"?Math.min(...xs):Math.max(...xs)):null}
@@ -57,6 +59,6 @@ export function analyzeSmartMoney(input,options={}){
  const levels=best.side==="BUY"?p.highs:p.lows,target=nearest(levels,entry,best.side)??entry+(best.side==="BUY"?1:-1)*risk*2,rr=Math.abs(target-entry)/risk;
  if(rr<cfg.minRewardRisk)return wait("نقدینگی هدف نزدیک است و نسبت ریسک به بازده مناسب نیست.",{analysis,candidate:best});
  const half=volatility*cfg.entryZoneAtr,dir=best.side==="BUY"?1:-1;
- return{status:best.side,score:best.score,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.sweep?"LIQUIDITY SWEEP":"BOS + RETEST",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
+ return{status:best.side,score:best.score,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.sweep?"LIQUIDITY SWEEP + RECLAIM":"BOS + RETEST",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
 }
 export const SMART_MONEY_DEFAULTS=DEFAULTS;
