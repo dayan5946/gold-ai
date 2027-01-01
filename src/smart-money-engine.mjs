@@ -86,6 +86,20 @@ export function detectH1Trend(bars,pivots,atrValue){
  return{bias:"NEUTRAL",label:"رنج/گذار",reason:"ساختار سقف و کف هنوز هم‌جهت نیست",highs,lows};
 }
 function poolNear(pivots,atrValue){const xs=pivots.slice(-12);for(let i=xs.length-1;i>=0;i--)for(let j=i-1;j>=0;j--)if(Math.abs(xs[i].price-xs[j].price)<=atrValue*.12)return{price:(xs[i].price+xs[j].price)/2,index:xs[i].index};return null}
+
+export function ema(values,period){if(!Array.isArray(values)||values.length<period)return null;const k=2/(period+1);let value=values.slice(0,period).reduce((s,x)=>s+x,0)/period;for(let i=period;i<values.length;i++)value=values[i]*k+value*(1-k);return value}
+export function findEmaPullback(bars,side,atrValue){
+ if(!Number.isFinite(atrValue)||atrValue<=0||bars.length<55)return null;
+ const closes=bars.map(x=>x.close),fast=ema(closes.slice(0,-1),20),slow=ema(closes.slice(0,-1),50),b=last(bars);
+ if(!Number.isFinite(fast)||!Number.isFinite(slow))return null;
+ const aligned=side==="BUY"?fast>slow:fast<slow;
+ const touched=side==="BUY"?b.low<=fast+atrValue*.18&&b.low>=fast-atrValue*.45:b.high>=fast-atrValue*.18&&b.high<=fast+atrValue*.45;
+ const reclaimed=side==="BUY"?b.close>fast&&b.close>b.open:b.close<fast&&b.close<b.open;
+ const body=Math.abs(b.close-b.open),range=Math.max(b.high-b.low,.000001),closeLoc=side==="BUY"?(b.close-b.low)/range:(b.high-b.close)/range;
+ if(!aligned||!touched||!reclaimed||body<atrValue*.12||closeLoc<.58)return null;
+ return{side,ema20:fast,ema50:slow,touched:true,reclaimed:true,closeLoc};
+}
+
 function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const i=bars.length-1,b=bars[i],priorHigh=pivots.highs.filter(x=>x.confirmedAt<i),priorLow=pivots.lows.filter(x=>x.confirmedAt<i);
  const highs=priorHigh.slice(-12),lows=priorLow.slice(-12),pool=poolNear(side==="BUY"?lows:highs,v),swing=side==="BUY"?last(lows):last(highs);
@@ -100,7 +114,7 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const h1Opposed=side==="BUY"?!!h1Low&&h1last.close<h1Low.price:!!h1High&&h1last.close>h1High.price;
  const m5last=last(m5),m5High=last(m5p.highs.filter(x=>x.confirmedAt<m5.length-1)),m5Low=last(m5p.lows.filter(x=>x.confirmedAt<m5.length-1));
  const m5Aligned=side==="BUY"?!!m5High&&m5last.close>m5High.price:!!m5Low&&m5last.close<m5Low.price;
- const gap=findFvgRetest(bars,side,160);
+ const gap=findFvgRetest(bars,side,160);\n const emaPullback=findEmaPullback(bars,side,v);
  const liquidityRetest=findLiquidityRetest(pivots,bars,side,v);
  const fvg=!!gap,fvgRetest=!!gap;
  // Order block must precede a meaningful directional candle; arbitrary opposite candles are ignored.
@@ -113,9 +127,9 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  const displacement=(side==="BUY"?b.close>b.open:b.close<b.open)&&body>=v*.5&&closeLoc>=.68;
  const bosRetest=!!findBosRetest(bars,swing,side,v);
  const levelRetest=!!findLevelRetest(bars,pivots,side,v);
- const score=Math.max(0,Math.min(100,(sweep?30:0)+(rejection?15:0)+(bosRetest?22:0)+(levelRetest?18:0)+(pool?5:0)+(fvgRetest?30:0)+(liquidityRetest?28:0)+(orderBlock?18:0)+(displacement?12:0)+(h1Aligned?5:0)+(m5Aligned?8:0)-(h1Opposed?5:0)));
- const reasons=[];if(!sweep&&!bosRetest&&!levelRetest)reasons.push("نیاز به Sweep، شکست‌وپولبک یا واکنش معتبر به سطح");if(sweep&&!rejection)reasons.push("هانت دیده شد اما برگشت کندل ضعیف است");if(!fvgRetest&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(fvgRetest)reasons.push("برگشت و واکنش معتبر به FVG تازه");if(liquidityRetest)reasons.push("بازگشت و رد قیمت از نقدینگی باقی‌مانده");if(levelRetest)reasons.push("واکنش و رد قیمت از سطح حمایت/مقاومت");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
- return{side,score,sweep,rejection,bosRetest,levelRetest,equalLiquidity:!!pool,liquidityRetest,fvg,fvgRetest,orderBlock,displacement,h1Aligned,h1Opposed,m5Aligned,swing,ob,gap,blockers:reasons};
+ const score=Math.max(0,Math.min(100,(sweep?30:0)+(rejection?15:0)+(bosRetest?22:0)+(levelRetest?18:0)+(pool?5:0)+(fvgRetest?30:0)+(liquidityRetest?28:0)+(orderBlock?18:0)+(displacement?12:0)+(emaPullback?18:0)+(h1Aligned?5:0)+(m5Aligned?8:0)-(h1Opposed?5:0)));
+ const reasons=[];if(!sweep&&!bosRetest&&!levelRetest)reasons.push("نیاز به Sweep، شکست‌وپولبک یا واکنش معتبر به سطح");if(sweep&&!rejection)reasons.push("هانت دیده شد اما برگشت کندل ضعیف است");if(!fvgRetest&&!orderBlock&&!displacement)reasons.push("تأیید حرکتی کافی نیست");if(fvgRetest)reasons.push("برگشت و واکنش معتبر به FVG تازه");if(emaPullback)reasons.push("پولبک رونددار به EMA20 با تأیید EMA50");if(liquidityRetest)reasons.push("بازگشت و رد قیمت از نقدینگی باقی‌مانده");if(levelRetest)reasons.push("واکنش و رد قیمت از سطح حمایت/مقاومت");if(!displacement)reasons.push("بدون کندل قدرتمند");if(h1Opposed)reasons.push("مخالف ساختار H1");if(!m5Aligned)reasons.push("تأیید M5 ناقص");if(!rejection&&sweep)reasons.push("بازگشت از نقدینگی ضعیف");
+ return{side,score,sweep,rejection,bosRetest,levelRetest,emaPullback,equalLiquidity:!!pool,liquidityRetest,fvg,fvgRetest,orderBlock,displacement,h1Aligned,h1Opposed,m5Aligned,swing,ob,gap,blockers:reasons};
 }
 function nearest(items,price,side){const xs=items.map(x=>x.price).filter(x=>side==="BUY"?x>price:x<price);return xs.length?(side==="BUY"?Math.min(...xs):Math.max(...xs)):null}
 export function analyzeSmartMoney(input,options={}){
@@ -134,7 +148,7 @@ export function analyzeSmartMoney(input,options={}){
  if(directionConflict)return wait("خبر تازه با واکنش تأییدشده خلاف روند ساختاری H1 است؛ تا روشن‌شدن جهت بازار ورود نمی‌دهیم.",{analysis:{trend,newsImpact:news,buyScore:candidates[0].score,sellScore:candidates[1].score,atr:volatility,orderFlow:flow??null,structure:{high:last(p.highs)?.price??null,low:last(p.lows)?.price??null},confluence:candidates}});
  const activeBias=trend.bias!=="NEUTRAL"?trend.bias:(newsConfirmed?news.bias:"NEUTRAL");
  const mode=String(options.setupMode||"COMBINED").toUpperCase();
- const eligible=candidates.filter(x=>{if(activeBias!=="NEUTRAL"&&x.side!==activeBias)return false;const confirmation=x.fvgRetest||x.orderBlock||x.displacement||x.liquidityRetest||x.levelRetest;if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;if(mode==="FVG")return x.fvgRetest&&(x.displacement||x.orderBlock||x.sweep||x.bosRetest||x.liquidityRetest||x.m5Aligned);if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest&&(x.displacement||x.orderBlock||x.sweep||x.m5Aligned);if(mode==="ORDER_BLOCK_RETEST")return x.orderBlock&&(x.displacement||x.sweep||x.bosRetest||x.fvgRetest||x.m5Aligned);if(mode==="BOS_RETEST")return x.bosRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);if(mode==="LEVEL_RETEST")return x.levelRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);return(x.sweep||x.bosRetest||x.liquidityRetest||x.orderBlock||x.levelRetest)&&confirmation});
+ const eligible=candidates.filter(x=>{if(activeBias!=="NEUTRAL"&&x.side!==activeBias)return false;const confirmation=x.fvgRetest||x.orderBlock||x.displacement||x.liquidityRetest||x.levelRetest;if(mode==="SWEEP")return x.sweep&&x.rejection&&confirmation;if(mode==="EMA_PULLBACK")return !!x.emaPullback&&(x.m5Aligned||x.displacement||x.orderBlock);if(mode==="FVG")return x.fvgRetest&&(x.displacement||x.orderBlock||x.sweep||x.bosRetest||x.liquidityRetest||x.m5Aligned);if(mode==="LIQUIDITY_RETEST")return x.liquidityRetest&&(x.displacement||x.orderBlock||x.sweep||x.m5Aligned);if(mode==="ORDER_BLOCK_RETEST")return x.orderBlock&&(x.displacement||x.sweep||x.bosRetest||x.fvgRetest||x.m5Aligned);if(mode==="BOS_RETEST")return x.bosRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);if(mode==="LEVEL_RETEST")return x.levelRetest&&(x.displacement||x.fvgRetest||x.orderBlock||x.m5Aligned);return(x.sweep||x.bosRetest||x.liquidityRetest||x.orderBlock||x.levelRetest||x.emaPullback)&& (confirmation||x.emaPullback)});
  eligible.sort((a,b)=>b.score-a.score);const best=eligible[0],directionalCandidates=activeBias==="NEUTRAL"?candidates:candidates.filter(x=>x.side===activeBias),analysis={buyScore:candidates[0].score,sellScore:candidates[1].score,atr:volatility,trend,newsImpact:news??null,activeBias,orderFlow:flow??null,structure:{high:last(p.highs)?.price??null,low:last(p.lows)?.price??null},confluence:candidates};
  if(!best){const top=[...directionalCandidates].sort((a,b)=>b.score-a.score)[0]||[...candidates].sort((a,b)=>b.score-a.score)[0];return wait(top.blockers.length?"هنوز ستاپ کامل نیست: "+top.blockers.slice(0,3).join("، "):"هنوز ترکیب معتبر ورود شکل نگرفته است.",{analysis,candidate:top})}
  if(best.score<cfg.minConfidence)return wait("ستاپ اولیه دیده شد اما امتیاز تأیید کافی نیست: "+best.blockers.slice(0,3).join("، "),{analysis,candidate:best});
@@ -144,6 +158,6 @@ export function analyzeSmartMoney(input,options={}){
  const levels=best.side==="BUY"?p.highs:p.lows,target=nearest(levels,entry,best.side)??entry+(best.side==="BUY"?1:-1)*risk*2,rr=Math.abs(target-entry)/risk;
  if(rr<cfg.minRewardRisk)return wait("نقدینگی هدف نزدیک است و نسبت ریسک به بازده مناسب نیست.",{analysis,candidate:best});
  const half=volatility*cfg.entryZoneAtr,dir=best.side==="BUY"?1:-1;
- return{status:best.side,score:best.score,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.liquidityRetest?"LIQUIDITY POOL RETEST + REJECTION":best.sweep?"LIQUIDITY SWEEP + RECLAIM":best.fvgRetest?"FVG RETEST + REJECTION":"BOS + RETEST",trend:trend.bias,newsBias:newsConfirmed?news.bias:"NEUTRAL",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
+ return{status:best.side,score:best.score,entry,entryZone:{low:entry-half,high:entry+half},stopLoss:stop,tp1:target,tp2:entry+dir*risk*2,tp3:entry+dir*risk*3,rewardRisk:rr,expiresAt:bar.time+15*60_000,candleTime:bar.time,trigger:best.liquidityRetest?"LIQUIDITY POOL RETEST + REJECTION":best.emaPullback?"EMA20 TREND PULLBACK":best.sweep?"LIQUIDITY SWEEP + RECLAIM":best.fvgRetest?"FVG RETEST + REJECTION":"BOS + RETEST",trend:trend.bias,newsBias:newsConfirmed?news.bias:"NEUTRAL",confluence:best,analysis,reason:"ستاپ اسمارت‌مانی به حد امتیاز رسیده است؛ قیمت و اسپرد بروکر را بررسی کن."}
 }
 export const SMART_MONEY_DEFAULTS=DEFAULTS;
