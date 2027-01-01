@@ -7,7 +7,10 @@ const DIR="data", DAY=86400000, TF={m5:300000,m15:900000,h1:3600000};
 const commission=Number(process.env.XAUUSD_COMMISSION_USD_PER_LOT_ROUND_TURN||0);
 const contract=Number(process.env.XAUUSD_CONTRACT_SIZE_OZ||100);
 const slip=Number(process.env.XAUUSD_SLIPPAGE_PER_SIDE||0.05);
-if(!Number.isFinite(commission)||commission<0||!Number.isFinite(contract)||contract<=0||!Number.isFinite(slip)||slip<0) throw Error("Invalid execution-cost settings");
+const lotSize=Number(process.env.XAUUSD_BACKTEST_LOT_SIZE||0.01);
+const maxRiskUsd=Number(process.env.XAUUSD_MAX_RISK_USD||5);
+const minRewardRisk=1.5;
+if(!Number.isFinite(commission)||commission<0||!Number.isFinite(contract)||contract<=0||!Number.isFinite(slip)||slip<0||!Number.isFinite(lotSize)||lotSize<=0||!Number.isFinite(maxRiskUsd)||maxRiskUsd<=0) throw Error("Invalid execution-cost or risk settings");
 function load(tf,side){
  const p=DIR+"/xauusd-"+tf+"-"+side+".csv";
  const lines=fs.readFileSync(p,"utf8").replace(/^\uFEFF/,"").trim().split(/\r?\n/);
@@ -57,10 +60,12 @@ function runThreshold(threshold,setupMode="COMBINED"){
   const flow=scanOrderFlow(m5cut,24);
   const sig=analyzeSmartMoney({m5:m5cut.slice(-300),m15:m15cut,h1:h1cut.slice(-240),spread:b.spread,orderFlow:flow,now:signalTime+1000,signalsToday:dayCount},{minConfidence:threshold,setupMode});
   if(!["BUY","SELL"].includes(sig.status))continue;
-  const entryIndex=m5.findIndex(x=>x.time>=signalTime);
-  if(entryIndex<0||m5[entryIndex].time-signalTime>TF.m5)continue;
+  // Paired M5 timestamps are candle CLOSE times. Use the first bar closing strictly AFTER the M15 signal close; its open is the first executable price after the signal, avoiding same-bar look-ahead.
+  const entryIndex=m5.findIndex(x=>x.time>signalTime);
+  if(entryIndex<0||m5[entryIndex].time-signalTime!==TF.m5)continue;
   const eb=m5[entryIndex],side=sig.status,entry=side==="BUY"?eb.ask_open:eb.bid_open,sl=sig.stopLoss,tp=sig.tp1;
-  const risk=Math.abs(entry-sl),minRisk=Math.max(0.50,2.5*b.spread);if(!(risk>=minRisk))continue;
+  const risk=Math.abs(entry-sl),minRisk=Math.max(0.50,2.5*b.spread),actualRiskUsd=risk*lotSize*contract,actualRewardRisk=risk>0?Math.abs(tp-entry)/risk:0;
+  if(!(risk>=minRisk)||actualRiskUsd>maxRiskUsd||actualRewardRisk<minRewardRisk)continue;
   dayCount++;
   let exit=null,outcome="UNRESOLVED",exitIndex=-1;
   for(let k=entryIndex;k<m5.length;k++){
@@ -73,7 +78,7 @@ function runThreshold(threshold,setupMode="COMBINED"){
   const grossR=exit===null?null:(side==="BUY"?(exit-entry):(entry-exit))/risk;
   const costR=exit===null?null:((2*slip+commissionOz)/risk);
   const netR=exit===null?null:grossR-costR;
-  const t={side,score:sig.score,trigger:sig.trigger,signalTime,entryTime:eb.time,entry,sl,tp,risk,exitTime:exitIndex>=0?m5[exitIndex].time:null,exit,outcome,grossR:exit===null?null:+grossR.toFixed(4),netR:exit===null?null:+netR.toFixed(4),spreadAtSignal:b.spread};
+  const t={side,score:sig.score,trigger:sig.trigger,signalTime,entryTime:signalTime,entryBarCloseTime:eb.time,entry,sl,tp,risk,riskUsd:+actualRiskUsd.toFixed(2),actualRewardRisk:+actualRewardRisk.toFixed(2),exitTime:exitIndex>=0?m5[exitIndex].time:null,exit,outcome,grossR:exit===null?null:+grossR.toFixed(4),netR:exit===null?null:+netR.toFixed(4),spreadAtSignal:b.spread};
   trades.push(t);
   if(exitIndex>=0)lastExit=m5[exitIndex].time;
  }
@@ -84,7 +89,7 @@ function runThreshold(threshold,setupMode="COMBINED"){
  return {setupMode,threshold,all:stats(trades,"all 90-day sample"),holdout:stats(split,"last 30% chronological holdout"),bySide:Object.fromEntries(["BUY","SELL"].map(s=>[s,{all:stats(trades.filter(x=>x.side===s),s+" all"),holdout:stats(split.filter(x=>x.side===s),s+" holdout")} ])),signals:trades.length,activeDays:daily.size,averageSignalsPerCalendarDay:+(trades.length/coveredDays).toFixed(2),averageSignalsPerActiveDay:daily.size?+(trades.length/daily.size).toFixed(2):0,maxSignalsInDay,averageScore:trades.length?+(trades.reduce((a,x)=>a+x.score,0)/trades.length).toFixed(1):null,trades:trades.slice(-250)};
 }
 const results=[45,50,55].map(threshold=>{const combined=runThreshold(threshold,"COMBINED");return {...combined,strategies:Object.fromEntries(["SWEEP","FVG","LIQUIDITY_RETEST","ORDER_BLOCK_RETEST","BOS_RETEST","LEVEL_RETEST","EMA_PULLBACK"].map(mode=>[mode,runThreshold(threshold,mode)]))}});
-const report={generatedAt:new Date().toISOString(),symbol:"XAUUSD",engine:"src/smart-money-engine.mjs + src/order-flow-scanner.mjs",source:"Dukascopy paired bid/ask historical candles",lookbackDays:90,status:"complete",method:"90-day independent setup-mode closed-candle walk-forward replay with H1 structure trend-direction filter enabled. At each M15 close, engine receives only M5/M15/H1 candles closed by that timestamp. Entry at next M5 open; BUY executes ask and exits bid, SELL executes bid and exits ask. If SL and TP hit in same M5 bar, SL first. One position at a time; max twelve signals per UTC day.",holdoutStart:new Date(holdoutTime).toISOString(),executionCosts:{extraSlippagePerSideUsdPerOz:slip,commissionUsdPerLotRoundTurn:commission,contractSizeOz:contract,commissionUsdPerOzRoundTurn:commissionOz,swapIncluded:false},data:{m5:m5.length,m15:m15.length,h1:h1.length,firstM15:new Date(m15[iStart].time).toISOString(),lastM15:new Date(m15.at(-1).time).toISOString()},caveats:["A hard minimum structural stop distance of max($0.50, 2.5 × signal spread) rejects spread-dominated micro-stops.","SWEEP, FVG, LIQUIDITY_RETEST, ORDER_BLOCK_RETEST and BOS_RETEST are replayed independently; COMBINED retains the live engine selection logic. Each mode has a maximum of twenty entries per UTC day.","H1 trend direction is inferred from confirmed higher-high/higher-low or lower-high/lower-low structure; neutral/transitional H1 allows both directions.",
+const report={generatedAt:new Date().toISOString(),symbol:"XAUUSD",engine:"src/smart-money-engine.mjs + src/order-flow-scanner.mjs",source:"Dukascopy paired bid/ask historical candles",lookbackDays:90,status:"complete",method:"90-day independent setup-mode closed-candle walk-forward replay with H1 structure trend-direction filter enabled. At each M15 close, engine receives only M5/M15/H1 candles closed by that timestamp. Entry at next M5 open; BUY executes ask and exits bid, SELL executes bid and exits ask. If SL and TP hit in same M5 bar, SL first. One position at a time; max twenty accepted entries per UTC day. M5 bars are timestamped by close; entry is the open of the first M5 bar closing strictly after the M15 signal close, preventing same-bar look-ahead.",holdoutStart:new Date(holdoutTime).toISOString(),executionCosts:{extraSlippagePerSideUsdPerOz:slip,commissionUsdPerLotRoundTurn:commission,contractSizeOz:contract,commissionUsdPerOzRoundTurn:commissionOz,lotSize,maxRiskUsd,minRewardRisk,swapIncluded:false},data:{m5:m5.length,m15:m15.length,h1:h1.length,firstM15:new Date(m15[iStart].time).toISOString(),lastM15:new Date(m15.at(-1).time).toISOString()},caveats:["A hard minimum structural stop distance of max($0.50, 2.5 × signal spread) rejects spread-dominated micro-stops. Actual next-M5-open risk is rechecked against the configured USD cap and 1.5 minimum reward/risk before accepting a trade.","SWEEP, FVG, LIQUIDITY_RETEST, ORDER_BLOCK_RETEST and BOS_RETEST are replayed independently; COMBINED retains the live engine selection logic. Each mode has a maximum of twenty entries per UTC day.","H1 trend direction is inferred from confirmed higher-high/higher-low or lower-high/lower-low structure; neutral/transitional H1 allows both directions.",
 "Live macro-news reaction filter is not included in this historical backtest because timestamped historical headline and release-surprise data are not available in this dataset.",
 "Order Flow is a candle/tick-volume heuristic, not exchange aggressor volume or order-book depth.","Dukascopy prices may differ from the user's broker feed.","Only TP1 is used for win-rate measurement; TP2/TP3 are not counted.","Swap is excluded. Signals with no resolved exit by end of data are excluded from win-rate denominator."],results};
 fs.writeFileSync("smart-money-backtest-report.json",JSON.stringify(report,null,2)+"\n");
