@@ -42,7 +42,7 @@ function stats(trades,label){
  for(const t of closed){eq+=t.netR;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq);if(t.netR<=0){streak++;longest=Math.max(longest,streak)}else streak=0}
  return {sample:label,trades:closed.length,wins:wins.length,losses:losses.length,unresolved:trades.length-closed.length,winRatePct:closed.length?+(100*wins.length/closed.length).toFixed(2):null,netR:+closed.reduce((s,x)=>s+x.netR,0).toFixed(2),avgNetR:closed.length?+(closed.reduce((s,x)=>s+x.netR,0)/closed.length).toFixed(3):null,profitFactor:gl?+(gp/gl).toFixed(3):null,maxDrawdownR:+dd.toFixed(2),longestLosingStreak:longest};
 }
-function runThreshold(threshold){
+function runThreshold(threshold,setupMode="COMBINED"){
  const trades=[];let dayKey="",dayCount=0,lastExit=-Infinity;
  let j5=0,j1=0;
  for(let i=iStart;i<m15.length-1;i++){
@@ -55,12 +55,12 @@ function runThreshold(threshold){
   const m5cut=m5.slice(0,j5),h1cut=h1.slice(0,j1),m15cut=m15.slice(Math.max(0,i-399),i+1);
   if(m5cut.length<12||h1cut.length<20||m15cut.length<40)continue;
   const flow=scanOrderFlow(m5cut,24);
-  const sig=analyzeSmartMoney({m5:m5cut.slice(-300),m15:m15cut,h1:h1cut.slice(-240),spread:b.spread,orderFlow:flow,now:signalTime+1000,signalsToday:dayCount},{minConfidence:threshold});
+  const sig=analyzeSmartMoney({m5:m5cut.slice(-300),m15:m15cut,h1:h1cut.slice(-240),spread:b.spread,orderFlow:flow,now:signalTime+1000,signalsToday:dayCount},{minConfidence:threshold,setupMode});
   if(!["BUY","SELL"].includes(sig.status))continue;
   const entryIndex=m5.findIndex(x=>x.time>=signalTime);
   if(entryIndex<0||m5[entryIndex].time-signalTime>TF.m5)continue;
   const eb=m5[entryIndex],side=sig.status,entry=side==="BUY"?eb.ask_open:eb.bid_open,sl=sig.stopLoss,tp=sig.tp1;
-  const risk=Math.abs(entry-sl);if(!(risk>0))continue;
+  const risk=Math.abs(entry-sl),minRisk=Math.max(0.50,2.5*b.spread);if(!(risk>=minRisk))continue;
   dayCount++;
   let exit=null,outcome="UNRESOLVED",exitIndex=-1;
   for(let k=entryIndex;k<m5.length;k++){
@@ -79,9 +79,9 @@ function runThreshold(threshold){
  }
  const closed=trades.filter(x=>x.outcome!=="UNRESOLVED");
  const split=trades.filter(x=>x.signalTime>=holdoutTime);
- return {threshold,all:stats(trades,"all 180-day sample"),holdout:stats(split,"last 30% chronological holdout"),bySide:Object.fromEntries(["BUY","SELL"].map(s=>[s,{all:stats(trades.filter(x=>x.side===s),s+" all"),holdout:stats(split.filter(x=>x.side===s),s+" holdout")} ])),signals:trades.length,averageScore:trades.length?+(trades.reduce((a,x)=>a+x.score,0)/trades.length).toFixed(1):null,trades:trades.slice(-250)};
+ return {setupMode,threshold,all:stats(trades,"all 180-day sample"),holdout:stats(split,"last 30% chronological holdout"),bySide:Object.fromEntries(["BUY","SELL"].map(s=>[s,{all:stats(trades.filter(x=>x.side===s),s+" all"),holdout:stats(split.filter(x=>x.side===s),s+" holdout")} ])),signals:trades.length,averageScore:trades.length?+(trades.reduce((a,x)=>a+x.score,0)/trades.length).toFixed(1):null,trades:trades.slice(-250)};
 }
-const results=[60,70,80].map(runThreshold);
-const report={generatedAt:new Date().toISOString(),symbol:"XAUUSD",engine:"src/smart-money-engine.mjs + src/order-flow-scanner.mjs",source:"Dukascopy paired bid/ask historical candles",lookbackDays:180,status:"complete",method:"Closed-candle walk-forward replay. At each M15 close, engine receives only M5/M15/H1 candles closed by that timestamp. Entry at next M5 open; BUY executes ask and exits bid, SELL executes bid and exits ask. If SL and TP hit in same M5 bar, SL first. One position at a time; max five signals per UTC day.",holdoutStart:new Date(holdoutTime).toISOString(),executionCosts:{extraSlippagePerSideUsdPerOz:slip,commissionUsdPerLotRoundTurn:commission,contractSizeOz:contract,commissionUsdPerOzRoundTurn:commissionOz,swapIncluded:false},data:{m5:m5.length,m15:m15.length,h1:h1.length,firstM15:new Date(m15[iStart].time).toISOString(),lastM15:new Date(m15.at(-1).time).toISOString()},caveats:["Order Flow is a candle/tick-volume heuristic, not exchange aggressor volume or order-book depth.","Dukascopy prices may differ from the user's broker feed.","Only TP1 is used for win-rate measurement; TP2/TP3 are not counted.","Swap is excluded. Signals with no resolved exit by end of data are excluded from win-rate denominator."],results};
+const results=[60,70,80].map(threshold=>{const combined=runThreshold(threshold,"COMBINED");return {...combined,strategies:Object.fromEntries(["SWEEP","FVG","LIQUIDITY_RETEST"].map(mode=>[mode,runThreshold(threshold,mode)]))}});
+const report={generatedAt:new Date().toISOString(),symbol:"XAUUSD",engine:"src/smart-money-engine.mjs + src/order-flow-scanner.mjs",source:"Dukascopy paired bid/ask historical candles",lookbackDays:180,status:"complete",method:"Independent setup-mode closed-candle walk-forward replay. At each M15 close, engine receives only M5/M15/H1 candles closed by that timestamp. Entry at next M5 open; BUY executes ask and exits bid, SELL executes bid and exits ask. If SL and TP hit in same M5 bar, SL first. One position at a time; max five signals per UTC day.",holdoutStart:new Date(holdoutTime).toISOString(),executionCosts:{extraSlippagePerSideUsdPerOz:slip,commissionUsdPerLotRoundTurn:commission,contractSizeOz:contract,commissionUsdPerOzRoundTurn:commissionOz,swapIncluded:false},data:{m5:m5.length,m15:m15.length,h1:h1.length,firstM15:new Date(m15[iStart].time).toISOString(),lastM15:new Date(m15.at(-1).time).toISOString()},caveats:["A hard minimum structural stop distance of max($0.50, 2.5 × signal spread) rejects spread-dominated micro-stops.","SWEEP, FVG and LIQUIDITY_RETEST are replayed independently; COMBINED retains the live engine selection logic.","Order Flow is a candle/tick-volume heuristic, not exchange aggressor volume or order-book depth.","Dukascopy prices may differ from the user's broker feed.","Only TP1 is used for win-rate measurement; TP2/TP3 are not counted.","Swap is excluded. Signals with no resolved exit by end of data are excluded from win-rate denominator."],results};
 fs.writeFileSync("smart-money-backtest-report.json",JSON.stringify(report,null,2)+"\n");
-for(const r of results)console.log(JSON.stringify({threshold:r.threshold,all:r.all,holdout:r.holdout,bySide:r.bySide,signals:r.signals}));
+for(const r of results)console.log(JSON.stringify({threshold:r.threshold,combined:{all:r.all,holdout:r.holdout},strategies:Object.fromEntries(Object.entries(r.strategies).map(([k,v])=>[k,{all:v.all,holdout:v.holdout,signals:v.signals}]))}));
