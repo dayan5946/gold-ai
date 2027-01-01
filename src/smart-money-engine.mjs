@@ -99,7 +99,7 @@ function sideSetup(side,bars,h1,m5,pivots,h1p,m5p,v){
  let ob=null;for(let j=i-1;j>=Math.max(1,i-7);j--){const x=bars[j],next=bars[j+1],opposite=side==="BUY"?x.close<x.open:x.close>x.open,follow=side==="BUY"?next.close>next.open&&next.close-next.open>=v*.35:next.close<next.open&&next.open-next.close>=v*.35;if(opposite&&follow){ob={low:x.low,high:x.high,index:j};break}}
  const obTouch=!!ob&&b.low<=ob.high+v*.12&&b.high>=ob.low-v*.12;
  const obRange=Math.max(b.high-b.low,.000001),obCloseLoc=side==="BUY"?(b.close-b.low)/obRange:(b.high-b.close)/obRange;
- const obDirectional=side==="BUY"?b.close>b.open&&b.close>=ob.low:b.close<b.open&&b.close<=ob.high;
+ const obDirectional=!!ob&&(side==="BUY"?b.close>b.open&&b.close>=ob.low:b.close<b.open&&b.close<=ob.high);
  const orderBlock=obTouch&&obDirectional&&obCloseLoc>=.55;
  const body=Math.abs(b.close-b.open),range=Math.max(b.high-b.low,.000001),closeLoc=side==="BUY"?(b.close-b.low)/range:(b.high-b.close)/range;
  const displacement=(side==="BUY"?b.close>b.open:b.close<b.open)&&body>=v*.5&&closeLoc>=.68;
