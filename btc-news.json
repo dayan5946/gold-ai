@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2027-01-02T13:08:08.930454+00:00",
+  "updatedAt": "2027-01-02T13:57:12.175189+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "Oil surges 10% in weekend trading as U.S., Israel attack Iran",
+      "description": "Fresh strikes on Iran have oil perps surging, equity pers and bitcoin sliding and traders bracing for a risk-off Monday.",
+      "link": "https://www.coindesk.com/markets/2027/01/02/oil-surges-10-in-weekend-trading-on-hyperliquid-as-u-s-israel-attack-iran",
+      "source": "CoinDesk",
+      "publishedAt": "2027-01-02T13:47:43+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Washington judge holds Kalshi in contempt, levies fines for breaching betting injunction",
+      "description": "Washington’s attorney general said the ruling shows that Kalshi must take Washington’s laws seriously.",
+      "link": "https://cointelegraph.com/news/washington-judge-holds-kalshi-in-contempt-levies-fines-for-breaching-betting-injunction?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2027-01-02T13:38:00+00:00",
+      "category": "ریسک و امنیت"
+    },
     {
       "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
       "description": "Security firm said Coinbase’s Christmas Day hack was December’s biggest case at about $80 million, though the company put the loss higher.",
@@ -33,6 +49,14 @@
       "link": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-47000-iran",
       "source": "Bitcoin Magazine",
       "publishedAt": "2027-01-02T01:56:51+00:00",
+      "category": "بازار رمزارز"
+    },
+    {
+      "title": "Bitcoin ETF Selling Falls 75%. Is a Relief Coming? - BeInCrypto",
+      "description": "Bitcoin ETF Selling Falls 75%. Is a Relief Coming? BeInCrypto",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBtREFQYjVSa3MycFNVNTlIT1hyWnRCOElTeXFOSGpSY0dvRVM0WlBwX1Vld2dHYWEzVU41THUwR1N0c3FZekNRRU1mOUpyYks4WmdTT293Qk5RaGZ1MDZZcnREUlVSODZlTEVpQlJoNFFRMVIy?oc=5",
+      "source": "Google News · Bitcoin macro",
+      "publishedAt": "2027-01-01T23:36:23+00:00",
       "category": "بازار رمزارز"
     },
     {
@@ -530,22 +554,6 @@
       "source": "Google News · Bitcoin macro",
       "publishedAt": "2026-12-30T13:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
-      "description": "Exchanges like Bitvavo, Bybit EU, and Bitonic warned users of trading or withdrawal blocks if they failed to provide details.",
-      "link": "https://www.coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
-      "source": "CoinDesk",
-      "publishedAt": "2026-12-30T11:55:26+00:00",
-      "category": "بازار رمزارز"
-    },
-    {
-      "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
-      "description": "Coinbase director Conor Grogan analyzed Bitcoin’s earliest mining activity and identified another 20,800 BTC potentially belonging to Satoshi Nakamoto.",
-      "link": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T11:44:23+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
