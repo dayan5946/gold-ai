@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2027-01-02T07:39:03.833929+00:00",
+  "updatedAt": "2027-01-02T08:28:11.192156+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "China proposes AI law requiring companies to keep systems under control",
+      "description": "The proposed framework combines safety duties with support for AI development.",
+      "link": "https://cointelegraph.com/news/china-proposes-ai-law-requiring-companies-to-keep-systems-under-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2027-01-02T07:31:00+00:00",
+      "category": "بازار رمزارز"
+    },
     {
       "title": "Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran",
       "description": "\"The United States struck the Islamic Republic of Iran in a missile, aerial, and drone attack, the likes of which has rarely been seen in the Modern Day Military Era,\" wrote President Trump on Friday evening.",
@@ -562,14 +570,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T11:00:00+00:00",
       "category": "ETF و سرمایه نهادی"
-    },
-    {
-      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play",
-      "description": "Buyers could propel Bitcoin past $50,000 amid relatively weak selling pressure near the top of its trading range, according to Glassnode.",
-      "link": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T10:25:56+00:00",
-      "category": "بازار رمزارز"
     },
     {
       "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
