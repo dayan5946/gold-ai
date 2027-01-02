@@ -1,8 +1,16 @@
 {
-  "updatedAt": "2027-01-02T08:28:11.192156+00:00",
+  "updatedAt": "2027-01-02T09:22:15.338749+00:00",
   "status": "ok",
   "source": "RSS public feeds",
   "items": [
+    {
+      "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
+      "description": "Security firm said Coinbase’s Christmas Day hack was December’s biggest case at about $80 million, though the company put the loss higher.",
+      "link": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": "2027-01-02T08:51:00+00:00",
+      "category": "قانون‌گذاری"
+    },
     {
       "title": "China proposes AI law requiring companies to keep systems under control",
       "description": "The proposed framework combines safety duties with support for AI development.",
@@ -562,14 +570,6 @@
       "source": "Cointelegraph",
       "publishedAt": "2026-12-30T11:44:23+00:00",
       "category": "بازار رمزارز"
-    },
-    {
-      "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
-      "description": "Tokenized financial assets, institutional Bitcoin investments and prediction markets emerging as new financial data tools are some of the crypto trends that may shape the sector’s adoption in 2027.",
-      "link": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": "2026-12-30T11:00:00+00:00",
-      "category": "ETF و سرمایه نهادی"
     },
     {
       "title": "Bitcoin Rises Ahead of Fed Minutes - Moomoo",
